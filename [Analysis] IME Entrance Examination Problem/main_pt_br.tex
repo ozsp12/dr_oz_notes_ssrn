@@ -1,0 +1,299 @@
+\documentclass[a4paper,12pt,oneside]{article}
+\usepackage[portuguese]{babel}
+%\usepackage[latin1]{inputenc}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{fancyhdr}
+\usepackage{pdfpages} 
+\usepackage{mdwlist}
+\usepackage{bm}
+\usepackage{blindtext}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{mdwlist}
+\usepackage{enumitem}
+\usepackage[numbers]{natbib}
+\usepackage{url} 
+\usepackage{graphicx}
+\usepackage{caption}    
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage{amssymb}
+\usepackage{mdframed}
+\usepackage{xcolor}
+\usepackage{fourier-orns}
+\usepackage{geometry}
+\usepackage{parskip}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage{imakeidx}
+\usepackage{makeidx}
+\usepackage{authblk} 
+\usepackage{setspace} 
+\usepackage{etoolbox}
+\usepackage[
+            pdftex
+            ,plainpages=false
+            ,pdfpagelabels
+            ,pagebackref = false
+            ,hyperindex
+            ,breaklinks=true 
+            ,colorlinks=true 
+            ,citecolor=black 
+            ,linkcolor=black
+            ,urlcolor=black
+            ,filecolor=black
+            ,bookmarksopen=true
+            ]{hyperref}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\renewenvironment{abstract}{
+    \if@twocolumn
+        \section*{Abstract}
+    \else
+        \small
+        \begin{center}
+            {\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+        \end{center}
+        \noindent
+    \fi
+}
+%{\par\vspace{1.5em}\noindent\hrulefill\par} 
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\lstset{
+  language=Python,
+	basicstyle = \fontsize{10}{12}\ttfamily%\small
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  captionpos=b,
+  escapeinside={(*@}{@*)} % If you need to include LaTeX within your code
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textheight 9in  
+\topmargin -.5in   
+\def\baselinestretch{1.06}
+\textwidth 6.6in 
+\oddsidemargin 0in 
+\evensidemargin 0in
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\numberwithin{equation}{section}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\lstset{
+  language=Python,
+	basicstyle = \fontsize{10}{12}\ttfamily%\small
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  captionpos=b,
+  escapeinside={(*@}{@*)} % If you need to include LaTeX within your code
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\sen}{\mathrm{sen}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\keywords}[1]{\textbf{\textit{keywords:}} #1}
+\newcommand{\palavraschave}[1]{\textbf{\textit{palavras-chave:}} #1}
+\newcommand{\EE}{\mathbf{e}}
+\newcommand{\RR}{\mathrm{R}}
+\newcommand{\GG}{\mathbf{G}}
+\newcommand{\TT}{\mathrm{T}}
+
+\def\be{\begin{equation}}
+\def\ee{\end{equation}}
+\def\ni{\noindent}
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1cm}
+
+\def\NAT@def@citea{\def\@citea{\NAT@separator}}%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Number exercises within subsections
+\newtheorem{exercise}{Exercise}[section]
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{corollary}{Corollary}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeindex
+
+\title{\Large Resolução de um Sistema Funcional com Estrutura Hiperbólica}
+\author[1]{Osvaldo L. Santos-Pereira 
+\thanks{olsp@if.ufrj.br}
+\thanks{\href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}}
+\affil[1]{Universidade Federal do Rio de Janeiro, Rio de Janeiro, RJ, Brasil}
+\date{\today}
+
+\begin{document}
+\maketitle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+Este trabalho analisa um sistema cíclico de equações reais envolvendo a expressão $\ln\left(x + \sqrt{x^2 + 1}\right)$. Utilizando a identidade $\operatorname{arcsinh}(x) = \ln\left(x + \sqrt{x^2 + 1}\right)$, o problema é reformulado em termos da iteração de uma função estritamente crescente. A partir dessa reformulação, demonstra-se a unicidade da solução real do sistema e obtém-se explicitamente a solução $(x,y,z) = (0,0,0)$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} palavra 1 ; palavra 2 
+
+\section{Questão}
+Prove que o sistema admite uma única solução real e calcule essa solução.
+\begin{equation}
+\begin{cases}
+x + \log\left(x + \sqrt{x^2 + 1}\right) = y \\
+y + \log\left(y + \sqrt{y^2 + 1}\right) = z \\
+z + \log\left(z + \sqrt{z^2 + 1}\right) = x
+\end{cases}
+\label{1}
+\end{equation}
+
+\section{Resolução}
+A questão descrita acima aparece na prova discursiva de Matemática do Instituto Militar de Engenharia do ano de 2025/2026 \cite{IME_PROVA}, é a oitava questão da prova dissertativa de matemática. O leitor interessado em conhecer provas do IME pode encontrar o arquivo na Ref.\,\cite{IME_CFG}. O objetivo consiste em demonstrar que o sistema admite uma única solução real e determiná-la explicitamente. A estrutura do problema sugere a utilização de identidades envolvendo funções hiperbólicas. Recorde-se que o seno hiperbólico é definido por
+\begin{equation}
+\sinh(t) = \frac{e^t - e^{-t}}{2},
+\label{2}
+\end{equation}
+conforme apresentado em textos clássicos de cálculo como o livro de Stewart, J. \cite{Stewart}. Seja $x(t) = \sinh(t)$, na Eq.\,\eqref{2}, então tem-se que
+\begin{equation}
+e^t - e^{-t} = 2x.
+\label{3}
+\end{equation}
+Deve-se notar que $x(t)$ é definida de forma que possua inversa, ou seja, é possível encontrar $t(x) = x^{-1}(t)$. Multiplicando a Eq.\,\eqref{3} por $e^t$, obtém-se
+\begin{equation}
+e^{2t} - 1 = 2x e^t.
+\label{4}
+\end{equation}
+Definindo $u(t) = e^t$ na Eq.\,\eqref{4}, obtem-se a equação quadrática em $u(t)$
+\begin{equation}
+u^2 - 2xu - 1 = 0,
+\label{5}
+\end{equation}
+cuja solução é dada pela fórmula de Bhaskara em $u[t(x)]$
+\begin{equation}
+u = x \pm \sqrt{x^2 + 1}.
+\label{6}
+\end{equation}
+Como $u = e^t > 0$, escolhe-se o ramo positivo desta função, de modo que
+\begin{equation}
+e^t = x + \sqrt{x^2 + 1}.
+\label{7}
+\end{equation}
+Aplicando o logaritmo natural na Eq.\,\eqref{7}, obtém-se
+\begin{equation}
+t = \ln\left(x + \sqrt{x^2 + 1}\right).
+\label{8}
+\end{equation}
+Portanto, da Eq.\,\eqref{2} e Eq.\,\eqref{8} obtém-se a seguinte identidade
+\begin{equation}
+\ln\left(x + \sqrt{x^2 + 1}\right) = \operatorname{arcsinh}(x),
+\label{9}
+\end{equation}
+a qual é bem conhecida na teoria de funções inversas \cite{Apostol}.Substituindo \eqref{9} no sistema \eqref{1}, obtém-se a forma equivalente
+\begin{equation}
+\begin{cases}
+y = x + \operatorname{arcsinh}(x) \\
+z = y + \operatorname{arcsinh}(y) \\
+x = z + \operatorname{arcsinh}(z)
+\end{cases}
+\label{10}
+\end{equation}
+Definindo a função
+\begin{equation}
+f(u) = u + \operatorname{arcsinh}(u),
+\label{11}
+\end{equation}
+o sistema pode ser reescrito como
+\begin{equation}
+\begin{cases}
+y = f(x) \\
+z = f(y) = f[f(x)]\\
+x = f(z) = f\{f[f(x)]\}
+\end{cases}
+\label{12}
+\end{equation}
+O sistema de equações na Eq.\,\eqref{12} remete ao teorema do ponto fixo. Talvez o salto conceitual a partir deste ponto necessite de uma conceituação, para isso vamos definir a seguinte sequência de funções
+$x_{n+1} = f(x_n)$ para  $n = 1,2,3,\ldots$, com as seguintes condições $x_0 = y$, $x_1 = x$, $x_2 = z$, de forma que
+\begin{equation}
+\begin{cases}
+x_1 = f(x_0) \\ 
+x_2 = f(x_1) = f(f(x_0)) \\
+x_3 = f(x_2) = f(f(f(x_0))) \\
+\label{13}
+\vdots
+\end{cases}
+\end{equation}
+Em outra notação, representamos o sistema de equações na Eq.\,\eqref{13} como
+\begin{equation}
+\{x_n\}_{n=1}^{\infty} \;\longrightarrow\; \{f, f(f), f(f(f)), \ldots\}.
+\end{equation}
+É possível inferir que a única solução para este problema é a solução trivial
+\begin{equation}
+0 = x = y = z.
+\label{14}
+\end{equation}
+É razoavelmente direto de demonstrar que essa solução é única para a função $f(x) = x + \operatorname{arcsinh}(x)$, de fato, se tentarmos encontrar o ponto fixo para esta função, é trivial concluir que $\operatorname{arcsinh}(x) = 0$, pois
+\begin{equation}
+x = f(x) = x + \operatorname{arcsinh}(x) \;\Rightarrow\; \operatorname{arcsinh}(x) = 0.
+\label{15}
+\end{equation}
+Pela definição da função $\operatorname{arcsinh}(x)$ dada pela Eq.\,\eqref{9}, e como esta função é estritamente positiva, então é trivial concluir que
+\begin{equation}
+\operatorname{arcsinh}(x) = 0 \;\Leftrightarrow\; x = 0
+\label{16}
+\end{equation}
+Para se convencer do resultado da Eq.\,\eqref{16} basta usar a definição da função hiperbólica $\sinh(x)$ dada por
+\begin{equation}
+\sinh(x) = \frac{e^x - e^{-x}}{2},
+\end{equation}
+e calcular seu valor no ponto $x=0$, concluindo que $\sinh(0) = 0$, com este fato fica demonstrado que $x = y = z = 0$ é solução do problema, agora só resta demonstrar que esta solução é única. Sabendo que é verdadeira a proposição
+\begin{equation}
+x = 0 \;\Rightarrow\; \operatorname{arcsinh}(0) = 0,
+\end{equation}
+Vamos supor que $x \neq 0$ é uma possível solução, e avaliar três possibilidades
+\begin{equation}
+\begin{cases}
+1.\; x > 0 \Rightarrow \operatorname{arcsinh}(x) = x > 0 \quad (\text{contradição}) \\
+2.\; x < 0 \Rightarrow \operatorname{arcsinh}(x) = x < 0 \quad (\text{contradição}) \\
+3.\; x = 0 \Rightarrow \operatorname{arcsinh}(x) = 0 \quad \checkmark
+\end{cases}
+\end{equation}
+E assim fica demonstrado por contradição que $x = 0$ é solução única.
+
+
+\begin{thebibliography}{9}
+
+\bibitem{IME_PROVA}
+INSTITUTO MILITAR DE ENGENHARIA (IME). \textit{Prova Discursiva de Matemática 2025/2026}. Disponível em: \url{https://inscricoes.ime.eb.br/documentos/Prova_Discursiva_de_Matem%C3%A1tica.pdf}. Acesso em: 2026.
+
+\bibitem{IME_CFG}
+INSTITUTO MILITAR DE ENGENHARIA (IME). \textit{Concurso CFG}. Disponível em: \url{https://inscricoes.ime.eb.br/cfg/}. Acesso em: 2026.
+
+\bibitem{Apostol}
+APOSTOL, T. M. \textit{Calculus, Volume 1: One-Variable Calculus, with an Introduction to Linear Algebra}. 2. ed. New York: Wiley, 1967.
+
+\bibitem{Rudin}
+RUDIN, W. \textit{Principles of Mathematical Analysis}. 3. ed. New York: McGraw-Hill, 1976.
+
+\bibitem{Stewart}
+STEWART, J. \textit{Calculus: Early Transcendentals}. 7. ed. Boston: Cengage Learning, 2013.
+
+
+
+
+
+\end{thebibliography}
+
+\end{document}

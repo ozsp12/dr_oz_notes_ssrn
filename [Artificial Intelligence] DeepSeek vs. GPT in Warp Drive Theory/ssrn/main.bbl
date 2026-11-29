@@ -1,0 +1,140 @@
+\begin{thebibliography}{10}
+
+\bibitem{brown2020language}
+Tom~B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan,
+  Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda
+  Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan,
+  Rewon Child, Aditya Ramesh, Daniel~M. Ziegler, Jeffrey Wu, Clemens Winter,
+  Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray,
+  Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford,
+  Ilya Sutskever, and Dario Amodei.
+\newblock Language models are few-shot learners.
+\newblock {\em arXiv}, 33:1877--1901, 2020.
+
+\bibitem{fathallah2024neon}
+Nadeen Fathallah, Arunav Das, Stefano De~Giorgis, Andrea Poltronieri, Peter
+  Haase, and Liubov Kovriguina.
+\newblock Neon-gpt: A large language model-powered pipeline for ontology
+  learning.
+\newblock In {\em Extended Semantic Web Conference 2024}, 2024.
+
+\bibitem{manning2022human}
+Christopher~D. Manning.
+\newblock Human language understanding \& reasoning.
+\newblock {\em Daedalus}, 151(2):127--138, 2022.
+
+\bibitem{goodman2001bit}
+Joshua Goodman.
+\newblock A bit of progress in language modeling.
+\newblock {\em arXiv preprint}, 2001.
+
+\bibitem{kilgarriff2003web}
+Adam Kilgarriff and Gregory Grefenstette.
+\newblock Introduction to the special issue on the web as corpus.
+\newblock {\em Computational Linguistics}, 29(3):333--347, 2003.
+
+\bibitem{banko2001scaling}
+Michele Banko and Eric Brill.
+\newblock Scaling to very very large corpora for natural language
+  disambiguation.
+\newblock In {\em Proceedings of the 39th Annual Meeting on Association for
+  Computational Linguistics - ACL '01}, pages 26--33. Association for
+  Computational Linguistics, 2001.
+
+\bibitem{resnik2003web}
+Philip Resnik and Noah~A. Smith.
+\newblock The web as a parallel corpus.
+\newblock {\em Computational Linguistics}, 29(3):349--380, 2003.
+
+\bibitem{halevy2009unreasonable}
+Alon Halevy, Peter Norvig, and Fernando Pereira.
+\newblock The unreasonable effectiveness of data.
+\newblock {\em IEEE Intelligent Systems}, 24(2):8--12, 2009.
+
+\bibitem{chen2021review}
+Leiyu Chen, Shaobo Li, Qiang Bai, Jing Yang, Sanlong Jiang, and Yanming Miao.
+\newblock Review of image classification algorithms based on convolutional
+  neural networks.
+\newblock {\em Remote Sensing}, 13(22):4712, 2021.
+
+\bibitem{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, Łukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock {\em arXiv}, 30, 2017.
+
+\bibitem{bahdanau2014neural}
+Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio.
+\newblock Neural machine translation by jointly learning to align and
+  translate.
+\newblock {\em arXiv preprint}, 2014.
+
+\bibitem{rogers2020bertology}
+Anna Rogers, Olga Kovaleva, and Anna Rumshisky.
+\newblock A primer in bertology: What we know about how bert works.
+\newblock {\em Transactions of the Association for Computational Linguistics},
+  8:842--866, 2020.
+
+\bibitem{movva2024topics}
+Rajiv Movva, Sidhika Balachandar, Kenny Peng, Gabriel Agostini, Nikhil Garg,
+  and Emma Pierson.
+\newblock Topics, authors, and institutions in large language model research:
+  Trends from 17k arxiv papers.
+\newblock {\em Proceedings of the 2024 Conference of the North American Chapter
+  of the Association for Computational Linguistics: Human Language Technologies
+  (Volume 1: Long Papers)}, pages 1223--1243, 2024.
+
+\bibitem{peng2023rwkv}
+Bo~Peng et~al.
+\newblock Rwkv: Reinventing rnns for the transformer era.
+\newblock {\em arXiv}, 2023.
+
+\bibitem{gu2023mamba}
+Albert Gu and Tri Dao.
+\newblock Mamba: Linear-time sequence modeling with selective state spaces.
+\newblock {\em arXiv}, December 2023.
+
+\bibitem{nos4}
+\textbf{O.~L.\ Santos-Pereira}, E.~M.~C.\ Abreu, and M.~B.\ Ribeiro.
+\newblock Perfect fluid warp drive solutions with the cosmological constant.
+\newblock {\em Eur. Phys. J. Plus}, 136(9):902, aug 2021.
+
+\bibitem{Alcubierre1994}
+M.~Alcubierre.
+\newblock The warp drive: hyper-fast travel within general relativity.
+\newblock {\em Classical and Quantum Gravity}, 11(5):L73--L77, may 1994.
+
+\bibitem{nos1}
+\textbf{O.~L.\ Santos-Pereira}, E.~M.~C.\ Abreu, and M.~B.\ Ribeiro.
+\newblock Dust content content solutions for the alcubierre warp drive
+  spacetime.
+\newblock {\em Eur.\ Phys.\ J.\ C}, 80(8):786, aug 2020.
+
+\bibitem{nos2}
+\textbf{O.~L.\ Santos-Pereira}, E.~M.~C.\ Abreu, and M.~B.\ Ribeiro.
+\newblock Fluid dynamics in the warp drive spacetime geometry.
+\newblock {\em Eur.\ Phys.\ J.\ C}, 81(2):133, jan 2021.
+
+\bibitem{nos3}
+\textbf{O.~L.\ Santos-Pereira}, E.~M.~C.\ Abreu, and M.~B.\ Ribeiro.
+\newblock Charged dust solutions for the warp drive spacetime.
+\newblock {\em Gen.\ Relat.\ Gravit.}, 53(2):23, feb 2021.
+
+\bibitem{nos5}
+\textbf{O.~L.\ Santos-Pereira}, E.~M.~C.\ Abreu, and M.~B.\ Ribeiro.
+\newblock {\em Warp drive dynamic solutions considering different fluid
+  sources}.
+\newblock World Scientific, 2023.
+
+\bibitem{Burgers1948}
+J.M. Burgers.
+\newblock {\em A Mathematical Model Illustrating the Theory of Turbulence},
+  volume~1 of {\em Advances in Applied Mechanics}.
+\newblock Elsevier, 1948.
+
+\bibitem{dInverno2022}
+R.~\ d\'Inverno and J.~\ Vickers.
+\newblock {\em Introducing Einstein\'s Relativity: A Deeper Understanding}.
+\newblock Oxford University Press, 2022.
+
+\end{thebibliography}

@@ -1,0 +1,2249 @@
+% Compile with pdfLaTeX until cross-references stabilize (usually two or three passes).
+% Bibliographic entries are stored in flows_conservation_spectral_methods.bib.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{braket}
+\usepackage[a4paper,margin=27mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+% LaTeX 2026-06-01 and later provide theorem counter aliases natively.
+% Load aliascnt only for older TeX installations.
+\IfFormatAtLeastTF{2026-06-01}{}{\usepackage{aliascnt}}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+ urlcolor=blue!45!black,pdftitle={Flows, Conservation Laws, and Spectral Methods},
+ pdfauthor={Osvaldo L. Santos-Pereira},pdfsubject={Selected results in partial differential equations}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+% The environments use a single sequence of numbers within each section.
+% The 2026 kernel preserves each environment's distinct reference type.
+\IfFormatAtLeastTF{2026-06-01}{%
+  \theoremstyle{plain}
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{Definition}
+  \newtheorem{example}[theorem]{Example}
+  \theoremstyle{remark}
+  \newtheorem{remark}[theorem]{Remark}
+}{%
+  % TeX Live versions before 2026 require explicit aliases for cleveref.
+  \theoremstyle{plain}
+  \newtheorem{theorem}{Theorem}[section]
+  \newaliascnt{lemma}{theorem}
+  \newtheorem{lemma}[lemma]{Lemma}
+  \aliascntresetthe{lemma}
+  \newaliascnt{proposition}{theorem}
+  \newtheorem{proposition}[proposition]{Proposition}
+  \aliascntresetthe{proposition}
+  \newaliascnt{corollary}{theorem}
+  \newtheorem{corollary}[corollary]{Corollary}
+  \aliascntresetthe{corollary}
+  \theoremstyle{definition}
+  \newaliascnt{definition}{theorem}
+  \newtheorem{definition}[definition]{Definition}
+  \aliascntresetthe{definition}
+  \newaliascnt{example}{theorem}
+  \newtheorem{example}[example]{Example}
+  \aliascntresetthe{example}
+  \theoremstyle{remark}
+  \newaliascnt{remark}{theorem}
+  \newtheorem{remark}[remark]{Remark}
+  \aliascntresetthe{remark}
+}
+\crefname{lemma}{lemma}{lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{proposition}{propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{corollary}{corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{definition}{definitions}
+\Crefname{definition}{Definition}{Definitions}
+\crefname{example}{example}{examples}
+\Crefname{example}{Example}{Examples}
+\crefname{remark}{remark}{remarks}
+\Crefname{remark}{Remark}{Remarks}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Curl}{Curl}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\Id}{Id}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[3]{\left\langle #1,#2\right\rangle_{#3}}
+\newcommand{\norm}[2]{\left\lVert #1\right\rVert_{#2}}
+\newcommand{\AuthorName}{Osvaldo L. Santos-Pereira}
+\newcommand{\AuthorAffiliation}{Institute of Physics, Federal University of Rio de Janeiro}
+\newcommand{\AuthorEmail}{olsp@if.ufrj.br}
+\newcommand{\AuthorORCID}{0000-0003-2231-517X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Flows, conservation laws, and spectral methods}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.35pt}%
+}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Flows, Conservation Laws, and Spectral Methods:}\\[0.18em]
+{\large Selected Results in Partial Differential Equations}\\[0.85em]
+{\large\AuthorName}\\[0.25em]
+{\small\AuthorAffiliation}\\[0.15em]
+{\small Email: \href{mailto:\AuthorEmail}{\AuthorEmail}\qquad
+ORCID: \href{https://orcid.org/\AuthorORCID}{\AuthorORCID}}
+\end{center}
+\vspace{-0.35em}
+\begin{abstract}
+These notes develop the relation between flows, local conservation laws,
+and linear evolution equations. One-dimensional population balance leads
+to the continuity equation and a Lagrangian change of variables. Jacobi's
+formula and the Jacobian evolution then yield the Reynolds transport
+theorem and identify divergence with local volume dilation. The velocity
+gradient is separated into strain and spin, while integration by parts
+connects gradient, divergence, and the Laplacian. The Poincar\'e lemma and
+the Helmholtz--Hodge decomposition distinguish compactly supported smooth
+fields from their Hilbert space completions. First-order operators are
+treated through formal adjoints and the method of characteristics.
+Gradient-driven transport leads to the heat equation and its energy
+interpretation. Complex differentiability is characterized by the
+Cauchy--Riemann equations in several coordinate systems, with global
+primitives and harmonic conjugates treated separately. The finite-dimensional
+spectral theorem concludes the general development, and the Dirichlet
+heat equation illustrates the Fourier method. Hypotheses, proofs, and
+the scope and proofs of the results are stated explicitly.
+\end{abstract}
+\vspace{0.15em}
+\noindent{\small\textbf{Keywords:} conservation laws; flow maps; Reynolds transport theorem; divergence; gradient flows; Cauchy--Riemann equations; spectral methods.}\par\vspace{1.0em}
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{5em}
+\renewcommand{\arraystretch}{1.24}
+\phantomsection\addcontentsline{toc}{section}{Glossary}
+\noindent{\large\bfseries Glossary}\par\vspace{0.4em}
+
+\begin{tabular}{@{}p{0.20\textwidth}p{0.74\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$x,x_0,t$ & Current position, initial position, and time. \\
+$v(x,t)$ & Velocity field; a scalar speed in one dimension. \\
+$\phi_t(x_0)$ & Flow from time zero, with the initial point held fixed when differentiating in time. \\
+$J_t=\det D\phi_t$ & Jacobian determinant of the flow. \\
+$\rho,\mathbf j$ & Density and flux; the flux is written $j$ in one dimension. \\
+$\varphi$ & Real scalar potential. \\
+$S$ & Rate-of-strain tensor. \\
+$W$ & Spin tensor. \\
+$\omega$ & Three-dimensional angular velocity vector. \\
+$\mathcal S_m,\mathcal A_m$ & Symmetric and antisymmetric real $m\times m$ matrices. \\
+$E,V,M$ & Compactly supported smooth scalar, vector, and matrix fields. \\
+$\Curl v$ & Matrix-valued curl $Dv-(Dv)^{\mathrm T}$. \\
+$\curl v$ & The usual vector-valued curl in $\R^3$. \\
+$A,L_A$ & Autonomous vector field and its directional derivative operator $A\cdot\grad$. \\
+$\theta,\psi$ & Polar angle of the independent variable and phase of a complex function value. \\
+$\psi_k$ & Normalized sine eigenfunction on the interval $(0,\ell)$. \\
+$f=u_1+iu_2$ & Complex function and its real and imaginary components. \\
+$\ell,\kappa$ & Interval length and positive diffusivity. \\
+$\dd x,\dd t$ & Lebesgue volume element and time differential. \\
+\bottomrule
+\end{tabular}
+\par\endgroup
+
+\clearpage
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction}\label{sec:introduction}\label{page:main-start}
+
+Differential operators acquire geometric and physical meaning through
+the flow of a vector field. Divergence measures the specific volume
+dilation rate, the antisymmetric velocity gradient gives local rotation,
+and the gradient selects a search direction. The Laplacian, divergence of
+gradient, generates diffusion and enters energy minimization. Integration
+by parts pairs gradient with minus divergence; an orthogonal eigenbasis
+resolves linear evolution into scalar modes. These connections lead from
+population balance to the Fourier solution of the heat equation, with
+complex differentiability linking operators, potentials, and geometry.
+
+To read the main body, you need multivariable calculus, linear algebra,
+ordinary differential equations, and basic real analysis, including uniform
+convergence and compactness in $\R^m$. You can study the main body
+independently of the appendices, which develop function-space arguments
+beyond these prerequisites. These notes grew out of worked solutions to a
+problem set; the problem statements and several eponyms you encounter
+follow that source. Standard background is provided by
+\cite{hartman2002,chorin1993,evans2010}; the complex-analysis references
+are given in \cref{sec:complex}.
+
+Local calculations require additional hypotheses for global conclusions:
+completeness for flows at all times, control of periods for potentials,
+and the appropriate closed function spaces for orthogonal decompositions.
+The sections follow these dependencies, with interpretations preceding
+formal statements.
+
+
+
+
+\section{Conservation in one dimension}\label{sec:oned}
+
+A population on a line distinguishes density, measured per unit length,
+from flux, the signed crossing rate at a fixed point. With no sources,
+localization turns population balance into a differential equation;
+Leibniz's rule gives conservation between material endpoints. The
+Lagrangian calculation prepares \cref{sec:transport}.
+
+Let $I\subset\R$ be an open interval and let time range over an open
+interval $T$. Assume that $\rho\in C^1(I\times T)$ is a population
+density, with $\rho\geq0$, and that $v\in C^1(I\times T)$ is the
+velocity. The signed flux $j(x,t)$ is positive for crossings from left
+to right. To determine it, consider particles crossing a fixed point
+$x$ during a short time $\delta t>0$. Local existence and uniqueness of
+the particle paths imply that their initial positions form an interval
+of signed length $v(x,t)\delta t+o(\delta t)$. Continuity of the density
+therefore makes the signed number of crossings
+$\rho(x,t)v(x,t)\delta t+o(\delta t)$. Dividing by $\delta t$ gives
+\begin{equation}\label{eq:oned-flux}
+j=\rho v.
+\end{equation}
+Crossings fix the flux; interval balance alone leaves an additive
+function of time, which cancels between endpoints. Negative velocity
+reverses the sign; zero velocity gives signed length $o(\delta t)$
+and zero flux. With no creation or removal of individuals, population
+changes only through the endpoints.
+
+\begin{lemma}[Localization]\label{lem:localization}
+If a continuous function $g\colon I\to\R$ satisfies
+$\int_a^b g(x)\,\dd x=0$ for every compact interval $[a,b]\subset I$,
+then $g=0$ on $I$.
+\end{lemma}
+
+\begin{proof}
+If $g(x_*)>0$, continuity gives an interval about $x_*$ on which
+$g\geq g(x_*)/2>0$. The integral over that interval is positive,
+contrary to the hypothesis. Applying the same argument to $-g$
+excludes $g(x_*)<0$.
+\end{proof}
+
+\begin{proposition}[Fixed-interval population balance]\label{prop:oned-balance}
+Under the preceding regularity hypotheses, the no-source balance
+\begin{equation}\label{eq:oned-balance}
+\frac{\dd}{\dd t}\int_a^b\rho(x,t)\,\dd x
+=j(a,t)-j(b,t)
+\end{equation}
+for every compact interval $[a,b]\subset I$ is equivalent, with
+\eqref{eq:oned-flux}, to the local conservation law
+\begin{equation}\label{eq:oned-continuity}
+\mathcal T_v\rho\coloneqq\partial_t\rho+\partial_x(v\rho)=0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Continuous differentiability on each compact interval and the fundamental
+theorem of calculus turn \eqref{eq:oned-balance} into
+\[
+\int_a^b\bigl[\partial_t\rho+\partial_x(\rho v)\bigr]\,\dd x=0.
+\]
+At each fixed time, \cref{lem:localization} proves
+\eqref{eq:oned-continuity}. Conversely, integrating that equation in
+space and using \eqref{eq:oned-flux} proves
+\eqref{eq:oned-balance}. The derivative $\partial_x(v\rho)$ includes
+both $v\partial_x\rho$ and $\rho\partial_x v$.
+\end{proof}
+
+A material interval has endpoints satisfying $\dot x_i(t)=v(x_i(t),t)$;
+uniqueness prevents crossing while the flow exists. Differentiating its
+population uses the fundamental theorem of calculus and the chain rule.
+
+\begin{proposition}[Leibniz rule and material conservation]\label{prop:leibniz}
+Let $x_1,x_2\in C^1(T;I)$ satisfy $x_1<x_2$, and assume that their
+swept intervals remain in a compact subset of $I$ on every compact
+time interval. For $\rho\in C^1(I\times T)$,
+\[
+\frac{\dd}{\dd t}\int_{x_1(t)}^{x_2(t)}\rho(x,t)\,\dd x
+=\int_{x_1(t)}^{x_2(t)}\partial_t\rho(x,t)\,\dd x
+ +\rho(x_2(t),t)\dot x_2(t)-\rho(x_1(t),t)\dot x_1(t).
+\]
+If the endpoints move with velocity $v$, the one-dimensional Reynolds
+formula is
+\begin{equation}\label{eq:oned-material}
+\frac{\dd}{\dd t}\int_{x_1(t)}^{x_2(t)}\rho(x,t)\,\dd x
+=\int_{x_1(t)}^{x_2(t)}
+\bigl[\partial_t\rho+\partial_x(\rho v)\bigr](x,t)\,\dd x.
+\end{equation}
+In particular, \eqref{eq:oned-continuity} preserves the population
+in every material interval.
+\end{proposition}
+
+\begin{proof}
+Fix $a\in I$ and set $F(x,t)=\int_a^x\rho(s,t)\,\dd s$.
+Continuity of $\partial_t\rho$ on the relevant compact sets gives
+$F_x=\rho$ and $F_t=\int_a^x\partial_t\rho\,\dd s$.
+The chain rule applied to $F(x_2(t),t)-F(x_1(t),t)$ proves the first
+formula. Substituting $\dot x_i=v(x_i,t)$ and applying the fundamental
+theorem of calculus to the endpoint difference of $\rho v$ gives
+\eqref{eq:oned-material}, which vanishes under \eqref{eq:oned-continuity}.
+\end{proof}
+
+\begin{proposition}[Lagrangian calculation]\label{prop:oned-lagrangian}
+Suppose that the particle flow $X(t,a)$ solves
+$\partial_tX(t,a)=v(X(t,a),t)$ and $X(0,a)=a$ for all
+$a\in[a_1,a_2]$ on the time interval considered. Assume $v$ and
+$\rho$ are $C^1$ on an open neighborhood of the compact swept region.
+Then $K(t,a)=\partial_aX(t,a)>0$, and
+\begin{equation}\label{eq:oned-lagrangian}
+\partial_t\bigl[\rho(X(t,a),t)K(t,a)\bigr]
+=\bigl[\partial_t\rho+\partial_x(\rho v)\bigr](X(t,a),t)K(t,a).
+\end{equation}
+Integration in $a$ yields \eqref{eq:oned-material} for the endpoints
+$X(t,a_1)$ and $X(t,a_2)$.
+\end{proposition}
+
+\begin{proof}
+Differentiable dependence on initial data~\cite{hartman2002} gives
+$\partial_tK=(\partial_xv)(X(t,a),t)K$, $K(0,a)=1$, and hence
+\[
+K(t,a)=\exp\left(\int_0^t\partial_xv(X(s,a),s)\,\dd s\right)>0.
+\]
+The product and chain rules now give
+\[
+\begin{aligned}
+\partial_t[\rho(X,t)K]
+&=[\partial_t\rho(X,t)+\partial_x\rho(X,t)\partial_tX]K
+  +\rho(X,t)\partial_tK\\
+&=[\partial_t\rho+v\partial_x\rho+\rho\partial_xv](X,t)K,
+\end{aligned}
+\]
+which is \eqref{eq:oned-lagrangian}. Because $K>0$, the change of
+variables $x=X(t,a)$ has $\dd x=K(t,a)\,\dd a$. Differentiate
+\[
+\int_{X(t,a_1)}^{X(t,a_2)}\rho(x,t)\,\dd x
+=\int_{a_1}^{a_2}\rho(X(t,a),t)K(t,a)\,\dd a
+\]
+under the integral, use \eqref{eq:oned-lagrangian}, and return to $x$.
+Compactness and continuity bound the integrand and its time derivative
+uniformly on compact time intervals, justifying differentiation.
+\end{proof}
+
+
+\section{The transport theorem}\label{sec:transport}
+
+The Lagrangian calculation in higher dimension replaces the spatial
+derivative by a determinant. Jacobi's and Liouville's formulas describe
+its evolution and the resulting volume change. The transport identity
+distinguishes variation at a fixed point from change along a particle;
+shrinking the material region then identifies divergence with local
+dilation~\cite{hartman2002,chorin1993,evans2010}.
+
+Let $U\subset\R^m$ be open, $T$ an open interval containing zero, and
+$v\in C^1(U\times T;\R^m)$. Write $\phi_t(x_0)$ for the solution of
+$\dot x=v(x,t)$ from $x_0$ at time zero, when defined. Its inverse
+follows the equation backward from $t$ to zero. The group law
+$\phi_{t+s}=\phi_t\circ\phi_s$ holds for autonomous flows at their
+defined times; time-dependent flows need not obey it. Calculations on
+a neighborhood of a compact swept set require no global completeness.
+
+\begin{lemma}[Jacobi's formula]\label{lem:jacobi}
+If $B(t)$ is a differentiable curve of invertible real $m\times m$
+matrices, then
+\begin{equation}\label{eq:jacobi}
+\frac{\dd}{\dd t}\det B(t)
+=\det B(t)\,\tr\bigl(B(t)^{-1}\dot B(t)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The permutation formula for a determinant gives, for a fixed matrix $C$,
+\[
+\det(I+\varepsilon C)=1+\varepsilon\tr C+O(\varepsilon^2).
+\]
+The constant term selects identity entries; a linear term selects one
+diagonal entry of $C$, giving $\sum_iC_{ii}$. All remaining terms have
+degree at least two. At a fixed time,
+\[
+B(t+h)=B(t)\bigl[I+hB(t)^{-1}\dot B(t)+o(h)\bigr].
+\]
+Taking determinants, using the expansion, and dividing by $h$ proves
+\eqref{eq:jacobi}. This is Jacobi's formula, called ``Euler's formula''
+in the original exercises; standard matrix differential calculus is
+developed in~\cite{magnus2019}.
+\end{proof}
+
+\begin{proposition}[Liouville's formula]\label{prop:liouville}
+Assume $v\in C^1(U\times T;\R^m)$ and that its flow exists on an
+open neighborhood of a set of initial positions for all times under
+consideration. Its spatial derivative $F_t(x_0)=D_{x_0}\phi_t(x_0)$
+is invertible and satisfies
+\begin{equation}\label{eq:variational-flow}
+\frac{\dd F_t}{\dd t}=D_xv(\phi_t(x_0),t)F_t,
+\qquad F_0=I.
+\end{equation}
+Consequently, its Jacobian determinant obeys
+\begin{equation}\label{eq:liouville}
+J_t(x_0)=\det F_t(x_0)
+=\exp\left(\int_0^t\Div v(\phi_s(x_0),s)\,\dd s\right)>0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Differentiate the integral equation
+$\phi_t(x_0)=x_0+\int_0^t v(\phi_s(x_0),s)\,\dd s$
+with respect to $x_0$ using $C^1$ dependence on initial data to obtain
+\eqref{eq:variational-flow}~\cite{hartman2002}. Uniqueness and backward
+existence make the map from time $t$ to zero a $C^1$ inverse of
+$\phi_t$, so $F_t$ is invertible. Applying
+\cref{lem:jacobi} to \eqref{eq:variational-flow} and using cyclicity
+of the trace gives
+\[
+\frac{\dd J_t}{\dd t}
+=J_t\tr(F_t^{-1}D_xv(\phi_t,t)F_t)
+=J_t\Div v(\phi_t,t).
+\]
+The initial condition $J_0=1$ gives \eqref{eq:liouville} and positivity.
+\end{proof}
+
+Following a particle samples spatial variation as well as the change
+$\partial_t\rho$ at a fixed point. Their sum defines the material
+derivative used in moving-region integrals.
+
+\begin{definition}[Material derivative]\label{def:material}
+For $\rho\in C^1(U\times T)$, its material derivative along $v$ is
+\[
+\frac{D\rho}{Dt}\coloneqq
+\partial_t\rho+\ip{\grad\rho}{v}{\R^m}.
+\]
+The chain rule states that
+$\frac{\dd}{\dd t}\rho(\phi_t(x_0),t)
+=\frac{D\rho}{Dt}(\phi_t(x_0),t)$, with $x_0$ held fixed.
+\end{definition}
+
+\begin{theorem}[Reynolds transport theorem]\label{thm:transport}
+Let $\Omega_0\subset U$ be a bounded measurable set whose closure is
+compact in $U$. Suppose that $v\in C^1(U\times T;\R^m)$ has a flow
+on an open neighborhood of $\overline{\Omega_0}$ throughout $T$ and
+that, on every compact time interval, the swept closure stays in a
+compact subset of the field's domain. Let $\rho\in C^1(U\times T)$
+and put $\Omega_t=\phi_t(\Omega_0)$. Then
+\begin{equation}\label{eq:transport}
+\begin{aligned}
+\frac{\dd}{\dd t}\int_{\Omega_t}\rho(x,t)\,\dd x
+&=\int_{\Omega_t}\left(\frac{D\rho}{Dt}+\rho\Div v\right)(x,t)\,\dd x\\
+&=\int_{\Omega_t}\bigl[\partial_t\rho+\Div(\rho v)\bigr](x,t)\,\dd x.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The change-of-variables theorem for a $C^1$ diffeomorphism and the
+positivity in \eqref{eq:liouville} give
+\[
+\int_{\Omega_t}\rho(x,t)\,\dd x
+=\int_{\Omega_0}\rho(\phi_t(x_0),t)J_t(x_0)\,\dd x_0.
+\]
+Here $|J_t|=J_t$. On each compact time interval, the pulled-back
+integrand and its time derivative are continuous and uniformly bounded
+on $\overline{\Omega_0}$ times that interval. Since $\Omega_0$ has
+finite measure, its difference quotients have an integrable constant
+bound, justifying differentiation under the integral. The product rule,
+\cref{def:material}, and \cref{prop:liouville} yield
+\[
+\frac{\dd}{\dd t}[\rho(\phi_t,t)J_t]
+=\left[\partial_t\rho+\ip{\grad\rho}{v}{\R^m}
+  +\rho\Div v\right](\phi_t,t)J_t.
+\]
+Changing variables back to $x$ proves the first equality in
+\eqref{eq:transport}. The product identity
+$\Div(\rho v)=\ip{\grad\rho}{v}{\R^m}+\rho\Div v$
+proves the second.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.93,>=Latex,every node/.style={font=\small}]
+\draw[thick,fill=blue!5] plot[smooth cycle,tension=0.8]
+coordinates {(-3.5,-0.8) (-3.85,0.3) (-3.1,1.1) (-1.75,0.8) (-1.3,-0.3) (-2.3,-1.0)};
+\draw[thick,fill=blue!9] plot[smooth cycle,tension=0.8]
+coordinates {(1.15,-0.5) (1.65,0.7) (3.3,1.3) (4.0,0.5) (3.5,-0.5) (2.1,-1.0)};
+\node at (-2.65,0.6) {$\Omega_0$};
+\node at (2.9,0.6) {$\Omega_t=\phi_t(\Omega_0)$};
+\fill (-2.55,-0.18) circle (1.8pt) node[below left] {$x_0$};
+\fill (2.3,-0.18) circle (1.8pt) node[below] {$x=\phi_t(x_0)$};
+\draw[->,thick] (-2.5,-0.16) to[bend left=15]
+ node[above,fill=white,inner sep=2pt] {$\phi_t$} (2.23,-0.15);
+\node[align=center] at (0,-1.3) {$\dot\phi_t(x_0)=v(\phi_t(x_0),t),\qquad J_t>0$};
+\end{tikzpicture}
+\caption{The flow carries a material region and each of its particles from
+the initial configuration to the configuration at time $t$.}
+\label{fig:flow}
+\end{figure}
+
+\begin{remark}[Geometry and mass]\label{rem:transport-meaning}
+The original Euler--Liouville name refers to transport of a region,
+shown in \cref{fig:flow}. Setting $\rho=1$ in \eqref{eq:transport} gives
+\begin{equation}\label{eq:volume-rate}
+\frac{\dd}{\dd t}\vol(\Omega_t)
+=\int_{\Omega_t}\Div v(x,t)\,\dd x.
+\end{equation}
+For nonnegative mass or population density, the no-source equation
+$\partial_t\rho+\Div(\rho v)=0$ conserves mass in every material region.
+Divergence-free fields preserve volume since \eqref{eq:liouville} gives
+$J_t=1$; compressible fields can conserve mass by changing density.
+General time-dependent densities require the $\partial_t\rho$ term
+in \eqref{eq:transport}.
+\end{remark}
+
+For a material volume element initially at $x_0$, the Jacobian is the
+local volume ratio: $\dd V_t=J_t(x_0)\,\dd V_0$. Its derivative measures
+change per initial volume; its logarithmic derivative measures change
+per current volume. Liouville's formula gives
+\[
+\frac{\dd}{\dd t}\log J_t(x_0)
+=\frac{\dot J_t(x_0)}{J_t(x_0)}
+=\Div v(\phi_t(x_0),t).
+\]
+Positive divergence means instantaneous dilation, negative divergence
+contraction, and zero divergence no instantaneous volume change. Since
+$J_0=1$, averaging over an initial ball and shrinking it to its center
+gives the following precise local statement.
+
+\begin{proposition}[Divergence as specific volume dilation]\label{prop:divergence-volume}
+Under the local hypotheses of \cref{thm:transport}, let
+$\bar x\in U$, and choose $r>0$ small enough that
+$\overline{B(\bar x,r)}\subset U$. Then
+\begin{equation}\label{eq:divergence-limit}
+\Div v(\bar x,0)=
+\lim_{r\downarrow0}\frac{1}{\vol B(\bar x,r)}
+\left.\frac{\dd}{\dd t}\vol\bigl(\phi_t(B(\bar x,r))\bigr)\right|_{t=0}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:volume-rate} for $\Omega_0=B(\bar x,r)$ and
+$\phi_0=\Id$. The normalized derivative on the right of
+\eqref{eq:divergence-limit} equals the average of $\Div v(x,0)$ on
+the ball. Its difference from $\Div v(\bar x,0)$ has absolute value
+at most
+\[
+\sup_{x\in B(\bar x,r)}|\Div v(x,0)-\Div v(\bar x,0)|,
+\]
+which tends to zero by continuity. This proves the limit in
+$\R^m$ without assuming the divergence is constant on a small ball.
+\end{proof}
+
+
+\section{Local kinematics}\label{sec:kinematics}
+
+To first order, nearby particles undergo relative rigid rotation and
+strain; the latter separates into isotropic dilation and trace-free
+shape change, including shear. This local description concerns the
+kinematics of a continuous medium, not rigidity of its nonlinear flow.
+The spin has an angular-velocity vector in three dimensions. This
+pointwise decomposition differs from the field decomposition in
+\cref{sec:spaces}~\cite{chorin1993,arnold1989}.
+
+For real matrices, the Frobenius inner product is the Euclidean inner
+product of their entries,
+\[
+\ip{B}{C}{\mathrm F}=\tr(B^{\mathrm T}C)
+=\sum_{i,j=1}^mB_{ij}C_{ij}.
+\]
+The transpose is essential: $\tr(B^2)$ need not be nonnegative.
+The spaces $\mathcal S_m=\{S:S^{\mathrm T}=S\}$ and
+$\mathcal A_m=\{W:W^{\mathrm T}=-W\}$ describe symmetric linear
+deformation and infinitesimal rotation, respectively.
+
+\begin{proposition}[Orthogonal matrix decomposition]\label{prop:matrix-split}
+The real matrix space has the Frobenius-orthogonal direct sum
+$M_m(\R)=\mathcal S_m\oplus\mathcal A_m$. For every matrix $B$,
+its components are uniquely
+\[
+S=\tfrac12(B+B^{\mathrm T}),\qquad
+W=\tfrac12(B-B^{\mathrm T}).
+\]
+\end{proposition}
+
+\begin{proof}
+The formulas give $S^{\mathrm T}=S$, $W^{\mathrm T}=-W$, and
+$B=S+W$. Their intersection is $\{0\}$, since any common element
+equals its negative. Interchanging indices gives
+\[
+\sum_{i,j}S_{ij}W_{ij}
+=-\sum_{i,j}S_{ji}W_{ji}
+=-\sum_{i,j}S_{ij}W_{ij}.
+\]
+Thus the decomposition is unique and orthogonal.
+\end{proof}
+
+\begin{definition}[Velocity gradient and its components]\label{def:strain-spin}
+For $v\in C^1(U;\R^m)$, the Fr\'echet derivative $Dv(x_0)$ is the
+linear map characterized by
+\begin{equation}\label{eq:velocity-linearization}
+v(x_0+h)=v(x_0)+Dv(x_0)h+o(|h|).
+\end{equation}
+The directional derivative in the direction $h$ is $Dv(x_0)h$.
+The Cauchy--Stokes, or Cauchy--Helmholtz, decomposition of the velocity
+gradient is
+\[
+Dv=S+W,\qquad S=\tfrac12(Dv+(Dv)^{\mathrm T}),\qquad
+W=\tfrac12(Dv-(Dv)^{\mathrm T}).
+\]
+The symmetric tensor $S$ is the rate of strain, and the antisymmetric
+tensor $W$ is the spin. The matrix-valued curl used below is
+$\Curl v=Dv-(Dv)^{\mathrm T}=2W$.
+The original exercises define the matrix curl as $W=\tfrac12(Dv-(Dv)^{\mathrm T})$,
+half of the $\Curl$ used here; kernels and all results are unaffected
+by this explicitly stated normalization.
+\end{definition}
+
+\begin{proposition}[Rotation generated by an antisymmetric matrix]\label{prop:spin-rotation}
+If $W\in\mathcal A_m$ is fixed, the solution of
+$\dot h=Wh$, $h(0)=h_0$, is $h(t)=e^{tW}h_0$, and
+$e^{tW}\in\SO(m)$ for every $t\in\R$.
+\end{proposition}
+
+\begin{proof}
+Termwise differentiation of the convergent exponential series solves
+the equation. Antisymmetry and Jacobi's formula give, respectively,
+\[
+\frac{\dd}{\dd t}|h(t)|^2=2\ip{h(t)}{Wh(t)}{\R^m}=0,
+\qquad
+\frac{\dd}{\dd t}\det(e^{tW})=\tr(W)\det(e^{tW})=0.
+\]
+Norm preservation implies inner-product preservation by polarization,
+so $(e^{tW})^{\mathrm T}e^{tW}=I$. The determinant remains its initial
+value one, proving $e^{tW}\in\SO(m)$.
+\end{proof}
+
+\begin{remark}[Meaning of the local decomposition]\label{rem:kinematic-meaning}
+If $h$ is an infinitesimal separation transported by the linearized
+flow, then $\dot h=Dv\,h$ and
+$\frac{\dd}{\dd t}|h|^2=2\ip{h}{Sh}{\R^m}$.
+The spin contributes nothing to this rate, while
+$\tr S=\tr Dv=\Div v$ determines the volume rate in
+\eqref{eq:volume-rate}. The split $S=(\Div v/m)I+S_0$, with
+$\tr S_0=0$, separates isotropic dilation from trace-free shape change.
+\Cref{prop:spin-rotation} concerns the frozen antisymmetric part of
+\eqref{eq:velocity-linearization}; spatially varying strain and spin
+need not generate rigid motion. The decomposition describes local
+relative velocities, and the flow maps particle positions.
+\end{remark}
+
+In oriented Euclidean three-dimensional space, every antisymmetric
+matrix acts by cross product with one vector. This axial representation
+identifies angular velocity, with its factor of one-half.
+
+\begin{proposition}[Spin and vorticity in three dimensions]\label{prop:angular-velocity}
+For $v\in C^1(U;\R^3)$, let $W$ be its spin tensor. For each
+$x\in U$, there is a unique vector $\omega(x)\in\R^3$ such that
+$W(x)h=\omega(x)\times h$ for every $h\in\R^3$. Pointwise, it is
+\[
+\omega=\tfrac12\curl v,
+\qquad
+[\omega]_\times=
+\begin{pmatrix}
+0&-\omega_3&\omega_2\\
+\omega_3&0&-\omega_1\\
+-\omega_2&\omega_1&0
+\end{pmatrix}=W.
+\]
+The vector $\omega$ is local angular velocity, and $\curl v=2\omega$
+is vorticity.
+\end{proposition}
+
+\begin{proof}
+Matrix multiplication shows that $[\omega]_\times h=\omega\times h$.
+The entries below and above the diagonal determine $\omega$ uniquely.
+Using $W_{ij}=(\partial_jv_i-\partial_iv_j)/2$ gives
+\[
+\omega_1=\tfrac12(\partial_2v_3-\partial_3v_2),\quad
+\omega_2=\tfrac12(\partial_3v_1-\partial_1v_3),\quad
+\omega_3=\tfrac12(\partial_1v_2-\partial_2v_1),
+\]
+which are the three components of one-half of the usual curl. The
+original name ``Poinsot--Darboux vector'' refers here to this angular
+velocity vector.
+\end{proof}
+
+\begin{remark}[The Lie algebra of the cross product]\label{rem:hat-lie-algebra}
+The linear bijection of \cref{prop:angular-velocity} is a Lie algebra
+isomorphism from $(\R^3,\times)$ to $\mathcal A_3$ with the commutator
+bracket. The vector triple-product identity verifies this for
+$a,b,h\in\R^3$:
+\[
+\bigl([a]_\times[b]_\times-[b]_\times[a]_\times\bigr)h
+=b\ip{a}{h}{\R^3}-a\ip{b}{h}{\R^3}
+=[a\times b]_\times h.
+\]
+\end{remark}
+
+\begin{proposition}[Dimension of the spin space]\label{prop:spin-dimension}
+For $m\geq1$,
+\[
+\dim M_m(\R)=m^2,\qquad
+\dim\mathcal S_m=\frac{m(m+1)}2,\qquad
+\dim\mathcal A_m=\frac{m(m-1)}2.
+\]
+For positive $m$, the equality $\dim\mathcal A_m=m$ holds exactly
+when $m=3$. In any dimension, antisymmetric matrices correspond to
+alternating two-forms, and the Euclidean inner product identifies them
+with bivectors in $\Lambda^2\R^m$.
+\end{proposition}
+
+\begin{proof}
+A general matrix has $m^2$ free entries; a symmetric matrix has
+$m$ diagonal and $m(m-1)/2$ free off-diagonal entries; an antisymmetric
+matrix has only the latter. These counts give the dimensions.
+For $m>0$, the equation $m(m-1)/2=m$ reduces to $m=3$. The map
+$W\mapsto\beta_W$, where
+$\beta_W(a,b)=\ip{a}{Wb}{\R^m}$, is a linear bijection onto alternating
+bilinear forms, since the matrix entries are precisely their coefficients.
+The Euclidean metric identifies covectors with vectors, giving bivectors.
+\end{proof}
+
+\begin{remark}[Curl in different dimensions]\label{rem:curl-dimensions}
+The three-dimensional axial identification requires orientation.
+In dimension two, the single antisymmetric entry gives a scalar curl;
+in higher dimensions, a general spin tensor has more components than
+a vector. The matrix curl in \cref{def:strain-spin} works in every
+dimension without identifying $\R^m$ with the full matrix space.
+\end{remark}
+
+
+\section{Function spaces and adjoints}\label{sec:spaces}
+
+Integration by parts pairs gradient with minus divergence and makes the
+Laplacian symmetric and nonpositive. The stated topological and support
+conditions yield potentials for curl-free fields; completeness enters the
+orthogonal decomposition. We distinguish the compact-support
+obstruction from the $L^2$ Helmholtz--Weyl, or Helmholtz--Hodge,
+decomposition, proved in Appendix~\ref{app:spaces}; see
+\cite[Chapter III]{galdi2011}.
+
+\subsection{Integration by parts}
+
+Write $E=C_c^\infty(\R^m;\R)$,
+$V=C_c^\infty(\R^m;\R^m)$, and
+$M=C_c^\infty(\R^m;M_m(\R))$. These are inner product spaces under
+integration, but they are not complete for the resulting $L^2$ norms.
+For example, the vector and matrix pairings are
+\[
+\ip{a}{b}{L^2}=\int_{\R^m}\ip{a(x)}{b(x)}{\R^m}\,\dd x,
+\qquad
+\ip{B}{C}{L^2(\mathrm F)}
+=\int_{\R^m}\tr(B(x)^{\mathrm T}C(x))\,\dd x.
+\]
+The operators have types
+$\grad\colon E\to V$, $\Div\colon V\to E$, and
+$\Curl\colon V\to C_c^\infty(\R^m;\mathcal A_m)$.
+The last target is the space of fields valued in antisymmetric matrices,
+with the convention fixed in \cref{def:strain-spin}.
+
+\begin{proposition}[Gradient and minus divergence]\label{prop:adjoint}
+For every $\varphi\in E$ and $a\in V$,
+\begin{equation}\label{eq:grad-div-adjoint}
+\ip{\grad\varphi}{a}{L^2}
+=-\ip{\varphi}{\Div a}{L^2}.
+\end{equation}
+Thus gradient and minus divergence are formal adjoints on test functions.
+\end{proposition}
+
+\begin{proof}
+For each $k$, one-dimensional integration by parts has no endpoint term
+by compact support; Fubini over the remaining coordinates gives
+$\int_{\R^m}\varphi\,\partial_k a_k\,\dd x
+=-\int_{\R^m}(\partial_k\varphi)a_k\,\dd x$.
+Summing over $k=1,\ldots,m$ proves \eqref{eq:grad-div-adjoint}.
+\end{proof}
+
+\begin{remark}[Formal and Hilbert space adjoints]\label{rem:formal-adjoint}
+Integration by parts identifies a formal adjoint expression, but equality
+of expressions on $C_c^\infty$ does not determine operator domains or
+prove self-adjointness; Appendix~\ref{app:spectral-details} records the domain
+distinction used for the Laplacian in \cref{sec:spectral}.
+For complex-valued functions, the pairings include complex conjugation
+in the second slot.
+\end{remark}
+
+\subsection{Potentials and topology}
+
+A $C^1$ field $a$ on a domain $U\subset\R^m$ defines the one-form
+$a\cdot\dd x=\sum_i a_i\,\dd x_i$, closed when
+$\partial_j a_i=\partial_i a_j$ for all $i,j$ and exact when
+$a=\grad\varphi$. The Poincar\'e lemma, called ``Kelvin's theorem''
+or ``Kelvin--Frobenius'' in the original exercises, provides potentials
+under the following hypotheses.
+
+\begin{proposition}[Poincar\'e lemma for one-forms]\label{prop:poincare}
+Let $a\in C^1(U;\R^m)$. If $U$ is star-shaped about zero and
+$\partial_j a_i=\partial_i a_j$, then
+\begin{equation}\label{eq:poincare-potential}
+\varphi(x)=\int_0^1\ip{a(tx)}{x}{\R^m}\,\dd t
+\end{equation}
+is a $C^2$ potential with $\grad\varphi=a$. More generally, on a
+simply connected domain every closed $C^1$ one-form is exact, and its
+integral along a piecewise $C^1$ path depends only on the endpoints.
+Conversely, every gradient of a $C^2$ function is closed.
+The global assertion is proved in Appendix~\ref{app:spaces}.
+\end{proposition}
+
+\begin{proof}[Star-shaped construction]
+Differentiation under the integral in \eqref{eq:poincare-potential}
+is valid locally on the compact segments from zero to $x$. For its
+$j$th derivative, closedness gives
+\[
+\begin{aligned}
+\partial_j\varphi(x)
+&=\int_0^1\left[a_j(tx)+t\sum_i x_i\partial_j a_i(tx)\right]\,\dd t\\
+&=\int_0^1\left[a_j(tx)+t\sum_i x_i\partial_i a_j(tx)\right]\,\dd t
+=\int_0^1\frac{\dd}{\dd t}[t a_j(tx)]\,\dd t=a_j(x).
+\end{aligned}
+\]
+Since $\grad\varphi=a\in C^1$, the potential is $C^2$.
+Translation gives local potentials on balls compactly contained in $U$,
+and equality of mixed partial derivatives proves the converse.
+\end{proof}
+
+\begin{corollary}[Compactly supported potentials]\label{cor:compact-potential}
+For $m\geq2$,
+\[
+\ker(\Curl\colon V\to C_c^\infty(\R^m;\mathcal A_m))
+=\grad E.
+\]
+For $m=1$, a scalar field $a\in C_c^\infty(\R)$ has a compactly
+supported primitive if and only if $\int_{\R}a(x)\,\dd x=0$.
+\end{corollary}
+
+\begin{proof}
+Mixed partial derivatives give $\Curl\grad\varphi=0$. Conversely,
+$\Curl a=0$ gives the smooth potential \eqref{eq:poincare-potential}.
+Outside a ball containing $\supp a$, its gradient vanishes; for
+$m\geq2$, this exterior is connected, so subtracting its constant
+value gives a potential in $E$. In one dimension the exterior rays
+may carry different constants. Integrating a compactly supported
+primitive's derivative gives zero; conversely, if $\int_{\R}a=0$,
+$\varphi(x)=\int_{-\infty}^x a(s)\,\dd s$ is smooth and vanishes on
+both distant rays. A nonnegative, nonzero smooth bump has nonzero
+integral and therefore no compactly supported primitive.
+\end{proof}
+
+\subsection{Orthogonal decompositions}
+
+Adjointness gives $\grad E\perp\ker\Div$ within $V$, but
+orthogonality need not imply a decomposition. Component integrals
+detect the obstruction below. Solving
+$\Delta\varphi=\Div a$ is nonlocal: a compactly supported right-hand
+side need not produce a compactly supported Newtonian potential.
+
+\begin{proposition}[Failure of a compact-support decomposition]\label{prop:compact-failure}
+For every $m\geq1$, there exists $a\in V$ that cannot be written
+$a=\grad\varphi+w$ with $\varphi\in E$, $w\in V$, and
+$\Div w=0$.
+\end{proposition}
+
+\begin{proof}
+Choose $\eta\in E$, $\eta\geq0$, $\eta\ne0$, and $a=\eta e_1$.
+Compact support and integration by parts give
+$\int\partial_1\varphi=0$ and, using
+$\Div(x_1w)=w_1+x_1\Div w$ with $\Div w=0$,
+$\int w_1=0$. The asserted decomposition would imply
+\[
+0<\int_{\R^m}\eta\,\dd x
+=\int_{\R^m}\partial_1\varphi\,\dd x
+ +\int_{\R^m}w_1\,\dd x=0,
+\]
+which is a contradiction.
+\end{proof}
+
+The space $L^2(\R^m;\R^m)$ identifies square-integrable fields equal
+almost everywhere. Closure includes every $L^2$ limit of a
+sequence from the given class, supplying the components missing from
+the compact-support decomposition.
+
+% ORIGIN: corrected statement; the extension proof is in Appendix A.
+\begin{theorem}[Helmholtz--Weyl decomposition]\label{thm:helmholtz}
+For $m\geq1$, define the closed subspaces of $L^2(\R^m;\R^m)$ by
+\[
+G=\overline{\grad C_c^\infty(\R^m)}^{\,L^2},
+\qquad
+S=\overline{\{w\in V:\Div w=0\}}^{\,L^2}.
+\]
+Then
+\begin{equation}\label{eq:helmholtz}
+L^2(\R^m;\R^m)=G\mathbin{\oplus^{\perp}}S.
+\end{equation}
+Moreover, a field $h\in L^2(\R^m;\R^m)$ belongs to $S$ if and only if
+$\int_{\R^m}h\cdot\grad\chi\,\dd x=0$ for every
+$\chi\in C_c^\infty(\R^m)$.
+Each field has unique orthogonal components in these two closures.
+The proof, including the one-dimensional case, is in
+Appendix~\ref{app:spaces}.
+\end{theorem}
+
+\begin{remark}[What the closures change]\label{rem:closure-meaning}
+The $L^2$ limits in \eqref{eq:helmholtz} need not retain compact
+support, even for compactly supported input; the general compact
+decomposition is excluded by \cref{prop:compact-failure}.
+This field decomposition differs from the pointwise strain--spin
+matrix decomposition in \cref{prop:matrix-split}.
+\end{remark}
+
+\subsection{The Laplacian}
+
+The composition $\Delta=\Div\grad$ has the sign fixed by integration
+by parts, explaining its role in dissipative evolution. Compact support
+eliminates boundary terms here; boundary conditions matter for
+realizations on bounded domains.
+
+\begin{proposition}[Symmetry and sign of the Laplacian]\label{prop:laplace}
+For $u,w\in C_c^\infty(\R^m)$, real or complex,
+\begin{equation}\label{eq:laplace-green}
+\ip{\Delta u}{w}{L^2}
+=-\ip{\grad u}{\grad w}{L^2}
+=\ip{u}{\Delta w}{L^2}.
+\end{equation}
+In particular, $\Delta$ is symmetric on this domain and
+$\ip{-\Delta u}{u}{L^2}=\norm{\grad u}{L^2}^2\geq0$.
+\end{proposition}
+
+\begin{proof}
+Apply \cref{prop:adjoint} componentwise to $\grad u$ and $w$, conjugating
+the second slot for complex functions; this proves the first equality
+in \eqref{eq:laplace-green}. Interchanging $u,w$ and using conjugate
+symmetry gives the second; $w=u$ gives the sign assertion.
+\end{proof}
+
+
+\section{First-order operators}\label{sec:first-order}
+
+The Liouville operator differentiates a scalar field along the integral
+curves of an autonomous vector field. For a divergence-free field,
+called \emph{isovolumetric} in the original exercises, this operator is
+formally antisymmetric, and its homogeneous Liouville equation preserves
+integral quantities through the flow. Circular and radial characteristics
+then illustrate how transverse data determine stationary solutions away
+from the origin, where both example fields vanish.
+
+For an autonomous field $A\in C^\infty(\R^m;\R^m)$ and
+$u\in E=C_c^\infty(\R^m)$, the Liouville operator
+$L_Au=\ip{A}{\grad u}{\R^m}=\sum_k A_k\partial_k u$ differentiates
+in the direction $A(x)$. Along $\dot x(t)=A(x(t))$, the chain rule
+gives $\frac{\dd}{\dd t}u(x(t))=(L_Au)(x(t))$;
+$A(x(t))$ is field evaluation, not constant-matrix multiplication.
+
+\begin{proposition}[Formal adjoint and antisymmetry]\label{prop:first-adjoint}
+For $A\in C^\infty(\R^m;\R^m)$ and $u,w\in E$,
+\begin{equation}\label{eq:first-adjoint}
+\ip{L_Au}{w}{L^2}
+=-\ip{u}{L_Aw}{L^2}-\ip{u}{(\Div A)w}{L^2}.
+\end{equation}
+Thus the formal adjoint is $L_A^{\mathrm{form}*}=-L_A-(\Div A)$,
+where the last term is multiplication by the scalar function
+$\Div A$. The operator is antisymmetric on $E$ if and only if
+$\Div A=0$.
+\end{proposition}
+
+\begin{proof}
+Integration by parts and the product rule give
+\[
+\int_{\R^m}(A\cdot\grad u)w\,\dd x
+=-\int_{\R^m}u\Div(wA)\,\dd x
+=-\int_{\R^m}u(A\cdot\grad w+w\Div A)\,\dd x,
+\]
+proving \eqref{eq:first-adjoint}; $\Div A=0$ gives antisymmetry.
+Conversely, antisymmetry implies $\int uw\Div A\,\dd x=0$ for
+all $u,w\in E$. Taking $w=1$ near $\supp u$ yields
+$\int u\Div A\,\dd x=0$ for every test function, so continuity
+gives $\Div A=0$. Adjointness remains formal, as in
+\cref{rem:formal-adjoint}.
+\end{proof}
+
+\subsection{Liouville evolution and conserved integrals}
+
+Completeness means that every trajectory exists on all of $\R$.
+Smooth compactly supported fields are complete: their velocity and
+derivative are bounded, preventing finite-time escape to infinity.
+For a smooth complete field, the autonomous flow is a smooth diffeomorphism group
+$\phi_{t+s}=\phi_t\circ\phi_s$, with inverse $\phi_{-t}$.
+For global evolution we assume completeness; the local
+integration-by-parts identity does not require it.
+
+\begin{theorem}[Solution by the flow]\label{thm:first-flow}
+Let $A\in C^\infty(\R^m;\R^m)$ be complete and
+$u_0\in C_c^\infty(\R^m)$. The homogeneous Liouville equation
+\begin{equation}\label{eq:first-evolution}
+\partial_tu=L_Au,\qquad u(x,0)=u_0(x),
+\end{equation}
+has the unique classical solution
+\begin{equation}\label{eq:first-flow-solution}
+u(x,t)=u_0(\phi_t(x)).
+\end{equation}
+For each $t$, this solution is smooth and compactly supported in $x$.
+Its supports remain in one compact set on each bounded time interval.
+\end{theorem}
+
+\begin{proof}
+Differentiating $\phi_t(\phi_s(x))=\phi_s(\phi_t(x))$ at $s=0$
+gives $D\phi_t(x)A(x)=A(\phi_t(x))$, so the chain rule yields
+\[
+\partial_t[u_0(\phi_t(x))]
+=Du_0(\phi_t(x))A(\phi_t(x))
+=D_x[u_0(\phi_t(x))]A(x),
+\]
+which verifies \eqref{eq:first-evolution} and its initial condition.
+The support $\phi_{-t}(\supp u_0)$ lies, for $|t|\leq T$, in the
+compact image of $[-T,T]\times\supp u_0$ under the continuous map
+$(s,y)\mapsto\phi_{-s}(y)$.
+For uniqueness, any classical solution of
+\eqref{eq:first-evolution} satisfies
+\[
+\frac{\dd}{\dd t}u(\phi_{-t}(x),t)
+=\partial_tu(\phi_{-t}(x),t)
+ -Du(\phi_{-t}(x),t)A(\phi_{-t}(x))=0.
+\]
+Thus $u(\phi_{-t}(x),t)=u_0(x)$; replacing $x$ by $\phi_t(x)$
+proves \eqref{eq:first-flow-solution}. The equation's plus sign
+accounts for $\phi_t$.
+\end{proof}
+
+\begin{corollary}[Integral invariants]\label{cor:first-invariants}
+Under the hypotheses of \cref{thm:first-flow}, suppose also that
+$\Div A=0$. Then
+\begin{equation}\label{eq:first-invariants}
+\norm{u(\cdot,t)}{L^2}=\norm{u_0}{L^2},
+\qquad
+\int_{\R^m}u(x,t)\,\dd x=\int_{\R^m}u_0(x)\,\dd x.
+\end{equation}
+More generally, for every continuous $F\colon\R\to\R$ with
+$F(0)=0$,
+\[
+\int_{\R^m}F(u(x,t))\,\dd x
+=\int_{\R^m}F(u_0(x))\,\dd x.
+\]
+\end{corollary}
+
+\begin{proof}
+Uniform compact support on bounded time intervals permits
+differentiation, and antisymmetry gives
+$\frac{\dd}{\dd t}\norm{u(\cdot,t)}{L^2}^2
+=2\ip{L_Au}{u}{L^2}=0$.
+Also, $\Div A=0$ gives $L_Au=\Div(Au)$, so
+\[
+\frac{\dd}{\dd t}\int_{\R^m}u(x,t)\,\dd x
+=\int_{\R^m}\Div(Au)\,\dd x=0,
+\]
+because $Au$ is compactly supported, proving \eqref{eq:first-invariants}.
+Alternatively, \cref{prop:liouville} gives $\det D\phi_t=1$;
+substitution $y=\phi_t(x)$ in $F(u_0(\phi_t(x)))$ proves every
+stated invariant. Continuity and $F(0)=0$ make the integrand compactly
+supported and integrable; more generally, this requires
+$F(u_0)\in L^1$. Without that qualification, $F=1$ already gives
+an infinite integral on $\R^m$.
+\end{proof}
+
+\begin{remark}[The continuity-equation sign]\label{rem:first-sign}
+For $\Div A=0$, the equation $\partial_tu-\Div(Au)=0$ has
+vector flux $\mathbf j=-Au$ and scalar divergence $-L_Au$.
+The convention $\partial_tu+A\cdot\grad u=0$ instead gives
+$u_0(\phi_{-t}(x))$. Integration by parts preserves the spatial
+integral on the fixed whole space, without a moving-domain transport
+theorem.
+\end{remark}
+
+\subsection{Noncharacteristic data}
+
+Stationary solutions of $A\cdot\grad h=0$ are constant along integral
+curves. Each nonzero orbit below meets the data curve once, fixing
+its value; the general local result and its regularity and
+transversality hypotheses appear in \cref{prop:noncharacteristic},
+Appendix~\ref{app:transversality}.
+
+\begin{proposition}[Circular characteristics]\label{prop:circles}
+On $\R^2\setminus\{0\}$, define
+$L_1=y\partial_x-x\partial_y$. Its characteristics are the circles
+centered at the origin. Given $f\in C^1((0,\infty))$ on the positive
+horizontal ray, the unique $C^1$ solution of
+$L_1h=0$ with $h(r,0)=f(r)$ is
+\begin{equation}\label{eq:circular-solution}
+h(x,y)=f\bigl(\sqrt{x^2+y^2}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The characteristic equation is $\dot x=y$, $\dot y=-x$, with flow
+\[
+\phi_t(x,y)=(x\cos t+y\sin t,-x\sin t+y\cos t).
+\]
+The radius is constant and the angle decreases at unit speed, so
+$L_1=-\partial_\theta$ for $r>0$. On the positive horizontal ray,
+$(0,-r)$ is transverse to $(1,0)$; each circle meets the ray only
+at $(r,0)$, so constancy forces \eqref{eq:circular-solution}. This $C^1$
+function on the punctured plane has zero angular derivative, proving
+existence and uniqueness.
+\end{proof}
+
+\begin{proposition}[Radial characteristics]\label{prop:rays}
+On $\R^2\setminus\{0\}$, define
+$L_2=x\partial_x+y\partial_y$. Its characteristics are the open
+rays from the origin. For $g\in C^1(S^1)$, the unit-circle data
+$h|_{S^1}=g$ determine the unique $C^1$ solution
+\begin{equation}\label{eq:radial-solution}
+h(x,y)=g\left(\frac{(x,y)}{\sqrt{x^2+y^2}}\right)
+\end{equation}
+of $L_2h=0$ on the punctured plane. This solution is homogeneous of
+degree zero and extends continuously to the origin if and only if
+$g$ is constant.
+\end{proposition}
+
+\begin{proof}
+The equation $\dot x=x$, $\dot y=y$ gives
+$\phi_t(x,y)=e^t(x,y)$, so each nonzero trajectory remains on one
+open ray and covers that ray. These are portions of $y=ax$ with a
+fixed sign of the radial parameter, together with the two vertical
+rays. In polar coordinates,
+$L_2=r\partial_r$. Indeed,
+\[
+\partial_x=\cos\theta\,\partial_r
+ -\frac{\sin\theta}{r}\partial_\theta,
+\qquad
+\partial_y=\sin\theta\,\partial_r
+ +\frac{\cos\theta}{r}\partial_\theta,
+\]
+and the angular terms cancel in $x\partial_x+y\partial_y$.
+At the unit circle the radial field is its nonzero normal, hence
+transverse; each ray meets it once, forcing \eqref{eq:radial-solution}
+and uniqueness. The formula has zero radial derivative and is unchanged
+by positive scaling. Its limit along direction $\xi\in S^1$ is
+$g(\xi)$, so continuity at the origin requires constant data,
+which conversely give a constant smooth extension.
+\end{proof}
+
+\begin{remark}[The origin and extension conditions]\label{rem:origin}
+Both fields vanish at the origin, a separate stationary characteristic
+excluded by the transversality arguments. For the circular problem,
+continuity there requires a finite limit of $f(r)$ as $r\downarrow0$;
+a $C^1$ extension is obtained, for example, if
+$f\in C^1([0,\infty))$ and $f'(0)=0$, because the gradient
+$f'(r)(x,y)/r$ tends to zero. Smoothness for positive $r$ alone does
+not ensure these conditions, while the radial problem extends
+continuously to the origin exactly for constant unit-circle data.
+\end{remark}
+
+
+\section{Gradient flows and the heat equation}\label{sec:gradient}
+
+The gradient represents a potential's derivative and gives individuals a local search direction. As a velocity it determines flux and a continuity equation; a logarithmic potential gives Fick's law and diffusion. The Laplacian also decreases the Dirichlet energy, linking heat flow to minimizing algorithms. Precise functional formulations appear in \cref{app:gradient-energy}.
+
+Let $\Omega\subset\R^m$ be open and let $\varphi\in C^1(\Omega;\R)$ be a scalar potential. Its Fr\'echet derivative at $x\in\Omega$ is the linear map $D\varphi(x)\colon\R^m\to\R$. The Riesz--Fr\'echet representation theorem identifies this functional, through the Euclidean inner product, with a unique vector, the gradient $\grad\varphi(x)$, characterized by
+\begin{equation}\label{eq:gf-gradient-representation}
+D\varphi(x)h=\ip{\grad\varphi(x)}{h}{\R^m}
+\qquad(h\in\R^m).
+\end{equation}
+The scalar $D\varphi(x)h$ is the directional derivative along $h$. Applying \eqref{eq:gf-gradient-representation} to coordinate vectors gives $\grad\varphi=(\partial_1\varphi,\ldots,\partial_m\varphi)$. Unit vectors fix the sampling speed and make directional rates comparable.
+
+\begin{lemma}[Steepest ascent, including critical points]\label{gf:steepest-ascent}
+At every $x\in\Omega$,
+\begin{equation}\label{eq:gf-steepest-ascent}
+\max_{\norm{h}{\R^m}=1}D\varphi(x)h
+=\norm{\grad\varphi(x)}{\R^m}.
+\end{equation}
+If $\grad\varphi(x)\ne0$, the maximizing unit vector is uniquely
+$h=\grad\varphi(x)/\norm{\grad\varphi(x)}{\R^m}$, and the minimizing unit vector is its negative. If $\grad\varphi(x)=0$, every unit vector both maximizes and minimizes the directional derivative, whose value is zero.
+\end{lemma}
+
+\begin{proof}
+Set $g=\grad\varphi(x)$. For unit $h$, Cauchy--Schwarz gives $\ip{g}{h}{\R^m}\leq\norm{g}{\R^m}\norm{h}{\R^m}=\norm{g}{\R^m}$; equation \eqref{eq:gf-gradient-representation} identifies the left side with $D\varphi(x)h$. If $g\ne0$, $h=g/\norm{g}{\R^m}$ attains \eqref{eq:gf-steepest-ascent}. Equality requires proportionality with a nonnegative factor; unit length fixes $h$ uniquely. Its negative gives the minimum. If $g=0$, the functional vanishes in every direction, without division by $\norm{g}{\R^m}$.
+\end{proof}
+
+\begin{remark}[Local search along a potential]\label{gf:search}
+If $\varphi$ represents a resource or signal, the velocity $\grad\varphi$ models individuals searching toward increasing values. The steepest-ascent property concerns a local rate per unit distance, without locating a global maximum or implying convergence to one. For a time-independent potential, any $C^1$ curve $X$ satisfying $\dot X=\grad\varphi(X)$ obeys $\frac{\dd}{\dd t}\varphi(X(t))=\norm{\grad\varphi(X(t))}{\R^m}^2$ by the chain rule. Choosing the negative gradient changes this derivative to its negative and produces steepest descent along that curve. These identities remain valid at critical points, where the prescribed velocity vanishes.
+\end{remark}
+
+\subsection{A potential velocity and a diffusive flux}
+
+Let $\rho(x,t)$ denote a density and let $\varphi(x,t)$ be a scalar potential on $\Omega\times(0,T)$. The velocity $v=\grad\varphi$ gives the flux $\mathbf j=\rho v=\rho\grad\varphi$. Here $\mathbf j$ denotes flux; the symbol $J_t$ remains reserved for a flow Jacobian. If no sources are present, the local balance law is
+\begin{equation}\label{eq:gf-potential-conservation}
+\partial_t\rho+\Div \mathbf j=0,
+\qquad
+\partial_t\rho=-\Div(\rho\grad\varphi).
+\end{equation}
+For example, if $\rho$ has continuous first derivatives in time and space and $\varphi$ has continuous second spatial derivatives, the integral balance on every bounded smooth $U\Subset\Omega$ reads $\frac{\dd}{\dd t}\int_U\rho\,\dd x=-\int_{\partial U}\mathbf j\cdot n\,\dd S$. Differentiation under the integral and the divergence theorem make the integral of $\partial_t\rho+\Div \mathbf j$ vanish on every such $U$. Continuity then gives \eqref{eq:gf-potential-conservation}: a nonzero value would retain its sign on a sufficiently small ball. Expanding the divergence shows that a prescribed potential gives $\partial_t\rho=-\grad\rho\cdot\grad\varphi-\rho\Delta\varphi$. A diffusion equation therefore requires a specific relation between the potential and the density.
+
+\begin{lemma}[The logarithmic potential and Fick's flux]\label{gf:logarithmic-flux}
+Let $\kappa>0$ be a constant diffusivity, and let $\rho>0$ belong to $C^{2,1}(\Omega\times(0,T))$, meaning that its spatial derivatives through order two and its first time derivative are continuous. Define $\varphi=-\kappa\log\rho$. Then
+\begin{equation}\label{eq:gf-fick-flux}
+\mathbf j=\rho\grad\varphi=-\kappa\grad\rho,
+\end{equation}
+and the conservation law \eqref{eq:gf-potential-conservation} is equivalent to
+\begin{equation}\label{eq:gf-heat-equation}
+\partial_t\rho=\kappa\Delta\rho.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Positivity permits differentiation of the logarithm, giving $\grad\varphi=-\kappa\rho^{-1}\grad\rho$. Multiplication by $\rho$ proves \eqref{eq:gf-fick-flux}. Substituting this flux into $\partial_t\rho+\Div \mathbf j=0$ yields $\partial_t\rho-\kappa\Div(\grad\rho)=0$, which is \eqref{eq:gf-heat-equation}. The same substitutions in reverse prove the converse on the region where $\rho>0$.
+\end{proof}
+
+\begin{remark}[Positivity and boundary conditions]\label{gf:positivity-boundary}
+The logarithmic potential requires $\rho>0$, although Fick's flux and the heat equation remain meaningful at zeros and for either sign; zero Dirichlet values therefore do not give a finite logarithmic potential on the boundary. If a Dirichlet heat solution belongs to $C^{2,1}(\overline\Omega\times[s,T])$ on a bounded smooth domain, with $0\leq s<T$, then
+\[
+\frac{\dd}{\dd t}\int_\Omega\rho\,\dd x
+=\kappa\int_{\partial\Omega}\partial_n\rho\,\dd S,
+\]
+which need not vanish, so homogeneous Dirichlet conditions do not generally conserve total mass.
+\end{remark}
+
+\subsection{Dirichlet energy and minimizing algorithms}
+
+Let $\Omega\subset\R^m$ be a bounded smooth domain and let $u,\eta\in C^2(\overline\Omega;\R)$ vanish on $\partial\Omega$. The Dirichlet energy measures the squared spatial variation of $u$. Its first variation, obtained by expanding the square and using integration by parts, is
+\[
+\begin{aligned}
+\mathcal E(u)&=\frac12\int_\Omega|\grad u|^2\,\dd x,\\
+\left.\frac{\dd}{\dd\varepsilon}\mathcal E(u+\varepsilon\eta)\right|_{\varepsilon=0}
+&=\int_\Omega\grad u\cdot\grad\eta\,\dd x
+=-\int_\Omega(\Delta u)\eta\,\dd x.
+\end{aligned}
+\]
+Thus the $L^2$ representative of this variation, denoted by $\grad_{L^2}\mathcal E(u)$, is $-\Delta u$. The heat equation is consequently $\partial_tu=-\kappa\grad_{L^2}\mathcal E(u)$, the gradient flow of $\kappa\mathcal E$; for $\kappa=1$, it is the gradient flow of $\mathcal E$. For a sufficient classical class, assume $0\leq s<T$, $\kappa>0$, and $u\in C^1([s,T];C^2(\overline\Omega;\R))$ satisfies the heat equation and zero boundary values. This hypothesis permits differentiation of the energy and makes $\partial_tu$ vanish on the boundary, giving, for $s<t<T$,
+\[
+\frac{\dd}{\dd t}\mathcal E(u(t))
+=-\int_\Omega\Delta u\,\partial_tu\,\dd x
+=-\kappa\norm{\Delta u(t)}{L^2(\Omega)}^2
+=-\frac1\kappa\norm{\partial_tu(t)}{L^2(\Omega)}^2.
+\]
+The energy decreases, but this calculation does not construct solutions from arbitrary data; \cref{app:gradient-energy} gives the general regularity class, and \cref{sec:spectral} supplies a heat solution.
+
+The exercises also suggest minimizing algorithms. For $F\in C^1(\R^m;\R)$, the explicit Euler step for $\dot x=-\grad F(x)$ is gradient descent, $x_{k+1}=x_k-\tau\grad F(x_k)$ with step $\tau>0$. For the Dirichlet energy and a given $u^k\in L^2(\Omega;\R)$, implicit Euler instead gives the $L^2$ minimizing-movement scheme
+\[
+u^{k+1}\in\underset{w\in L^2(\Omega;\R)}{\operatorname{argmin}}
+\left\{\frac{\norm{w-u^k}{L^2(\Omega)}^2}{2\tau}
++\kappa\mathcal E(w)\right\},
+\]
+using the admissible energy domain in \cref{gf:dirichlet-energy}; for a sufficiently smooth minimizer, the first-variation condition is $(u^{k+1}-u^k)/\tau=\kappa\Delta u^{k+1}$ with zero boundary values. Changing both the functional to the scaled entropy $\kappa\int_{\R^m}\rho\log\rho\,\dd x$ and the metric to the Wasserstein metric gives the Jordan--Kinderlehrer--Otto scheme~\cite{jko1998}, whose admissible data and mass-preserving whole-space setting are stated in \cref{app:gradient-energy}.
+
+\section{Complex differentiability}\label{sec:complex}
+
+Complex differentiability constrains the real derivative of a planar map to
+be multiplication by one complex number. This section derives that
+constraint in Cartesian, polar, and general curvilinear coordinates,
+connects it with exact differential forms and path independence, and proves
+the corresponding statements about harmonic functions. The distinction
+between local differential conditions and global existence of a primitive
+will be explicit. Throughout the section, $\mathcal U\subset\C$ is a domain,
+meaning a connected open set, $z=x+iy$, and
+$f(z)=u_1(x,y)+iu_2(x,y)$, where $u_1$ and $u_2$ are real-valued scalar functions.
+These results belong to the classical theory developed
+in~\cite{ahlfors1979,stein2003}.
+
+\subsection{The real derivative and the Cauchy--Riemann equations}
+
+\begin{definition}[Complex differentiability and holomorphicity]\label{cx:holomorphic-definition}
+The complex derivative of $f$ at $z_0\in\mathcal U$ is the limit
+\[
+f'(z_0)=\lim_{\substack{h\to0\\h\in\C\setminus\{0\}}}
+\frac{f(z_0+h)-f(z_0)}{h},
+\]
+provided it exists. The increment $h$ approaches zero through arbitrary
+complex directions. The function is holomorphic on $\mathcal U$ if this
+derivative exists at every point of $\mathcal U$. A function is analytic if
+it has a convergent complex power series expansion near every point;
+the equivalence with holomorphicity will follow from
+\cref{cx:regularity}.
+\end{definition}
+
+\begin{theorem}[Real and complex differentiability]\label{cx:real-complex}
+A function $f\colon\mathcal U\to\C$ is complex differentiable at $z_0=x_0+iy_0$
+if and only if the real map $(x,y)\mapsto(u_1(x,y),u_2(x,y))$ is Fr\'echet
+differentiable at $(x_0,y_0)$ and satisfies the Cauchy--Riemann equations
+there:
+\begin{equation}\label{eq:cx-cr}
+u_{1,x}=u_{2,y},\qquad u_{1,y}=-u_{2,x}.
+\end{equation}
+In that case,
+\[
+f'(z_0)=u_{1,x}(z_0)+iu_{2,x}(z_0)=u_{2,y}(z_0)-iu_{1,y}(z_0).
+\]
+\end{theorem}
+
+\begin{proof}
+For a complex number $a+ib$, multiplication of $h=\xi+i\eta$ by $a+ib$
+has the real matrix representation
+\begin{equation}\label{eq:cx-multiplication}
+(a+ib)(\xi+i\eta)
+\quad\longleftrightarrow\quad
+\begin{pmatrix}a&-b\\ b&a\end{pmatrix}
+\begin{pmatrix}\xi\\\eta\end{pmatrix}.
+\end{equation}
+If the complex derivative exists, its defining limit is equivalent to
+$f(z_0+h)=f(z_0)+f'(z_0)h+r(h)$, where $r(h)/|h|\to0$. This is a real
+Fr\'echet expansion whose linear part is $h\mapsto f'(z_0)h$. Comparing
+\eqref{eq:cx-multiplication} with the real Jacobian matrix
+\[
+D_{\R}f(z_0)=
+\begin{pmatrix}u_{1,x}&u_{1,y}\\u_{2,x}&u_{2,y}\end{pmatrix}_{z_0}
+\]
+gives \eqref{eq:cx-cr}. Conversely, real Fr\'echet differentiability
+provides this Jacobian and an error $r(h)=o(|h|)$. Under
+\eqref{eq:cx-cr}, the Jacobian has the form
+\eqref{eq:cx-multiplication}, with $a=u_{1,x}(z_0)$ and $b=u_{2,x}(z_0)$.
+Consequently,
+\[
+\frac{f(z_0+h)-f(z_0)}{h}
+=u_{1,x}(z_0)+iu_{2,x}(z_0)+\frac{r(h)}{h},
+\qquad
+\left|\frac{r(h)}{h}\right|\longrightarrow0,
+\]
+which proves complex differentiability and the stated derivative formula.
+\end{proof}
+
+\begin{remark}[The differentiability hypothesis]\label{cx:pointwise-warning}
+The existence of the four real partial derivatives and their satisfaction
+of \eqref{eq:cx-cr} at one point does not establish real Fr\'echet
+differentiability there. For example, define $f(0)=0$ and
+\[
+f(x+iy)=\frac{x^3+iy^3}{x^2+y^2}\qquad\text{for }(x,y)\ne(0,0).
+\]
+At the origin, $u_{1,x}=u_{2,y}=1$ and $u_{1,y}=u_{2,x}=0$, but $f(z)/z$ equals $1$
+along the real axis and $1/2$ along $y=x$. The complex derivative therefore
+does not exist. Continuous real first derivatives on a neighborhood are a
+sufficient hypothesis for real Fr\'echet differentiability; the pointwise
+theorem itself requires only the Fr\'echet derivative at the point.
+\end{remark}
+
+\begin{lemma}[Regularity of holomorphic functions]\label{cx:regularity}
+Every holomorphic function on $\mathcal U$ is analytic and has real
+derivatives of every order. Its complex derivatives of every order are
+holomorphic.
+\end{lemma}
+
+A proof sketch is given in \cref{app:complex-regularity}; the Goursat and
+Cauchy arguments are developed in \cite[Chapter~4]{ahlfors1979} and
+\cite[Chapter~2]{stein2003}.
+
+\subsection{Polar representations of the value and of the variable}
+
+There are two different polar representations. Writing the value as
+$f=Re^{i\psi}$ introduces its modulus $R$ and phase $\psi$, while writing
+the independent variable as $z=re^{i\theta}$ introduces its radius $r$
+and angle $\theta$. These operations have different hypotheses and lead
+to different versions of the Cauchy--Riemann equations.
+
+\begin{proposition}[Polar form of the complex value]\label{cx:polar-value}
+Suppose $f$ is $C^1$ as a real map and $f(z_0)\ne0$. On a sufficiently
+small neighborhood of $z_0$, write $f=Re^{i\psi}$ with $R=|f|>0$ and a
+real $C^1$ phase $\psi$. Then $f$ is holomorphic on that neighborhood
+if and only if
+\begin{equation}\label{eq:cx-value-cr}
+R_x=R\psi_y,\qquad R_y=-R\psi_x.
+\end{equation}
+Equivalently, $\log R+i\psi$ is a holomorphic local logarithm of $f$.
+\end{proposition}
+
+\begin{proof}
+Continuity permits a neighborhood whose image, after multiplication by a
+constant of modulus one, lies in an open half-plane excluding zero.
+The usual smooth argument on that half-plane supplies the asserted
+$C^1$ phase. Differentiating the value representation gives
+\[
+f_x=e^{i\psi}(R_x+iR\psi_x),\qquad
+f_y=e^{i\psi}(R_y+iR\psi_y).
+\]
+By \cref{cx:real-complex}, complex differentiability is equivalent to
+$f_y=if_x$. Comparison of real and imaginary parts yields precisely
+\eqref{eq:cx-value-cr}. Since $R>0$, division by $R$ transforms these
+relations into
+\[
+(\log R)_x=\psi_y,\qquad
+(\log R)_y=-\psi_x.
+\]
+They are the Cartesian Cauchy--Riemann equations for
+$\log R+i\psi$, whose exponential is $f$.
+\end{proof}
+
+\begin{proposition}[Polar form of the independent variable]
+\label{cx:polar-variable}
+Let $r>0$, let $\theta$ range in a local angle interval, and write
+\[
+\widetilde f(r,\theta)=f(re^{i\theta})
+=\widetilde u_1(r,\theta)+i\widetilde u_2(r,\theta).
+\]
+If $f$ is $C^1$ as a real map, it is holomorphic on the corresponding coordinate
+neighborhood if and only if
+\begin{equation}\label{eq:cx-polar-cr}
+\widetilde u_{1,r}=\frac{1}{r}\widetilde u_{2,\theta},
+\qquad
+\widetilde u_{2,r}=-\frac{1}{r}\widetilde u_{1,\theta}.
+\end{equation}
+At such a point,
+\[
+f'(re^{i\theta})
+=e^{-i\theta}(\widetilde u_{1,r}+i\widetilde u_{2,r})
+=\frac{e^{-i\theta}}{r}
+  (\widetilde u_{2,\theta}-i\widetilde u_{1,\theta}).
+\]
+\end{proposition}
+
+\begin{proof}
+The chain rule applied to $z=re^{i\theta}$ gives
+$\widetilde f_r=e^{i\theta}f'(z)$ and
+$\widetilde f_\theta=ir e^{i\theta}f'(z)$ when $f$ is holomorphic.
+Thus $\widetilde f_\theta=ir\widetilde f_r$, and comparison of its real
+and imaginary parts gives \eqref{eq:cx-polar-cr}. Conversely, these
+relations imply $\widetilde f_\theta=ir\widetilde f_r$.
+The real coordinate identities
+\[
+\widetilde f_r=\cos\theta\,f_x+\sin\theta\,f_y,
+\qquad
+\frac{1}{r}\widetilde f_\theta
+=-\sin\theta\,f_x+\cos\theta\,f_y
+\]
+then imply $f_y=if_x$, and \cref{cx:real-complex} applies. The derivative
+formula follows by solving for $f'(z)$. In particular, the angular
+increment is $r e^{i\theta}(e^{is}-1)$, and its difference quotient is
+\[
+\frac{f(r e^{i(\theta+s)})-f(r e^{i\theta})}
+     {r e^{i\theta}(e^{is}-1)}.
+\]
+Since $(e^{is}-1)/s\to i$, this quotient gives the same angular
+derivative formula. The condition $r>0$ is essential for the polar map
+to be a coordinate chart.
+\end{proof}
+
+\subsection{General curvilinear coordinates}
+
+The preceding calculation extends to a chart without imposing
+orthogonality. Let $(q,p)\mapsto z(q,p)=x(q,p)+iy(q,p)$ be a real $C^1$
+coordinate map with nonzero Jacobian
+$x_qy_p-x_py_q$. For a function $f$ that is $C^1$ as a real map, set
+$F(q,p)=f(z(q,p))=U_1(q,p)+iU_2(q,p)$. The symbols $F_q$ and $F_p$ refer to
+derivatives of this composition, so the coordinate change and the original
+function remain distinct.
+
+\begin{proposition}[Cauchy--Riemann equations in a chart]
+\label{cx:general-chart}
+In the preceding chart, $f$ is holomorphic if and only if
+\begin{equation}\label{eq:cx-general-chart}
+z_qF_p-z_pF_q=0.
+\end{equation}
+When this condition holds, $F_q=f'(z)z_q$ and $F_p=f'(z)z_p$.
+\end{proposition}
+
+\begin{proof}
+If $f$ is holomorphic, its real derivative is complex multiplication by
+$f'(z)$. Applying it to the coordinate tangent vectors $z_q$ and $z_p$
+gives the two stated chain rules and therefore
+\eqref{eq:cx-general-chart}. Conversely, a nonzero real Jacobian makes
+$z_q$ and $z_p$ a real basis of $\C$, and in particular $z_q\ne0$.
+Set $a=F_q/z_q$. Equation \eqref{eq:cx-general-chart} gives $F_p=az_p$.
+The real derivative of $f$ consequently agrees with multiplication by $a$
+on a real basis and hence on every increment. The characterization in
+\cref{cx:real-complex} proves holomorphicity.
+\end{proof}
+
+\begin{corollary}[Positively oriented orthogonal coordinates]
+\label{cx:orthogonal-chart}
+Suppose the coordinate tangent vectors are orthogonal and positively
+oriented, and define their positive lengths by
+$h_q=|z_q|$ and $h_p=|z_p|$. Then
+\eqref{eq:cx-general-chart} is equivalent to
+\begin{equation}\label{eq:cx-orthogonal-cr}
+\frac{U_{1,q}}{h_q}=\frac{U_{2,p}}{h_p},
+\qquad
+\frac{U_{1,p}}{h_p}=-\frac{U_{2,q}}{h_q}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Orthogonality and positive orientation give
+$z_p=i(h_p/h_q)z_q$. Substitution in
+\eqref{eq:cx-general-chart} yields $F_p=i(h_p/h_q)F_q$.
+Equating real and imaginary parts gives
+\eqref{eq:cx-orthogonal-cr}. For polar coordinates $(q,p)=(r,\theta)$,
+the lengths are $h_r=1$ and $h_\theta=r$, so the result reduces to
+\eqref{eq:cx-polar-cr}.
+\end{proof}
+
+\subsection{Exact forms, primitives, and path independence}
+
+For a piecewise $C^1$ curve $\gamma\colon[a,b]\to\mathcal U$, the complex
+line integral is defined by
+$\int_\gamma f(z)\,\dd z=\int_a^b f(\gamma(t))\gamma'(t)\,\dd t$,
+with the sum over smooth pieces understood. Its differential form splits
+into two real forms:
+\begin{equation}\label{eq:cx-form-split}
+f(z)\,\dd z=\alpha+i\beta,
+\qquad
+\alpha=u_1\,\dd x-u_2\,\dd y,
+\qquad
+\beta=u_2\,\dd x+u_1\,\dd y.
+\end{equation}
+For $u_1,u_2\in C^1$, exterior differentiation gives
+\[
+\dd\alpha=-(u_{1,y}+u_{2,x})\,\dd x\wedge\dd y,
+\qquad
+\dd\beta=(u_{1,x}-u_{2,y})\,\dd x\wedge\dd y.
+\]
+Thus both forms in \eqref{eq:cx-form-split} are closed exactly when
+the Cauchy--Riemann equations hold. This is the direct link between complex
+integration and the Poincar\'e theorem of \cref{prop:poincare}.
+
+\begin{theorem}[Primitives and contour integrals]\label{cx:primitives}
+Let $f\colon\mathcal U\to\C$ be continuous. It has a holomorphic primitive
+$\Phi\colon\mathcal U\to\C$, meaning $\Phi'=f$, if and only if
+$\int_\gamma f(z)\,\dd z$ depends only on the endpoints of $\gamma$.
+These conditions are also equivalent to the vanishing of the integral
+over every closed piecewise $C^1$ curve in $\mathcal U$. Each of them
+implies that $f$ is holomorphic. Conversely, if $\mathcal U$ is simply
+connected, every holomorphic $f$ satisfies these conditions, and
+\begin{equation}\label{eq:cx-primitive-endpoints}
+\int_\gamma f(z)\,\dd z
+=\Phi(\gamma(b))-\Phi(\gamma(a)).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $\Phi'=f$, the real chain rule along each smooth part of $\gamma$
+gives $(\Phi\circ\gamma)'=f(\gamma)\gamma'$, and the fundamental
+theorem of calculus gives \eqref{eq:cx-primitive-endpoints}.
+Path independence implies zero integrals on closed curves. Conversely,
+zero closed-curve integrals imply path independence by following one
+path and then the reverse of another with the same endpoints.
+Fix $z_*\in\mathcal U$ and define $\Phi(z)$ as the integral from $z_*$
+to $z$; such piecewise smooth paths exist because the domain is connected
+and open. For $h$ small enough that the straight segment from $z$ to
+$z+h$ remains in the domain, path independence gives
+\[
+\frac{\Phi(z+h)-\Phi(z)}{h}
+=\int_0^1 f(z+th)\,\dd t\longrightarrow f(z).
+\]
+The limit follows from continuity of $f$, so $\Phi$ is holomorphic and
+$\Phi'=f$. By \cref{cx:regularity}, its derivative $f$ is itself
+holomorphic. Finally, suppose $f$ is holomorphic and $\mathcal U$ is
+simply connected. The same regularity lemma ensures that the forms
+$\alpha$ and $\beta$ in \eqref{eq:cx-form-split} have $C^1$
+coefficients, and \eqref{eq:cx-cr} makes them closed. By
+\cref{prop:poincare}, there are real potentials $\varphi_1$ and
+$\varphi_2$ with $\dd\varphi_1=\alpha$ and
+$\dd\varphi_2=\beta$. The complex-valued function
+$\Phi=\varphi_1+i\varphi_2$ satisfies
+$\Phi_x=f$ and $\Phi_y=if$, so
+\cref{cx:real-complex} gives $\Phi'=f$.
+\end{proof}
+
+\begin{remark}[The role of simple connectedness]\label{cx:topology-primitive}
+The equivalence between a primitive, path independence, and vanishing
+closed-curve integrals concerns a fixed function and needs no simple
+connectedness assumption. Simple connectedness is sufficient to obtain
+these properties for every holomorphic function on the domain. For
+example, $f(z)=1/z$ is holomorphic on $\C\setminus\{0\}$, but its
+counterclockwise integral around the unit circle is $2\pi i$, so it has
+no global primitive there. The function $f(z)=z$ on the same domain has
+the global primitive $z^2/2$.
+\end{remark}
+
+\begin{theorem}[Morera's theorem]\label{cx:morera}
+Let $f\colon\mathcal U\to\C$ be continuous. If its integral around the
+boundary of every closed filled triangle contained in $\mathcal U$
+vanishes, then $f$ is holomorphic on $\mathcal U$.
+\end{theorem}
+
+\begin{proof}
+Choose a disk $D$ contained in $\mathcal U$, fix $a\in D$, and define
+$\Phi(z)=\int_{[a,z]}f(\zeta)\,\dd\zeta$, where $[a,z]$ is the
+straight segment. Convexity of the disk and the triangle hypothesis
+give
+$\Phi(z+h)-\Phi(z)=\int_{[z,z+h]}f(\zeta)\,\dd\zeta$
+whenever $z,z+h\in D$. Dividing by $h$ and using continuity yields
+$\Phi'(z)=f(z)$, by the same segment calculation as in
+\cref{cx:primitives}. Hence $\Phi$ is holomorphic on $D$, and
+\cref{cx:regularity} makes $f=\Phi'$ holomorphic there. Every point
+of $\mathcal U$ belongs to such a disk, which proves the result. This
+local triangle criterion is Morera's usual form; the stronger
+closed-curve hypothesis in \cref{cx:primitives} also implies
+holomorphicity~\cite[Chapter~2]{stein2003}.
+\end{proof}
+
+\subsection{Harmonic functions and harmonic conjugates}
+
+In this planar setting, the Laplacian is
+$\Delta=\partial_x^2+\partial_y^2$. A real $C^2$ function is harmonic
+if its Laplacian vanishes. The regularity theorem above supplies the
+second derivatives needed to apply this definition to the components
+of a holomorphic function; their existence does not need to be imposed
+as an additional hypothesis.
+
+\begin{proposition}[Harmonic components]\label{cx:harmonic-components}
+If $f=u_1+iu_2$ is holomorphic on $\mathcal U$, then both $u_1$ and $u_2$
+are harmonic there.
+\end{proposition}
+
+\begin{proof}
+By \cref{cx:regularity}, both components are $C^\infty$. Differentiate
+\eqref{eq:cx-cr} and use equality of mixed partial derivatives:
+\[
+\Delta u_1=u_{1,xx}+u_{1,yy}=u_{2,yx}-u_{2,xy}=0,
+\qquad
+\Delta u_2=u_{2,xx}+u_{2,yy}=-u_{1,yx}+u_{1,xy}=0.
+\]
+The use of mixed partial derivatives is justified by the established
+regularity.
+\end{proof}
+
+\begin{theorem}[Existence of a harmonic conjugate]
+\label{cx:harmonic-conjugate}
+Suppose $\mathcal U$ is simply connected and
+$u_1\in C^2(\mathcal U;\R)$ is harmonic. There exists a real harmonic
+function $u_2$, unique up to an additive real constant, such that $u_1+iu_2$
+is holomorphic on $\mathcal U$. More generally, on any domain the
+existence of such a global $u_2$ is equivalent to the vanishing of all
+closed-curve integrals of the form
+\begin{equation}\label{eq:cx-conjugate-form}
+\eta=-u_{1,y}\,\dd x+u_{1,x}\,\dd y.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Exterior differentiation gives
+$\dd\eta=(u_{1,xx}+u_{1,yy})\,\dd x\wedge\dd y=0$.
+For simply connected $\mathcal U$, \cref{prop:poincare} makes $\eta$
+exact. If $z_*$ is fixed and $c\in\R$, the potential is
+\[
+u_2(z)=c+\int_{z_*}^{z}\eta,
+\]
+where the integral is independent of the chosen path. Its derivatives
+are $u_{2,x}=-u_{1,y}$ and $u_{2,y}=u_{1,x}$, so $u_2$ is $C^2$ and the pair $u_1,u_2$
+satisfies \eqref{eq:cx-cr}. Therefore $u_1+iu_2$ is holomorphic by
+\cref{cx:real-complex}, and $u_2$ is harmonic by
+\cref{cx:harmonic-components}. If two such conjugates exist, their
+gradients agree; their difference is constant because $\mathcal U$ is
+connected. On an arbitrary domain, a conjugate satisfies
+$\dd u_2=\eta$, so every closed-curve integral of $\eta$ is zero.
+Conversely, vanishing of those integrals makes the same path-integral
+definition of $u_2$ single-valued, and the preceding derivative argument
+applies. This proves the precise global criterion.
+\end{proof}
+
+\begin{example}[A nonzero period on the punctured plane]
+\label{cx:punctured-plane}
+On $\mathcal U=\C\setminus\{0\}$, the function
+$u_1(z)=\log|z|=\tfrac12\log(x^2+y^2)$ is harmonic, since
+\[
+u_{1,xx}=\frac{y^2-x^2}{(x^2+y^2)^2},
+\qquad
+u_{1,yy}=\frac{x^2-y^2}{(x^2+y^2)^2}.
+\]
+Its conjugate form \eqref{eq:cx-conjugate-form} is
+\[
+\eta=\frac{-y\,\dd x+x\,\dd y}{x^2+y^2}.
+\]
+For the counterclockwise circle
+$\gamma(\theta)=r e^{i\theta}$, with $r>0$ fixed and
+$0\leq\theta\leq2\pi$, direct substitution gives
+$\gamma^*\eta=\dd\theta$. Thus $\int_\gamma\eta=2\pi$, which
+excludes a global single-valued conjugate. On a neighborhood admitting
+an angle branch, the conjugate is $u_2=\theta$ and $u_1+iu_2$ is a branch of
+the complex logarithm. Simple connectedness is consequently a
+sufficient domain condition, rather than a necessary condition for an
+individual harmonic function: on the same punctured plane, $u_1=x$ has
+the global harmonic conjugate $u_2=y$.
+\end{example}
+
+\section{Spectral methods and Fourier solutions}\label{sec:spectral}
+
+An orthonormal eigenbasis separates linear evolution into scalar modal equations. Projections determine its coefficients, and bra--ket notation keeps track of normalization. Sine modes on a rod with zero endpoint values then describe diffusion, norm decay, and mass balance. Supporting proofs are in \cref{app:spectral-details}.
+
+\subsection{The finite-dimensional Hermitian spectral theorem}
+
+Let $H$ be a complex Hilbert space of finite dimension $m\geq1$, with the inner product linear in its first slot. A linear map $L\colon H\to H$ is Hermitian, or self-adjoint, when $L=L^*$, where $\ip{Lx}{y}{H}=\ip{x}{L^*y}{H}$. In orthonormal coordinates the adjoint is the conjugate transpose; over the real numbers, self-adjointness is matrix symmetry.
+
+\begin{theorem}[Finite-dimensional Hermitian spectral theorem]\label{sp:finite-spectral}
+A linear map $L\colon H\to H$ is Hermitian if and only if $H$ has an orthonormal basis $(v_1,\ldots,v_m)$ and real numbers $\lambda_1,\ldots,\lambda_m$ such that
+\begin{equation}\label{eq:sp-eigenbasis}
+Lv_j=\lambda_jv_j,
+\qquad
+\ip{v_j}{v_k}{H}=\delta_{jk}
+\quad(1\leq j,k\leq m).
+\end{equation}
+Here $\delta_{jk}$ equals one when $j=k$ and zero otherwise. Repeated eigenvalues are allowed, and eigenspaces belonging to distinct eigenvalues are orthogonal.
+\end{theorem}
+
+The original exercise assumes this spectral theorem. Its proof, using the Rayleigh quotient and an invariant orthogonal complement, is given in \cref{app:spectral-details}.
+
+\subsection{Orthogonal projections and the initial-value problem}
+
+Subtracting $\sum_{j=1}^m\ip{x}{v_j}{H}v_j$ from $x$ gives a vector orthogonal to every basis vector, proving $x=\sum_{j=1}^m\ip{x}{v_j}{H}v_j$. Define $P_j\colon H\to H$ by $P_jx=\ip{x}{v_j}{H}v_j$; orthogonal projection requires both idempotence and self-adjointness.
+
+\begin{lemma}[Complete orthogonal resolution]\label{sp:projectors}
+For the eigenbasis in Theorem~\ref{sp:finite-spectral}, the maps $P_j$ satisfy
+\begin{equation}\label{eq:sp-projectors}
+P_j^2=P_j,
+\qquad P_j^*=P_j,
+\qquad P_jP_k=\delta_{jk}P_k,
+\qquad \sum_{j=1}^{m}P_j=I.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:sp-spectral-resolution}
+L=\sum_{j=1}^{m}\lambda_jP_j.
+\end{equation}
+In complex orthonormal coordinates, $P_j=v_jv_j^*$; over the real numbers this becomes $P_j=v_jv_j^{\mathrm T}$. If several indices have the same eigenvalue $\lambda$, their sum $P_\lambda=\sum_{j:\lambda_j=\lambda}P_j$ is the orthogonal projection onto the entire corresponding eigenspace and is independent of the orthonormal basis chosen within it.
+\end{lemma}
+
+\begin{proof}
+Orthonormality gives $P_jP_kx=\ip{x}{v_k}{H}\ip{v_k}{v_j}{H}v_j=\delta_{jk}P_kx$, including idempotence for $j=k$. For $x,y\in H$, the first-slot convention gives
+\[
+\ip{P_jx}{y}{H}
+=\ip{x}{v_j}{H}\ip{v_j}{y}{H}
+=\ip{x}{v_j}{H}\overline{\ip{y}{v_j}{H}}
+=\ip{x}{P_jy}{H}.
+\]
+Thus $P_j^*=P_j$. The basis expansion gives $\sum_jP_j=I$ and, after applying $L$, \eqref{eq:sp-spectral-resolution}. In coordinates, $\ip{x}{v_j}{\C^m}=v_j^*x$ gives the outer product. The conditions $P_\lambda x$ in the eigenspace and $x-P_\lambda x$ orthogonal to it characterize $P_\lambda x$ uniquely, proving basis independence.
+\end{proof}
+
+\begin{theorem}[Finite-dimensional evolution]\label{sp:finite-evolution}
+For every $x_0\in H$, the problem $\dot x=Lx$, $x(0)=x_0$, has exactly one $C^1$ solution on $\R$, namely
+\begin{equation}\label{eq:sp-finite-solution}
+x(t)=\sum_{j=1}^{m}c_je^{\lambda_jt}v_j,
+\qquad c_j=\ip{x_0}{v_j}{H}.
+\end{equation}
+Its solution operator is $e^{tL}=\sum_{j=1}^m e^{\lambda_jt}P_j$.
+\end{theorem}
+
+\begin{proof}
+For a $C^1$ solution, set $a_j(t)=\ip{x(t)}{v_j}{H}$. Differentiation and self-adjointness give
+\[
+a_j'(t)=\ip{Lx(t)}{v_j}{H}
+=\ip{x(t)}{Lv_j}{H}
+=\lambda_ja_j(t),
+\qquad a_j(0)=\ip{x_0}{v_j}{H}.
+\]
+Since $(e^{-\lambda_jt}a_j(t))'=0$, $a_j(t)=e^{\lambda_jt}\ip{x_0}{v_j}{H}$, and completeness forces \eqref{eq:sp-finite-solution}, proving uniqueness. Conversely, that finite sum has initial value $x_0$ and differentiates to $\dot x=\sum_j\lambda_jc_je^{\lambda_jt}v_j=Lx$, proving existence. Equation \eqref{eq:sp-projectors} gives $L^r=\sum_j\lambda_j^rP_j$ for $r=0,1,\ldots$; substitution into the convergent exponential series yields $e^{tL}=\sum_je^{\lambda_jt}P_j$.
+\end{proof}
+
+Orthogonality gives $\norm{x(t)}{H}^2=\sum_j|c_j|^2e^{2\lambda_jt}$ and, by differentiation, $\frac{\dd}{\dd t}\norm{x(t)}{H}^2=2\sum_j\lambda_j|c_j|^2e^{2\lambda_jt}$. Nonpositive eigenvalues therefore give norm decay for positive time; self-adjointness alone does not imply norm conservation.
+
+\subsection{Bra--ket notation and unnormalized evolving modes}
+
+Bra--ket notation places the conjugate-linear argument first. For $u,v\in H$, the ket $\ket{v}$ denotes $v$, and the bra $\bra{u}$ acts by
+\begin{equation}\label{eq:sp-braket-convention}
+\braket{u|v}:=\ip{v}{u}{H}.
+\end{equation}
+The bra is linear in the ket, and $\bra{\alpha u}=\overline\alpha\bra{u}$. Thus $\ket{v_j}\bra{v_j}$ maps $x\mapsto\ip{x}{v_j}{H}v_j$, and \eqref{eq:sp-projectors}--\eqref{eq:sp-spectral-resolution} become $I=\sum_{j=1}^{m}\ket{v_j}\bra{v_j}$ and $L=\sum_{j=1}^{m}\lambda_j\ket{v_j}\bra{v_j}$.
+In the same notation, \eqref{eq:sp-finite-solution} reads
+\begin{equation}\label{eq:sp-braket-solution}
+\ket{x(t)}=\sum_{j=1}^{m}e^{\lambda_jt}\braket{v_j|x_0}\ket{v_j}.
+\end{equation}
+This overlap uses a normalized, fixed eigenvector and the initial state.
+
+\begin{lemma}[Overlap with an evolving mode]\label{sp:moving-mode}
+Set $h_j(t)=e^{\lambda_jt}v_j$ and let $x(t)$ be the solution in \eqref{eq:sp-finite-solution}. With $c_j=\ip{x_0}{v_j}{H}=\braket{v_j|x_0}$, one has
+\begin{equation}\label{eq:sp-moving-overlap}
+\braket{h_j(t)|h_j(t)}=e^{2\lambda_jt},
+\qquad
+\braket{h_j(t)|x(t)}=e^{2\lambda_jt}c_j.
+\end{equation}
+For each fixed finite $t$, the vectors $h_j(t)$ are an orthogonal basis, and their expansion coefficients are
+\[
+x(t)=\sum_{j=1}^{m}
+\frac{\braket{h_j(t)|x(t)}}{\braket{h_j(t)|h_j(t)}}\,h_j(t)
+=\sum_{j=1}^{m}c_jh_j(t).
+\]
+\end{lemma}
+
+\begin{proof}
+Real eigenvalues give $\norm{h_j(t)}{H}^2=e^{2\lambda_jt}\norm{v_j}{H}^2=e^{2\lambda_jt}$. The linearity and conjugate-linearity conventions in \eqref{eq:sp-braket-convention} give
+\[
+\braket{h_j(t)|x(t)}
+=\ip{x(t)}{h_j(t)}{H}
+=\sum_{k=1}^{m}c_ke^{\lambda_kt}e^{\lambda_jt}\ip{v_k}{v_j}{H}
+=e^{2\lambda_jt}c_j.
+\]
+Since $e^{\lambda_jt}\ne0$ at finite $t$, the modes remain an orthogonal basis. Dividing each overlap by its squared norm in \eqref{eq:sp-moving-overlap} gives the expansion.
+\end{proof}
+
+The moving modes are generally unnormalized: replacing $\braket{v_j|x_0}$ in \eqref{eq:sp-braket-solution} by the overlap in \eqref{eq:sp-moving-overlap} requires its normalization factor because both amplitudes evolve.
+
+\subsection{The Dirichlet heat equation on an interval}
+
+The zero endpoint values of a rod select its sine modes. Their negative eigenvalues give decay under the heat equation, so the same modal calculation used in finite dimension becomes a Fourier series. The analytic facts that justify this passage are stated here and proved in \cref{app:spectral-details}; see also \cite{evans2010}.
+
+\begin{example}[Normalized sine modes and the Dirichlet heat equation]\label{sp:dirichlet-example}
+Fix $\ell>0$, put $I=(0,\ell)$, and let $H=L^2(I;\C)$ with $\ip{u}{w}{H}=\int_0^\ell u(x)\overline{w(x)}\,\dd x$. Consider the differential expression $Lu=u''$ with homogeneous Dirichlet conditions $u(0)=u(\ell)=0$. Its Dirichlet realization is self-adjoint, and its sine eigenfunctions form a complete orthonormal family in $H$; the precise operator domain and the proofs are given in \cref{app:spectral-details}. The eigenpairs are
+\begin{equation}\label{eq:sp-dirichlet-eigenpairs}
+q_k=\frac{k\pi}{\ell},
+\qquad
+\psi_k(x)=\sqrt{\frac2\ell}\sin(q_kx),
+\qquad
+\lambda_k=-q_k^2,
+\qquad k=1,2,\ldots.
+\end{equation}
+The product-to-sum identity for sines gives $\int_0^\ell\sin(q_jx)\sin(q_kx)\,\dd x=0$ when $j\ne k$ and $\ell/2$ when $j=k$. This proves orthonormality with the normalization displayed in \eqref{eq:sp-dirichlet-eigenpairs}.
+
+For $u_0\in H$ and $\kappa>0$, the initial-boundary-value problem is $\partial_tu=\kappa u_{xx}$ for $t>0$, $u(0,t)=u(\ell,t)=0$, and $u(t)\to u_0$ in $H$ as $t\downarrow0$. Define $a_k=\ip{u_0}{\psi_k}{H}$. Its Fourier solution is
+\begin{equation}\label{eq:sp-dirichlet-series}
+u(x,t)=\sum_{k=1}^{\infty}a_ke^{-\kappa q_k^2t}\psi_k(x),
+\qquad
+a_k=\sqrt{\frac2\ell}\int_0^\ell
+u_0(x)\sin\left(\frac{k\pi x}{\ell}\right)\,\dd x.
+\end{equation}
+The coefficient formula contains no conjugate on $u_0$ because the mathematical inner product is linear in its first slot and $\psi_k$ is real. The series converges in $H$ for every $t\geq0$, uniformly in $t\geq0$ with respect to its $H$-valued tails, and defines a continuous $H$-valued function on $[0,\infty)$ with the prescribed initial value. Orthonormality and $e^{-\kappa q_k^2t}\leq1$ give the decay
+\[
+\norm{u(t)}{H}^2
+=\sum_{k=1}^\infty |a_k|^2e^{-2\kappa q_k^2t}
+\leq\sum_{k=1}^\infty|a_k|^2
+=\norm{u_0}{H}^2.
+\]
+At positive times the solution is classical and smooth. Convergence, regularity, and uniqueness, in a natural class of classical solutions, are proved in section~\ref{app:spectral-heat}. Arbitrary initial $L^2$ data need no endpoint values.
+
+As a concrete normalization check, take $u_0(x)=\sin(\pi x/\ell)$. Then $a_1=\sqrt{\ell/2}$ and $a_k=0$ for $k\geq2$, so
+\[
+u(x,t)=e^{-\kappa\pi^2t/\ell^2}\sin\left(\frac{\pi x}{\ell}\right),
+\qquad
+\int_0^\ell u(x,t)\,\dd x
+=\frac{2\ell}{\pi}e^{-\kappa\pi^2t/\ell^2}.
+\]
+This nonnegative mode loses total mass through the zero-value boundaries, in agreement with the boundary balance in Remark~\ref{gf:positivity-boundary}.
+\end{example}
+
+\label{page:main-end}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+% References are stored in flows_conservation_spectral_methods.bib.
+% Compile with pdflatex, bibtex, pdflatex, pdflatex.
+\bibliographystyle{amsplain}
+\bibliography{flows_conservation_spectral_methods}
+
+\clearpage
+\appendix
+
+\label{page:appendices-start}
+\section{Potentials and orthogonal decompositions}\label{app:spaces}
+
+The global potential construction and the completeness argument support
+the statements in \cref{sec:spaces}. This appendix supplies those proofs
+and records the domain and potential-regularity qualifications.
+
+\paragraph{Operator domains.}
+A Hilbert space adjoint of an unbounded operator also has a domain:
+it consists of the vectors for which the operator pairing defines a
+bounded functional in the ambient Hilbert norm.
+
+\subsection{The global potential construction}\label{app:poincare-proof}
+
+\begin{proof}[Global assertion of \cref{prop:poincare}]
+For the global assertion, take a closed piecewise $C^1$ path in a
+simply connected $U$ and contract it continuously to a point. The
+compact image of the contraction is covered by finitely many balls
+on which the local potentials exist. Uniform continuity permits a
+fine subdivision of the parameter square so that each small cell
+has image in one such ball. Replace its interior edges by short
+segments joining the corresponding vertices. On each cell boundary,
+the integral is zero because it is the change in one local potential.
+Summing cancels the interior edges. On the original boundary, local
+potentials show that the replacements leave the path integral
+unchanged. The integral along the original closed path is therefore
+zero. Any two paths with the same endpoints consequently have the
+same integral. Fixing $x_*$ and setting
+$\varphi(x)=\int_{x_*}^{x}a\cdot\dd x$ defines a global function;
+on a small ball it differs from a local potential by a constant, so
+$\grad\varphi=a$.
+\end{proof}
+
+\subsection{The whole-space decomposition}\label{app:helmholtz-proof}
+
+Weak derivatives are defined by integration by parts against test
+functions; thus $\Div h=0$ in distributions means
+$\int h\cdot\grad\chi\,\dd x=0$ for every
+$\chi\in C_c^\infty$.
+
+% ORIGIN: extension; moved from baseline Lemma 5.6.
+\begin{lemma}[Projection onto a closed subspace]\label{lem:projection}
+If $G$ is a closed linear subspace of a real Hilbert space $H$, then
+every $h\in H$ has a unique representation $h=g+q$, where
+$g\in G$ and $q\in G^\perp$.
+\end{lemma}
+
+\begin{proof}
+Let $d=\inf_{y\in G}\norm{h-y}{H}$ and choose $g_n\in G$
+with $\norm{h-g_n}{H}\to d$. The parallelogram identity gives
+\[
+\norm{g_n-g_k}{H}^2
+=2\norm{h-g_n}{H}^2+2\norm{h-g_k}{H}^2
+ -4\left\lVert h-\frac{g_n+g_k}{2}\right\rVert_H^2.
+\]
+The last squared norm is at least $d^2$, so $(g_n)$ is Cauchy.
+Completeness and closedness give a limit $g\in G$ attaining the
+distance. For every $y\in G$, the quadratic function
+$t\mapsto\norm{h-g-ty}{H}^2$ has its minimum at zero, so
+$\ip{h-g}{y}{H}=0$. Uniqueness follows because
+$G\cap G^\perp=\{0\}$.
+\end{proof}
+
+% ORIGIN: extension; moved from baseline Lemma 5.7.
+\begin{lemma}[Square-integrable harmonic functions on the whole space]\label{lem:l2-harmonic}
+If $b\in L^2(\R^m)$ and $\Delta b=0$ in distributions, then
+$b=0$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Let $\eta_\varepsilon$ be a nonnegative smooth mollifier with
+integral one and compact support, and put
+$b_\varepsilon=b*\eta_\varepsilon$. Differentiation of a convolution
+in distributions shows that $b_\varepsilon$ is smooth and harmonic
+on all of $\R^m$. Moreover,
+$\norm{b_\varepsilon}{L^2}\leq\norm{b}{L^2}$ by the convolution
+inequality. A smooth harmonic function equals its average on every
+ball centered at a given point: differentiating its spherical average
+with respect to the radius gives the integral of its outward normal
+derivative, which is zero by the divergence theorem and $\Delta
+b_\varepsilon=0$; the average tends to its value at the center as
+the radius tends to zero. Integrating these spherical averages in
+the radius gives the ball average. Cauchy--Schwarz therefore yields
+\[
+|b_\varepsilon(x)|
+\leq\frac{1}{\vol(B(x,R))}\int_{B(x,R)}|b_\varepsilon|\,\dd y
+\leq\frac{\norm{b}{L^2}}{\sqrt{\vol(B(x,R))}}.
+\]
+Letting $R\to\infty$ gives $b_\varepsilon=0$. Finally,
+$b_\varepsilon\to b$ in $L^2$, so $b=0$; the approximation and
+convolution facts used here are standard properties of mollifiers
+\cite[Appendix C]{evans2010}.
+\end{proof}
+
+% ORIGIN: extension; moved proof of baseline Theorem 5.8.
+\begin{proof}[Proof of \cref{thm:helmholtz}]
+For $m\geq2$, equation \eqref{eq:grad-div-adjoint} gives orthogonality of the
+generating test fields, which extends to their closures. The sum of
+two closed orthogonal subspaces is closed: a Cauchy sequence of sums
+has Cauchy components by the Pythagorean identity.
+
+Suppose $h\perp G$ and $h\perp S$. The first orthogonality
+gives $\Div h=0$ in distributions. For $i\ne j$ and a scalar test
+function $\chi$, the field with components
+$w_i=\partial_j\chi$, $w_j=-\partial_i\chi$, and zero otherwise
+is smooth, compactly supported, and divergence-free. Orthogonality
+to this field gives $\partial_jh_i-\partial_ih_j=0$ in
+distributions. Consequently,
+\[
+\Delta h_i=\partial_i(\Div h)
+ +\sum_j\partial_j(\partial_jh_i-\partial_ih_j)=0.
+\]
+By \cref{lem:l2-harmonic}, every component of $h$ vanishes. Thus
+$(G\oplus S)^\perp=\{0\}$. Applying
+\cref{lem:projection} to this closed sum proves that it is all of
+$L^2(\R^m;\R^m)$, giving the decomposition in \eqref{eq:helmholtz}. Finally,
+$G^\perp$ is exactly the space of distributionally divergence-free
+$L^2$ fields by the definition of a weak divergence. The decomposition
+identifies $G^\perp$ with $S$, proving the stated integral
+characterization. Uniqueness follows from orthogonality.
+
+For $m=1$, compact support and $w'=0$ give $S=\{0\}$, while
+$h\perp G$ implies $h'=0$ in distributions and hence $\Delta h=0$,
+so \cref{lem:l2-harmonic,lem:projection} give $G=L^2(\R)$ and the
+same integral characterization of $S$.
+\end{proof}
+
+\paragraph{Potential regularity.}
+A gradient component may be represented by a potential in a homogeneous
+Sobolev space, defined up to a constant, rather than by a member of $E$.
+
+\section{Local data on a transverse curve}\label{app:transversality}
+
+The local flow provides coordinates adapted to a transverse data curve,
+giving the general statement behind the explicit characteristic
+problems in \cref{prop:circles,prop:rays}.
+
+% ORIGIN: extension; moved from baseline Proposition 6.5.
+\begin{proposition}[Local data on a transverse curve]\label{prop:noncharacteristic}
+Let $A\in C^1(U;\R^2)$, let $\gamma\colon I\to U$ be a $C^1$
+curve, and suppose $A(\gamma(s_*))$ and $\gamma'(s_*)$ are linearly
+independent. For $g\in C^1(I)$, there is a neighborhood of
+$\gamma(s_*)$ on which the data $h(\gamma(s))=g(s)$ determine a
+unique $C^1$ solution of $A\cdot\grad h=0$, after restricting the
+curve and the neighborhood sufficiently.
+\end{proposition}
+
+\begin{proof}
+Let $\phi_t$ be the local flow of $A$ and define
+$\Psi(t,s)=\phi_t(\gamma(s))$. At $(0,s_*)$, the columns of its
+derivative are $A(\gamma(s_*))$ and $\gamma'(s_*)$, so the
+derivative is invertible. The inverse function theorem makes
+$(t,s)$ local coordinates. Defining $h(\Psi(t,s))=g(s)$ gives a
+$C^1$ solution constant along the flow coordinate $t$. Every other
+solution is constant on these same local characteristics and equals
+$g(s)$ where $t=0$, so it agrees with this one.
+\end{proof}
+
+\section{Functional formulations of the heat equation}\label{app:gradient-energy}
+
+This appendix retains the functional setting behind the classical energy calculation in \cref{sec:gradient}: the admissible energy domain, the regularity needed for dissipation, and the distinct entropy formulation. The boundary qualifications also explain why the logarithmic potential and homogeneous Dirichlet data must be treated separately.
+
+\subsection{Positivity and boundary balance}
+
+The logarithmic potential is defined only where the density is positive. Fick's flux $-\kappa\grad\rho$ and the heat equation themselves make sense at zeros of $\rho$ and for real-valued functions of either sign. In particular, a homogeneous Dirichlet condition $\rho=0$ on $\partial\Omega$ does not give a finite logarithmic potential there. If a nonnegative Dirichlet solution is positive in the interior, the logarithmic calculation applies in that interior, while the boundary-value problem is expressed directly in terms of $\rho$. Boundary conditions also determine the mass balance. For a sufficiently regular solution on a bounded smooth domain,
+\[
+\frac{\dd}{\dd t}\int_\Omega\rho\,\dd x
+=\kappa\int_{\partial\Omega}\partial_n\rho\,\dd S.
+\]
+The Dirichlet condition fixes the boundary value, not the normal derivative, so it does not generally conserve total mass. A zero normal flux, periodic boundary conditions, or suitable decay on $\R^m$ supplies the boundary cancellation needed for mass conservation. These distinctions are independent of the formal substitution $\varphi=-\kappa\log\rho$.
+
+\subsection{The Dirichlet energy and its \texorpdfstring{$L^2$}{L2} gradient}
+
+For the variational formulation, fix a bounded smooth domain $\Omega\subset\R^m$ and use the real Hilbert space $H=L^2(\Omega;\R)$ with $\ip{u}{w}{H}=\int_\Omega uw\,\dd x$. Write $\mathcal V_D=H_0^1(\Omega)$, the closure of $C_c^\infty(\Omega)$ in the norm combining the $L^2$ norms of a function and its first weak derivatives. Its elements have zero boundary trace. The Sobolev space $H^2(\Omega)$ consists of functions whose weak derivatives through order two belong to $L^2$. These spaces encode the energy and the boundary condition separately from pointwise smoothness; standard trace and weak integration-by-parts results are developed in \cite{evans2010}.
+
+\begin{definition}[Dirichlet energy and an $L^2$ gradient]\label{gf:dirichlet-energy}
+The extended Dirichlet energy on $H$ is
+\begin{equation}\label{eq:gf-dirichlet-energy}
+\mathcal E(u)=
+\begin{cases}
+\displaystyle\frac12\int_\Omega|\grad u|^2\,\dd x,&u\in \mathcal V_D,\\[2mm]
++\infty,&u\in H\setminus \mathcal V_D.
+\end{cases}
+\end{equation}
+For $u\in \mathcal V_D$, an $L^2$ gradient of $\mathcal E$ is a vector $g\in H$ that represents the first variation along every admissible direction $\eta\in \mathcal V_D$:
+\[
+\left.\frac{\dd}{\dd\varepsilon}\mathcal E(u+\varepsilon\eta)\right|_{\varepsilon=0}
+=\ip{g}{\eta}{H}.
+\]
+When it exists, it is unique because $\mathcal V_D$ is dense in $H$, and it is denoted by $\grad_H\mathcal E(u)$.
+\end{definition}
+
+The energy is finite on $\mathcal V_D$, while its gradient is an $H$-valued object only at functions for which the first variation has an $L^2$ representative. The following calculation uses the explicit operator domain $\mathcal D=H^2(\Omega)\cap H_0^1(\Omega)$ and does not treat the extended energy as an everywhere differentiable function on an open subset of $H$.
+
+\begin{lemma}[First variation with homogeneous Dirichlet data]\label{gf:first-variation}
+For $u,\eta\in \mathcal V_D$, the first variation of \eqref{eq:gf-dirichlet-energy} is $\int_\Omega\grad u\cdot\grad\eta\,\dd x$. For every $u\in\mathcal D$, its $L^2$ representative is
+\begin{equation}\label{eq:gf-energy-gradient}
+\grad_H\mathcal E(u)=-\Delta u.
+\end{equation}
+Consequently, $\partial_tu=\kappa\Delta u$ with zero boundary trace is the evolution $\partial_tu=-\kappa\grad_H\mathcal E(u)$, or equivalently the $L^2$ gradient flow of the scaled energy $\kappa\mathcal E$. For $\kappa=1$, it is the $L^2$ gradient flow of $\mathcal E$ itself.
+\end{lemma}
+
+\begin{proof}
+For real $\varepsilon$, the exact expansion
+\[
+\mathcal E(u+\varepsilon\eta)
+=\mathcal E(u)+\varepsilon\int_\Omega\grad u\cdot\grad\eta\,\dd x
++\frac{\varepsilon^2}{2}\int_\Omega|\grad\eta|^2\,\dd x
+\]
+proves the first-variation formula. If $u\in\mathcal D$, weak integration by parts with $\eta\in H_0^1(\Omega)$ gives $\int_\Omega\grad u\cdot\grad\eta\,\dd x=-\int_\Omega(\Delta u)\eta\,\dd x$. Since $\Delta u\in H$, this is precisely the representation in Definition~\ref{gf:dirichlet-energy}. The evolution statements follow by substituting \eqref{eq:gf-energy-gradient}.
+\end{proof}
+
+An energy calculation must also specify enough time regularity to justify differentiating the energy. The next statement provides a sufficient class and a proof that does not assume that the time derivative has a spatial gradient.
+
+\begin{theorem}[Energy identities for a regular Dirichlet heat solution]\label{gf:energy-dissipation}
+Let $0\leq s<T$, let $\kappa>0$, and suppose
+\[
+u\in C([s,T];\mathcal D)\cap C^1([s,T];H),
+\qquad \partial_tu=\kappa\Delta u\quad\hbox{in }H,
+\]
+where continuity into $\mathcal D$ is measured by the $H^2$ norm. Then, for $s<t<T$,
+\begin{equation}\label{eq:gf-energy-dissipation}
+\frac{\dd}{\dd t}\mathcal E(u(t))
+=-\kappa\norm{\Delta u(t)}{H}^2
+=-\frac1\kappa\norm{\partial_tu(t)}{H}^2,
+\end{equation}
+and
+\begin{equation}\label{eq:gf-l2-dissipation}
+\frac12\frac{\dd}{\dd t}\norm{u(t)}{H}^2
+=-\kappa\int_\Omega|\grad u(t)|^2\,\dd x.
+\end{equation}
+In particular, $\mathcal E(u(t))+\kappa^{-1}\int_s^t\norm{\partial_\tau u(\tau)}{H}^2\,\dd\tau=\mathcal E(u(s))$.
+\end{theorem}
+
+\begin{proof}
+For $h\ne0$ with $t+h\in[s,T]$, polarization and integration by parts give
+\[
+\begin{aligned}
+\frac{\mathcal E(u(t+h))-\mathcal E(u(t))}{h}
+&=\frac12\int_\Omega\grad\bigl(u(t+h)+u(t)\bigr)
+\cdot\grad\left(\frac{u(t+h)-u(t)}{h}\right)\,\dd x\\
+&=-\frac12\ip{\Delta u(t+h)+\Delta u(t)}
+{\dfrac{u(t+h)-u(t)}{h}}{H}.
+\end{aligned}
+\]
+The first factor converges in $H$ to $2\Delta u(t)$ by $H^2$ continuity, and the second converges in $H$ to $\partial_tu(t)$. Therefore $\frac{\dd}{\dd t}\mathcal E(u(t))=-\ip{\Delta u(t)}{\partial_tu(t)}{H}$. Substitution of the evolution equation proves both expressions in \eqref{eq:gf-energy-dissipation}. Differentiability in $H$ also gives $\frac12\frac{\dd}{\dd t}\norm{u(t)}{H}^2=\ip{u(t)}{\partial_tu(t)}{H}=\kappa\ip{u(t)}{\Delta u(t)}{H}$; integration by parts proves \eqref{eq:gf-l2-dissipation}. The stated continuity makes these derivatives integrable and permits integration between $s$ and $t$.
+\end{proof}
+
+These identities prove decay for solutions in the stated class; they do not by themselves construct a solution from arbitrary data. If an initial function belongs only to $L^2$, its initial Dirichlet energy may be infinite. In the interval example in Section~\ref{sec:spectral}, the explicit solution becomes smooth at positive times, and the identities apply on every interval $[s,T]$ with $s>0$. There is then no need to assign a finite value to an initially infinite energy.
+
+\subsection{Entropy in the Wasserstein metric}
+
+A gradient-flow description depends on both the functional and the metric. The preceding Hilbert-space calculation fixes the $L^2$ metric and homogeneous Dirichlet data. A mass-preserving description on the whole space instead uses probability measures and a transport distance.
+
+\begin{remark}[The Jordan--Kinderlehrer--Otto formulation]\label{gf:wasserstein}
+Let $\mathcal P_2(\R^m)$ be the Borel probability measures with finite second moment. For $\mu,\nu\in\mathcal P_2$, define $W_2^2(\mu,\nu)=\inf_{\pi\in\Pi(\mu,\nu)}\int|x-y|^2\,\dd\pi(x,y)$, where $\Pi(\mu,\nu)$ consists of probability measures with marginals $\mu$ and $\nu$. For densities, set $\operatorname{Ent}(\rho)=\int_{\R^m}\rho\log\rho\,\dd x$, with $0\log0=0$. Given a nonnegative initial density of mass one, finite second moment, and finite entropy, the minimizing-movement scheme
+\[
+\rho^{k+1}\in\underset{\rho\,\dd x\in\mathcal P_2(\R^m)}{\operatorname{argmin}}
+\left\{\frac{W_2^2(\rho\,\dd x,\rho^k\,\dd x)}{2\tau}
++\kappa\operatorname{Ent}(\rho)\right\},\qquad \tau>0,
+\]
+interprets the heat equation as a Wasserstein gradient flow; existence and convergence belong to the theory established in \cite{jko1998}. The formal smooth calculation agrees with Lemma~\ref{gf:logarithmic-flux}: the first variation of $\kappa\operatorname{Ent}$ is $\kappa(1+\log\rho)$, so the descending velocity is $-\kappa\grad\log\rho$ and its flux is $-\kappa\grad\rho$. This probability-measure formulation preserves mass and does not supply the absorbing Dirichlet boundary condition used above.
+\end{remark}
+
+\section{Regularity of holomorphic functions}\label{app:complex-regularity}
+
+The proof sketch of \cref{cx:regularity} supplies the regularity used
+before mixed derivatives are interchanged in the harmonicity argument.
+It retains the local disk hypotheses and the distinction between
+complex differentiability and continuity of the derivative.
+
+\begin{proof}[Proof sketch for \cref{cx:regularity}]
+Goursat's theorem proves that the integral of a holomorphic function around
+a triangle contained with its interior in $\mathcal U$ is zero, without
+assuming continuity of $f'$. Its subdivision argument selects nested
+triangles whose contour integrals decrease by at most a factor of four
+at each stage. Their diameters and perimeters each decrease by a factor
+of two. At their common limiting point $z_*$, subtract the affine function
+$f(z_*)+f'(z_*)(z-z_*)$, whose integral is zero. The remaining error is
+$o(|z-z_*|)$, and the contour estimate forces the original triangle's
+integral to vanish. Applying the resulting contour deformation argument
+to $f(\zeta)/(\zeta-z)$ between a circle and a small circle about $z$
+gives Cauchy's integral formula. Specifically, if the closed disk
+$\overline{D(a,R)}$ lies in $\mathcal U$, then
+\begin{equation}\label{eq:cx-cauchy-formula}
+f(z)=\frac{1}{2\pi i}
+\int_{|\zeta-a|=R}\frac{f(\zeta)}{\zeta-z}\,\dd\zeta,
+\qquad |z-a|<R,
+\end{equation}
+with counterclockwise orientation. On every smaller closed disk the
+denominator stays uniformly away from zero, so the integral can be
+differentiated repeatedly:
+\[
+f^{(n)}(z)=\frac{n!}{2\pi i}
+\int_{|\zeta-a|=R}\frac{f(\zeta)}{(\zeta-z)^{n+1}}\,\dd\zeta.
+\]
+These formulas give continuous derivatives of all orders, including the
+real derivatives. Expanding the kernel in \eqref{eq:cx-cauchy-formula} as
+a geometric series about $a$, uniformly on smaller disks, gives the local
+power series. Conversely, a convergent power series differentiates term
+by term on every smaller disk and therefore defines a holomorphic
+function. The Goursat and Cauchy steps are proved in
+\cite[Chapter~2]{stein2003} and \cite[Chapter~4]{ahlfors1979}.
+\end{proof}
+
+\section{Spectral and Fourier details}\label{app:spectral-details}
+
+This appendix supplies the proof of the finite-dimensional theorem assumed in the original exercise and the analytic justification of the interval example in \cref{sec:spectral}. The latter fixes the operator domain, proves completeness and self-adjointness, and verifies convergence, regularity, and uniqueness under the stated initial-data hypotheses.
+
+\subsection{Proof of the finite-dimensional spectral theorem}
+
+The quadratic form $\ip{Lx}{x}{H}$ of a Hermitian map is real because it equals $\ip{x}{Lx}{H}$ and hence its own complex conjugate. Dividing it by $\norm{x}{H}^2$ gives the Rayleigh quotient, which measures the quadratic form on a unit vector. Compactness of the unit sphere makes this quotient attain a maximum and supplies the first eigenvector without assuming a diagonalization in advance.
+
+\begin{proof}[Proof of \cref{sp:finite-spectral}]
+Suppose first that $L=L^*$. The continuous real function $v\mapsto\ip{Lv}{v}{H}$ attains a maximum $\lambda$ on the unit sphere of the underlying real space of dimension $2m$. Let $v$ be a maximizing unit vector and let $w\perp v$. For real $s$, evaluate the quadratic form on $(v+sw)/\norm{v+sw}{H}$. Its derivative at $s=0$ vanishes; the denominator has zero derivative there because $\ip{w}{v}{H}=0$. Expanding the numerator gives
+\[
+0=\ip{Lw}{v}{H}+\ip{Lv}{w}{H}
+=2\operatorname{Re}\ip{Lv}{w}{H}.
+\]
+The same argument with $iw$ in place of $w$ gives $0=2\operatorname{Re}(-i\ip{Lv}{w}{H})=2\operatorname{Im}\ip{Lv}{w}{H}$. Thus $Lv$ is orthogonal to every vector in $v^\perp$ and belongs to $\operatorname{span}\{v\}$. Taking its inner product with $v$ shows $Lv=\lambda v$. The number $\lambda$ is real by construction.
+
+The space $v^\perp$ is invariant under $L$: for $w\in v^\perp$, self-adjointness and reality of $\lambda$ give $\ip{Lw}{v}{H}=\ip{w}{Lv}{H}=\lambda\ip{w}{v}{H}=0$. The restricted map on $v^\perp$ is Hermitian with respect to the restricted inner product. Induction on the dimension, starting with the one-dimensional case, produces an orthonormal eigenbasis of $v^\perp$, and adjoining $v$ proves \eqref{eq:sp-eigenbasis}. If $La=\alpha a$ and $Lb=\beta b$ with distinct real eigenvalues, then $\alpha\ip{a}{b}{H}=\ip{La}{b}{H}=\ip{a}{Lb}{H}=\beta\ip{a}{b}{H}$, so $\ip{a}{b}{H}=0$.
+
+Conversely, suppose \eqref{eq:sp-eigenbasis} holds. Write $x=\sum_jx_jv_j$ and $y=\sum_jy_jv_j$. Then $\ip{Lx}{y}{H}=\sum_j\lambda_jx_j\overline{y_j}=\ip{x}{Ly}{H}$ because the eigenvalues are real. This is the defining identity for $L=L^*$.
+\end{proof}
+
+\subsection{The Dirichlet realization and completeness}
+
+For a differential expression on an infinite-dimensional Hilbert space, the operator domain is part of the definition. An integration-by-parts identity on test functions establishes formal symmetry. Self-adjointness additionally requires equality of the domains of the operator and its Hilbert-space adjoint. This distinction matters for $\partial_x^2$, since different boundary conditions yield different operators with that same differential expression.
+
+\begin{remark}[The general spectral theorem used for differential operators]\label{sp:compact-resolvent}
+For a densely defined self-adjoint operator, compactness of one resolvent yields an orthonormal eigenbasis, finite-dimensional eigenspaces, and no finite accumulation point of its eigenvalues. Here a resolvent is a bounded inverse $(L-zI)^{-1}$, viewed as an operator on the Hilbert space, for a value of $z$ at which that inverse exists; compactness refers to this inverse. This infinite-dimensional spectral theorem and the self-adjoint Dirichlet realization of the Laplacian on a bounded smooth domain are standard results cited from \cite{evans2010}. The Dirichlet realization has domain $H^2\cap H_0^1$ and compact resolvent. The interval calculation below verifies the relevant operator properties and the solution series directly, without presenting the general spectral theorem as a consequence of the finite-dimensional proof.
+\end{remark}
+
+Fix $\ell>0$, put $I=(0,\ell)$, and let $H=L^2(I;\C)$ with $\ip{u}{w}{H}=\int_0^\ell u(x)\overline{w(x)}\,\dd x$. Define
+\begin{equation}\label{eq:sp-dirichlet-domain}
+Lu=u'',
+\qquad
+D(L)=H^2(I)\cap H_0^1(I).
+\end{equation}
+In one dimension, the trace condition means $u(0)=u(\ell)=0$ for the continuous representative. Integration by parts, as in Proposition~\ref{prop:laplace}, gives $\ip{Lu}{w}{H}=-\int_0^\ell u'\overline{w'}\,\dd x=\ip{u}{Lw}{H}$ for $u,w\in D(L)$ and $\ip{Lu}{u}{H}=-\norm{u'}{L^2(I)}^2$. We verify below the domain information needed to upgrade this symmetry to self-adjointness.
+
+If $X\ne0$ is an eigenfunction, the last identity implies $\lambda\norm{X}{H}^2=-\norm{X'}{L^2(I)}^2$, so $\lambda$ is real and strictly negative. Equality to zero would make $X$ constant, and the zero boundary traces would force $X=0$. Write $\lambda=-q^2$ with $q>0$. Since $X$ is continuous and its weak second derivative equals $-q^2X$, it has a classical $C^2$ representative. The equation $X''=-q^2X$ then gives $X(x)=a\sin(qx)+b\cos(qx)$. The endpoint at zero makes $b=0$, and the other endpoint requires $q\ell=k\pi$ for an integer $k\geq1$. Thus the eigenpairs are those in \eqref{eq:sp-dirichlet-eigenpairs}.
+
+For completeness, suppose $f\in H$ is orthogonal to every $\psi_k$. Extend $f$ oddly to $(-\ell,\ell)$ and then periodically. After rescaling to a $2\pi$-periodic function $F$, every Fourier coefficient of $F$ vanishes: the constant coefficient is zero by oddness, and the others are proportional to the integrals of $f(x)\sin(k\pi x/\ell)$. One can justify that vanishing of all these coefficients implies $F=0$ in $L^2$ by the following approximate-identity argument. Define the Fej\'er kernel
+\[
+K_N(s)=\frac1{N+1}\left|\sum_{r=0}^{N}e^{irs}\right|^2.
+\]
+It is a nonnegative trigonometric polynomial with integral $2\pi$ on $[-\pi,\pi]$, and for $\delta\leq|s|\leq\pi$ the finite geometric sum gives $K_N(s)\leq((N+1)\sin^2(\delta/2))^{-1}$. Translation is continuous in periodic $L^2$: this holds first for interval step functions by the measure of translated symmetric differences, and then for arbitrary $L^2$ functions by density and the isometry of translation. Consequently,
+\[
+\left\|\frac1{2\pi}\int_{-\pi}^{\pi}K_N(s)F(\,\cdot-s)\,\dd s-F\right\|_{L^2}
+\leq\frac1{2\pi}\int_{-\pi}^{\pi}K_N(s)
+\norm{F(\,\cdot-s)-F}{L^2}\,\dd s\longrightarrow0.
+\]
+Indeed, translation continuity controls the integral over $|s|<\delta$, and the displayed kernel bound controls its complement. The convolution on the left is zero because $K_N$ is a finite trigonometric polynomial and all Fourier coefficients of $F$ vanish. Hence $F=0$, so $f=0$. This proves completeness of the sine family and therefore its Parseval identity and $L^2$ expansion.
+
+We can now check the domain in \eqref{eq:sp-dirichlet-domain} using the sine coefficients $b_k=\ip{u}{\psi_k}{H}$. Twice integrating by parts for $u\in D(L)$ gives $\ip{u''}{\psi_k}{H}=-q_k^2b_k$. Parseval therefore implies $\sum_kq_k^4|b_k|^2=\norm{u''}{H}^2<\infty$. Conversely, if this weighted sum is finite, the partial sums $\sum_{k\leq N}b_k\psi_k$ are Cauchy in $H^2$: the zero-order and second-derivative norms are controlled by the sine orthogonality, and the first-derivative norm is controlled by the orthogonality of the corresponding cosines. Their $H^2$ limit is $u$, and their zero boundary traces pass to that limit. Thus
+\begin{equation}\label{eq:sp-dirichlet-domain-coefficients}
+D(L)=\left\{u\in H:\sum_{k=1}^{\infty}q_k^4|\ip{u}{\psi_k}{H}|^2<\infty\right\},
+\qquad
+Lu=-\sum_{k=1}^{\infty}q_k^2\ip{u}{\psi_k}{H}\psi_k.
+\end{equation}
+Finite linear combinations of the sine functions belong to $D(L)$, so completeness makes this domain dense in $H$. If $w\in D(L^*)$, there is $g\in H$ with $\ip{Lu}{w}{H}=\ip{u}{g}{H}$ for all $u\in D(L)$. Taking $u=\psi_k$ shows that the coefficient of $g$ is $-q_k^2\ip{w}{\psi_k}{H}$. Since $g\in H$, \eqref{eq:sp-dirichlet-domain-coefficients} implies $w\in D(L)$ and $g=Lw$. The opposite inclusion follows from symmetry, so $D(L^*)=D(L)$ and $L=L^*$. Moreover,
+\[
+(I-L)^{-1}f=\sum_{k=1}^{\infty}
+\frac{\ip{f}{\psi_k}{H}}{1+q_k^2}\psi_k.
+\]
+This inverse maps $H$ into $D(L)$ by \eqref{eq:sp-dirichlet-domain-coefficients}. Truncating its series produces finite-rank operators with error in operator norm at most $\sup_{k>N}(1+q_k^2)^{-1}$, which tends to zero. The inverse is therefore compact. This verifies the properties cited in Remark~\ref{sp:compact-resolvent} for this particular realization.
+
+\subsection{Convergence, regularity, and uniqueness}\label{app:spectral-heat}
+
+For $\ell>0$, $\kappa>0$, and $u_0\in H=L^2((0,\ell);\C)$, use the coefficients $a_k$ and the series in \eqref{eq:sp-dirichlet-series}.
+
+The coefficient formula contains no conjugate on $u_0$ because the mathematical inner product is linear in its first slot and $\psi_k$ is real. Parseval gives $\sum_k|a_k|^2=\norm{u_0}{H}^2$, so the series converges in $H$ for every $t\geq0$, uniformly in $t\geq0$ with respect to its $H$-valued tails. Also,
+\[
+\norm{u(t)-u_0}{H}^2
+=\sum_{k=1}^{\infty}|a_k|^2|e^{-\kappa q_k^2t}-1|^2\longrightarrow0
+\quad(t\downarrow0)
+\]
+by dominated convergence for the series, and $\norm{u(t)}{H}\leq\norm{u_0}{H}$. The same argument establishes continuity at every nonnegative time. This is the precise initial-value meaning for arbitrary $L^2$ data, whose endpoint values need not be defined.
+
+For positive times the exponential factors justify all spatial and temporal derivatives. If $r,s$ are nonnegative integers and $t\geq\tau>0$, the series obtained by applying $\partial_x^r\partial_t^s$ is absolutely and uniformly convergent on $[0,\ell]\times[\tau,\infty)$, since Cauchy--Schwarz bounds its absolute sum by a constant times
+\[
+\left(\sum_{k=1}^{\infty}|a_k|^2\right)^{1/2}
+\left(\sum_{k=1}^{\infty}q_k^{2r+4s}e^{-2\kappa q_k^2\tau}\right)^{1/2}<\infty.
+\]
+The second series converges because $q_k$ grows linearly in $k$ and the exponential dominates every polynomial. Termwise differentiation of \eqref{eq:sp-dirichlet-series} is therefore valid, proves $\partial_tu=\kappa u_{xx}$, and gives the zero endpoint values for every $t>0$. In particular, $u\in C([0,\infty);H)\cap C((0,\infty);D(L))\cap C^1((0,\infty);H)$ and is classical, with derivatives of every order, at positive times.
+
+Uniqueness holds for solutions of the equation in $H$ belonging to $C([0,\infty);H)\cap C^1((0,\infty);H)$ with zero endpoint values for $t>0$, whose spatial profiles and first derivatives are absolutely continuous on $[0,\ell]$, whose second derivatives belong to $H$, and for which $u$, $u_x$, and $u_{xx}$ vary continuously in $H$ for $t>0$.
+
+Uniqueness holds in this stated solution class. If $w$ is the difference of two such solutions with the same initial datum, then on every interval $[s,t]$ with $s>0$, differentiation of the squared norm and the boundary condition give
+\[
+\frac12\frac{\dd}{\dd\tau}\norm{w(\tau)}{H}^2
+=\kappa\operatorname{Re}\ip{Lw(\tau)}{w(\tau)}{H}
+=-\kappa\norm{\partial_xw(\tau)}{L^2(I)}^2\leq0.
+\]
+Thus $\norm{w(t)}{H}\leq\norm{w(s)}{H}$; strong continuity at zero makes the right-hand side tend to zero as $s\downarrow0$. This proves uniqueness. For real initial data, the solution is real, and Theorem~\ref{gf:energy-dissipation} applies on every positive-time interval. The series thus supplies the existence and regularization that the energy argument in Section~\ref{sec:gradient} did not assume for arbitrary initial data.
+
+\label{page:appendices-end}
+
+
+
+\end{document}

@@ -1,0 +1,777 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{array,tabularx,booktabs}
+\usepackage{listings,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={Notes on Vector Calculus: Helmholtz Theorem},
+ pdfauthor={Osvaldo L. Santos-Pereira},
+ colorlinks=true,
+ linkcolor=black,
+ citecolor=black,
+ urlcolor=blue}
+\urlstyle{same}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+% Running header and footer with fine horizontal rules.
+% The page number remains centred below the footer rule.
+\setlength{\headheight}{14pt}
+\setlength{\footskip}{30pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Notes on Vector Calculus}}
+\fancyhead[R]{\footnotesize\textit{Helmholtz Theorem}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+% Restrained syntax highlighting, without an external highlighter.
+\definecolor{codebg}{RGB}{247,249,252}
+\definecolor{codeborder}{RGB}{194,204,216}
+\definecolor{codeblue}{RGB}{36,69,125}
+\definecolor{codegreen}{RGB}{43,105,82}
+\definecolor{codestring}{RGB}{137,69,81}
+\definecolor{codegray}{RGB}{112,121,132}
+\lstdefinestyle{academicpython}{
+ language=Python,
+ basicstyle=\ttfamily\footnotesize,
+ backgroundcolor=\color{codebg},
+ keywordstyle=\bfseries\color{codeblue},
+ commentstyle=\itshape\color{codegreen},
+ stringstyle=\color{codestring},
+ numberstyle=\tiny\color{codegray},
+ numbers=left,
+ numbersep=9pt,
+ stepnumber=1,
+ frame=single,
+ framesep=7pt,
+ framerule=0.35pt,
+ rulecolor=\color{codeborder},
+ breaklines=true,
+ breakatwhitespace=false,
+ columns=fullflexible,
+ keepspaces=true,
+ showstringspaces=false,
+ upquote=true,
+ tabsize=4,
+ aboveskip=\baselineskip,
+ belowskip=\baselineskip
+}
+\lstdefinestyle{academicterminal}{
+ basicstyle=\ttfamily\small,
+ backgroundcolor=\color{codebg},
+ frame=single,
+ framesep=7pt,
+ framerule=0.35pt,
+ rulecolor=\color{codeborder},
+ columns=fullflexible,
+ keepspaces=true,
+ showstringspaces=false
+}
+\begin{document}
+\begin{center}
+  {\LARGE Notes on Vector Calculus:\\[3pt] Helmholtz Theorem\par}
+  \vspace{0.9em}
+  {\large\bfseries Osvaldo L. Santos-Pereira\par}
+  \vspace{0.3em}
+  {\normalsize Institute of Physics, Federal University of Rio de Janeiro (UFRJ), Brazil\par}
+  \vspace{0.2em}
+  {\small E-mail: \href{mailto:olsp@if.ufrj.br}{\texttt{olsp@if.ufrj.br}}\quad\textbar\quad
+   ORCID: \href{https://orcid.org/0000-0003-2231-517X}{\texttt{0000-0003-2231-517X}}\par}
+\end{center}
+\vspace{0.5em}
+\begin{abstract}
+This lecture note develops the local linear structure of a differentiable vector field, beginning with the Fr\'echet derivative and its representation by the Jacobian matrix. The Cauchy--Helmholtz decomposition separates the first-order motion into translation, symmetric deformation, and infinitesimal rotation, and is distinguished from the global Helmholtz decomposition into irrotational and solenoidal fields. The correspondence between three-dimensional antisymmetric matrices and axial vectors is then used to describe rotations, introduce the Darboux vector for a differentiable orthogonal motion, and represent the cross product as a linear operator. The discussion connects vector calculus, continuum mechanics, rigid-body kinematics, and the Lie algebra $\mathfrak{so}(3)$.
+\end{abstract}
+\noindent\textbf{Keywords:} vector calculus; Fr\'echet derivative; Cauchy--Helmholtz decomposition; infinitesimal rotations; Darboux vector.
+
+\medskip
+\noindent\textbf{Glossary of notation}
+\par\smallskip
+{\small
+\renewcommand{\arraystretch}{1.26}
+\setlength{\tabcolsep}{5pt}
+\noindent\begin{tabularx}{\textwidth}{@{}p{28mm}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+$U$ & Open domain in a Euclidean space $\mathbb{R}^n$.\\
+$\bm f,\ f_i$ & A map and its scalar components.\\
+$\bm v$ & Velocity field.\\
+$\bm x_0,\ \bm h$ & Reference point and displacement or differentiation direction.\\
+$\bm e_j$ & The $j$-th canonical basis vector.\\
+$\mathbf J_{\bm f}$ & Fr\'echet derivative in its Jacobian representation.\\
+$\bm r(\bm x_0,\bm h)$ & Remainder negligible relative to $\lVert\bm h\rVert$.\\
+$\mathbf S,\ \mathbf A$ & Symmetric and antisymmetric parts of $\mathbf J_{\bm v}$.\\
+$\mathbf M_{\mathrm s},\ \mathbf M_{\mathrm a}$ & Symmetric and antisymmetric parts of a general matrix $\mathbf M$.\\
+$\mathbf P,\ \mathbf K,\ \mathbf Q$ & Orthogonal motion, its generator, and a rotation exponential.\\
+$\mathbf I$ & Identity matrix or identity operator.\\
+$\bm\omega$ & Axial vector of $\mathbf A$, or Darboux vector of the generator $\mathbf K$.\\
+$\bm u,\ \bm w,\ [\bm u]_\times$ & Fixed and test vectors, and the operator $\bm w\mapsto\bm u\times\bm w$.\\
+$(\cdot)^{\top}$ & Matrix transpose.\\
+$t,\ \varepsilon$ & Time and coordinate increment, respectively.\\
+$\mathrm{SO}(3),\ \mathfrak{so}(3)$ & Proper rotation group and its Lie algebra of antisymmetric matrices.\\
+$\phi,\ \bm\Psi$ & Scalar and vector potentials; subscript $\mathrm{loc}$ denotes local ones.\\
+$\bm c(t),\ \bm X$ & Translating reference point and fixed rigid-body coordinates.\\
+$\alpha,\ \eta,\ C_\alpha$ & Derivative multi-index, positive decay exponent, and derivative bounds.\\
+$\Delta,\ \delta^{(3)}$ & Laplacian and three-dimensional Dirac distribution.\\
+$\bm T,\ \bm B,\ \kappa,\ \tau$ & Frenet tangent, binormal, curvature, and torsion, respectively.\\
+$\bm\omega_{\mathrm F}$ & Darboux vector of the Frenet frame per unit arc length.\\
+$\bm v_{\mathrm{lin}}$ & Affine velocity approximation at the reference point.\\
+\bottomrule
+\end{tabularx}}
+
+\section{Introduction}
+\label{sec:introduction}
+
+The first-order behavior of a differentiable vector field separates into translation, deformation, and infinitesimal rotation. This local description follows from the Fr\'echet derivative and the decomposition of its Jacobian matrix into symmetric and antisymmetric parts. In continuum mechanics, these parts describe the rate of deformation and the local spin, respectively. Gurtin, Fried, and Anand~\cite{gurtin2010mechanics} develop this interpretation through the velocity gradient, while Truesdell and Toupin~\cite{truesdell1960classical} provide its classical kinematic foundations. Chorin and Marsden~\cite {chorin1993mathematical} discuss the connection between velocity fields, vorticity, and local rotation.
+
+In three-dimensional Euclidean space, every antisymmetric linear operator is represented by the cross product with a unique axial vector. This correspondence identifies the vector space $\mathfrak{so}(3)$ with $\mathbb{R}^3$ and connects the antisymmetric velocity gradient to angular velocity. For a differentiable orthogonal motion, the same construction yields the Darboux vector from the instantaneous matrix generator. Marsden and Ratiu~\cite{marsden1999introduction} develop the geometric-mechanics framework relating rotations, Lie algebras, and angular velocity.
+
+The mathematical background for Fr\'echet derivatives, tangent maps, and tensor notation is provided by Abraham, Marsden, and Ratiu~\cite{abraham1988manifolds}; Lee~\cite{lee2012introduction} supplies a complementary treatment of smooth maps, vector fields, and Lie groups. Aris~\cite{aris1962vectors} connects vector and tensor notation to the equations of fluid mechanics. These references support the distinction between the local Cauchy--Helmholtz decomposition studied here and the global Helmholtz decomposition into irrotational and solenoidal fields.
+
+Section~\ref{sec:frechet} introduces the Fr\'echet derivative and its Jacobian representation. Section~\ref{sec:cauchy-helmholtz} derives the local decomposition, establishes the uniqueness of its symmetric and antisymmetric parts, and states the global Helmholtz theorem. Section~\ref{sec:rotations} examines the dimension of the space of antisymmetric matrices and its axial-vector representation in three dimensions. Section~\ref{sec:darboux} derives the Darboux vector for an orthogonal motion, relates it to rigid-body motion, and notes that its name comes from the Frenet frame. Section~\ref{sec:cross-product} presents the cross product as a linear operator and proves the corresponding Lie algebra isomorphism.
+
+\section{Fr\'echet Derivative}
+\label{sec:frechet}
+
+The Fr\'echet derivative describes the linear response of a map to a small displacement of its argument. For a field on physical space, this response determines the first-order variation of velocity or displacement near a point. A map $\bm f:U\subset\mathbb{R}^n\to\mathbb{R}^m$, with $U$ open, can represent such a field.
+
+To formulate the derivative, write the component representation of the map as
+\begin{equation}
+ \bm f=(f_1,\ldots,f_m),
+ \label{eq:components}
+\end{equation}
+where each coordinate function is $f_i:U\to\mathbb{R}$, for $i=1,\ldots,m$. If $\bm x=(x_1,\ldots,x_n)$ and the relevant partial derivatives exist, the partial derivative of the $i$-th component with respect to the $j$-th coordinate is
+\begin{equation}
+ \frac{\partial f_i}{\partial x_j}(\bm x)
+ =\lim_{\varepsilon\to0}\frac{f_i(\bm x+\varepsilon\bm e_j)-f_i(\bm x)}{\varepsilon},
+ \label{eq:partial-components}
+\end{equation}
+where $\{\bm e_j\}_{j=1}^n$ denotes the canonical basis of $\mathbb{R}^n$. We identify linear maps with their matrices in these bases and use the Jacobian notation throughout. A vector field $\bm v:U\subset\mathbb{R}^n\to\mathbb{R}^n$ is Fr\'echet differentiable at $\bm x_0$ if its first-order approximation has the form
+\begin{equation}
+ \bm v(\bm x_0+\bm h)=\bm v(\bm x_0)
+ +\mathbf J_{\bm v}(\bm x_0)\bm h+\bm r(\bm x_0,\bm h),
+ \label{eq:frechet-v}
+\end{equation}
+where $\mathbf J_{\bm v}(\bm x_0)$ represents a linear map and the remainder satisfies
+\begin{equation}
+ \lim_{\lVert\bm h\rVert\to0}\frac{\lVert\bm r(\bm x_0,\bm h)\rVert}{\lVert\bm h\rVert}=0.
+ \label{eq:remainder-v}
+\end{equation}
+The linear map represented by $\mathbf J_{\bm v}(\bm x_0)$ is the Fr\'echet derivative of $\bm v$ at $\bm x_0$. More generally, if $\bm f:U\subset\mathbb{R}^n\to\mathbb{R}^m$ is Fr\'echet differentiable at $\bm x_0\in U$, its derivative is a linear transformation represented by
+\begin{equation}
+ \mathbf J_{\bm f}(\bm x_0):\mathbb{R}^n\to\mathbb{R}^m,
+ \label{eq:frechet-map}
+\end{equation}
+and defined by the first-order approximation
+\begin{equation}
+ \bm f(\bm x_0+\bm h)=\bm f(\bm x_0)+\mathbf J_{\bm f}(\bm x_0)\bm h+\bm r(\bm x_0,\bm h),
+ \qquad
+ \lim_{\lVert\bm h\rVert\to0}\frac{\lVert\bm r(\bm x_0,\bm h)\rVert}{\lVert\bm h\rVert}=0.
+ \label{eq:frechet-f}
+\end{equation}
+In finite-dimensional vector spaces, the canonical bases give the Jacobian representation of this derivative, whose entries are
+\begin{equation}
+ \bigl(\mathbf J_{\bm f}(\bm x_0)\bigr)_{ij}
+ =\frac{\partial f_i}{\partial x_j}(\bm x_0).
+ \label{eq:jacobian-action}
+\end{equation}
+In particular, the vector-valued partial derivatives are obtained by applying this matrix to the canonical basis vectors:
+\begin{equation}
+ \frac{\partial\bm f}{\partial x_j}(\bm x_0)=\mathbf J_{\bm f}(\bm x_0)\bm e_j,
+ \qquad j=1,\ldots,n.
+ \label{eq:partial-vector}
+\end{equation}
+To express the derivative along an arbitrary direction, expand $\bm h\in\mathbb{R}^n$ in the canonical basis:
+\begin{equation}
+ \bm h=\sum_{j=1}^n h_j\bm e_j.
+ \label{eq:h-components}
+\end{equation}
+Linearity then expresses the directional derivative along $\bm h$ as a weighted sum of coordinate derivatives:
+\begin{equation}
+ \mathbf J_{\bm f}(\bm x_0)\bm h
+ =\sum_{j=1}^n h_j\frac{\partial\bm f}{\partial x_j}(\bm x_0).
+ \label{eq:directional-derivative}
+\end{equation}
+The existence of all partial derivatives at a point does not, by itself, imply Fr\'echet differentiability at that point. A standard sufficient condition is that all partial derivatives exist in a neighborhood of the point and are continuous at the point. Conversely, if a function is Fr\'echet differentiable at a point, then all its directional derivatives there exist and are determined by its Jacobian; the partial derivatives need not be continuous.
+
+
+When $m=n$ and $\bm f$ is continuously differentiable, the inverse function theorem ensures local invertibility of the displacement map $\bm x\mapsto\bm x+\bm f(\bm x)$ at $\bm x_0$ under the condition
+\begin{equation}
+ \det\bigl(\mathbf I+\mathbf J_{\bm f}(\bm x_0)\bigr)\ne0.
+ \label{eq:displacement-invertibility}
+\end{equation}
+For a displacement gradient, its symmetric and antisymmetric parts are the infinitesimal strain and infinitesimal rotation, valid when the gradient is small; for a velocity gradient, they are rates, and no smallness assumption is required. The rest of the note uses the velocity interpretation.
+
+\section{Cauchy--Helmholtz Decomposition}
+\label{sec:cauchy-helmholtz}
+
+In vector calculus, the Helmholtz decomposition, also known as the fundamental theorem of vector calculus, states that, under suitable regularity and boundary conditions, a sufficiently smooth vector field in three dimensions can be decomposed into the sum of an irrotational component, whose curl vanishes, and a solenoidal component, whose divergence vanishes. This global decomposition is commonly written in terms of a scalar potential and a vector potential. More precisely, if $\bm v:U\subset\mathbb{R}^3\to\mathbb{R}^3$ satisfies the appropriate hypotheses on its domain and boundary behavior, one may write
+\begin{equation}
+ \bm v=-\nabla\phi+\nabla\times\bm\Psi,
+ \label{eq:global-helmholtz}
+\end{equation}
+where $\phi:U\to\mathbb{R}$ is a scalar potential and $\bm\Psi:U\to\mathbb{R}^3$ is a vector potential. The Cauchy--Helmholtz decomposition considered here concerns the linear part of a vector field near a point; explicit whole-space hypotheses for Eq.\,\eqref{eq:global-helmholtz} will be given below. Let $\bm v:U\subset\mathbb{R}^3\to\mathbb{R}^3$ be differentiable and let $\bm x_0\in U$. The Fr\'echet expansion and remainder condition in Eqs.\,\eqref{eq:frechet-v} and~\eqref{eq:remainder-v} apply at $\bm x_0$.
+The Jacobian represents the derivative as a linear map on $\mathbb{R}^3$. Every square matrix admits a unique symmetric--antisymmetric decomposition, so at $\bm x_0$ it satisfies
+\begin{equation}
+ \mathbf J_{\bm v}
+ =\tfrac12(\mathbf J_{\bm v}+\mathbf J_{\bm v}^{\top})
+ +\tfrac12(\mathbf J_{\bm v}-\mathbf J_{\bm v}^{\top}).
+ \label{eq:jacobian-split}
+\end{equation}
+The dependence on $\bm x_0$ is suppressed whenever no ambiguity arises. Averaging the Jacobian with its transpose defines the symmetric contribution:
+\begin{equation}
+ \mathbf S=\tfrac12(\mathbf J_{\bm v}+\mathbf J_{\bm v}^{\top}).
+ \label{eq:symmetric-gradient}
+\end{equation}
+The complementary half-difference defines the antisymmetric contribution, which describes the local rotational motion:
+\begin{equation}
+ \mathbf A=\tfrac12(\mathbf J_{\bm v}-\mathbf J_{\bm v}^{\top}).
+ \label{eq:antisymmetric-gradient}
+\end{equation}
+With the convention $(\mathbf J_{\bm v})_{ij}=\partial_jv_i$, where $\partial_j=\partial/\partial x_j$, the component formulas are
+\begin{equation}
+ S_{ij}=\tfrac12(\partial_jv_i+\partial_iv_j),
+ \qquad A_{ij}=\tfrac12(\partial_jv_i-\partial_iv_j).
+ \label{eq:gradient-components}
+\end{equation}
+Thus $\mathbf S^{\top}=\mathbf S$ and $\mathbf A^{\top}=-\mathbf A$. The local expansion may therefore be written as
+\begin{equation}
+ \bm v(\bm x_0+\bm h)=\bm v(\bm x_0)+\mathbf S\bm h+\mathbf A\bm h+\bm r(\bm x_0,\bm h).
+ \label{eq:cauchy-helmholtz}
+\end{equation}
+The three first-order contributions have distinct kinematic meanings: $\bm v(\bm x_0)$ is a uniform translational velocity, $\mathbf S\bm h$ gives the relative motion associated with stretching, compression, and shear, and $\mathbf A\bm h$ gives the infinitesimal rotation about $\bm x_0$. This separation is the local Cauchy--Helmholtz decomposition. In continuum mechanics, $\operatorname{tr}\mathbf S$ measures the local volumetric expansion rate: its sign distinguishes expansion from compression, and a vanishing trace gives volume preservation to first order. The traceless part of $\mathbf S$ describes deformation without a first-order change in volume. In three dimensions, the cross-product operator developed in Section~\ref{sec:cross-product} represents the antisymmetric contribution by an axial vector $\bm\omega\in\mathbb{R}^3$:
+\begin{equation}
+ \mathbf A\bm h=\bm\omega\times\bm h.
+ \label{eq:axial-action}
+\end{equation}
+The identity holds for every $\bm h\in\mathbb{R}^3$ and fixes the sign convention for $\bm\omega$. Writing $\mathbf A=[a_{ij}]$, antisymmetry restricts its entries to the form
+\begin{equation}
+ \mathbf A=\begin{pmatrix}
+ 0&a_{12}&a_{13}\\-a_{12}&0&a_{23}\\-a_{13}&-a_{23}&0
+ \end{pmatrix}.
+ \label{eq:general-skew}
+\end{equation}
+Hence an antisymmetric $3\times3$ matrix is determined by three independent components, and all its diagonal entries vanish. Since $\mathbf A^{\top}=-\mathbf A$, its products with its transpose satisfy
+\begin{equation}
+ \mathbf A\mathbf A^{\top}=\mathbf A^{\top}\mathbf A=-\mathbf A^2.
+ \label{eq:skew-products}
+\end{equation}
+The product $\mathbf A\mathbf A^{\top}$ is symmetric because
+\begin{equation}
+ (\mathbf A\mathbf A^{\top})^{\top}=(\mathbf A^{\top})^{\top}\mathbf A^{\top}=\mathbf A\mathbf A^{\top}.
+ \label{eq:aat-symmetric}
+\end{equation}
+Similarly, $\mathbf A^{\top}\mathbf A$ is symmetric since
+\begin{equation}
+ (\mathbf A^{\top}\mathbf A)^{\top}=\mathbf A^{\top}(\mathbf A^{\top})^{\top}=\mathbf A^{\top}\mathbf A.
+ \label{eq:ata-symmetric}
+\end{equation}
+Evaluating the product for the component representation in Eq.\,\eqref{eq:general-skew} gives
+\begin{equation}
+ \mathbf A\mathbf A^{\top}=\begin{pmatrix}
+ a_{12}^2+a_{13}^2&a_{13}a_{23}&-a_{12}a_{23}\\
+ a_{13}a_{23}&a_{12}^2+a_{23}^2&a_{12}a_{13}\\
+ -a_{12}a_{23}&a_{12}a_{13}&a_{13}^2+a_{23}^2
+ \end{pmatrix}.
+ \label{eq:aat-components}
+\end{equation}
+
+
+The algebraic fact used above is general. For any real square matrix $\mathbf M$, there exists a unique decomposition
+\begin{equation}
+ \mathbf M=\tfrac12(\mathbf M+\mathbf M^{\top})+\tfrac12(\mathbf M-\mathbf M^{\top}).
+ \label{eq:matrix-decomposition}
+\end{equation}
+The first term averages $\mathbf M$ with its transpose and defines its symmetric part:
+\begin{equation}
+ \mathbf M_{\mathrm s}=\tfrac12(\mathbf M+\mathbf M^{\top}).
+ \label{eq:matrix-s}
+\end{equation}
+Transposing this average exchanges the summands and leaves it unchanged:
+\begin{equation}
+ \mathbf M_{\mathrm s}^{\top}=\tfrac12(\mathbf M^{\top}+\mathbf M)=\mathbf M_{\mathrm s}.
+ \label{eq:matrix-s-transpose}
+\end{equation}
+The half-difference defines the antisymmetric part:
+\begin{equation}
+ \mathbf M_{\mathrm a}=\tfrac12(\mathbf M-\mathbf M^{\top}).
+ \label{eq:matrix-a}
+\end{equation}
+Transposition reverses the order of the difference and changes its sign:
+\begin{equation}
+ \mathbf M_{\mathrm a}^{\top}=\tfrac12(\mathbf M^{\top}-\mathbf M)=-\mathbf M_{\mathrm a}.
+ \label{eq:matrix-a-transpose}
+\end{equation}
+Uniqueness follows because the spaces of symmetric and antisymmetric matrices intersect only at the zero matrix. If $\mathbf M=\mathbf M_{\mathrm s}+\mathbf M_{\mathrm a}$ with the stated transpose properties, then $\mathbf M^{\top}=\mathbf M_{\mathrm s}-\mathbf M_{\mathrm a}$. Adding and subtracting these identities recovers Eqs.\,\eqref{eq:matrix-s} and~\eqref{eq:matrix-a}, so the decomposition is determined by $\mathbf M$. Applied to the Jacobian, it yields the local separation into translation, deformation, and infinitesimal rotation.
+
+The local tensors also determine the differential data in the global theorem. Taking the trace of the symmetric part and the axial vector of the antisymmetric part gives
+\begin{equation}
+ \operatorname{tr}\mathbf S=\sum_{i=1}^3S_{ii}=\sum_{i=1}^3\partial_iv_i=\nabla\cdot\bm v,
+ \qquad \bm\omega=\tfrac12\nabla\times\bm v.
+ \label{eq:divergence-vorticity}
+\end{equation}
+For the second identity, the first component checks the sign convention explicitly, and the others follow cyclically:
+\begin{equation}
+ a_{23}=\tfrac12(\partial_3v_2-\partial_2v_3),
+ \qquad \omega_1=-a_{23}=\tfrac12(\partial_2v_3-\partial_3v_2).
+ \label{eq:vorticity-component}
+\end{equation}
+\begin{theorem}[Helmholtz representation]
+\label{thm:helmholtz}
+Let $\bm v\in C^2(\mathbb{R}^3;\mathbb{R}^3)$ and suppose that, for some $\eta>0$, its componentwise derivatives satisfy the sufficient decay bound
+\begin{equation}
+ \lVert\partial^\alpha\bm v(\bm x)\rVert
+ \le C_\alpha(1+\lVert\bm x\rVert)^{-2-\eta},
+ \qquad |\alpha|\le2,
+ \label{eq:helmholtz-decay}
+\end{equation}
+where $\alpha$ is a derivative multi-index and $C_\alpha$ are constants. Then the following integrals converge and define scalar and vector potentials giving the representation in Eq.\,\eqref{eq:global-helmholtz}, in which $-\nabla\phi$ is irrotational and $\nabla\times\bm\Psi$ is solenoidal:
+\begin{equation}
+ \begin{aligned}
+ \phi(\bm x)&=\frac1{4\pi}\int_{\mathbb{R}^3}
+ \frac{\nabla'\cdot\bm v(\bm x')}{\lVert\bm x-\bm x'\rVert}\,\mathrm{d}^3x',\\
+ \bm\Psi(\bm x)&=\frac1{4\pi}\int_{\mathbb{R}^3}
+ \frac{\nabla'\times\bm v(\bm x')}{\lVert\bm x-\bm x'\rVert}\,\mathrm{d}^3x'.
+ \end{aligned}
+ \label{eq:helmholtz-potentials}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+
+Here primes indicate derivatives in the integration variable. With $\Delta$ denoting the Laplacian and $\delta^{(3)}$ the three-dimensional Dirac distribution, the fundamental-solution identity is
+\begin{equation}
+ \Delta_{\bm x}\frac1{\lVert\bm x-\bm x'\rVert}
+ =-4\pi\delta^{(3)}(\bm x-\bm x').
+ \label{eq:fundamental-solution}
+\end{equation}
+Integration by parts, justified by the decay bound, and the curl--curl identity verify the reconstruction:
+\begin{equation}
+ \begin{aligned}
+ -\nabla\phi+\nabla\times\bm\Psi
+ &=\frac1{4\pi}\int_{\mathbb{R}^3}
+ \frac{-\nabla'(\nabla'\cdot\bm v)+\nabla'\times(\nabla'\times\bm v)}
+ {\lVert\bm x-\bm x'\rVert}\,\mathrm{d}^3x'\\
+ &=-\frac1{4\pi}\int_{\mathbb{R}^3}
+ \frac{\Delta'\bm v(\bm x')}{\lVert\bm x-\bm x'\rVert}\,\mathrm{d}^3x'
+ =\bm v(\bm x).
+ \end{aligned}
+ \label{eq:helmholtz-verification}
+\end{equation}
+\end{proof}
+
+\nocite{helmholtz1858,bhatia2013,massey1983,struik1961}
+The integration by parts and the fundamental-solution identity in Eq.\,\eqref{eq:fundamental-solution} are standard results of potential theory for the Newtonian potential; see Ref.\,\cite{evans2010}. For the historical origin of the decomposition and a survey of its forms, see Refs.\,\cite{helmholtz1858,bhatia2013}.
+
+For the linearized field, $\mathbf S$ and $\bm\omega$ are constant with respect to $\bm h$. With the sign convention in Eq.\,\eqref{eq:global-helmholtz}, the local potentials and their reconstruction are
+\begin{equation}
+ \begin{aligned}
+ \phi_{\mathrm{loc}}(\bm h)&=-\bm v(\bm x_0)\cdot\bm h-\tfrac12\bm h\cdot\mathbf S\bm h,\\
+ \bm\Psi_{\mathrm{loc}}(\bm h)&=-\tfrac12\lVert\bm h\rVert^2\bm\omega,\\
+ \bm v_{\mathrm{lin}}(\bm h)
+ &=\bm v(\bm x_0)+\mathbf S\bm h+\bm\omega\times\bm h
+ =-\nabla_{\bm h}\phi_{\mathrm{loc}}+\nabla_{\bm h}\times\bm\Psi_{\mathrm{loc}}.
+ \end{aligned}
+ \label{eq:local-helmholtz-potentials}
+\end{equation}
+Differentiating the scalar potential gives the translation and symmetric terms, while the curl of the vector potential gives the axial term. Every nonzero affine field violates Eq.\,\eqref{eq:helmholtz-decay}, so this local construction is not an instance of Eq.\,\eqref{eq:helmholtz-potentials}.
+
+
+\section{Rotations}
+\label{sec:rotations}
+
+In the vector space $\mathbb{R}^{n\times n}$ of real square matrices of order $n$, each matrix has $n^2$ independent entries before any constraint is imposed. A matrix $\mathbf M$ is antisymmetric, or skew-symmetric, when $\mathbf M^{\top}=-\mathbf M$. In terms of its entries, this condition is $m_{ij}=-m_{ji}$. In particular, $m_{ii}=-m_{ii}$ implies that every diagonal entry vanishes. The $n^2-n$ off-diagonal entries occur in pairs related by antisymmetry, so the dimension of the space of antisymmetric matrices is
+\begin{equation}
+ \dim\mathfrak{so}(n)=\frac{n^2-n}{2}=\frac{n(n-1)}2.
+ \label{eq:dimension-son}
+\end{equation}
+Equality with the dimension of the vector representation requires
+\begin{equation}
+ \frac{n(n-1)}2=n
+ \quad\Longleftrightarrow\quad n(n-3)=0
+ \quad\Longleftrightarrow\quad n\in\{0,3\}.
+ \label{eq:dimension-match}
+\end{equation}
+For positive dimension, the solution is $n=3$. Equal dimensions give a linear isomorphism; the cross product supplies the specific identification with axial vectors in oriented three-dimensional Euclidean space.
+
+For the matrix $\mathbf A=[a_{ij}]$ in Section~\ref{sec:cauchy-helmholtz}, equality with its negative transpose pairs each entry with its reflection across the diagonal:
+\begin{equation}
+ \begin{pmatrix}
+ a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}
+ \end{pmatrix}
+ =\begin{pmatrix}
+ -a_{11}&-a_{21}&-a_{31}\\-a_{12}&-a_{22}&-a_{32}\\-a_{13}&-a_{23}&-a_{33}
+ \end{pmatrix}.
+ \label{eq:skew-coordinate-condition}
+\end{equation}
+The diagonal comparison forces all diagonal components to vanish:
+\begin{equation}
+ a_{11}=-a_{11},\quad a_{22}=-a_{22},\quad a_{33}=-a_{33}
+ \quad\Longrightarrow\quad a_{11}=a_{22}=a_{33}=0.
+ \label{eq:diagonal-comparison}
+\end{equation}
+For the off-diagonal entries, the same comparison gives
+\begin{equation}
+ a_{21}=-a_{12},\qquad a_{31}=-a_{13},\qquad a_{32}=-a_{23}.
+ \label{eq:offdiagonal-comparison}
+\end{equation}
+Thus the general form is Eq.\,\eqref{eq:general-skew}, determined by $a_{12}$, $a_{13}$, and $a_{23}$. With the convention in Eq.\,\eqref{eq:axial-action}, these components form the axial vector
+\begin{equation}
+ \bm\omega=(-a_{23},a_{13},-a_{12}).
+ \label{eq:rotation-axial-vector}
+\end{equation}
+These components give the invariant form of the product in Eq.\,\eqref{eq:aat-components}:
+\begin{equation}
+ \mathbf A\mathbf A^{\top}=\lVert\bm\omega\rVert^2\mathbf I-\bm\omega\bm\omega^{\top}.
+ \label{eq:aat-invariant}
+\end{equation}
+Substitution of $\omega_1=-a_{23}$, $\omega_2=a_{13}$, and $\omega_3=-a_{12}$ verifies every entry in Eq.\,\eqref{eq:aat-components}.
+
+The cross-product matrix associated with $\bm\omega=(\omega_1,\omega_2,\omega_3)$ is
+\begin{equation}
+ [\bm\omega]_\times=\begin{pmatrix}
+ 0&-\omega_3&\omega_2\\\omega_3&0&-\omega_1\\-\omega_2&\omega_1&0
+ \end{pmatrix}.
+ \label{eq:rotation-cross-matrix}
+\end{equation}
+Its action on a displacement reproduces the cross product:
+\begin{equation}
+ [\bm\omega]_\times\bm h=\bm\omega\times\bm h.
+ \label{eq:rotation-cross-action}
+\end{equation}
+Comparison with Eq.\,\eqref{eq:general-skew} gives the component relations
+\begin{equation}
+ -\omega_3=a_{12},\qquad \omega_2=a_{13},\qquad -\omega_1=a_{23}.
+ \label{eq:axial-comparison}
+\end{equation}
+They recover Eq.\,\eqref{eq:rotation-axial-vector} and show that every antisymmetric $3\times3$ matrix has a unique axial vector.
+
+To justify the rotational interpretation, hold $\mathbf A$ fixed and let $\bm h(t)$ evolve under its linear action; antisymmetry gives
+\begin{equation}
+ \dot{\bm h}=\mathbf A\bm h,
+ \qquad \bm h\cdot\mathbf A\bm h=0,
+ \qquad \frac{\mathrm{d}}{\mathrm{d} t}\lVert\bm h\rVert^2=2\bm h\cdot\mathbf A\bm h=0.
+ \label{eq:rotation-length}
+\end{equation}
+Thus the infinitesimal motion preserves lengths to first order. Its exact evolution is generated by the matrix exponential, whose orthogonality and determinant follow from antisymmetry and zero trace:
+\begin{equation}
+ \begin{aligned}
+ \mathbf Q(t)&=\exp(t\mathbf A),
+ &\mathbf Q(t)^{\top}\mathbf Q(t)&=e^{-t\mathbf A}e^{t\mathbf A}=\mathbf I,\\
+ \det\mathbf Q(t)&=e^{t\operatorname{tr}\mathbf A}=1,
+ &\mathbf Q(t)&\in\mathrm{SO}(3).
+ \end{aligned}
+ \label{eq:rotation-exponential}
+\end{equation}
+A binary cross product also exists in dimension seven~\cite{massey1983}; what distinguishes dimension three here is that the dimensions of antisymmetric matrices and vectors are equal. Equation~\eqref{eq:dimension-son} gives the contrast explicitly:
+\begin{equation}
+ \dim\mathfrak{so}(3)=3,\qquad \dim\mathfrak{so}(7)=21.
+ \label{eq:dimension-contrast}
+\end{equation}
+
+\section{Darboux Vector}
+\label{sec:darboux}
+
+The Darboux vector describes the instantaneous angular velocity of a differentiable orthogonal motion. Its construction uses the antisymmetric matrix obtained by differentiating the orthogonality condition. Let $\mathbf P=\mathbf P(t)$ be an orthogonal operator on $\mathbb{R}^3$ depending differentiably on time. Preservation of the Euclidean inner product gives the first identity below, and its finite-dimensional inverse gives the second:
+\begin{equation}
+ \mathbf P^{\top}\mathbf P=\mathbf I,
+ \qquad \mathbf P\mathbf P^{\top}=\mathbf I.
+ \label{eq:orthogonality}
+\end{equation}
+The determinant is $+1$ or $-1$ and is constant on a connected time interval by continuity; in particular, $\mathbf P(t)\in\mathrm{SO}(3)$ if $\mathbf P(0)\in\mathrm{SO}(3)$. Differentiating the second identity in Eq.\,\eqref{eq:orthogonality} gives
+\begin{equation}
+ \frac{\mathrm{d}}{\mathrm{d} t}(\mathbf P\mathbf P^{\top})
+ =\dot{\mathbf P}\mathbf P^{\top}+\mathbf P\dot{\mathbf P}^{\top}=\mathbf0.
+ \label{eq:orthogonality-derivative}
+\end{equation}
+The instantaneous generator is the antisymmetric matrix
+\begin{equation}
+ \mathbf K=\dot{\mathbf P}\mathbf P^{\top}=-\mathbf P\dot{\mathbf P}^{\top}=-\mathbf K^{\top}.
+ \label{eq:darboux-generator}
+\end{equation}
+Right multiplication by $\mathbf P$ recovers the evolution equation
+\begin{equation}
+ \dot{\mathbf P}=\mathbf K\mathbf P.
+ \label{eq:operator-evolution}
+\end{equation}
+Thus $\mathbf K$ belongs to $\mathfrak{so}(3)$. The axial-vector correspondence in Eqs.\,\eqref{eq:rotation-axial-vector} and~\eqref{eq:rotation-cross-matrix} defines its Darboux vector through
+\begin{equation}
+ \mathbf K=[\bm\omega]_\times.
+ \label{eq:darboux-axial}
+\end{equation}
+The Darboux vector represents the instantaneous angular velocity associated with $\mathbf P(t)$. For a fixed vector $\bm q$, Eq.\,\eqref{eq:operator-evolution} and the cross-product action in Eq.\,\eqref{eq:rotation-cross-action} give the geometric evolution
+\begin{equation}
+ \dot{\mathbf P}\bm q=\bm\omega\times(\mathbf P\bm q).
+ \label{eq:geometric-evolution}
+\end{equation}
+This shows that the Darboux vector is the axial vector of the antisymmetric generator of the orthogonal motion.
+
+For a rigid motion, let $\bm c(t)$ be a translating reference point and $\bm X$ fixed material coordinates, so that its position and velocity field are
+\begin{equation}
+ \begin{aligned}
+ \bm x&=\bm c(t)+\mathbf P(t)\bm X,\\
+ \bm v(\bm x,t)&=\dot{\bm c}+\dot{\mathbf P}\mathbf P^{\top}(\bm x-\bm c)
+ =\dot{\bm c}+\bm\omega\times(\bm x-\bm c).
+ \end{aligned}
+ \label{eq:rigid-motion}
+\end{equation}
+Taking its spatial Jacobian and using Eq.\,\eqref{eq:divergence-vorticity} links the Darboux vector to the local decomposition in Section~\ref{sec:cauchy-helmholtz}:
+\begin{equation}
+ \mathbf J_{\bm v}=\mathbf K,\qquad \mathbf S=\mathbf0,
+ \qquad \tfrac12\nabla\times\bm v=\bm\omega.
+ \label{eq:rigid-gradient}
+\end{equation}
+The classical name comes from the Frenet frame: with arc length as parameter, unit tangent $\bm T$, unit binormal $\bm B$, curvature $\kappa$, and torsion $\tau$, the classical Darboux vector is~\cite{struik1961}
+\begin{equation}
+ \bm\omega_{\mathrm F}=\tau\bm T+\kappa\bm B.
+ \label{eq:frenet-darboux}
+\end{equation}
+
+\section{Cross-Product Operator}
+\label{sec:cross-product}
+
+Fixing one argument of the bilinear cross product produces a linear map in the remaining argument. This construction gives the matrix representation underlying the axial-vector correspondence used in the preceding sections. Let $\bm u=(u_1,u_2,u_3)\in\mathbb{R}^3$ be fixed and define $[\bm u]_\times:\mathbb{R}^3\to\mathbb{R}^3$ by its action on $\bm w=(w_1,w_2,w_3)$:
+\begin{equation}
+ [\bm u]_\times\bm w=\bm u\times\bm w
+ =(u_2w_3-u_3w_2,\ u_3w_1-u_1w_3,\ u_1w_2-u_2w_1).
+ \label{eq:cross-linear-map}
+\end{equation}
+This map is linear in $\bm w$, since $\bm u$ is fixed and the cross product is bilinear. Its matrix in the canonical basis is Eq.\,\eqref{eq:rotation-cross-matrix} with $\bm\omega=\bm u$. Multiplying that matrix by the coordinate column of $\bm w$ verifies the operator action:
+\begin{equation}
+ [\bm u]_\times\begin{pmatrix}w_1\\w_2\\w_3\end{pmatrix}
+ =\begin{pmatrix}-u_3w_2+u_2w_3\\u_3w_1-u_1w_3\\-u_2w_1+u_1w_2\end{pmatrix}
+ =\bm u\times\bm w.
+ \label{eq:cross-matrix-verification}
+\end{equation}
+Transposition changes the sign of this matrix:
+\begin{equation}
+ [\bm u]_\times^{\top}
+ =\begin{pmatrix}0&u_3&-u_2\\-u_3&0&u_1\\u_2&-u_1&0\end{pmatrix}
+ =-[\bm u]_\times.
+ \label{eq:cross-matrix-transpose}
+\end{equation}
+Thus taking the cross product with a fixed vector is an antisymmetric linear operator. Conversely, Eqs.\,\eqref{eq:general-skew} and~\eqref{eq:rotation-axial-vector} recover a unique vector from every antisymmetric $3\times3$ matrix, so the correspondence is a linear isomorphism.
+
+For square matrices $\mathbf M$ and $\mathbf N$ of the same order, define the commutator bracket by
+\begin{equation}
+ [\mathbf M,\mathbf N]=\mathbf M\mathbf N-\mathbf N\mathbf M.
+ \label{eq:matrix-commutator}
+\end{equation}
+The Jacobi identity of the cross product determines its relation to this bracket: for arbitrary $\bm u,\bm w,\bm q\in\mathbb{R}^3$, it gives
+\begin{equation}
+ \begin{aligned}
+ \bigl[[\bm u]_\times,[\bm w]_\times\bigr]\bm q
+ &=\bm u\times(\bm w\times\bm q)-\bm w\times(\bm u\times\bm q)\\
+ &=(\bm u\times\bm w)\times\bm q.
+ \end{aligned}
+ \label{eq:jacobi-action}
+\end{equation}
+Since this holds for every $\bm q$, the operator identity is
+\begin{equation}
+ \bigl[[\bm u]_\times,[\bm w]_\times\bigr]=[\bm u\times\bm w]_\times.
+ \label{eq:lie-isomorphism}
+\end{equation}
+Therefore $\bm u\mapsto[\bm u]_\times$ is a Lie algebra isomorphism from $\mathbb{R}^3$ with the cross-product bracket to $\mathfrak{so}(3)$ with the matrix commutator~\cite{marsden1999introduction}. This representation supplies the operator relation between the local antisymmetric velocity gradient, rigid-body angular velocity, and the generator of an orthogonal motion.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\section{Verification Code}
+\label{app:verification-code}
+
+The following Python program uses SymPy to check the algebraic and differential identities in the note. Copy the listing into a Python file and run it with Python; a successful run ends with \texttt{41 symbolic checks passed.} The decay hypotheses and the distributional fundamental-solution identity are justified analytically in Section~\ref{sec:cauchy-helmholtz}.
+
+\begin{lstlisting}[style=academicpython,caption={SymPy verification of the algebraic and differential identities.},label={lst:verification}]
+"""Symbolic verification for Notes on Vector Calculus: Helmholtz Theorem.
+
+Checks cover the algebraic and differential identities. The global decay
+hypotheses and distributional arguments are established in the manuscript.
+"""
+
+import sympy as sp
+
+checks = []
+
+
+def check(name, expression):
+    terms = list(expression) if isinstance(expression, sp.MatrixBase) else [expression]
+    assert all(sp.simplify(term) == 0 for term in terms), name
+    checks.append(name)
+    print("PASS:", name)
+
+
+def cross_matrix(u):
+    return sp.Matrix([
+        [0, -u[2], u[1]],
+        [u[2], 0, -u[0]],
+        [-u[1], u[0], 0],
+    ])
+
+
+def curl(f, x):
+    return sp.Matrix([
+        sp.diff(f[2], x[1]) - sp.diff(f[1], x[2]),
+        sp.diff(f[0], x[2]) - sp.diff(f[2], x[0]),
+        sp.diff(f[1], x[0]) - sp.diff(f[0], x[1]),
+    ])
+
+
+def div(f, x):
+    return sum(sp.diff(f[i], x[i]) for i in range(3))
+
+
+# 1. Frechet derivative and matrix decomposition
+x = sp.Matrix(sp.symbols("x1:4", real=True))
+h = sp.Matrix(sp.symbols("h1:4", real=True))
+u = sp.Matrix(sp.symbols("u1:4", real=True))
+w = sp.Matrix(sp.symbols("w1:4", real=True))
+q = sp.Matrix(sp.symbols("q1:4", real=True))
+f = sp.Matrix([sp.Function(f"f{i}")(*x) for i in range(3)])
+J = f.jacobian(x)
+
+check("Jacobian columns are coordinate derivatives", J[:, 1] - f.diff(x[1]))
+check(
+    "Jacobian action is the sum of coordinate derivatives",
+    J * h - sum((h[i] * f.diff(x[i]) for i in range(3)), sp.zeros(3, 1)),
+)
+check("Displacement gradient is I plus Jacobian", (x + f).jacobian(x) - sp.eye(3) - J)
+
+M = sp.Matrix(3, 3, sp.symbols("m0:9", real=True))
+Ms = (M + M.T) / 2
+Ma = (M - M.T) / 2
+check("Symmetric and antisymmetric parts sum to original matrix", Ms + Ma - M)
+check("Symmetric part has the stated transpose", Ms.T - Ms)
+check("Antisymmetric part has the stated transpose", Ma.T + Ma)
+check("Uniqueness by adding transposed split", ((Ms + Ma) + (Ms + Ma).T) / 2 - Ms)
+check("Uniqueness by subtracting transposed split", ((Ms + Ma) - (Ms + Ma).T) / 2 - Ma)
+
+
+# 2. Antisymmetric matrices and local vorticity
+a12, a13, a23 = sp.symbols("a12 a13 a23", real=True)
+A = sp.Matrix([
+    [0, a12, a13],
+    [-a12, 0, a23],
+    [-a13, -a23, 0],
+])
+omega = sp.Matrix([-a23, a13, -a12])
+check("Axial convention recovers A", cross_matrix(omega) - A)
+check("Ah equals omega cross h", A * h - omega.cross(h))
+check("Both products with transpose equal minus A squared", A * A.T + A**2)
+check("Transpose product A transpose A agrees", A.T * A - A * A.T)
+check("AA transpose is symmetric", (A * A.T).T - A * A.T)
+check("A transpose A is symmetric", (A.T * A).T - A.T * A)
+
+expected = sp.Matrix([
+    [a12**2 + a13**2, a13 * a23, -a12 * a23],
+    [a13 * a23, a12**2 + a23**2, a12 * a13],
+    [-a12 * a23, a12 * a13, a13**2 + a23**2],
+])
+check("Retained component product", A * A.T - expected)
+check(
+    "Invariant product formula",
+    A * A.T - (omega.dot(omega) * sp.eye(3) - omega * omega.T),
+)
+
+S = (J + J.T) / 2
+Af = (J - J.T) / 2
+spin = sp.Matrix([-Af[1, 2], Af[0, 2], -Af[0, 1]])
+check("Trace of S is divergence", sp.trace(S) - div(f, x))
+check("Axial vector is half the curl", spin - curl(f, x) / 2)
+check(
+    "First vorticity component has the required sign",
+    -Af[1, 2] - (sp.diff(f[2], x[1]) - sp.diff(f[1], x[2])) / 2,
+)
+check("Quadratic form of an antisymmetric matrix vanishes", (h.T * A * h)[0])
+check("Infinitesimal length change vanishes", 2 * h.dot(A * h))
+check("Antisymmetric trace vanishes", sp.trace(A))
+
+
+# 3. Local Helmholtz potentials
+symmetric_potential = (h.T * Ms * h)[0] / 2
+scalar_gradient = sp.Matrix([sp.diff(symmetric_potential, hi) for hi in h])
+check("Symmetric quadratic potential gives Sh", scalar_gradient - Ms * h)
+check("Local symmetric field is irrotational", curl(Ms * h, h))
+
+Psi = -h.dot(h) * omega / 2
+check("Local vector potential gives rotation", curl(Psi, h) - omega.cross(h))
+check("Local rotation is solenoidal", div(omega.cross(h), h))
+
+phi_local = -u.dot(h) - symmetric_potential
+local_gradient = sp.Matrix([sp.diff(phi_local, hi) for hi in h])
+check("Local scalar sign includes translation", -local_gradient - (u + Ms * h))
+v_linear = u + Ms * h + omega.cross(h)
+check(
+    "Local potentials reconstruct the complete affine field with the stated signs",
+    -local_gradient + curl(Psi, h) - v_linear,
+)
+
+
+# 4. Cross products, Lie brackets, and the curl-curl identity
+check("Cross product operator action", cross_matrix(u) * w - u.cross(w))
+check("Cross product operator transpose", cross_matrix(u).T + cross_matrix(u))
+check(
+    "Jacobi bracket acting on an arbitrary vector",
+    u.cross(w.cross(q)) - w.cross(u.cross(q)) - u.cross(w).cross(q),
+)
+check(
+    "Lie algebra commutator identity",
+    cross_matrix(u) * cross_matrix(w)
+    - cross_matrix(w) * cross_matrix(u)
+    - cross_matrix(u.cross(w)),
+)
+
+laplacian_f = sp.Matrix([
+    sum(sp.diff(fi, xi, 2) for xi in x) for fi in f
+])
+check(
+    "Curl-curl identity in the Helmholtz verification",
+    curl(curl(f, x), x)
+    - sp.Matrix([sp.diff(div(f, x), xi) for xi in x])
+    + laplacian_f,
+)
+
+
+# 5. Rigid motion and Frenet frames
+c = sp.Matrix(sp.symbols("c1:4", real=True))
+cdot = sp.Matrix(sp.symbols("cdot1:4", real=True))
+v = cdot + omega.cross(x - c)
+check("Rigid-body velocity gradient is the generator", v.jacobian(x) - A)
+check("Rigid-body symmetric gradient vanishes", (v.jacobian(x) + v.jacobian(x).T) / 2)
+check("Half rigid-body curl is the Darboux vector", curl(v, x) / 2 - omega)
+
+kappa, tau = sp.symbols("kappa tau", real=True)
+F = sp.Matrix([tau, 0, kappa])
+T = sp.Matrix([1, 0, 0])
+N = sp.Matrix([0, 1, 0])
+B = sp.Matrix([0, 0, 1])
+check("Frenet Darboux formula on T", F.cross(T) - kappa * N)
+check("Frenet Darboux formula on N", F.cross(N) - (-kappa * T + tau * B))
+check("Frenet Darboux formula on B", F.cross(B) + tau * N)
+
+
+# 6. Dimension identity and Newtonian kernel
+n = sp.Symbol("n")
+check("Dimension equation factors as stated", sp.expand(n * (n - 1) - 2 * n) - n * (n - 3))
+r = sp.sqrt(sum(xi**2 for xi in x))
+check("Newtonian kernel is harmonic away from its singularity", sum(sp.diff(1 / r, xi, 2) for xi in x))
+
+print(f"{len(checks)} symbolic checks passed.")
+\end{lstlisting}
+
+The complete verification program is also supplied separately as \texttt{verify\_helmholtz.py}.
+
+\end{document}

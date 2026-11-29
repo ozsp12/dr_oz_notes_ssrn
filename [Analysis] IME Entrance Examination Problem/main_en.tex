@@ -1,0 +1,360 @@
+\documentclass[a4paper,12pt,oneside]{article}
+%\usepackage[portuguese]{babel}
+%\usepackage[latin1]{inputenc}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{fancyhdr}
+\usepackage{pdfpages} 
+\usepackage{mdwlist}
+\usepackage{bm}
+\usepackage{blindtext}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{mdwlist}
+\usepackage{enumitem}
+\usepackage[numbers]{natbib}
+\usepackage{url} 
+\usepackage{graphicx}
+\usepackage{caption}    
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage{amssymb}
+\usepackage{mdframed}
+\usepackage{xcolor}
+\usepackage{fourier-orns}
+\usepackage{geometry}
+\usepackage{parskip}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage{imakeidx}
+\usepackage{makeidx}
+\usepackage{authblk} 
+\usepackage{setspace} 
+\usepackage{etoolbox}
+\usepackage[
+            pdftex
+            ,plainpages=false
+            ,pdfpagelabels
+            ,pagebackref = false
+            ,hyperindex
+            ,breaklinks=true 
+            ,colorlinks=true 
+            ,citecolor=black 
+            ,linkcolor=black
+            ,urlcolor=black
+            ,filecolor=black
+            ,bookmarksopen=true
+            ]{hyperref}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\renewenvironment{abstract}{
+    \if@twocolumn
+        \section*{Abstract}
+    \else
+        \small
+        \begin{center}
+            {\bfseries \abstractname\vspace{-.5em}\vspace{\z@}}%
+        \end{center}
+        \noindent
+    \fi
+}
+%{\par\vspace{1.5em}\noindent\hrulefill\par} 
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\lstset{
+  language=Python,
+	basicstyle = \fontsize{10}{12}\ttfamily%\small
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  captionpos=b,
+  escapeinside={(*@}{@*)} % If you need to include LaTeX within your code
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textheight 9in  
+\topmargin -.5in   
+\def\baselinestretch{1.06}
+\textwidth 6.6in 
+\oddsidemargin 0in 
+\evensidemargin 0in
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\numberwithin{equation}{section}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\lstset{
+  language=Python,
+	basicstyle = \fontsize{10}{12}\ttfamily%\small
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  captionpos=b,
+  escapeinside={(*@}{@*)} % If you need to include LaTeX within your code
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\sen}{\mathrm{sen}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\keywords}[1]{\textbf{\textit{keywords:}} #1}
+\newcommand{\palavraschave}[1]{\textbf{\textit{palavras-chave:}} #1}
+\newcommand{\EE}{\mathbf{e}}
+\newcommand{\RR}{\mathrm{R}}
+\newcommand{\GG}{\mathbf{G}}
+\newcommand{\TT}{\mathrm{T}}
+
+\def\be{\begin{equation}}
+\def\ee{\end{equation}}
+\def\ni{\noindent}
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1cm}
+
+\def\NAT@def@citea{\def\@citea{\NAT@separator}}%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Number exercises within subsections
+\newtheorem{exercise}{Exercise}[section]
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{corollary}{Corollary}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeindex
+
+\title{\Large Solving an Entrance Examination Mathematics Question from the Military Institute of Engineering from Brazil}
+\author[1]{Osvaldo L. Santos-Pereira 
+\thanks{olsp@if.ufrj.br}
+\thanks{\href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}}
+\affil[1]{Graduate Program in Multidisciplinary Applied Physics (PPGMFA) Physics Institute Universidade Federal do Rio de Janeiro (UFRJ)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\ni 
+This paper analyzes a cyclic system of real equations from the entrance examination of the Military Institute of Engineering (IME), a highly selective Brazilian military school. By identifying the logarithmic term with the inverse hyperbolic sine function, the system is rewritten as the iteration of a strictly increasing real function. The uniqueness of the real solution is then obtained through a fixed-point argument based on monotonicity. The system admits only the trivial solution.
+\end{abstract}
+
+\noindent\textbf{Keywords:} cyclic systems; real equations; inverse hyperbolic functions; functional iteration; fixed-point methods; advanced high school mathematics; IME entrance examination.
+
+\section{Introduction}
+
+Entrance examinations for Brazilian military engineering schools, particularly the examination of the Instituto Militar de Engenharia (IME), are well known for requiring not only algebraic proficiency but also mathematical maturity and conceptual flexibility \cite{IME_PROVA, IME_CFG}. Problems of this kind often appear elementary in their formulation, while containing structures that naturally lead to more advanced mathematical ideas.
+
+\ni 
+This paper analyzes a cyclic system of real equations proposed in the IME Mathematics written examination. The solution is developed by identifying the logarithmic expression in the system with the inverse hyperbolic sine function, a standard identity in the theory of inverse functions and elementary calculus \cite{Apostol, Stewart}. This reformulation allows the system to be interpreted through the iteration of a strictly increasing real function, connecting the original problem with notions of monotonicity, inverse functions, and fixed-point reasoning.
+
+\ni 
+The objective of the paper is twofold. First, it provides a rigorous proof that the given system admits a unique real solution. Second, it shows how a problem from an advanced high school admission examination can serve as a gateway to more sophisticated mathematical tools, while remaining accessible to well-prepared secondary-level students. In this sense, the work aims to broaden the repertoire of methods used in high school problem-solving, emphasizing the continuity between competitive-examination mathematics and the formal language of higher mathematics \cite{Rudin}.
+
+\section{The statement of the problem}
+
+The problem considered in this paper is the following question from the written Mathematics examination of the Instituto Militar de Engenharia (IME) \cite{IME_PROVA}. At first sight, the problem may appear difficult. However, from the perspective of elementary analysis, its underlying structure is clear: the system is governed by the iteration of a single real function and by the existence of a fixed point.
+
+\begin{exercise}
+Prove that the following system admits a unique real solution and determine this solution:
+\be
+\begin{cases}
+x + \log\left(x + \sqrt{x^2 + 1}\right) = y, \\
+y + \log\left(y + \sqrt{y^2 + 1}\right) = z, \\
+z + \log\left(z + \sqrt{z^2 + 1}\right) = x.
+\end{cases}
+\label{1}
+\ee
+\end{exercise}
+
+\begin{proof}
+Set $f(t) = t + \log \left(t + \sqrt{t^2+1} \right)$, which is strictly increasing. The system gives $y = f(x)$, $z = f(y)$, and $x = f(z)$; hence $x = f(f(f(x)))$. If $f(x) > x$, then $f(f(f(x))) > x$; if $f(x) < x$, then $f(f(f(x))) < x$. Both contradict $x = f(f(f(x)))$, so $f(x) = x$. Thus $x = y = z$, and $f(x) = x$ gives $\log\left(x + \sqrt{x^2+1}\right) = 0$, hence $x + \sqrt{x^2 + 1} = 1$. Therefore $\sqrt{x^2 + 1} = 1 - x$, so $x = 0$, and consequently $(x,y,z) = (0,0,0)$.
+\end{proof}
+
+
+\section{Discussion}
+
+The problem described above appears in the written Mathematics examination of the Instituto Militar de Engenharia for the year 2025/2026 \cite{IME_PROVA}; it is the eighth question. Readers interested in IME examinations may consult Ref.\,\cite{IME_CFG}. The objective is to prove that the system admits a unique real solution and to explicitly determine it. The structure of the problem suggests using identities involving hyperbolic functions, since the logarithmic term in the system has the standard form associated with the inverse hyperbolic sine function.
+Recall that the hyperbolic sine is defined by
+\be
+\sinh(t) = \frac{e^t - e^{-t}}{2},
+\label{2}
+\ee
+as presented in standard calculus texts \cite{Stewart}. The function $\sinh:\mathbb{R}\to\mathbb{R}$ is strictly increasing, since its derivative is $\cosh(t)>0$ for every $t\in\mathbb{R}$. Therefore, $\sinh$ is invertible, and its inverse is denoted by $\operatorname{arcsinh}$.
+Let $x=\sinh(t)$. From Eq.\,\eqref{2}, it follows that
+\be
+e^t - e^{-t} = 2x.
+\label{3}
+\ee
+Multiplication of Eq.\,\eqref{3} by $e^t$ gives
+\be
+e^{2t} - 1 = 2x e^t.
+\label{4}
+\ee
+Setting $u=e^t$, Eq.\,\eqref{4} becomes the quadratic equation
+\be
+u^2 - 2xu - 1 = 0,
+\label{5}
+\ee
+whose solutions are
+\be
+u = x \pm \sqrt{x^2 + 1}.
+\label{6}
+\ee
+Since $u=e^t>0$, only the positive branch is admissible. Hence,
+\be
+e^t = x + \sqrt{x^2 + 1}.
+\label{7}
+\ee
+Taking the natural logarithm gives
+\be
+t = \log\left(x + \sqrt{x^2 + 1}\right).
+\label{8}
+\ee
+Thus, the logarithmic representation of the inverse hyperbolic sine is obtained:
+\be
+\log\left(x + \sqrt{x^2 + 1}\right) = \operatorname{arcsinh}(x),
+\label{9}
+\ee
+which is a standard identity in the theory of inverse functions \cite{Apostol}.
+Substitution of Eq.\,\eqref{9} into system \eqref{1} gives the equivalent system
+\be
+\begin{cases}
+y = x + \operatorname{arcsinh}(x),\\
+z = y + \operatorname{arcsinh}(y),\\
+x = z + \operatorname{arcsinh}(z).
+\end{cases}
+\label{10}
+\ee
+Define
+\be
+f(u) = u + \operatorname{arcsinh}(u).
+\label{11}
+\ee
+Then Eq.\,\eqref{10} can be rewritten as
+\be
+\begin{cases}
+y = f(x),\\
+z = f(y) = f(f(x)),\\
+x = f(z) = f(f(f(x))).
+\end{cases}
+\label{12}
+\ee
+Therefore, any solution of the original system must satisfy the explicit condition $x = f(f(f(x)))$. This means that, starting from $x$, one application of $f$ gives $y$, a second application gives $z$, and a third application returns to $x$.
+This cyclic structure may also be expressed through a sequence. Define $x_0=x$ and $x_{n+1}=f(x_n)$. The system implies
+\be
+\begin{cases}
+x_1 = f(x_0)=y,\\
+x_2 = f(x_1)=z,\\
+x_3 = f(x_2)=x.
+\label{13}
+\end{cases}
+\ee
+Thus, the system corresponds to a cycle generated by successive applications of the same function $f$. The proof of uniqueness is therefore reduced to showing that this cycle can only be trivial.
+The derivative of $f$ is
+\be
+f'(u)=1+\frac{1}{\sqrt{u^2+1}}>0
+\ee
+for every $u\in\mathbb{R}$. Hence $f$ is strictly increasing. Moreover, since $\operatorname{arcsinh}$ is strictly increasing and $\operatorname{arcsinh}(0)=0$, its sign agrees with the sign of its argument:
+\begin{align}
+\begin{cases}
+1.\; u>0 &\Rightarrow \operatorname{arcsinh}(u)>0,\\
+2.\; u<0 &\Rightarrow \operatorname{arcsinh}(u)<0,\\
+3.\; u=0 &\Rightarrow \operatorname{arcsinh}(u)=0.
+\end{cases}
+\label{eq:arcsinh_sign}
+\end{align}
+Therefore, from $f(u)=u+\operatorname{arcsinh}(u)$, the sign of $\operatorname{arcsinh}(u)$ determines whether $f(u)$ lies above, below, or exactly at $u$. More precisely,
+\begin{align}
+\begin{cases}
+1.\; u>0 &\Rightarrow f(u)=u+\operatorname{arcsinh}(u)>u,\\
+2.\; u<0 &\Rightarrow f(u)=u+\operatorname{arcsinh}(u)<u,\\
+3.\; u=0 &\Rightarrow f(u)=0.
+\end{cases}
+\label{eq:f_sign}
+\end{align}
+The trichotomy property of the real numbers implies that exactly one of the following alternatives must hold:
+\be
+\begin{cases}
+1.\; x>0,\\
+2.\; x<0,\\
+3.\; x=0.
+\end{cases}
+\ee
+Each possibility is analyzed separately under the condition $x=f(f(f(x)))$, from Eq.\,\eqref{12}.
+
+\ni\textbf{[1. Case $x>0$.]}
+
+\ni
+Assume that $x>0$. From Eq.\,\eqref{eq:f_sign}, it follows that $f(x)>x$. Since $f$ is strictly increasing, the application of $f$ preserves strict inequalities. Therefore, applying $f$ to the inequality $x<f(x)$ gives $f(x)<f(f(x))$, and applying $f$ once more gives $f(f(x))<f(f(f(x)))$. Hence,
+\be
+x < f(x) < f(f(x)) < f(f(f(x))).
+\ee
+In particular,
+\be
+f(f(f(x)))>x.
+\ee
+This contradicts the condition $x=f(f(f(x)))$. Therefore, the case $x>0$ is impossible.
+
+\ni\textbf{[2. Case $x<0$.]}
+
+\ni
+Assume that $x<0$. Again, from Eq.\,\eqref{eq:f_sign}, it follows that $f(x)<x$. Since $f$ is strictly increasing, the application of $f$ preserves strict inequalities. Therefore, applying $f$ to the inequality $f(x)<x$ gives $f(f(x))<f(x)$, and applying $f$ once more gives $f(f(f(x)))<f(f(x))$. Hence,
+\be
+x > f(x) > f(f(x)) > f(f(f(x))).
+\ee
+In particular,
+\be
+f(f(f(x)))<x.
+\ee
+This contradicts the condition $x=f(f(f(x)))$. Therefore, the case $x<0$ is impossible.
+
+\ni\textbf{[3. The case $x=0$.]}
+
+\ni
+Since the cases $x>0$ and $x<0$ are impossible, the only remaining possibility is
+$x=0$. Substitution into Eq.\,\eqref{10} gives $y=f(0)=0$, and then $z=f(0)=0$. Consequently,
+\be
+0=x=y=z.
+\label{14}
+\ee
+Since $\operatorname{arcsinh}(0)=0$, direct substitution into Eq.\,\eqref{10} confirms that $(0,0,0)$ satisfies the system. Therefore, the original system admits exactly one real solution, namely
+\be
+(x,y,z)=(0,0,0).
+\ee
+
+\section{Cyclic Algebraic Systems}
+
+Cyclic algebraic systems are systems of equations in which the variables appear in a recurrent pattern. A typical form is obtained when each equation is transformed into the next one by a cyclic permutation of the variables, for example $x\mapsto y$, $y\mapsto z$, and $z\mapsto x$. A simple example is
+\be
+\begin{cases}
+x+y^2=1,\\
+y+z^2=1,\\
+z+x^2=1.
+\end{cases}
+\ee
+Each equation has the same algebraic structure, and the next equation is obtained by cyclically shifting the variables. Such systems are common in olympiad-style mathematics and entrance examinations. General techniques include summation, subtraction, factorization, comparison arguments, and reduction to a single equation or to symmetric expressions. A systematic discussion of cyclic systems can be found in Berinde \cite{Berinde2004CyclicSystems}.
+
+\ni
+The system considered in this work is cyclic, but not purely algebraic in the usual sense. After the logarithmic term is identified with the inverse hyperbolic sine function, the system becomes an iteration problem for a real function. This connects the problem with fixed-point methods, a central topic in analysis and functional analysis, where the iteration of mappings and the existence of invariant points play a fundamental role \cite{Kreyszig1978FunctionalAnalysis, GranasDugundji2003FixedPoint}.
+
+
+\section{Conclusion}
+
+The problem analyzed in this paper falls within the written part of the IME entrance examination, making it substantially more demanding than a purely objective question. In this context, the final answer alone is not sufficient. The proof must be explicit, coherent, and mathematically justified, since the evaluators may expect the computation of the solution, and also a clear explanation of the auxiliary facts used in the argument. In particular, a complete solution should justify the monotonicity of the function involved, the identification of the logarithmic expression with the inverse hyperbolic sine function, and the fixed-point structure underlying the cyclic system. 
+
+\ni
+The IME entrance examination is widely recognized in Brazil for its high level of difficulty and for the mathematical maturity required from its candidates. Its problems often go beyond mechanical computation and invite deeper exploration of concepts usually associated with higher education, such as real analysis, functional iteration, advanced algebraic manipulation, and rigorous proof construction. The present problem is an example of this tradition: although formulated in elementary terms, its efficient solution depends on recognizing structures that are not immediately visible.
+
+\bibliographystyle{unsrturl}
+\bibliography{ime_ref}
+
+\end{document}

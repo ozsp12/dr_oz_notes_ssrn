@@ -1,0 +1,617 @@
+% Stereographic Projection and Conformal Models of Constant-Curvature Geometry
+% Osvaldo L. Santos-Pereira — editorial revision
+% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern} % Latin Modern, a faithful extension of Computer Modern
+\usepackage{booktabs,tabularx,array}
+\usepackage{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings,angles,quotes}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage[sort]{cite}
+\usepackage{hyperref}
+\geometry{inner=27mm,outer=25mm,top=27mm,bottom=27mm}
+\definecolor{linkblue}{HTML}{184D87}
+\definecolor{linegray}{HTML}{545E69}
+\hypersetup{
+  unicode=true,colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+  pdftitle={Stereographic Projection and Conformal Models of Constant-Curvature Geometry},
+  pdfauthor={Osvaldo L. Santos-Pereira},
+  pdfsubject={Expository notes on stereographic projection, complex geometry and hyperbolic metrics},
+  pdfkeywords={stereographic projection; conformal geometry; Gaussian curvature; Riemann sphere; hyperboloid model; Poincar\'e disk; upper half-plane},
+  pdfcreator={LaTeX}
+}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\emergencystretch=1.6em
+\tolerance=1500
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\headheight}{14pt}
+\setlength{\footskip}{23pt}
+\linespread{1.055}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Stereographic Projection and Constant-Curvature Geometry}
+\fancyhead[R]{}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small\itshape Stereographic Projection and Constant-Curvature Geometry}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.35pt}\renewcommand{\footrulewidth}{0.35pt}}
+\captionsetup{font=small,labelfont=bf,justification=justified,singlelinecheck=false}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\SSS}{\mathbb{S}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\GG}{\mathrm{G}}
+\DeclareMathOperator{\id}{id}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\title{\vspace{-1.25em}\bfseries\LARGE Stereographic Projection and Conformal\\[0.12em]Models of Constant-Curvature Geometry}
+\author{\textbf{Osvaldo L. Santos-Pereira}\\[0.25em]
+  \small Physics Institute of Universidade Federal do Rio de Janeiro (UFRJ), Brazil\\[0.30em]
+  \small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\quad\textbar\quad
+  \href{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}}
+\date{23 November 2026 \textbar\ Version 3.3}
+
+\begin{document}
+\maketitle
+\vspace{-1.25em}
+\begin{abstract}
+Stereographic projection defines a conformal diffeomorphism from the punctured sphere to the complex plane. The first fundamental form of its inverse supplies a conformal metric, and equal diagonal coefficients together with a vanishing mixed term show that angles are preserved. Adjoining the point at infinity and introducing a second holomorphic chart give the Riemann sphere its compact complex structure. The hyperboloid in Minkowski space carries a complete metric of negative Gaussian curvature, with an isometric realization in the Poincar\'e disk. The Cayley transformation, a linear fractional map, identifies the disk with the upper half-plane by an explicit metric pullback. The Gaussian curvature of each model follows from its conformal factor, while a common family of conformal metrics realizes positive, zero, and negative constant curvature. Geodesic-circle circumferences and geodesic-disk areas have exact expressions whose small-radius expansions yield the Bertrand--Diguet--Puiseux curvature limits. Radial length minimization establishes that the Euclidean boundary of the Poincar\'e disk is at infinite intrinsic distance. The intended readership is advanced students of mathematics and physics.
+\end{abstract}
+\vspace{0.65em}
+\noindent\textbf{Keywords.} Stereographic projection; conformal geometry; Gaussian curvature; Riemann sphere; hyperboloid model; Poincar\'e disk; upper half-plane.\par
+\par\vspace{0.75em}
+\noindent{\large\bfseries Glossary}\par\vspace{0.45em}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{8pt}
+\arrayrulecolor{linegray!55}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule[0.75pt]
+\rowcolor{linegray!11}\textbf{Symbol or term} & \textbf{Definition}\tabularnewline
+\midrule[0.5pt]
+$\SSS_R^2$, $\HH_R^2$ & Round sphere and hyperbolic plane of scale $R$.\\
+$D_R$, $\HH$ & Poincar\'e disk and upper half-plane.\\
+$\CC$, $\widehat{\CC}$ & Complex plane and its one-point compactification.\\
+$w=u+iv$, $s=|w|$ & Planar complex coordinate and its modulus.\\
+$z=x+iy$ & Complex upper-half-plane coordinate, $y>0$.\\
+$R>0$ & Length scale; nonzero model curvatures are $\pm R^{-2}$.\\
+$\pi$, $\Phi=\pi^{-1}$ & Stereographic projection and inverse.\\
+$\mathcal C$ & Cayley transformation between planar hyperbolic models.\\
+$g$, $g_{\CC}$ & Riemannian metric and Euclidean planar metric.\\
+$g_{D_R}$, $g_{\HH}$ & Disk and upper-half-plane hyperbolic metrics.\\
+$\lambda$, $\lambda_\pm$ & Positive conformal metric factors.\\
+$K$, $g_K$ & Gaussian curvature and its constant-curvature metric.\\
+$\rho$, $L_\pm(\rho)$ & Intrinsic radius and geodesic-circle circumference.\\
+$A_\pm(\rho)$ & Geodesic-disk area in the models of curvature $\pm R^{-2}$.\\
+\bottomrule[0.75pt]
+\end{tabularx}
+\endgroup
+\clearpage
+\section{Introduction}
+Stereographic projection is one of the simplest constructions in which Euclidean coordinates encode a genuinely curved surface. The line through the pole and any other point of the sphere meets the equatorial plane at a single point, thereby giving coordinates on the sphere after the pole is removed. Its metric properties are less elementary than its incidence geometry: while angles are preserved, lengths vary with position, and that variation is precisely what carries information about curvature. In differential geometry the first fundamental form determines lengths and angles on a surface, whereas Gaussian curvature measures an intrinsic property of this metric. Gauss's \emph{Theorema Egregium} therefore prohibits a local isometry between a round sphere and a Euclidean plane, even though stereographic projection is a smooth bijection between punctured sphere and plane. The treatment of induced metrics and intrinsic curvature follows do Carmo \cite{docarmo1976} and Dubrovin, Fomenko, and Novikov \cite{dubrovin1992}.
+
+The complex coordinate on the projection plane provides a second, complementary interpretation. A holomorphic map with nonvanishing complex derivative is conformal, and a change of chart between two holomorphic coordinates must itself be holomorphic. Stereographic coordinates thereby connect metric calculations with Riemann surfaces. The missing pole is added as the point at infinity of the complex plane, yielding a compact topological sphere; the transition between charts centered at opposite poles is the complex inversion $w\mapsto1/w$. This transition equips the extended plane with a complex atlas, whose induced orientation must be compared with the one given by the outward normal. Ahlfors \cite{ahlfors1979} presents the analytical framework for the extended complex plane, while Needham \cite{needham1997} develops the visual and geometric interpretation of conformal maps and complex coordinates. The elementary point of departure for the direct proof below is a conformality exercise in Chapter~9 of the first edition of Garrity \cite[pp.~199--200]{garrity2001}, where it appears in the context of complex analysis.
+
+A parallel construction holds for surfaces with constant negative curvature, although its ambient geometry requires care. The hyperbolic plane admits realizations as a sheet of a two-sheeted hyperboloid in Minkowski space, as the interior of a Euclidean disk carrying a conformal factor that diverges at the boundary circle, and as the upper half of the complex plane. The three realizations are isometric, and the two planar models have ideal boundaries excluded from their metric spaces. Dubrovin, Fomenko, and Novikov derive the spherical and pseudo-Euclidean surface metrics in a common framework \cite[Ch.~2, \S\S9--10]{dubrovin1992}. The systematic account by Cannon, Floyd, Kenyon, and Parry \cite{cannon1997} compares hyperbolic models, their geodesics, and the geometry at infinity. Hilbert's 1901 theorem excludes complete isometric immersions of constant negative-curvature surfaces in Euclidean three-space \cite{hilbert1901}, motivating the pseudo-Euclidean ambient construction.
+
+The common invariant among these descriptions is Gaussian curvature. For a conformally flat planar metric, a scalar differential expression in the logarithm of its conformal factor supplies the curvature without requiring an extrinsic embedding. It unifies the three curvature signs and checks the disk--half-plane isometry. Curvature also appears quantitatively in the small-radius departure of geodesic circles and disks from their Euclidean circumferences and areas; the limiting relations associated with Bertrand, Diguet, and Puiseux are discussed in Berger's treatment of Riemannian geometry \cite{berger2003}. We give their domain conditions and intermediate calculations. Section~2 establishes the conformal diffeomorphism of the punctured sphere, Section~3 constructs the complex atlas and compactification, Section~4 derives the spherical and hyperbolic metric models and their constant curvatures, and Section~5 computes geodesic-circle invariants and the intrinsic distance to the disk boundary.
+\clearpage
+
+\section{Stereographic projection and conformality}
+Identify the complex plane \(\CC\) with \(\RR^2\), equipped with the Euclidean metric \(g_{\CC}=\dd u^2+\dd v^2\) and the orientation of the basis \((\partial_u,\partial_v)\). In ambient coordinates \((X,Y,Z)\), define the unit sphere by
+\be\label{eq:unitsphere}
+\SSS^2=\{(X,Y,Z)\in\RR^3:X^2+Y^2+Z^2=1\}.
+\ee
+Endow this sphere with the metric \(g_{\SSS^2}\) induced by \(\dd X^2+\dd Y^2+\dd Z^2\). Remove the north pole \(N=(0,0,1)\) and define the map \(\pi:\SSS^2\setminus\{N\}\to\CC\) by
+\be\label{eq:pi}
+\pi(X,Y,Z)=\frac{X+iY}{1-Z}.
+\ee
+\begin{definition}[Isomorphism]\label{def:isomorphism}
+Let $X$ and $Y$ be spaces endowed with a specified class of structure. A map $F:X\to Y$ is an \emph{isomorphism} relative to that structure if $F$ is bijective and both $F$ and its inverse $F^{-1}:Y\to X$ preserve the specified structure. Thus, the meaning of isomorphism depends on the objects under consideration: an isomorphism of topological spaces is a homeomorphism, an isomorphism of smooth manifolds is a diffeomorphism, and an isomorphism of Riemannian manifolds is an isometry. The distinction between these notions is essential when comparing the geometry of the sphere with that of the plane.
+\end{definition}
+
+\begin{definition}[Diffeomorphism]\label{def:diffeomorphism}
+Let $M$ and $N$ be smooth manifolds. A map $F:M\to N$ is a \emph{diffeomorphism} if it is bijective and both $F$ and $F^{-1}:N\to M$ are smooth ($C^\infty$) in local coordinates. A diffeomorphism identifies the differentiable structures of the two manifolds, but it need not preserve distances or angles. In particular, a diffeomorphism between Riemannian surfaces is \emph{conformal} if it preserves angles, or, equivalently, if $F^*g_N=\lambda^2g_M$ for some positive smooth function $\lambda$ on $M$.
+\end{definition}
+
+\begin{proposition}\label{prop:conformal}
+The map \(\pi\) defined in Eq.~\eqref{eq:pi} is a conformal diffeomorphism.
+\end{proposition}
+\begin{proof}
+Since \(N\) is excluded, \(Z\neq1\) and the denominator in Eq.~\eqref{eq:pi} does not vanish. To construct the inverse, write \(w=u+iv\), set \(s^2=u^2+v^2=|w|^2\), and define the map
+\be\label{eq:phi}
+\Phi(u,v)=\left(\frac{2u}{1+s^2},\frac{2v}{1+s^2},\frac{s^2-1}{1+s^2}\right).
+\ee
+The denominator is positive everywhere. The image of \(\Phi\) lies on the unit sphere, because
+\be\label{eq:phinorm}
+\left(\frac{2u}{1+s^2}\right)^2+
+\left(\frac{2v}{1+s^2}\right)^2+
+\left(\frac{s^2-1}{1+s^2}\right)^2
+=\frac{4s^2+(s^2-1)^2}{(1+s^2)^2}=1.
+\ee
+Moreover, \((s^2-1)/(1+s^2)<1\) for every finite \(s\), so \(\Phi\) never reaches \(N\). To check the first composition, Eq.~\eqref{eq:phi} gives
+\be\label{eq:composition}
+1-Z=\frac{2}{1+s^2}.
+\ee
+Consequently, \(X/(1-Z)=u\) and \(Y/(1-Z)=v\); hence \(\pi\circ\Phi=\id_{\CC}\). Conversely, if \((X,Y,Z)\in\SSS^2\setminus\{N\}\) and \(u=X/(1-Z)\), \(v=Y/(1-Z)\), the sphere equation implies
+\be\label{eq:inversecomposition}
+s^2=\frac{X^2+Y^2}{(1-Z)^2}=\frac{1+Z}{1-Z}.
+\ee
+It follows that \(1+s^2=2/(1-Z)\). Substituting Eq.~\eqref{eq:inversecomposition} into Eq.~\eqref{eq:phi} recovers \((X,Y,Z)\). Thus \(\Phi\circ\pi=\id_{\SSS^2\setminus\{N\}}\). Both maps are smooth: \(\Phi\) is rational with an everywhere positive denominator, while \(\pi\) is the restriction to the sphere of a smooth function on the open set \(\{Z\neq1\}\subset\RR^3\). Consequently, \(\pi\) is a diffeomorphism with inverse \(\Phi\).
+
+For the conformality calculation, put \(q=1+u^2+v^2\). Differentiating Eq.~\eqref{eq:phi} yields
+\be\label{eq:partials}
+\Phi_u=\frac{1}{q^2}\bigl(2(q-2u^2),-4uv,4u\bigr).
+\ee
+Similarly, differentiation with respect to \(v\) yields
+\be\label{eq:partialsv}
+\Phi_v=\frac{1}{q^2}\bigl(-4uv,2(q-2v^2),4v\bigr).
+\ee
+\Needspace{12\baselineskip}
+For example, the squared Euclidean length of the first tangent vector is
+\be\label{eq:partialsquared}
+\langle\Phi_u,\Phi_u\rangle
+=\frac{4}{q^4}\bigl[(q-2u^2)^2+4u^2v^2+4u^2\bigr].
+\ee
+
+To simplify this expression, first recall that the abbreviation
+\(q=1+u^2+v^2\) implies \(1+v^2=q-u^2\). The final two terms inside
+the brackets in Eq.~\eqref{eq:partialsquared} can therefore be collected
+as \(4u^2(v^2+1)=4u^2(q-u^2)\). Expanding the remaining square gives
+\((q-2u^2)^2=q^2-4qu^2+4u^4\), whereas the collected term contributes
+\(4u^2(q-u^2)=4qu^2-4u^4\). The terms proportional to \(qu^2\)
+and \(u^4\) cancel pairwise, leaving precisely \(q^2\) inside the
+brackets. Substitution into the preceding expression then gives the
+simplified squared norm
+\be\label{eq:partialsquaredsimplified}
+\langle\Phi_u,\Phi_u\rangle
+=\frac{4}{q^4}\bigl[(q-2u^2)^2+4u^2(q-u^2)\bigr]
+=\frac{4}{q^2}.
+\ee
+The same calculation with \(u\) and \(v\) interchanged yields \(\langle\Phi_v,\Phi_v\rangle=4/q^2\). The cross term vanishes because \((q-2u^2)+(q-2v^2)=2q-2(q-1)=2\). Indeed,
+\be\label{eq:cross}
+\langle\Phi_u,\Phi_v\rangle
+=\frac{-8uv\bigl[(q-2u^2)+(q-2v^2)\bigr]+16uv}{q^4}=0.
+\ee
+Introduce the positive factor \(\lambda(u,v)=2/(1+|w|^2)\). The induced metric in stereographic coordinates is then
+\be\label{eq:unitmetric}
+\Phi^*g_{\SSS^2}=\frac{4}{(1+u^2+v^2)^2}(\dd u^2+\dd v^2)
+=\lambda^2g_{\CC}.
+\ee
+Pulling back this identity by \(\pi\), and using \(\pi\circ\Phi=\id_{\CC}\), gives \(\pi^*g_{\CC}=(\lambda\circ\pi)^{-2}g_{\SSS^2}\). Both maps are therefore conformal.
+\end{proof}
+
+\begin{remark}[Conformality is not isometry]\label{rem:isometry}
+Equation~\eqref{eq:unitmetric} does not say that the projection preserves lengths. In these coordinates \(\lambda=1\) only on the equator \(|w|=1\); elsewhere the map fails to be an isometry. More strongly, the \emph{Theorema Egregium} shows that no local isometry can identify an open subset of the round sphere with an open subset of the Euclidean plane: their Gaussian curvatures are different. This is a geometric obstruction independent of the chosen coordinates \cite{docarmo1976}.
+\end{remark}
+
+\section{Geometric interpretation and the Riemann sphere}
+Identify \(w=u+iv\in\CC\) with the point \((u,v,0)\) of the equatorial plane. For \(P=(X,Y,Z)\in\SSS^2\setminus\{N\}\), the line through \(N\) and \(P\) has parametrization
+\be\label{eq:line}
+\ell(a)=N+a(P-N)=(aX,aY,1+a(Z-1)).
+\ee
+It intersects the plane \(Z=0\) when \(a=(1-Z)^{-1}\), at the point
+\be\label{eq:lineintersection}
+\ell\!\left(\frac{1}{1-Z}\right)
+=\left(\frac{X}{1-Z},\frac{Y}{1-Z},0\right).
+\ee
+The corresponding complex coordinate is exactly Eq.~\eqref{eq:pi}. Thus the map is the central projection from the north pole onto the equatorial plane (Fig.~\ref{fig:stereographic}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.17,>=Latex, font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (N) at (0,1.78);
+  \coordinate (P) at (1.525,-0.93);
+  \coordinate (Q) at (1.000,0);
+  \fill[gray!10] (-2.5,-0.40)--(2.35,-0.40)--(3.02,0.38)--(-1.84,0.38)--cycle;
+  \draw[linegray,thin] (-2.5,-0.40)--(2.35,-0.40)--(3.02,0.38)--(-1.84,0.38)--cycle;
+  \draw[linegray,thick] (O) circle (1.78);
+  \draw[linegray, dashed] (-1.78,0) arc[start angle=180,end angle=360,x radius=1.78,y radius=0.47];
+  \draw[linegray] (-1.78,0) arc[start angle=180,end angle=0,x radius=1.78,y radius=0.47];
+  \draw[linkblue,very thick] (N)--(P);
+  \draw[linkblue,densely dashed,thick] (N)--($(N)!1.34!(P)$);
+  \fill (N) circle (2pt) node[above left] {$N$};
+  \fill (O) circle (1.6pt) node[below left] {$O$};
+  \fill[linkblue] (P) circle (2.4pt) node[below right] {$P$};
+  \fill[linkblue] (Q) circle (2.4pt) node[anchor=south east,xshift=-13pt,yshift=10pt] {$\pi(P)$};
+  \node at (-2.3,0.58) {$Z=0$};
+  \node at (-2.5,1.35) {$\SSS^2$};
+\end{tikzpicture}
+\caption{Stereographic projection onto the equatorial plane. The line from the north pole \(N\) through a point \(P\) meets \(Z=0\) at \(\pi(P)\). The drawing is schematic; the proof is given by Eqs.~\eqref{eq:line} and \eqref{eq:lineintersection}.}\label{fig:stereographic}
+\end{figure}
+
+As \(|w|\to\infty\), the first two components of the inverse stereographic map in Eq.~\eqref{eq:phi} tend to zero, while its third component tends to one. Consequently,
+\be\label{eq:infinity}
+\lim_{|w|\to\infty}\Phi(w)=N.
+\ee
+Equip \(\widehat{\CC}=\CC\cup\{\infty\}\) with the one-point compactification topology: the open neighborhoods of \(\infty\) contain the complement of a compact subset of \(\CC\), and the neighborhoods within \(\CC\) retain their usual topology. The north pole corresponds to \(\infty\), so as topological spaces,
+\be\label{eq:compactification}
+\SSS^2\cong\widehat{\CC}:=\CC\cup\{\infty\}.
+\ee
+Define \(\widehat{\Phi}:\widehat{\CC}\to\SSS^2\) by \(\widehat{\Phi}|_{\CC}=\Phi\) and \(\widehat{\Phi}(\infty)=N\). Equation~\eqref{eq:infinity} proves continuity at \(\infty\); elsewhere continuity follows from smoothness of \(\Phi\). The extension is bijective by Proposition~\ref{prop:conformal}, and \(\widehat{\CC}\) is compact whereas \(\SSS^2\) is Hausdorff. Consequently, the continuous bijection \(\widehat{\Phi}\) is a homeomorphism.
+
+A complex structure on the sphere requires coordinate charts with holomorphic transitions. Let \(S=(0,0,-1)\) denote its south pole. On \(\SSS^2\setminus\{N\}\), the stereographic chart of Eq.~\eqref{eq:pi} is
+\be\label{eq:southchart}
+w_N=\frac{X+iY}{1-Z}.
+\ee
+The second chart, defined on \(\SSS^2\setminus\{S\}\) and regular at the north pole, is
+\be\label{eq:southchartsecond}
+w_S=\frac{X-iY}{1+Z}.
+\ee
+On the overlap of these charts, \(X^2+Y^2=1-Z^2>0\), so \(w_Nw_S=1\). Their transition function is consequently
+\be\label{eq:transition}
+w_S=\frac{1}{w_N}.
+\ee
+Inversion is holomorphic on \(\CC\setminus\{0\}\); hence these two charts define a complex atlas on the sphere. The complex conjugation in the numerator of \(w_S\) is essential: replacing \(X-iY\) by \(X+iY\) would produce the antiholomorphic transition \(1/\overline{w_N}\). Both charts reverse the orientation induced by the outward normal. At the south pole, \(\dd w_N=(\dd X+i\dd Y)/2\) sends \((\partial_X,\partial_Y)\), a negatively oriented tangent basis for the outward normal \(-\partial_Z\), to a positively oriented complex basis. At the north pole, \(\dd w_S=(\dd X-i\dd Y)/2\) sends the positively oriented tangent basis for the outward normal \(+\partial_Z\) to a negatively oriented complex basis. Thus this atlas induces the orientation determined by the inward normal. For the outward orientation one may instead use the conjugate charts \(\widetilde w_N=(X-iY)/(1-Z)\) and \(\widetilde w_S=(X+iY)/(1+Z)\); they also satisfy \(\widetilde w_S=1/\widetilde w_N\) on their overlap. Further discussion of the extended complex plane may be found in \cite{ahlfors1979,needham1997}.
+
+\section{The spherical and hyperbolic conformal models}
+The metrics below describe the round sphere and two standard realizations of the hyperbolic plane through their first fundamental forms. We use \(R>0\) for the common curvature scale and \(s=|w|\) for the planar radial coordinate.
+
+\subsection{The round sphere of radius \texorpdfstring{$R$}{R}}
+Let \(\SSS_R^2=\{X^2+Y^2+Z^2=R^2\}\). In spherical coordinates \((r,\theta,\varphi)\), restriction of the Euclidean metric to \(r=R\) gives
+\be\label{eq:sphericalmetric}
+g_{\SSS_R^2}=R^2(\dd\theta^2+\sin^2\theta\,\dd\varphi^2).
+\ee
+The poles are coordinate singularities for \((\theta,\varphi)\), not singularities of the sphere. The stereographic projection from \((0,0,R)\) to the equatorial plane is
+\be\label{eq:radiussphereprojection}
+w=\frac{R(X+iY)}{R-Z}.
+\ee
+Writing \(w=u+iv=s e^{i\varphi}\) and substituting spherical coordinates gives
+\be\label{eq:scaledsphere}
+s=R\cot\!\left(\frac{\theta}{2}\right).
+\ee
+Differentiating this relation gives \(\dd\theta=-2R\dd s/(R^2+s^2)\); the corresponding trigonometric identity is \(\sin\theta=2Rs/(R^2+s^2)\).
+Substituting Eq.~\eqref{eq:scaledsphere} into Eq.~\eqref{eq:sphericalmetric} gives the metric first in real polar coordinates:
+\be\label{eq:spherepolarform}
+g_{\SSS_R^2}
+=\frac{4R^4}{(R^2+s^2)^2}(\dd s^2+s^2\dd\varphi^2).
+\ee
+To express this result in complex notation, recall that the stereographic coordinate is \(w=u+iv=s e^{i\varphi}\). Its modulus satisfies \(|w|^2=w\overline w=u^2+v^2=s^2\), so replacing \(s^2\) by \(|w|^2\) does not change the radial factor. We also need to identify the corresponding squared line element. Differentiating \(w=s e^{i\varphi}\) gives \(\dd w=e^{i\varphi}(\dd s+i s\,\dd\varphi)\). The notation \(|\dd w|^2\) denotes the Euclidean metric in these coordinates, namely \(\dd u^2+\dd v^2=\dd s^2+s^2\dd\varphi^2\); it is a quadratic form on tangent vectors, rather than an ordinary scalar modulus of a differential. The factor \(e^{i\varphi}\) has unit modulus, and the mixed terms cancel when the product with the complex-conjugate differential is formed. Although polar coordinates are singular at \(s=0\), the Cartesian expression \(\dd u^2+\dd v^2\) extends smoothly through the origin. We may therefore rewrite Eq.~\eqref{eq:spherepolarform} as
+\be\label{eq:sphereplanarmetric}
+g_{\SSS_R^2}
+=\frac{4R^4}{(R^2+|w|^2)^2}|\dd w|^2.
+\ee
+For \(R=1\), Eq.~\eqref{eq:sphereplanarmetric} reduces to the pullback metric in Eq.~\eqref{eq:unitmetric}.
+
+\subsection{The hyperbolic plane as a spacelike hyperboloid}
+Consider \(\RR^{1,2}\), equipped with the pseudo-Euclidean (Minkowski) metric
+\be\label{eq:minkowskimetric}
+\eta=\dd t^2-\dd X^2-\dd Y^2.
+\ee
+Following the terminology of Dubrovin, Fomenko, and Novikov \cite{dubrovin1992}, we call the upper sheet of the two-sheeted hyperboloid
+\be\label{eq:hyperboloid}
+\HH_R^2=\{(t,X,Y):t^2-X^2-Y^2=R^2,\ t>0\}
+\ee
+the \emph{pseudo-sphere}. This use is distinct from the classical term \emph{pseudosphere} for Beltrami's tractricoid in Euclidean three-space. The upper sheet is spacelike: the restriction of \(\eta\) to its tangent spaces is negative definite. We therefore equip it with the positive-definite Riemannian metric \(g_{\HH_R^2}=-\eta|_{T\HH_R^2}\).
+
+For \(\chi\ge0\) and azimuth \(\varphi\), a polar parametrization of the upper sheet, regular away from its vertex, is
+\be\label{eq:hyperparam}
+(t,X,Y)=\bigl(R\cosh\chi,\ R\sinh\chi\cos\varphi,\ R\sinh\chi\sin\varphi\bigr).
+\ee
+Inserting its derivatives in Eq.~\eqref{eq:minkowskimetric} and changing the sign yields
+\be\label{eq:hyperpolar}
+g_{\HH_R^2}=R^2(\dd\chi^2+\sinh^2\chi\,\dd\varphi^2).
+\ee
+The radial length \(R\chi_0\) is minimal among all piecewise smooth curves from the vertex to a point with coordinate \(\chi_0\). Indeed, for every such curve \(\gamma(\tau)=(\chi(\tau),\varphi(\tau))\),
+\be\label{eq:hyperbolicminlength}
+L(\gamma)=R\int\sqrt{\dot\chi^{\,2}+\sinh^2\chi\,\dot\varphi^{\,2}}\,\dd\tau\ge R\int|\dot\chi|\,\dd\tau\ge R\chi_0.
+\ee
+If a curve revisits the vertex, apply the estimate to its last outgoing segment, where polar coordinates are regular except at the initial endpoint; previous segments add length. Equality holds for a radial meridian; hence \(\rho=R\chi\) is the intrinsic distance from the vertex \((R,0,0)\). The same argument, with \(\sinh\chi\) replaced by \(\sin\theta\), proves that the distance from the north pole to spherical colatitude \(\theta\in[0,\pi]\) is \(R\theta\). Project now from the fixed point \(Q=(-R,0,0)\) onto the plane \(t=0\):
+\be\label{eq:diskprojection}
+w=u+iv=\frac{R(X+iY)}{t+R}.
+\ee
+In hyperbolic polar coordinates, its Euclidean modulus is \(s=R\tanh(\chi/2)<R\).
+\par\Needspace{6\baselineskip}\noindent As \(\chi\) runs from \(0\) to \(+\infty\), the radial variable \(s=R\tanh(\chi/2)\) runs bijectively over \([0,R)\); allowing all angles \(\varphi\) shows that the image of the upper sheet is the open disk \(D_R=\{w\in\CC:|w|<R\}\) (Fig.~\ref{fig:hyperboloid}). The elementary hyperbolic identities
+\be\label{eq:hyperidentities}
+\dd\chi=\frac{2R}{R^2-s^2}\dd s.
+\ee
+We also have \(\sinh\chi=2Rs/(R^2-s^2)\). Together these relations turn Eq.~\eqref{eq:hyperpolar} into
+\be\label{eq:diskmetric}
+g_{D_R}=\frac{4R^4}{(R^2-s^2)^2}(\dd s^2+s^2\dd\varphi^2)
+=\frac{4R^4}{(R^2-|w|^2)^2}|\dd w|^2.
+\ee
+This is the Poincar\'e disk metric. Its Gaussian curvature is \(-1/R^2\), as calculated in Section~\ref{sec:curvature}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.97,>=Latex,font=\small]
+  % Meridional section of upper hyperboloid. Coordinates: horizontal X, vertical t.
+  \draw[->,linegray] (-2.0,0)--(3.12,0) node[right] {$X$};
+  \draw[->,linegray] (0,-1.45)--(0,3.35) node[above] {$t$};
+  \draw[linegray,thick,domain=-2.0:2.0,smooth,samples=100] plot (\x,{sqrt(1+\x*\x)});
+  \draw[linegray,dashed,thin] (-1.15,-1.15)--(1.15,1.15);
+  \draw[linegray,dashed,thin] (1.15,-1.15)--(-1.15,1.15);
+  \coordinate (Q) at (0,-1);
+  \coordinate (H) at (1.65,1.9294);
+  \coordinate (W) at (0.56325,0);
+  \draw[linkblue,thick] (Q)--(H);
+  \draw[linkblue,dashed,thick] (H)--($(Q)!1.20!(H)$);
+  \fill (Q) circle (2pt) node[below left] {$Q=(-R,0,0)$};
+  \fill (H) circle (2pt) node[above left,xshift=-5pt,yshift=5pt] {$P$};
+  \fill[linkblue] (W) circle (2pt) node[below right] {$w(P)$};
+  \draw[<->,thin] (-1.0,-0.17)--(1.0,-0.17);
+  \node[below] at (-0.66,-0.20) {$D_R$};
+  \node[above left] at (-1.05,2.25) {$\HH_R^2$};
+  \node[above] at (2.45,0.08) {$t=0$};
+\end{tikzpicture}
+\caption{Meridional section of the upper hyperboloid. Projection from \(Q=(-R,0,0)\) onto \(t=0\) yields the disk coordinate \(w=R(X+iY)/(t+R)\). The complete construction is rotationally symmetric about the \(t\)-axis.}\label{fig:hyperboloid}
+\end{figure}
+
+The use of a Minkowski ambient space is geometrically motivated. Hilbert's theorem rules out an isometric immersion of a \emph{complete} surface of constant negative curvature into Euclidean three-space \cite{hilbert1901,docarmo1976}; by contrast, the hyperboloid with the induced positive-definite metric above is a complete model of such a surface. This does not prevent local Euclidean embeddings of negatively curved surface patches.
+
+\subsection{The Poincar\'e upper half-plane}
+Let \(z=x+iy\) with \(y>0\), so that \(\HH=\{z\in\CC:\operatorname{Im}z>0\}\). The Cayley transformation from the disk \(D_R\) to \(\HH\) is the linear fractional map
+\be\label{eq:cayley}
+z=\mathcal{C}(w)=i\frac{R+w}{R-w}.
+\ee
+
+
+A direct calculation gives
+\be\label{eq:cayleyidentities}
+\operatorname{Im}z=\frac{R^2-|w|^2}{|R-w|^2}.
+\ee
+Its complex derivative is
+\be\label{eq:cayleyderivative}
+\frac{\dd z}{\dd w}=\frac{2iR}{(R-w)^2}.
+\ee
+The first identity shows that \(\operatorname{Im}\mathcal{C}(w)>0\) exactly when \(|w|<R\). Solving Eq.~\eqref{eq:cayley} for \(w\) gives the inverse
+\be\label{eq:cayleyinverse}
+w=R\frac{z-i}{z+i}.
+\ee
+Indeed, \(|z-i|<|z+i|\) for \(\operatorname{Im}z>0\), so this inverse maps \(\HH\) into \(D_R\). Thus \(\mathcal C:D_R\to\HH\) is bijective. For the upper-half-plane metric \(g_{\HH}=R^2|\dd z|^2/(\operatorname{Im}z)^2\), we pull the metric back along the Cayley map. We use \(|\dd w|^2\) in the sense already introduced between Eqs.~\eqref{eq:spherepolarform} and \eqref{eq:sphereplanarmetric}: it is the Euclidean quadratic form \(\dd u^2+\dd v^2\). In the target coordinate \(z=x+iy\), the analogous notation \(|\dd z|^2=\dd x^2+\dd y^2\) represents the upper-half-plane's underlying Euclidean quadratic form. Because \(\mathcal C\) is holomorphic, its differential multiplies complex tangent vectors by \(\mathcal C'(w)\), so that \(\mathcal C^*|\dd z|^2=|\mathcal C'(w)|^2|\dd w|^2\). Substituting the derivative from Eq.~\eqref{eq:cayleyderivative} and the imaginary part from Eq.~\eqref{eq:cayleyidentities}, we first obtain
+\be\label{eq:cayleypullbackintermediate}
+\mathcal{C}^*g_{\HH}
+=R^2\frac{4R^2|\dd w|^2/|R-w|^4}{(R^2-|w|^2)^2/|R-w|^4}.
+\ee
+The two occurrences of \(|R-w|^{-4}\) arise for different reasons: the numerator contains the modulus squared of the complex derivative, whereas the denominator comes from squaring \(\operatorname{Im}z\). Since \(|w|<R\), neither \(R-w\) nor \(R^2-|w|^2\) vanishes in the disk. We may therefore cancel the common factor \(|R-w|^{-4}\) and multiply the remaining powers of \(R\). This gives the simplified pullback metric
+\be\label{eq:cayleypullback}
+\mathcal{C}^*g_{\HH}=\frac{4R^4}{(R^2-|w|^2)^2}|\dd w|^2=g_{D_R}.
+\ee
+Equation~\eqref{eq:cayleypullback}, together with the bijectivity already established, proves that the Cayley transformation is a Riemannian isometry between the disk and the upper half-plane. The same identification of the two hyperbolic models is discussed in \cite[Sec.~7]{cannon1997} and derived directly in \cite[Ch.~3, Remark~37]{burrin2021}. In coordinates \((x,y)\) the upper-half-plane metric is explicitly
+\be\label{eq:halfplanemetric}
+g_{\HH}=R^2\frac{\dd x^2+\dd y^2}{y^2}.
+\ee
+The factor \(R^2\) is essential: without it, the curvature would be \(-1\) for every choice of \(R\), inconsistent with the isometry in Eq.~\eqref{eq:cayleypullback}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+  \definecolor{geowarm}{HTML}{BB6A21}
+  \definecolor{geocool}{HTML}{245DAD}
+  % In each model the matching geodesics carry the same color.
+  \begin{scope}[shift={(-2.65,1.57)}]
+    \fill[gray!8] (0,0) circle (1.25);
+    \draw[geowarm,very thick] (-1.25,0)--(1.25,0);
+    \draw[geocool,very thick] (0,-1.25)--(0,1.25);
+    \draw[linegray,thick] (0,0) circle (1.25);
+    \fill[white] (0,0) circle (1.5pt);
+    \fill[linegray] (0,0) circle (0.8pt);
+    \node[below] at (0,-1.53) {Poincar\'e disk};
+    \node[above left] at (-0.55,1.49) {$|w|=R$};
+    \node[below right] at (0.07,0.01) {$w=0$};
+  \end{scope}
+  \draw[->,linegray,thick] (-1.13,1.57)--(0.81,1.57)
+    node[midway,above] {$\mathcal{C}$};
+  \begin{scope}[shift={(2.72,0.31)},x=1.12cm,y=1.12cm]
+    \fill[gray!8] (-1.54,0) rectangle (1.54,2.72);
+    \draw[geocool,very thick] (-1,0) arc[start angle=180,end angle=0,radius=1];
+    \draw[geowarm,very thick] (0,0)--(0,2.53);
+    \draw[linegray,thick] (-1.54,0)--(1.54,0);
+  \end{scope}
+  \node[below] at (2.72,-0.20) {Upper half-plane};
+  \node[above right] at (2.81,1.47) {$z=i$};
+  \node[below right] at (4.00,0.30) {$y=0$};
+\end{tikzpicture}
+\caption{Corresponding geodesics under the Cayley isometry. The horizontal diameter in the disk (ochre) maps to the vertical line $\operatorname{Re}z=0$ (ochre), and the vertical diameter (blue) maps to the semicircle $|z|=1$, $\operatorname{Im}z>0$ (blue). Both pairs intersect at $w=0$, corresponding to $z=i$. The boundaries shown in gray are excluded from the models.}\label{fig:models}
+\end{figure}
+
+
+\FloatBarrier
+
+\subsection{Gaussian curvature and a unified expression}\label{sec:curvature}
+Conformality alone does not determine Gaussian curvature: two conformal metrics can have different curvatures because the derivatives of their conformal factors need not agree. To state the curvature formula precisely, we first fix the planar differential operator used throughout the calculation.
+\begin{definition}[Euclidean Laplacian]\label{def:euclideanlaplacian}
+Let \(\Omega\subseteq\RR^2\) be an open domain with Cartesian coordinates \((\xi,\eta)\), and let \(\partial\Omega=\overline{\Omega}\setminus\Omega\) denote its topological boundary. The \emph{Euclidean Laplacian} is the linear differential operator \(\Delta_\Omega:C^2(\Omega)\longrightarrow C(\Omega)\) defined, at every interior point \((\xi,\eta)\in\Omega\), by
+\be\label{eq:laplaciandefinition}
+\Delta_\Omega F:=\frac{\partial^2F}{\partial\xi^2}+\frac{\partial^2F}{\partial\eta^2}.
+\ee
+We write \(\Delta\) when the domain is understood. For the stereographic plane and the disk \(D_R\), take \((\xi,\eta)=(u,v)\); for the upper half-plane \(\HH\), take \((\xi,\eta)=(x,y)\). In the disk, \(\partial D_R=\{|w|=R\}\); in the upper half-plane, \(\partial\HH=\{y=0\}\), identified with the real axis. Neither boundary is included in its model domain. No Dirichlet or Neumann boundary condition is required here, because the Laplacian is used only as a pointwise interior differential operator, not to solve a boundary-value problem.
+\end{definition}
+For a positive function \(\lambda\in C^2(\Omega)\), the conformal metric \(g=\lambda^2(\dd\xi^2+\dd\eta^2)\) has Gaussian curvature \cite{docarmo1976}
+\be\label{eq:conformalcurvature}
+K_g=-\lambda^{-2}\Delta\log\lambda.
+\ee
+If \(F=F(s)\) depends only on \(s=(u^2+v^2)^{1/2}\), then \(\Delta F=F''(s)+F'(s)/s\) for \(s>0\), with the origin recovered by continuity. Direct differentiation yields
+\be\label{eq:loglaplacian}
+\Delta\log(R^2+s^2)=\frac{4R^2}{(R^2+s^2)^2}.
+\ee
+The analogous calculation for the disk gives
+\be\label{eq:loglaplaciannegative}
+\Delta\log(R^2-s^2)=-\frac{4R^2}{(R^2-s^2)^2}.
+\ee
+\Needspace{10\baselineskip}The conformal factors in Eqs.~\eqref{eq:sphereplanarmetric} and \eqref{eq:diskmetric} are \(\lambda_+(s)=2R^2/(R^2+s^2)\) and \(\lambda_-(s)=2R^2/(R^2-s^2)\), respectively. Substitution in Eq.~\eqref{eq:conformalcurvature} gives
+\be\label{eq:signedcurvatures}
+K_{\SSS_R^2}=\frac{1}{R^2}.
+\ee
+For the disk the curvature has the opposite sign:
+\be\label{eq:diskcurvature}
+K_{D_R}=-\frac{1}{R^2}.
+\ee
+For the upper half-plane, \(\lambda=R/y\) and \(\Delta\log(R/y)=1/y^2\). Its curvature is
+\be\label{eq:halfplanecurvature}
+K_{\HH}=-\frac{y^2}{R^2}\frac{1}{y^2}=-\frac{1}{R^2}.
+\ee
+The subscripts on \(K_{\SSS_R^2}\), \(K_{D_R}\), and \(K_{\HH}\) identify the surface or coordinate model whose Gaussian curvature is being evaluated. Thus \(K_M\) denotes the Gaussian-curvature function associated with the Riemannian metric on a surface \(M\), rather than a separate curvature parameter; in the three examples above this function is constant. In particular, the equality \(K_{D_R}=K_{\HH}=-R^{-2}\) agrees with the Cayley isometry of Eq.~\eqref{eq:cayleypullback}, since Gaussian curvature is preserved by local isometries.
+
+This agreement provides a useful consistency check on the scale factors. The map \(\mathcal C\) does not merely preserve angles: the identity \(\mathcal C^*g_{\HH}=g_{D_R}\) asserts equality of the quadratic forms on every tangent space after transporting vectors by the differential of \(\mathcal C\). Consequently, corresponding curves have identical Riemannian lengths, and the distance between any two points in the disk agrees with that between their images in the half-plane. The coordinate representations and their Euclidean boundaries are different, but they describe one and the same hyperbolic geometry with curvature \(-R^{-2}\). This is the geometric significance of the explicit pullback computation; see also \cite[Ch.~3, Remark~37]{burrin2021}.
+
+We can now place the positive-, zero-, and negative-curvature formulas in a single family. The spherical conformal factor has denominator \(1+s^2/R^2\), while its hyperbolic counterpart has denominator \(1-s^2/R^2\). Since the curvature values of these metrics are respectively \(K=R^{-2}\) and \(K=-R^{-2}\), both denominators can be written as \(1+Ks^2\), with \(s=|w|\). The coefficient \(4\) is kept so that this family reproduces the preceding stereographic and disk metrics exactly, without an additional coordinate rescaling. For a real constant \(K\), define the metric on the open coordinate domain \(\Omega_K=\{w\in\CC:1+K|w|^2>0\}\) by
+\be\label{eq:unifiedmetric}
+g_K=\frac{4}{(1+K|w|^2)^2}|\dd w|^2.
+\ee
+When \(K>0\), the domain is the whole complex plane and Eq.~\eqref{eq:unifiedmetric} reproduces Eq.~\eqref{eq:sphereplanarmetric} with \(R=K^{-1/2}\), the omitted point at infinity corresponding to the stereographic pole. When \(K=0\), the domain is again the whole plane and the metric is flat, with constant scale factor \(4\). When \(K<0\), the domain is the disk \(|w|<(-K)^{-1/2}\), and the metric becomes Eq.~\eqref{eq:diskmetric} with \(R=(-K)^{-1/2}\). This common expression makes the change of curvature sign visible while retaining the correct domain for each geometry.
+
+\Needspace{12\baselineskip}\begin{proposition}\label{prop:constantk}
+The metric \(g_K\) in Eq.~\eqref{eq:unifiedmetric} has constant Gaussian curvature equal to the parameter \(K\).
+\end{proposition}
+\begin{proof}
+Throughout the domain \(\Omega_K\), the quantity \(1+Ks^2\) is strictly positive by construction, where \(s^2=u^2+v^2\). Consequently, the metric in Eq.~\eqref{eq:unifiedmetric} has a smooth positive conformal factor \(\lambda_K=2/(1+Ks^2)\), and its logarithm is well defined. We may therefore apply the curvature formula in Eq.~\eqref{eq:conformalcurvature} at every point of \(\Omega_K\), without specifying boundary data.
+
+Taking logarithms turns the quotient in the conformal factor into the difference \(\log\lambda_K=\log2-\log(1+Ks^2)\). The constant \(\log2\) disappears upon differentiation. For the remaining term, the chain rule gives \(\partial_u\log\lambda_K=-2Ku/(1+Ks^2)\) and \(\partial_v\log\lambda_K=-2Kv/(1+Ks^2)\). Differentiating once more, and then adding the two results in accordance with Definition~\ref{def:euclideanlaplacian}, produces
+\be\label{eq:unifiedlaplacianintermediate}
+\Delta\log\lambda_K=-\frac{4K}{1+Ks^2}
++\frac{4K^2(u^2+v^2)}{(1+Ks^2)^2}.
+\ee
+The two rational terms must now be placed over the common denominator \((1+Ks^2)^2\). We multiply the numerator and denominator of the first fraction by \(1+Ks^2\), while replacing \(u^2+v^2\) in the second numerator with \(s^2\). The combined numerator becomes \(-4K(1+Ks^2)+4K^2s^2\). Expanding the product gives \(-4K-4K^2s^2+4K^2s^2\); the opposite terms in \(K^2s^2\) cancel, leaving \(-4K\). Consequently, the expression in Eq.~\eqref{eq:unifiedlaplacianintermediate} reduces to
+\be\label{eq:unifiedlaplacian}
+\Delta\log\lambda_K=-\frac{4K}{(1+Ks^2)^2}.
+\ee
+This identity holds also at \(s=0\), since all derivatives were taken in Cartesian coordinates and no division by the radial variable was required.
+
+Finally, the reciprocal squared conformal factor is \(\lambda_K^{-2}=(1+Ks^2)^2/4\). Substituting this expression and Eq.~\eqref{eq:unifiedlaplacian} into the conformal curvature formula yields
+\be\label{eq:unifiedproof}
+K_{g_K}=-\frac{(1+Ks^2)^2}{4}
+\left(-\frac{4K}{(1+Ks^2)^2}\right)=K.
+\ee
+The denominator cancels everywhere on \(\Omega_K\), so the curvature has the prescribed value \(K\) at every point of the domain, which proves the proposition.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Geodesic circles, curvature, and the boundary at infinity}
+Let \(\rho\) denote intrinsic geodesic distance from a fixed point. The radial minimality argument following Eq.~\eqref{eq:hyperpolar} gives \(\rho=R\theta\) for geodesic circles centered at a pole of the spherical metric in Eq.~\eqref{eq:sphericalmetric}, with \(0<\rho<\pi R\). The circumference of such a circle is obtained by fixing \(\theta\) and integrating the length element along \(\varphi\):
+\be\label{eq:sphericalcircle}
+L_+(\rho)=2\pi R\sin\!\left(\frac{\rho}{R}\right).
+\ee
+Integrating \(R^2\sin\theta\,\dd\theta\dd\varphi\) over the corresponding polar domain gives the disk area
+\be\label{eq:sphericalarea}
+A_+(\rho)=2\pi R^2\left[1-\cos\!\left(\frac{\rho}{R}\right)\right].
+\ee
+The hyperbolic circumference follows from Eq.~\eqref{eq:hyperpolar}, with \(\rho=R\chi\):
+\be\label{eq:hyperboliccircle}
+L_-(\rho)=2\pi R\sinh\!\left(\frac{\rho}{R}\right),
+\ee
+The enclosed hyperbolic disk area is
+\be\label{eq:hyperbolicarea}
+A_-(\rho)=2\pi R^2\left[\cosh\!\left(\frac{\rho}{R}\right)-1\right].
+\ee
+For $0<\rho<\pi R$, the positive-curvature circle has smaller circumference than the Euclidean circle of the same radius, whereas the negative-curvature circle has greater circumference. For small \(\rho\), the Taylor expansions of Eqs.~\eqref{eq:sphericalcircle}--\eqref{eq:hyperbolicarea} produce the common asymptotic formulas
+\be\label{eq:circleexpansion}
+L(\rho)=2\pi\rho-\frac{\pi K}{3}\rho^3+O(\rho^5).
+\ee
+For the area, the analogous expansion is
+\be\label{eq:areaexpansion}
+A(\rho)=\pi\rho^2-\frac{\pi K}{12}\rho^4+O(\rho^6).
+\ee
+Here \(K=1/R^2\) for Eqs.~\eqref{eq:sphericalcircle}--\eqref{eq:sphericalarea}, and \(K=-1/R^2\) for Eqs.~\eqref{eq:hyperboliccircle}--\eqref{eq:hyperbolicarea}. These expansions exhibit the first curvature correction to the Euclidean circumference and area. More generally, for a smooth Riemannian surface and a point \(p\), let \(L_p(\rho)\) and \(A_p(\rho)\) denote the circumference and area of its geodesic disk of radius \(\rho\). The classical Bertrand--Diguet--Puiseux formulas then recover the curvature at \(p\) \cite{berger2003}:
+\be\label{eq:bdp}
+K(p)=\lim_{\rho\to0^+}\frac{3\bigl(2\pi\rho-L_p(\rho)\bigr)}{\pi\rho^3}.
+\ee
+Equivalently, the area deficit gives
+\be\label{eq:bdp-area}
+K(p)=\lim_{\rho\to0^+}\frac{12\bigl(\pi\rho^2-A_p(\rho)\bigr)}{\pi\rho^4}.
+\ee
+For the constant-curvature models considered here, Eqs.~\eqref{eq:bdp} and \eqref{eq:bdp-area} reproduce the values in Eqs.~\eqref{eq:signedcurvatures} and \eqref{eq:diskcurvature}. The phrase \emph{locally Euclidean} thus has a precise asymptotic meaning: the leading terms agree with Euclidean geometry, but the next nonvanishing terms measure curvature.
+
+Finally, the boundary \(s=R\) of the Poincar\'e disk is infinitely far away in the intrinsic metric. Along a radial path, Eq.~\eqref{eq:diskmetric} gives
+\be\label{eq:radialdistance}
+\rho(s)=\int_0^s\frac{2R^2}{R^2-\sigma^2}\,\dd\sigma
+=R\log\!\left(\frac{R+s}{R-s}\right),\qquad 0\leq s<R.
+\ee
+This radial path is length-minimizing. Indeed, along any piecewise smooth curve \(\gamma(\tau)=w(\tau)\) in the disk, write \(s(\tau)=|w(\tau)|\). The function \(s(\tau)\) is Lipschitz on each compact parameter interval, so \(|\dot s|\le |\dot w|\) almost everywhere, including when the curve passes through \(w=0\). Since \(\rho'(s)=2R^2/(R^2-s^2)\),
+\be\label{eq:disklengthbound}
+L_{g_{D_R}}(\gamma)\ge\int\rho'(s)|\dot s|\,\dd\tau\ge\bigl|\rho(s_{\mathrm{end}})-\rho(s_{\mathrm{start}})\bigr|.
+\ee
+The intrinsic distance from the center to modulus \(s\) therefore equals \(\rho(s)\), which diverges as \(s\to R\). Equivalently, this follows from \(s=R\tanh(\chi/2)\) and \(\rho=R\chi\). The disk boundary lies at infinite intrinsic distance \cite{cannon1997}.
+
+\Needspace{18\baselineskip}\section{Conclusion}
+Stereographic projection is a conformal diffeomorphism but not an isometry. Its inverse provides explicit coordinates in which the round metric is a positive function times the Euclidean metric. Adding a second holomorphic chart turns the one-point compactification of the plane into the Riemann sphere. The same calculation extends to the hyperboloid, Poincar\'e disk, and upper half-plane, with the Cayley transformation identifying the two latter metrics isometrically. The conformal curvature formula and the intrinsic circumference and area of geodesic circles distinguish constant positive and constant negative curvature. These are classical constructions presented here in a common notation for pedagogical use.
+
+\medskip
+\noindent\textbf{Figure credit.} The figures were prepared in LaTeX/TikZ under the author's direction, with graphical and typesetting assistance from ChatGPT (OpenAI).
+
+\smallskip
+\noindent\textbf{Disclosure of AI assistance.} ChatGPT (OpenAI) and Claude (Anthropic) were used for editorial revision, improvement of mathematical exposition, and discussions of the reasoning and proofs in the principal propositions and theorems. The author reviewed the mathematical statements and bears sole responsibility for the final results, references, and manuscript.
+\begingroup
+\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+
+\clearpage
+\section*{Appendix: Glossary of symbols and terms}
+\noindent The symbols, coordinate conventions, and geometric terms used throughout the text are listed below.
+\par\vspace{0.4em}\noindent
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{6pt}
+\noindent\hspace*{-4.5pt}\begin{tabularx}{\textwidth}{@{}p{.275\textwidth}X@{}}
+\toprule
+\textbf{Symbol or term} & \textbf{Definition and geometric meaning}\\
+\midrule
+\multicolumn{2}{@{}l}{\itshape Spaces, coordinates, and distinguished points}\\[-0.1em]
+$\RR^n$, $\CC$ & Euclidean $n$-space; complex plane identified with $\RR^2$.\\
+$\SSS^2$, $\SSS_R^2$ & Unit sphere; sphere of radius $R$ with its round metric.\\
+$R>0$ & Geometric scale; $|K|=R^{-2}$ for nonzero constant curvature.\\
+$N$, $S$ & North and south poles, respectively, of the unit sphere.\\
+$(X,Y,Z)$; $(t,X,Y)$ & Ambient Euclidean coordinates; ambient Minkowski coordinates.\\
+$w=u+iv$, $s=|w|$ & Complex stereographic or disk coordinate; its Euclidean modulus.\\
+$q=1+u^2+v^2$ & Auxiliary quantity in the conformality proof.\\
+$z=x+iy$; $\operatorname{Im}z$ & Coordinate on the upper half-plane; imaginary part $y>0$.\\
+$D_R$, $\HH$ & Disk $|w|<R$; upper half-plane $\operatorname{Im}z>0$.\\
+$\HH_R^2$, $Q$ & Upper hyperboloid $t^2-X^2-Y^2=R^2$; projection point $(-R,0,0)$.\\
+$\widehat{\CC}$, $\infty$ & One-point compactification of $\CC$; its added point.\\[0.15em]
+\multicolumn{2}{@{}l}{\itshape Maps, metrics, and differential operators}\\[-0.1em]
+$\pi$, $\Phi=\pi^{-1}$ & Stereographic projection and its smooth inverse.\\
+$\ell(a)$ & Parametrized line through $N$ and $P$.\\
+$\widehat\Phi$ & Continuous extension of $\Phi$ to $\widehat{\CC}$.\\
+$w_N$, $w_S$ & Holomorphic coordinate charts associated with the two poles.\\
+$\widetilde{w}_N$, $\widetilde{w}_S$ & Conjugate charts inducing the outward-normal orientation.\\
+$\mathcal C$ & Cayley transformation from $D_R$ onto $\HH$.\\
+$g$, $g_{\CC}$ & Riemannian metric; Euclidean metric on the complex plane.\\
+$g_{D_R}$, $g_{\HH}$ & Hyperbolic disk and upper-half-plane metrics.\\
+$\eta$ & Ambient Minkowski bilinear form of signature $(+,-,-)$.\\
+$\lambda$, $\lambda_\pm$ & Positive conformal factors, with $+$ for sphere and $-$ for disk.\\
+$K$, $g_K$ & Gaussian curvature; one-parameter metric with constant curvature $K$.\\
+$\Delta$, $\partial\Omega$ & Euclidean Laplacian on an open domain $\Omega$; its boundary.\\
+$\Phi^*g$ & Pullback of a metric $g$ along the map $\Phi$.\\
+$\dd$, $|\dd w|^2$ & Differential notation; shorthand for $\dd u^2+\dd v^2$.\\[0.15em]
+\multicolumn{2}{@{}l}{\itshape Geometric quantities and terminology}\\[-0.1em]
+$\theta,\varphi,\chi$ & Spherical colatitude, azimuth, and hyperbolic radial parameter.\\
+$\rho$; $L_\pm(\rho)$ & Intrinsic radius; geodesic-circle circumference for curvature $\pm1/R^2$.\\
+$A_\pm(\rho)$ & Area of a geodesic disk of intrinsic radius $\rho$.\\
+$L_p(\rho)$, $A_p(\rho)$, $K(p)$ & Geodesic-circle circumference, geodesic-disk area, and Gaussian curvature at a point $p$ of a general surface.\\
+\emph{Conformal map} & Local diffeomorphism preserving angles via a positive metric factor.\\
+\emph{Isometry} & Map preserving metric lengths, hence intrinsic distances.\\
+\emph{Pseudo-sphere} & Hyperboloid model in Minkowski space (not the Euclidean tractricoid).\\
+\emph{Ideal boundary} & Boundary of the disk in Euclidean coordinates, infinitely distant intrinsically.\\
+\emph{Theorema Egregium} & Gauss's intrinsic invariance of curvature under local isometries.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{document}
