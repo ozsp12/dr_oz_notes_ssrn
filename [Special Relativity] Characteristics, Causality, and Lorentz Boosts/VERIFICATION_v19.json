@@ -1,0 +1,439 @@
+{
+  "version": "v19",
+  "pages": 37,
+  "figure_1_page": 5,
+  "figure_and_caption_unchanged": true,
+  "numbered_equations_unchanged": true,
+  "reference_numbers_unchanged": true,
+  "bibliography_byte_identical": true,
+  "first_three_pages_pixel_identical": true,
+  "warnings": [],
+  "visually_inspected_pages": [
+    4,
+    5,
+    6
+  ],
+  "layout_audit": [
+    {
+      "page": 1,
+      "largest_blank_band_pt": 59,
+      "blank_band_y_pt": [
+        719,
+        778
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 19
+    },
+    {
+      "page": 2,
+      "largest_blank_band_pt": 22,
+      "blank_band_y_pt": [
+        756,
+        778
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 6
+    },
+    {
+      "page": 3,
+      "largest_blank_band_pt": 17,
+      "blank_band_y_pt": [
+        73,
+        90
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 47
+    },
+    {
+      "page": 4,
+      "largest_blank_band_pt": 18,
+      "blank_band_y_pt": [
+        127,
+        145
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 27
+    },
+    {
+      "page": 5,
+      "largest_blank_band_pt": 37,
+      "blank_band_y_pt": [
+        480,
+        517
+      ],
+      "figure_captions": [
+        "1"
+      ],
+      "table_captions": [],
+      "full_prose_lines": 21
+    },
+    {
+      "page": 6,
+      "largest_blank_band_pt": 24,
+      "blank_band_y_pt": [
+        754,
+        778
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 20
+    },
+    {
+      "page": 7,
+      "largest_blank_band_pt": 18,
+      "blank_band_y_pt": [
+        398,
+        416
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 21
+    },
+    {
+      "page": 8,
+      "largest_blank_band_pt": 22,
+      "blank_band_y_pt": [
+        575,
+        597
+      ],
+      "figure_captions": [
+        "2"
+      ],
+      "table_captions": [],
+      "full_prose_lines": 23
+    },
+    {
+      "page": 9,
+      "largest_blank_band_pt": 19,
+      "blank_band_y_pt": [
+        328,
+        347
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 23
+    },
+    {
+      "page": 10,
+      "largest_blank_band_pt": 12,
+      "blank_band_y_pt": [
+        347,
+        359
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 25
+    },
+    {
+      "page": 11,
+      "largest_blank_band_pt": 14,
+      "blank_band_y_pt": [
+        377,
+        391
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 20
+    },
+    {
+      "page": 12,
+      "largest_blank_band_pt": 18,
+      "blank_band_y_pt": [
+        353,
+        371
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 32
+    },
+    {
+      "page": 13,
+      "largest_blank_band_pt": 15,
+      "blank_band_y_pt": [
+        451,
+        466
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 30
+    },
+    {
+      "page": 14,
+      "largest_blank_band_pt": 18,
+      "blank_band_y_pt": [
+        453,
+        471
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 21
+    },
+    {
+      "page": 15,
+      "largest_blank_band_pt": 20,
+      "blank_band_y_pt": [
+        191,
+        211
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 28
+    },
+    {
+      "page": 16,
+      "largest_blank_band_pt": 18,
+      "blank_band_y_pt": [
+        716,
+        734
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 35
+    },
+    {
+      "page": 17,
+      "largest_blank_band_pt": 11,
+      "blank_band_y_pt": [
+        434,
+        445
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 27
+    },
+    {
+      "page": 18,
+      "largest_blank_band_pt": 16,
+      "blank_band_y_pt": [
+        277,
+        293
+      ],
+      "figure_captions": [
+        "3"
+      ],
+      "table_captions": [],
+      "full_prose_lines": 31
+    },
+    {
+      "page": 19,
+      "largest_blank_band_pt": 22,
+      "blank_band_y_pt": [
+        505,
+        527
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 33
+    },
+    {
+      "page": 20,
+      "largest_blank_band_pt": 19,
+      "blank_band_y_pt": [
+        640,
+        659
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 29
+    },
+    {
+      "page": 21,
+      "largest_blank_band_pt": 39,
+      "blank_band_y_pt": [
+        739,
+        778
+      ],
+      "figure_captions": [
+        "4",
+        "5"
+      ],
+      "table_captions": [],
+      "full_prose_lines": 22
+    },
+    {
+      "page": 22,
+      "largest_blank_band_pt": 19,
+      "blank_band_y_pt": [
+        347,
+        366
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 26
+    },
+    {
+      "page": 23,
+      "largest_blank_band_pt": 22,
+      "blank_band_y_pt": [
+        239,
+        261
+      ],
+      "figure_captions": [
+        "6",
+        "7"
+      ],
+      "table_captions": [],
+      "full_prose_lines": 16
+    },
+    {
+      "page": 24,
+      "largest_blank_band_pt": 22,
+      "blank_band_y_pt": [
+        89,
+        111
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 36
+    },
+    {
+      "page": 25,
+      "largest_blank_band_pt": 16,
+      "blank_band_y_pt": [
+        762,
+        778
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 27
+    },
+    {
+      "page": 26,
+      "largest_blank_band_pt": 18,
+      "blank_band_y_pt": [
+        321,
+        339
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 22
+    },
+    {
+      "page": 27,
+      "largest_blank_band_pt": 25,
+      "blank_band_y_pt": [
+        385,
+        410
+      ],
+      "figure_captions": [],
+      "table_captions": [
+        "1"
+      ],
+      "full_prose_lines": 28
+    },
+    {
+      "page": 28,
+      "largest_blank_band_pt": 21,
+      "blank_band_y_pt": [
+        319,
+        340
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 36
+    },
+    {
+      "page": 29,
+      "largest_blank_band_pt": 31,
+      "blank_band_y_pt": [
+        404,
+        435
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 32
+    },
+    {
+      "page": 30,
+      "largest_blank_band_pt": 14,
+      "blank_band_y_pt": [
+        179,
+        193
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 17
+    },
+    {
+      "page": 31,
+      "largest_blank_band_pt": 22,
+      "blank_band_y_pt": [
+        143,
+        165
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 33
+    },
+    {
+      "page": 32,
+      "largest_blank_band_pt": 29,
+      "blank_band_y_pt": [
+        749,
+        778
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 15
+    },
+    {
+      "page": 33,
+      "largest_blank_band_pt": 22,
+      "blank_band_y_pt": [
+        565,
+        587
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 18
+    },
+    {
+      "page": 34,
+      "largest_blank_band_pt": 15,
+      "blank_band_y_pt": [
+        308,
+        323
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 27
+    },
+    {
+      "page": 35,
+      "largest_blank_band_pt": 17,
+      "blank_band_y_pt": [
+        267,
+        284
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 33
+    },
+    {
+      "page": 36,
+      "largest_blank_band_pt": 38,
+      "blank_band_y_pt": [
+        740,
+        778
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 28
+    },
+    {
+      "page": 37,
+      "largest_blank_band_pt": 148,
+      "blank_band_y_pt": [
+        630,
+        778
+      ],
+      "figure_captions": [],
+      "table_captions": [],
+      "full_prose_lines": 21
+    }
+  ]
+}

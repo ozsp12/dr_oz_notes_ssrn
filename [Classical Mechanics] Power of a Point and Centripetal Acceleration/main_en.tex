@@ -1,0 +1,440 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\emergencystretch=2em
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\begin{document}
+\title{Power of a Point and Centripetal Acceleration: \\ From Exact Circle Geometry to Local Kinematics}
+\author{Osvaldo L.\ Santos-Pereira\thanks{ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}; \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}}\\
+\small Physics Institute, Federal University of Rio de Janeiro\\ Rio de Janeiro, Brazil}
+\date{}
+\maketitle
+
+\begin{abstract}
+This work presents a correspondence between a well-known geometrical derivation of centripetal acceleration and a classical configuration of plane geometry. The physical problem is uniform circular motion, understood locally as the continuous deviation of inertial tangential motion toward the center of curvature. The relevant segment-product identity is the tangent--secant relation, already contained in classical Euclidean geometry; Steiner's 1826 contribution was to introduce the unifying notion of the power of a point. The paper reviews the historical and pedagogical literature, uses the classical geometrical relations needed for the comparison, collects their standard proofs in Appendix A, and clarifies the local character of their application to centripetal acceleration. In particular, the auxiliary geometrical deviation $h_g$ and the physical normal deviation $h_c$ agree through quadratic order in time and differ first at fourth order. With $\tau=vt/R$, their relative discrepancy is $(h_g-h_c)/h_c=-\tau^2/6+O(\tau^4)$, which gives a quantitative measure of the short-time validity of the construction. The treatment is intended for undergraduate mechanics students and provides a geometric bridge among uniform circular motion, instantaneous acceleration, and classical Euclidean geometry.
+\end{abstract}
+
+\noindent\textbf{Keywords:} centripetal acceleration; Huygens; Newton; power of a point.
+
+\section*{Glossary}
+
+\begin{description}
+
+\item[Centripetal acceleration, $a_c$] Instantaneous inward normal acceleration required for uniform circular motion. Its magnitude is derived in Section 4 to be $ a_c = v^2/R$.
+
+\item[Power of a point, $\operatorname{Pot}_{\lambda}(\mathbf{P})$] Signed scalar associated with a point $\mathbf{P}$ and a circle $\lambda$ of center $\mathbf{O}$ and radius $R$, defined by $\operatorname{Pot}_{\lambda}(\mathbf{P})=\lvert\mathbf{PO}\rvert^{2}-R^2$.
+
+\item[Tangent--secant relation] Classical Euclidean segment-product identity stating that, for an exterior point, the squared tangent length equals the product of the two secant distances.
+
+\item[Segment-product relation] Common algebraic structure underlying intersecting chords, two exterior secants, and tangent--secant configurations.
+
+\item[Tangent construction] Geometrical comparison between the inertial tangent continuation at $\mathbf{A}$ and the actual circular trajectory.
+
+\item[Inertial tangent continuation] The straight-line motion $\mathbf{r}_{\mathbf{A}}+\mathbf{v}_{\mathbf{A}}t$ that the particle would follow if the inward interaction were removed at $\mathbf{A}$.
+
+\item[Tangent--normal frame] Local orthonormal basis formed by the unit tangent $\mathbf{t}_{\mathbf{A}}$ and inward unit normal $\mathbf{n}_{\mathbf{A}}$.
+
+\item[Normal acceleration, $a_n$] Projection of the acceleration onto the inward normal, $a_n=\mathbf{n}_{\mathbf{A}}\!\cdot\!\mathbf{a}_{\mathbf{A}}$. For uniform circular motion, $a_n=a_c$.
+
+\item[Auxiliary geometrical deviation, $h_g$] Radial gap between the tangent endpoint $\mathbf{C}$ and the circle, measured along the ray through $\mathbf{O}$ and $\mathbf{C}$.
+
+\item[Physical normal deviation, $h_c$] Normal separation between the actual orbital point and the inertial tangent continuation at $\mathbf{A}$.
+
+\item[Short-time parameter, $\tau$] Dimensionless quantity $\tau=vt/R$, equal to the physical angular displacement $\theta$ for uniform circular motion.
+
+\item[Auxiliary angle, $\theta_g$] Angle determined by the tangent construction, satisfying $\theta_g=\arctan\tau$. It differs from the physical orbital angle in the finite-$t$ regime.
+
+\item[Physical orbital angle, $\theta$] Angular displacement of the particle along the circular orbit, with $\theta=\tau=vt/R$.
+
+\item[Relative discrepancy, $\varepsilon(\tau)$] Dimensionless comparison between the two deviations, $\varepsilon=(h_g-h_c)/h_c$, used to quantify the finite-time error of the geometrical construction.
+
+\item[Local limit] Limit $t\to0$ (equivalently $\tau\to0$) in which the auxiliary and physical deviations share the same quadratic coefficient.
+
+\item[Directed segment] Oriented segment whose sign depends on the chosen direction along a secant; used to express the signed power relation uniformly.
+
+\end{description}
+
+\section{Introduction}
+
+Huygens's work on circular motion is the natural starting point for the historical discussion on circular motion. In \textit{De vi centrifuga}, Huygens analyzed the tendency of a body in circular motion to recede from the center and framed the problem through what later became the standard language of centrifugal force \cite{huygens1888devi, yoder2013catalogue}. Newton's \textit{Principia} \cite{newton1729principia} provides the complementary center-seeking formulation. In Book I, Section II, Newton develops the mathematical theory of centripetal forces and studies how bodies are deflected from rectilinear inertial motion into curved trajectories. This source is central because the modern notion of centripetal acceleration is rooted in Newton's geometrical treatment of force, curvature, and orbital motion. The objective of this work is to examine the correspondence between a classical segment-product relation of plane geometry and the tangent construction used in the Newtonian tradition to derive centripetal acceleration. The central claim is that the standard tangent construction contains two logically distinct components: an exact Euclidean segment-product identity and a local short-time kinematic interpretation. The power-of-a-point formulation identifies the exact invariant, while the physical derivation requires a separate comparison between the auxiliary geometrical deviation and the normal departure of the actual circular trajectory. Section~\ref{sec:local-kinematics} shows that these two deviations have the same quadratic term and differ first at fourth order. Thus the question is not whether the tangent--secant identity itself is new, but what becomes mathematically explicit when the exact geometry and the local physical approximation are separated within a single derivation. The article is organized as follows: Section 2 develops the historical, geometrical, and pedagogical context and identifies the specific conceptual problem addressed here; Section 3 formulates the exact tangent construction through the secant-invariant power relation; Section 4 separates the auxiliary geometrical deviation from the physical circular trajectory and establishes their local asymptotic equivalence; and Section 5 summarizes the scope and conclusions. For completeness, the standard Euclidean proofs of the chord, secant, and tangent forms of the power-of-a-point theorem are collected in Appendix A after the references.
+
+\section{Historical, Geometrical, and Pedagogical Context}
+\label{sec:review}
+
+The relation $a_c=v^2/R$ belongs simultaneously to the history of mechanics, the geometry of curved motion, and the pedagogy of introductory dynamics. For the present purpose, these traditions are best organized by their logical role rather than by chronology alone. The first concerns the historical development of circular motion and central-force reasoning from Huygens and Newton onward. The second consists of elementary and pedagogical derivations that seek to expose the origin of centripetal acceleration with limited analytical machinery. The third is the classical geometry of circles, in which the products of chords, secants, and tangents are unified by the power of a point. A fourth, narrower strand contains works in which the segment-product structure appears in direct proximity to the Newtonian tangent construction. Reading these strands together makes it possible to separate three questions that are often conflated: the historical origin of the mechanics, the Euclidean status of the geometrical identity, and the local kinematic argument required to pass from an exact circle theorem to the physical acceleration of a moving particle.
+
+\subsection{Historical foundations and Newtonian geometry}
+
+Huygens and Newton provide the historical background against which later derivations should be read. Huygens's analysis of centrifugal tendency and Newton's center-seeking formulation established complementary geometrical languages for circular motion \cite{huygens1888devi,yoder2013catalogue,newton1729principia}. In the \textit{Principia}, Book I, Section II, and particularly Proposition IV and its corollaries, Newton relates uniform circular motion to the limiting geometry of deviations from rectilinear motion. The importance of this framework is not merely chronological. The tangent construction expresses, in geometrical form, the distinction between the rectilinear motion selected by inertia and the curved motion maintained by a central interaction; the centripetal quantity is recovered from the manner in which the physical trajectory departs from that tangent in the local limit. Herivel's historical study \cite{herivel1965background} places the early theories of kinematics and dynamics in the context of Galileo, Huygens, and Newton. On p.~193, his discussion identifies geometrical ideas closely related to the segment-product structure considered here; it is therefore more cautious to say that the tangent--secant structure is implicit in the discussion than to attribute to it a fully stated modern power-of-a-point argument. Westfall's study of force in seventeenth-century mechanics \cite{westfall1971force} provides the broader conceptual setting, showing how geometrical descriptions of motion were incorporated into a quantitative dynamical concept of force. Erlichson's studies are especially useful for distinguishing historical reconstruction from retrospective textbook derivation. His 1991 article \cite{erlichson1991motive} examines Newton's concepts of motive and centripetal force in the \textit{Principia}, while his 1994 study \cite{erlichson1994huygens} contrasts Huygens's and Newton's interpretations of circular motion and clarifies the different roles played by inertial and rotating frames. Cardozo Dias (2013) \cite{dias2013dinamica} similarly places Huygens, Newton, and Euler within a broader dynamical tradition and emphasizes the use of Galileo's theorem on free fall as a bridge between mechanics and infinitesimal geometry. Pourciau \cite{pourciau2019principia} examines Newton's second law in the \textit{Principia} and gives historical depth to the idea that a force changes the motion a body would otherwise have by inertia. Cardozo Dias (2023) \cite{dias2023newton} studies Newton's early documents on circular motion and argues that the decisive conceptual transition occurs in the shift from geometrical descriptions of curved motion to the analysis of motion under a central force, with particular emphasis on the 1679 correspondence with Hooke. Taken together, these studies establish a methodological constraint for any modern geometrical treatment: Newton's original constructions, later pedagogical reconstructions, and nineteenth-century terminology must be distinguished rather than projected backward onto one another.
+
+\subsection{Elementary and pedagogical derivations of centripetal acceleration}
+
+A second strand of the literature seeks derivations that expose the physical meaning of centripetal acceleration before introducing advanced analysis. Gamow's \textit{Gravity} \cite{gamow1962gravity} gives a particularly accessible account of orbital motion as continual free fall, in which the tangential motion carries the body past the Earth. This provides a useful conceptual bridge between elementary kinematics and gravitation: the body proceeds inertially along the tangent while the interaction continually changes the direction of motion. Jones and Wallingford \cite{jones1969simple} presented a short geometrical derivation intended for introductory instruction. Zebrowski \cite{zebrowski1972derivation} used elementary trigonometry and limiting arguments, Mathur \cite{Mathur1974} discussed radial and tangential components through a trigonometric derivation, and Patera \cite{patera1975deriving} pursued an analytical route designed to avoid the language of vector calculus at an early stage. These works share a pedagogical objective but differ in the mathematical machinery they suppress and, consequently, in the physical structure they make most visible. Other papers exploit alternative geometrical representations. Ninio \cite{ninio1993} used analytical geometry with elementary vector and angle concepts rather than differential calculus. Wedemeyer \cite{wedemeyer1993centripetal} employed the velocity-space or two-circle construction, in which the velocity vector changes direction while preserving its magnitude.
+In contrast, Kraft and Motz \cite{kraft1995geometric} emphasized parallel translation of vectors as the central geometrical insight. These approaches make the change in the direction of velocity explicit; the tangent-deviation construction, instead, emphasizes the spatial separation between inertial continuation and circular motion. Brownstein \cite{brownstein1994simple} gave a compact derivation based on the period relation $T=2\pi R/v=2\pi v/a$, avoiding vectors, differential calculus, and trigonometry. Newton and Henry \cite{newton2000circular} revisited circular motion through Newtonian geometrical reasoning in a form appropriate for introductory physics. Leff \cite{leff2002acceleration} treated radial acceleration for both uniform and nonuniform circular motion, and Corrao \cite{corrao2012gamow} adapted Gamow's argument to the motion of the Moon around the Earth.
+There is therefore no unique elementary derivation of $a_c=v^2/R$: different constructions remove different formal ingredients and foreground different geometrical or kinematic aspects of the same local dynamics. Recent work continues this pedagogical tradition. Chin \cite{chin2022elementary} surveys elementary derivations in relation to Huygens and Newton and argues that no-calculus methods should not be dismissed as classroom shortcuts, because they remain connected to the historical development of circular-motion reasoning. Rodrigues and Cardozo Dias \cite{rodrigues2022planetary} develop a historically motivated approach to planetary motion in which geometrical constructions can be explored using ruler-and-compass methods or dynamic geometry software. Heilig \cite{heilig2026intuitive} gives a recent classroom-oriented treatment in \textit{The Physics Teacher}, confirming that intuitive derivations of centripetal acceleration remain an active pedagogical subject. Singh \cite{singh2009centripetal} documents persistent difficulties among students and instructors when acceleration arises from a change in the direction of velocity and emphasizes the pedagogical importance of treating centripetal acceleration explicitly. The persistence of these approaches is relevant to the present analysis because a geometrical derivation is educationally useful only when the exact statement supplied by the diagram is distinguished from the approximation or limiting argument needed to interpret that statement physically.
+
+\subsection{Classical circle geometry and the power of a point}
+
+The mathematical component of the present article belongs to the classical geometry of circles. The intersecting-chords and tangent--secant segment-product relations occur already in Euclid's \textit{Elements}, Book III, Propositions 35 and 36 \cite{euclid1956elements}. Steiner's 1826 memoir \cite{steiner1826einige} did not originate these Euclidean results; its importance here lies in the introduction of the notion later known as the power of a point, which unifies chord, secant, and tangent configurations by associating a single algebraic quantity with a point and a circle. This distinction is historically essential because Newton's mechanics predates Steiner by more than a century. The modern terminology is therefore useful as an organizing language for the derivation, but it should not be confused with the historical mathematical vocabulary available to Newton. The later synthetic-geometry literature provides the natural framework for this formulation. Lachlan's \textit{An Elementary Treatise on Modern Pure Geometry} \cite{lachlan1893elementary} places the power construction within the older tradition of synthetic geometry. Johnson's \textit{Modern Geometry} \cite{johnson1929modern} gives a systematic elementary treatment of circle geometry and the segment products underlying the power relation, while Jurgensen, Donnelly, and Dolciani \cite{jurgensen1963modern} represent the school-geometry tradition in which the same identities are formulated in terms of chords, secants, and tangents. Coxeter and Greitzer's \textit{Geometry Revisited} \cite{coxeter1967geometry} gives a concise synthetic treatment of the power of a point and is particularly appropriate for the chord, secant, and tangent forms used here; Coxeter's \textit{Introduction to Geometry} \cite{coxeter1969introduction} places these relations within the wider structure of classical geometry. The Art of Problem Solving exposition \cite{aopsPowerPoint} and Bogomolny's Cut-the-Knot treatment \cite{bogomolnyPowerPoint} are retained only as supplementary expository references for the standard diagrammatic configurations. The mathematical basis of the argument rests on the classical geometry literature, and the corresponding elementary proofs are collected in \ref{app:power-point} so that the main physical argument is not interrupted by results that are standard within Euclidean geometry.
+
+\subsection{Specific correspondence, contribution, and educational scope}
+
+The literature thus contains both a long tradition of geometrical derivations of centripetal acceleration and earlier recognition of a segment-product structure closely related to the one examined here. Hall \cite{Hall01031957} is one of the earliest sources located in the literature reviewed for this article to connect Newtonian geometrical reasoning with the relation now naturally expressed through the power of a point. Herivel \cite{herivel1965background} contains a related historical discussion in which the same structure is implicit. Cardozo Dias \cite{dias2023newton} provides the closest modern historical discussion among the sources considered here. Still, its object is the historical development of Newton's reasoning on circular motion, especially the transition from early geometrical constructions to central-force dynamics and the importance of the 1679 correspondence with Hooke. The present article addresses a narrower mathematical and pedagogical question: how the tangent construction used in an elementary derivation of centripetal acceleration can be organized systematically through the classical tangent--secant segment-product relation, and precisely what remains exact when that geometrical construction is interpreted as a statement about finite-time circular motion. The contribution is therefore not a claim of historical priority for the tangent--secant correspondence.
+The Euclidean segment-product identity, Steiner's later invariant terminology, and the mechanical tangent construction play distinct logical roles and are often treated in separate historical or pedagogical contexts. The present work places them in a common notation and derivational framework. Still, its principal qualification is physical: the auxiliary intersection generated by the tangent construction is not, for finite elapsed time, the actual position of the orbiting particle. The exact Euclidean invariant must consequently be separated from the local kinematic step by which the normal acceleration is inferred. Sections~\ref{sec:exact-geometry} and \ref{sec:local-kinematics} make this distinction quantitative by defining separate geometrical and physical deviations, comparing their short-time expansions, and showing that they share the same quadratic coefficient. However, their difference begins at fourth order. The intended educational setting is undergraduate mechanics after the introduction of elementary kinematics and uniform circular motion; the local analysis additionally assumes familiarity with limits or Taylor expansions. In that setting, the construction provides a bridge between synthetic geometry and the analytical definition of instantaneous acceleration. Its pedagogical function is not to replace the standard vector or differential derivations, but to make explicit why an exact theorem of circle geometry can legitimately determine the leading local behavior of a physical trajectory even though the auxiliary geometrical point and the finite-time orbital point do not coincide. This distinction supplies a concrete example of a broader methodological lesson in mechanics: an exact geometrical identity and its physical interpretation may operate at different logical levels, and an appropriate limiting argument must justify the passage between them.
+
+\section{Exact Geometric Construction}\label{sec:exact-geometry}
+
+The literature reviewed in Section 2 shows that centripetal acceleration has been derived through several geometrical and analytical routes. \ref{app:power-point} collects the mathematical components needed here: the segment-product relations are classical Euclidean results, and Steiner's 1826 formulation \cite{steiner1826einige} provides their unification through the power of a point. The physical construction below follows the elementary tangent comparison discussed by Jones and Wallingford \cite{jones1969simple}, but its relation to the power of a point is formulated so that the invariance with respect to the secant is used explicitly rather than merely recognized after a Pythagorean factorization.
+
+\subsection{The tangent construction}
+
+Consider a particle moving with constant speed $v$ on a circle of radius $R$. At a point $\mathbf{A}$, the instantaneous velocity is tangent to the circle. If the inward interaction were removed at that instant, the particle would move along this tangent. After a short time $t$, the inertial displacement would end at $\mathbf{C}$ and would have length
+\begin{equation}
+\lvert\mathbf{AC}\rvert=vt.
+\label{eq:tangent-length}
+\end{equation}
+The tangent endpoint $\mathbf{C}$ is therefore an exterior point of the circle. By Proposition \ref{popsectan}, the squared tangent length is the power of $\mathbf{C}$ and is equal to the segment product for any secant through $\mathbf{C}$. If a general secant meets the circle at $\mathbf{X}$ and $\mathbf{Y}$, with $\mathbf{X}$ nearer to $\mathbf{C}$, then
+\begin{equation}
+\lvert\mathbf{CX}\rvert\,\lvert\mathbf{CY}\rvert=\lvert\mathbf{CA}\rvert^{2}=(vt)^2.
+\label{eq:any-secant}
+\end{equation}
+Equation~\eqref{eq:any-secant} is the geometrical invariance supplied by the power-of-a-point theorem. The particular secant used in Figure~\ref{fig:centripetal} is chosen because it passes through the center $\mathbf{O}$, so its two factors can be written immediately in terms of the radius. The ray through $\mathbf{O}$ and $\mathbf{C}$ intersects the circle at the near point $\mathbf{B}$ and at the opposite point $\mathbf{D}$. Define the positive radial excess
+\begin{equation}
+h_g\equiv\lvert\mathbf{CB}\rvert.
+\label{eq:hg-definition}
+\end{equation}
+Because $\lvert\mathbf{OB}\rvert=R$, one has $\lvert\mathbf{OC}\rvert=R+h_g$ and $\lvert\mathbf{CD}\rvert=2R+h_g$. Figure~\ref{fig:centripetal} summarizes the construction: the tangent displacement satisfies $\lvert\mathbf{AC}\rvert=vt$, the auxiliary radial gap is $h_g=\lvert\mathbf{CB}\rvert$, and the diametral secant gives $\lvert\mathbf{CD}\rvert=2R+h_g$. The point $\mathbf{B}$ is an auxiliary geometrical intersection and should not, for finite $t$, be identified with the actual orbital position. The angle $\theta_g$ is likewise auxiliary and will be distinguished in Section~\ref{sec:local-kinematics} from the physical orbital angle $\theta$. Since $\mathbf{CA}$ is tangent at $\mathbf{A}$, the exterior-point power relation gives $\lvert\mathbf{CA}\rvert^{2}=\lvert\mathbf{CB}\rvert\,\lvert\mathbf{CD}\rvert$, or $h_g(2R+h_g)=(vt)^2$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figs/centripetal_fig1.png}
+\caption{Auxiliary tangent construction defining the geometrical deviation $h_g$.}
+\label{fig:centripetal}
+\end{figure}
+
+\begin{proposition}[Tangent construction and power of the exterior point]
+\label{prop:centripetal-power}
+Let a circle have center $\mathbf{O}$ and radius $R$. At $\mathbf{A}$ on the circle, let $\mathbf{AC}$ be tangent with $\lvert\mathbf{AC}\rvert=vt$. For every secant through the exterior point $\mathbf{C}$ meeting the circle at $\mathbf{X}$ and $\mathbf{Y}$,
+\begin{equation}
+\lvert\mathbf{CX}\rvert\,\lvert\mathbf{CY}\rvert=(vt)^2.
+\label{eq:family-power}
+\end{equation}
+For the diametral secant through $\mathbf{C},\mathbf{B},\mathbf{O},\mathbf{D}$ of Figure~\ref{fig:centripetal}, with $h_g=\lvert\mathbf{CB}\rvert$, this becomes
+\begin{equation}
+h_g(2R+h_g)=(vt)^2.
+\label{eqtheo1}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $\mathbf{CA}$ is tangent to the circle at $\mathbf{A}$, Proposition \ref{popsectan} gives, for any secant through $\mathbf{C}$ meeting the circle at $\mathbf{X}$ and $\mathbf{Y}$,
+\begin{equation}
+\lvert\mathbf{CX}\rvert\,\lvert\mathbf{CY}\rvert=\lvert\mathbf{CA}\rvert^{2}.
+\end{equation}
+Using Equation~\eqref{eq:tangent-length}, the common value is $(vt)^2$, which proves Equation~\eqref{eq:family-power}. Choosing the secant through the center gives $\lvert\mathbf{CB}\rvert=h_g$ and $\lvert\mathbf{CD}\rvert=2R+h_g$, hence
+\begin{equation}
+h_g(2R+h_g)=(vt)^2.
+\end{equation}
+This is the desired diametral specialization of the secant-invariant power relation.
+\end{proof}
+
+The same identity can also be checked independently from the right triangle $\triangle \mathbf{OAC}$: because $\mathbf{OA}\perp\mathbf{AC}$,
+\begin{equation}
+(R+h_g)^2=R^2+(vt)^2,
+\label{pytha}
+\end{equation}
+which factorizes into Equation~\eqref{eqtheo1}. The logical role of the power-of-a-point theorem is nevertheless broader than this check: Equation~\eqref{eq:family-power} states that the product is independent of the secant chosen through $\mathbf{C}$, whereas the Pythagorean calculation addresses only the special diametral secant. In the notation of \ref{app:power-point}, the exterior point therefore has the exact power
+\begin{equation}
+\operatorname{Pot}_{\lambda}(\mathbf{C})=\lvert\mathbf{CO}\rvert^{2}-R^2=\lvert\mathbf{CA}\rvert^{2}=(vt)^2,
+\label{eq:power-C}
+\end{equation}
+where $\lambda$ denotes the circular orbit.
+
+\section{Local Circular Kinematics and Centripetal Acceleration}\label{sec:local-kinematics}
+
+The relation between normal deviation and normal acceleration is most clearly stated as a local property of the physical trajectory. Choose the time origin so that the particle is at the point $\mathbf{A}$ when $t=0$, and let $\mathbf{r}(t)$ denote its position vector. Assume that $\mathbf{r}$ is of class $C^3$ in a neighborhood of $t=0$. The Taylor expansion about $t=0$ is then
+\begin{equation}
+\mathbf{r}(t)=\mathbf{r}_{\mathbf{A}}
++\left.\frac{\mathrm{d}\mathbf{r}}{\mathrm{d} t}\right|_{t=0}t
++\frac{1}{2}\left.\frac{\mathrm{d}^2\mathbf{r}}{\mathrm{d} t^2}\right|_{t=0}t^2
++O(t^3).
+\label{eq:trajectory-taylor}
+\end{equation}
+The instantaneous velocity and acceleration at $\mathbf{A}$ are therefore defined separately by
+\begin{subequations}\label{eq:va-aa-definitions}
+\begin{align}
+\mathbf{v}_{\mathbf{A}}&\equiv\left.\frac{\mathrm{d}\mathbf{r}}{\mathrm{d} t}\right|_{t=0},
+\label{eq:velocity-A}\\
+\mathbf{a}_{\mathbf{A}}&\equiv\left.\frac{\mathrm{d}^2\mathbf{r}}{\mathrm{d} t^2}\right|_{t=0}.
+\label{eq:acceleration-A}
+\end{align}
+\end{subequations}
+Let $\mathbf{t}_{\mathbf{A}}=\mathbf{v}_{\mathbf{A}}/v$ be the unit tangent to the orbit at $\mathbf{A}$, and let $\mathbf{n}_{\mathbf{A}}$ be the inward unit normal, directed toward the center $\mathbf{O}$. These vectors are orthogonal, $\mathbf{t}_{\mathbf{A}}\!\cdot\!\mathbf{n}_{\mathbf{A}}=0$, and provide the local tangent--normal frame. The acceleration may consequently be decomposed as
+\begin{equation}
+\mathbf{a}_{\mathbf{A}}=a_t\,\mathbf{t}_{\mathbf{A}}+a_n\,\mathbf{n}_{\mathbf{A}},
+\label{eq:acc-decomposition}
+\end{equation}
+where $a_t=\mathbf{t}_{\mathbf{A}}\!\cdot\!\mathbf{a}_{\mathbf{A}}$ is the tangential component and the inward normal component is
+\begin{equation}
+ a_n\equiv\mathbf{n}_{\mathbf{A}}\!\cdot\!\mathbf{a}_{\mathbf{A}}.
+\label{eq:normal-acc-component}
+\end{equation}
+The zeroth- and first-order terms of Equation~\eqref{eq:trajectory-taylor} also have a direct geometrical meaning. If the inward interaction were removed at $\mathbf{A}$, the particle would preserve its instantaneous velocity and, after a time $t$, would reach the tangent point $\mathbf{C}$ of Figure~\ref{fig:centripetal}. The corresponding inertial tangent continuation has position
+\begin{equation}
+\mathbf{r}^{\mathrm{tan}}_{\mathbf{C}}(t)=\mathbf{r}_{\mathbf{A}}+\mathbf{v}_{\mathbf{A}}t.
+\label{eq:tangent-continuation}
+\end{equation}
+The actual particle instead reaches a point $\mathbf{Q}$ on the circular orbit, with position $\mathbf{r}(t)$. The vector
+\begin{equation}
+\Delta\mathbf{r}(t)\equiv\mathbf{r}(t)-\mathbf{r}^{\mathrm{tan}}_{\mathbf{C}}(t).
+\label{eq:delta-r}
+\end{equation}
+Therefore, it measures the departure of the physical trajectory from the inertial tangent continuation. In the local tangent--normal frame, $\Delta\mathbf{r}$ resolves into mutually orthogonal tangential and normal projections. Geometrically, these projections are the two legs of a right triangle whose hypotenuse is $\Delta\mathbf{r}$. Because $\mathbf{n}_{\mathbf{A}}$ is a unit vector perpendicular to $\mathbf{t}_{\mathbf{A}}$, taking the scalar product with $\mathbf{n}_{\mathbf{A}}$ removes the tangential projection and returns precisely the signed inward normal leg. We therefore define the local normal departure by
+\begin{equation}
+h_c(t)\equiv\mathbf{n}_{\mathbf{A}}\!\cdot\!\Delta\mathbf{r}(t)
+=\mathbf{n}_{\mathbf{A}}\!\cdot\!\left[\mathbf{r}(t)-\mathbf{r}_{\mathbf{A}}-\mathbf{v}_{\mathbf{A}}t\right].
+\label{eq:normal-departure-definition}
+\end{equation}
+Substituting the Taylor expansion and using Equation~\eqref{eq:normal-acc-component} gives
+\begin{equation}
+h_c(t)=\frac{1}{2}a_n t^2+O(t^3).
+\label{eq:normal-departure}
+\end{equation}
+For uniform circular motion, the speed is constant. Hence
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d} t}\!\left(\mathbf{v}\!\cdot\!\mathbf{v}\right)
+=2\,\mathbf{v}\!\cdot\!\mathbf{a}=0,
+\label{eq:constant-speed-orthogonality}
+\end{equation}
+so the acceleration has no tangential component. Since the circular trajectory bends toward its center, the remaining normal component is directed along $\mathbf{n}_{\mathbf{A}}$. In Newtonian terminology, this instantaneous inward component is the centripetal acceleration; the nontrivial magnitude relation is not assumed here but will be obtained from the geometrical construction. We therefore define
+\begin{equation}
+ a_c\equiv a_n=\mathbf{n}_{\mathbf{A}}\!\cdot\!\mathbf{a}_{\mathbf{A}}>0.
+\label{eq:centripetal-definition}
+\end{equation}
+With this definition, Equation~\eqref{eq:normal-departure} becomes $h_c(t)=\tfrac12 a_c t^2+O(t^3)$, and therefore
+\begin{equation}
+ a_c=\lim_{t\to0}\frac{2h_c(t)}{t^2}.
+\label{eq:normal-acc-definition}
+\end{equation}
+Equation~\eqref{eq:normal-acc-definition} is an instantaneous statement: it does not assume that the acceleration remains constant over a finite interval. Still, it identifies the normal acceleration as twice the quadratic coefficient that governs the separation between the physical trajectory and its tangent in the limit of arbitrarily short elapsed time. This is the modern local form of the geometrical limiting idea underlying Newtonian treatments of centripetal motion \cite{newton1729principia,erlichson1991motive}. The auxiliary geometrical deviation $h_g$ introduced in Equation~\eqref{eq:hg-definition} is distinct from $h_c$: $h_g$ is the radial gap from the tangent endpoint $\mathbf{C}$ to the circle measured along the ray through $\mathbf{C}$ and $\mathbf{O}$, whereas $h_c$ is the inward normal departure of the actual orbital point $\mathbf{Q}$ from the tangent continuation at $\mathbf{A}$. The two quantities are neither measured along the same direction nor based at the same point, so their relation must be established rather than assumed.
+
+Uniform motion supplies the remaining kinematics. The distance traveled along the circle in time $t$ is $s=vt$, while $s=R\theta$. Introduce the dimensionless short-time parameter
+\begin{equation}
+\tau\equiv\frac{vt}{R},
+\label{eq:tau}
+\end{equation}
+so that the physical angular position after time $t$ is $\theta=\tau$. By contrast, the auxiliary point $\mathbf{B}$ lies on the ray through $\mathbf{O}$ and $\mathbf{C}$, and the corresponding angle in Figure~\ref{fig:centripetal} is $\theta_g$. From the right triangle $\triangle \mathbf{OAC}$,
+\begin{equation}
+\theta_g=\arctan\tau.
+\label{eq:theta-g}
+\end{equation}
+For any finite elapsed time, therefore, the auxiliary angle is $\theta_g=\arctan\tau$ whereas the physical orbital angle is $\theta=\tau$; the two are not equal in general. Replacing $\arctan\tau$ by $\tau$ is a small-angle approximation, justified only in the local regime $|\tau|=|vt|/R\ll1$, and it cannot be applied to an arbitrary finite $t$. Consequently, the auxiliary point $\mathbf{B}$ cannot in general be identified with the physical orbital point $\mathbf{Q}$. In the local limit,
+\begin{equation}
+\arctan\tau=\tau-\frac{\tau^3}{3}+O(\tau^5),
+\end{equation}
+so the angular distinction vanishes to first order. The crucial quadratic coefficient, however, can already be obtained directly from the exact power relation before any series expansion is used. Dividing Equation~\eqref{eqtheo1} by $t^2$ gives
+\begin{equation}
+\left(2R+h_g\right)\frac{h_g}{t^2}=v^2.
+\end{equation}
+Since $h_g\to0$ as $t\to0$,
+\begin{equation}
+\lim_{t\to0}\frac{2h_g}{t^2}=\frac{v^2}{R}.
+\label{eq:hg-limit}
+\end{equation}
+Thus the power-of-a-point construction fixes the quadratic coefficient of the auxiliary deviation independently of the finite-time identification of $\mathbf{B}$ with the physical orbit.
+
+The geometrical and physical deviations can now be compared explicitly. The geometrical deviation follows exactly from Equation~\eqref{eqtheo1}, or equivalently from Equation~\eqref{pytha}:
+\begin{equation}
+h_g=\sqrt{R^2+v^2t^2}-R=R\left(\sqrt{1+\tau^2}-1\right),
+\label{eq:hg-exact}
+\end{equation}
+with short-time expansion
+\begin{equation}
+h_g=\frac{v^2t^2}{2R}-\frac{v^4t^4}{8R^3}+O(t^6).
+\label{eq:hg-expansion}
+\end{equation}
+To write the physical normal deviation explicitly, choose Cartesian coordinates with $\mathbf{O}=(0,0)$, $\mathbf{A}=(R,0)$, and tangent line $x=R$. The actual orbital point after angular displacement $\theta=\tau$ is
+\begin{equation}
+\mathbf{Q}=(R\cos\tau,R\sin\tau),
+\label{eq:Q-coordinate}
+\end{equation}
+and its distance from the tangent line measured along the inward normal is
+\begin{equation}
+h_c=R-R\cos\tau=R(1-\cos\tau),
+\label{eq:hc-exact}
+\end{equation}
+which gives
+\begin{equation}
+h_c=\frac{v^2t^2}{2R}-\frac{v^4t^4}{24R^3}+O(t^6).
+\label{eq:hc-expansion}
+\end{equation}
+Consequently,
+\begin{equation}
+h_g-h_c=-\frac{v^4t^4}{12R^3}+O(t^6).
+\label{eq:deviation-error}
+\end{equation}
+The two deviations are not equal at finite time, but their difference is fourth order and therefore
+\begin{equation}
+\lim_{t\to0}\frac{2(h_g-h_c)}{t^2}=0.
+\end{equation}
+Combining this result with Equation~\eqref{eq:hg-limit} gives
+\begin{equation}
+\lim_{t\to0}\frac{2h_c}{t^2}=\lim_{t\to0}\frac{2h_g}{t^2}=\frac{v^2}{R}.
+\label{eq:local-equivalence}
+\end{equation}
+Using Equation~\eqref{eq:normal-acc-definition}, one obtains
+\begin{equation}
+a_c=\frac{v^2}{R},
+\end{equation}
+with direction toward the center of the circle. In this ordering, the tangent--secant identity produces the quadratic coefficient of the auxiliary deviation, and Equation~\eqref{eq:deviation-error} justifies transferring that coefficient to the physical circular trajectory. A dimensionless measure of the finite-time discrepancy is obtained by normalizing with the physical deviation:
+\begin{equation}
+\varepsilon(\tau)\equiv\frac{h_g-h_c}{h_c}=\frac{\sqrt{1+\tau^2}+\cos\tau-2}{1-\cos\tau}=-\frac{\tau^2}{6}+O(\tau^4).
+\label{eq:relative-error}
+\end{equation}
+This expression makes the short-time qualification quantitative without changing the role of the construction. For illustration, if a $1\%$ tolerance is adopted, $|\varepsilon(\tau)|=0.01$, the exact expression in Equation~\eqref{eq:relative-error} gives $\tau\simeq0.249876$, corresponding to an orbital angle of approximately $14.32^{\circ}$. The numerical threshold is not intrinsic to the derivation; it simply gives scale to the asymptotic statement. This distinction preserves the pedagogical content of the classical construction while separating two logically different statements. The equality $\lvert\mathbf{CA}\rvert^{2}=\lvert\mathbf{CX}\rvert\,\lvert\mathbf{CY}\rvert$ is an exact invariant of Euclidean circle geometry. Its use in circular kinematics is local because the auxiliary intersection selected by a particular secant need not coincide with the finite-time orbital point. What survives in the short-time limit is the common second-order departure from the tangent, and that coefficient is precisely the centripetal acceleration.
+
+\begin{remark}[Power associated with the tangent endpoint]
+\label{rem:ac-power}
+Equation~\eqref{eq:power-C} shows that the squared tangent displacement $\lvert\mathbf{AC}\rvert^{2}=(vt)^2$ is the power of the exterior point $\mathbf{C}$ with respect to the circular orbit. Equation~\eqref{eq:family-power} adds the geometrically stronger statement that the same value is obtained from every secant through $\mathbf{C}$. The diametral secant is therefore not the definition of the correspondence but the most convenient member of a secant family for expressing the product in terms of $R$ and $h_g$.
+\end{remark}
+
+\section{Conclusion}
+
+This work has examined a classical geometric route to centripetal acceleration and its correspondence to the tangent--secant relation in circle geometry. The historical attribution requires a clear distinction: the underlying segment-product relations are Euclidean, whereas Steiner's 1826 contribution \cite{steiner1826einige} introduced the power of a point as a unifying quantity. Newton's treatment of circular motion therefore belongs to a geometrical tradition that long predates the nineteenth-century terminology, even though the modern power-of-a-point language provides an efficient way to describe the structure of the construction. For the tangent endpoint $\mathbf{C}$, the exact geometrical statement is that $\operatorname{Pot}_{\lambda}(\mathbf{C})=\lvert\mathbf{CA}\rvert^{2}=\lvert\mathbf{CX}\rvert\,\lvert\mathbf{CY}\rvert=(vt)^2$ for every secant through $\mathbf{C}$ meeting the circle at $\mathbf{X}$ and $\mathbf{Y}$. The diametral secant is the convenient member of this family for which the product becomes $h_g(2R+h_g)$. Thus, the Pythagorean factorization of the right triangle $\triangle \mathbf{OAC}$ verifies the selected configuration. At the same time, the power-of-a-point formulation identifies the common invariant shared by the complete secant family. The physical interpretation is local rather than finite-time exact. The auxiliary point $\mathbf{B}$ and the physical orbital point $\mathbf{Q}$ have angular positions $\theta_g=\arctan\tau$ and $\theta=\tau$, respectively, with $\tau=vt/R$. Correspondingly, $h_g$ is a radial gap measured along the ray through $\mathbf{O}$ and $\mathbf{C}$, whereas $h_c$ is the normal distance from $\mathbf{Q}$ to the tangent at $\mathbf{A}$. Their difference begins at fourth order, $h_g-h_c=-v^4t^4/(12R^3)+O(t^6)$, and their relative discrepancy satisfies $\varepsilon(\tau)=-\tau^2/6+O(\tau^4)$. A $1\%$ tolerance in $|\varepsilon|$ corresponds to $\tau\simeq0.249876$, or an orbital angle of approximately $14.32^{\circ}$. Nevertheless, the exact power relation fixes the common quadratic coefficient, and the local trajectory expansion then gives the familiar centripetal acceleration $a_c=v^2/R$. The distinction between exact Euclidean identity and local physical interpretation is therefore the central qualification established by the construction.
+
+The pedagogical value of the argument lies in demonstrating the relationship among inertial motion, curvature, and classical circle geometry before introducing more advanced analytical machinery. The historical and pedagogical literature reviewed in Section 2 shows that this objective has motivated tangent-displacement, trigonometric, velocity-space, and historically reconstructed derivations. The present treatment retains the classical proofs in Appendix~\ref{app:power-point}, while making explicit the distinct roles of Euclidean geometry, Steiner's later invariant language, and local circular kinematics. No classroom validation or comparative educational study is claimed here.
+
+\bibliographystyle{unsrturl}
+\bibliography{centripetal}
+
+
+\clearpage
+\appendix
+\numberwithin{figure}{section}
+\section{Power of a Point in Classical Circle Geometry}\label{app:power-point}
+
+\subsection{Historical clarification and notation}
+
+The segment-product relations used in this article belong to classical Euclidean circle geometry. In particular, the intersecting-chords and tangent--secant configurations appear in Euclid's \textit{Elements}, Book III, Propositions 35 and 36 \cite{euclid1956elements}. Steiner's contribution in 1826 \cite{steiner1826einige} was of a different kind: he introduced the notion of power as a quantity associated with a point and a circle, thereby providing a unified algebraic interpretation of these classical configurations. Newton's geometrical mechanics therefore predates Steiner and was developed within a mathematical tradition in which the underlying Euclidean results were already available. For completeness, and to keep the subsequent correspondence self-contained, we briefly recall the classical proofs of the segment-product relations used in Section~\ref{sec:exact-geometry}. These results are standard; their inclusion in this appendix is intended to fix the notation and make explicit the geometrical structure required by the physical argument. Throughout this section, point labels are set in bold upright type, and $\lvert\mathbf{XY}\rvert$ denotes the ordinary positive length of the segment joining $\mathbf{X}$ and $\mathbf{Y}$. When directed segments are introduced later, $\overline{\mathbf{XY}}$ denotes the corresponding signed segment along an oriented secant. The three Euclidean configurations considered below are not independent results but different manifestations of the same segment-product structure. We first recall them in their usual positive-length form and then collect them into the signed power-of-a-point formulation.
+
+\subsection{Classical segment-product configurations}
+
+Figure~\ref{steinerpop} summarizes the three standard geometrical configurations. The first involves two chords intersecting inside the circle; the second involves two secants drawn from an exterior point; the third is the tangent--secant limiting case. The proofs are included only to make the later mechanical correspondence explicit and self-contained.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figs/steinerpop.png}
+    \caption{Classical intersecting-chords, exterior-secant, and tangent--secant configurations.}
+    \label{steinerpop}
+\end{figure}
+
+\begin{proposition}[Intersecting chords]
+\label{pop2chords}
+Let $\mathbf{AD}$ and $\mathbf{CB}$ be two chords of a circle intersecting at an interior point $\mathbf{P}$, as shown in the first panel of Figure~\ref{steinerpop}. Then
+\begin{equation}
+\lvert\mathbf{AP}\rvert\,\lvert\mathbf{DP}\rvert=\lvert\mathbf{BP}\rvert\,\lvert\mathbf{CP}\rvert.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider $\triangle \mathbf{ABP}$ and $\triangle \mathbf{CDP}$. The angles $\angle \mathbf{ABP}$ and $\angle \mathbf{CDP}$ subtend the same chord $\mathbf{AC}$, while $\angle \mathbf{APB}$ and $\angle \mathbf{CPD}$ are vertically opposite. Hence $\triangle \mathbf{ABP}\sim\triangle \mathbf{CDP}$, so
+\begin{equation}
+\frac{\lvert\mathbf{AP}\rvert}{\lvert\mathbf{CP}\rvert}=\frac{\lvert\mathbf{BP}\rvert}{\lvert\mathbf{DP}\rvert},
+\end{equation}
+which gives $\lvert\mathbf{AP}\rvert\,\lvert\mathbf{DP}\rvert=\lvert\mathbf{BP}\rvert\,\lvert\mathbf{CP}\rvert$.
+\end{proof}
+
+The intersecting-chords identity already exhibits the essential invariant structure. Once the point of intersection is fixed, the product of the two directed distances along one line is equal to the corresponding product along the other. For an interior point, however, the use of ordinary positive lengths hides the sign that later appears naturally in the definition of power.
+
+\begin{proposition}[Two secants from an exterior point]
+\label{pop2sec}
+Let $\mathbf{P}$ be a point outside a circle. Let two secants from $\mathbf{P}$ intersect the circle at $\mathbf{A},\mathbf{D}$ and $\mathbf{C},\mathbf{B}$, respectively, with $\mathbf{A}$ and $\mathbf{C}$ the nearest intersection points to $\mathbf{P}$, as shown in the second panel of Figure~\ref{steinerpop}. Then
+\begin{equation}
+\lvert\mathbf{PA}\rvert\,\lvert\mathbf{PD}\rvert=\lvert\mathbf{PC}\rvert\,\lvert\mathbf{PB}\rvert.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider $\triangle \mathbf{PAB}$ and $\triangle \mathbf{PCD}$. They share the angle at $\mathbf{P}$, and the remaining relevant angles are equal because the corresponding inscribed angles subtend the same chord $\mathbf{DB}$. Therefore $\triangle \mathbf{PAB}\sim\triangle \mathbf{PCD}$, which gives
+\begin{equation}
+\frac{\lvert\mathbf{PA}\rvert}{\lvert\mathbf{PC}\rvert}=\frac{\lvert\mathbf{PB}\rvert}{\lvert\mathbf{PD}\rvert},
+\end{equation}
+and hence $\lvert\mathbf{PA}\rvert\,\lvert\mathbf{PD}\rvert=\lvert\mathbf{PC}\rvert\,\lvert\mathbf{PB}\rvert$.
+\end{proof}
+
+For an exterior point, both factors in each product are positive when ordinary lengths are used. This is the form most directly connected with the construction employed in Section~\ref{sec:exact-geometry}.
+
+\begin{proposition}[Tangent--secant form]
+\label{popsectan}
+Let $\mathbf{P}$ be a point outside a circle. Let $\mathbf{PA}$ be tangent to the circle at $\mathbf{A}$, and let a secant from $\mathbf{P}$ intersect the circle first at $\mathbf{C}$ and then at $\mathbf{B}$, as shown in the third panel of Figure~\ref{steinerpop}. Then
+\begin{equation}
+\lvert\mathbf{PC}\rvert\,\lvert\mathbf{PB}\rvert=\lvert\mathbf{PA}\rvert^{2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider $\triangle \mathbf{PAC}$ and $\triangle \mathbf{PBA}$. The angle at $\mathbf{P}$ is common. By the tangent--chord theorem, the angle between the tangent $\mathbf{PA}$ and chord $\mathbf{AC}$ equals the inscribed angle subtended by the same chord, so the triangles are similar. Therefore
+\begin{equation}
+\frac{\lvert\mathbf{PA}\rvert}{\lvert\mathbf{PB}\rvert}=\frac{\lvert\mathbf{PC}\rvert}{\lvert\mathbf{PA}\rvert},
+\end{equation}
+which yields $\lvert\mathbf{PA}\rvert^{2}=\lvert\mathbf{PC}\rvert\,\lvert\mathbf{PB}\rvert$.
+\end{proof}
+
+The tangent--secant form is the configuration required later. Its relevance is not merely that one particular secant reproduces the squared tangent length, but that every secant through the same exterior point yields the same segment product. This secant invariance is the geometrical content that becomes especially transparent in the language of power of a point.
+
+\subsection{Signed power of a point}
+
+The three configurations above can be unified by introducing the signed power of a point. Let $\lambda$ be a circle with center $\mathbf{O}$ and radius $R$. The power of a point $\mathbf{P}$ with respect to $\lambda$ is
+\begin{equation}
+\operatorname{Pot}_{\lambda}(\mathbf{P})=\lvert\mathbf{PO}\rvert^{2}-R^2.
+\label{eq:power-definition}
+\end{equation}
+Therefore,
+\begin{equation}
+\begin{cases}
+\operatorname{Pot}_{\lambda}(\mathbf{P})>0, & \text{if } \mathbf{P} \text{ lies outside the circle }(\lvert\mathbf{PO}\rvert>R),\\[4pt]
+\operatorname{Pot}_{\lambda}(\mathbf{P})=0, & \text{if } \mathbf{P} \text{ lies on the circle }(\lvert\mathbf{PO}\rvert=R),\\[4pt]
+\operatorname{Pot}_{\lambda}(\mathbf{P})<0, & \text{if } \mathbf{P} \text{ lies inside the circle }(\lvert\mathbf{PO}\rvert<R).
+\end{cases}
+\end{equation}
+For an exterior point, ordinary positive lengths give
+\begin{equation}
+\operatorname{Pot}_{\lambda}(\mathbf{P})=\lvert\mathbf{PA}\rvert\,\lvert\mathbf{PD}\rvert=\lvert\mathbf{PC}\rvert\,\lvert\mathbf{PB}\rvert,
+\end{equation}
+and, for a tangent,
+\begin{equation}
+\operatorname{Pot}_{\lambda}(\mathbf{P})=\lvert\mathbf{PT}\rvert^{2}.
+\end{equation}
+For an interior point, the positive-length chord relation remains positive while the signed power is negative:
+\begin{equation}
+\operatorname{Pot}_{\lambda}(\mathbf{P})=-\lvert\mathbf{PA}\rvert\,\lvert\mathbf{PD}\rvert=-\lvert\mathbf{PB}\rvert\,\lvert\mathbf{PC}\rvert.
+\end{equation}
+The sign difference is purely geometrical: for an interior point, the two intersections on any secant lie on opposite sides of $\mathbf{P}$. Directed segments therefore provide a natural way to absorb the sign into the product itself. Orient each secant line and interpret $\overline{\mathbf{PX}}$ as the signed coordinate difference from $\mathbf{P}$ to $\mathbf{X}$ along that oriented line. Then the relation can be written uniformly as
+\begin{equation}
+\overline{\mathbf{PA}}\,\overline{\mathbf{PD}}=\overline{\mathbf{PB}}\,\overline{\mathbf{PC}}=\operatorname{Pot}_{\lambda}(\mathbf{P}).
+\label{eq:directed-power}
+\end{equation}
+Figure~\ref{steinerpop2} illustrates three complementary interpretations using ordinary positive lengths. In panel (a), $\mathbf{P}$ lies outside the circle and $\mathbf{PT}$ is tangent at $\mathbf{T}$, so the power is positive and equals $\lvert\mathbf{PT}\rvert^{2}$. In panel (b), $\mathbf{P}$ lies inside the circle and $\mathbf{PS}$ is perpendicular to $\mathbf{PO}$ with $\mathbf{S}$ on the circle; the right triangle $\triangle \mathbf{OPS}$ gives $\lvert\mathbf{PS}\rvert^{2}=R^2-\lvert\mathbf{PO}\rvert^{2}=-\operatorname{Pot}_{\lambda}(\mathbf{P})$. In panel (c), $\mathbf{P}$ lies outside the circle and a secant intersects it at $\mathbf{S}_1$ and $\mathbf{S}_2$, giving $\lvert\mathbf{PS_1}\rvert\,\lvert\mathbf{PS_2}\rvert=\operatorname{Pot}_{\lambda}(\mathbf{P})$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[scale=0.2]{figs/steinerpop2.png}
+\caption{Signed power of a point with respect to a circle of center $\mathbf{O}$ and radius $R$. (a) For an exterior point, $\operatorname{Pot}_{\lambda}(\mathbf{P})=\lvert\mathbf{PT}\rvert^{2}>0$. (b) For an interior point, $\operatorname{Pot}_{\lambda}(\mathbf{P})<0$ and $\lvert\mathbf{PS}\rvert^{2}=-\operatorname{Pot}_{\lambda}(\mathbf{P})$. (c) For an exterior secant, $\operatorname{Pot}_{\lambda}(\mathbf{P})=\lvert\mathbf{PS_1}\rvert\,\lvert\mathbf{PS_2}\rvert>0$.}
+\label{steinerpop2}
+\end{figure}
+
+The main point for the mechanical application is now explicit. The tangent length and every secant product through a fixed exterior point represent the same invariant quantity. Section~\ref{sec:exact-geometry} applies precisely this exterior-point form to the tangent endpoint generated by inertial motion.
+
+\end{document}

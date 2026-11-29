@@ -1,0 +1,1679 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{graphicx,adjustbox,booktabs,array,tabularx,longtable}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\captionsetup[subfigure]{labelformat=simple}
+\renewcommand{\thesubfigure}{(\alph{subfigure})}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{needspace}
+\setlist[enumerate]{itemsep=5pt,topsep=6pt}
+\usepackage[american]{babel}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr}
+\usepackage[a4paper,left=23mm,right=23mm,top=22mm,bottom=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[unicode=true,pdfencoding=auto,psdextra,colorlinks=true,citecolor=black,linkcolor=black,urlcolor=blue,bookmarksopen=true]{hyperref}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\bse}{\begin{subequations}}
+\newcommand{\ese}{\end{subequations}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem*{centraltheorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Characteristics, Causality, and Lorentz Boosts}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{0pt}
+\emergencystretch=2.5em
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}
+\renewcommand{\topfraction}{.88}\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.10}\renewcommand{\floatpagefraction}{.95}
+\title{\bfseries Characteristics, Causality,\\and Lorentz Boosts\\[.3em]\large The One-Dimensional Wave Equation}
+\author{Osvaldo L. Santos-Pereira\\[.3em]
+\small ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}\quad
+\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\\[.3em]
+\small Physics Institute, Universidade Federal do Rio de Janeiro, Rio de Janeiro, Brazil}
+\date{}
+\hypersetup{pdftitle={Characteristics, Causality, and Lorentz Boosts: The One-Dimensional Wave Equation},pdfauthor={Osvaldo L. Santos-Pereira},pdfsubject={Lecture notes on the wave equation, causal order, and Lorentz transformations},pdfkeywords={wave equation; causal order; causal automorphisms; d'Alembert formula; null coordinates; Lorentz boosts; rapidity; Lie symmetries}}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+These notes connect characteristics of the one-dimensional wave equation with Lorentz transformations and causal order. Exact operator invariance determines the Lorentz isometries; time orientation and a prescribed origin velocity select a unique boost. Covariance leaves a scale, while causal order in two dimensions permits nonlinear null-coordinate changes. Following classical results, reciprocal origin velocities recover linearity under differentiability at the origin, and reciprocal rod measurements fix the scale. The treatment includes worked examples, geometric figures, exercises with hints, and an explicit characteristic reduction for advanced undergraduates beginning research.
+\end{abstract}
+\begin{centraltheorem}[Lorentz boost from exact invariance of the wave operator]
+Let $(x',q')^{\mathsf T}=\mathsf M(x,q)^{\mathsf T}$, with $\mathsf M=(a_{ij})$ real and invertible and $q=ct$, where $c>0$. Write $\Box=\partial_x^2-\partial_q^2$ and $\Box'=\partial_{x'}^2-\partial_{q'}^2$. Suppose $\Box'=\Box$ on every $C^2$ field after the chain rule, $a_{22}>0$, $\det\mathsf M=1$, and the primed origin moves along $x=\beta q$. Then $|\beta|<1$ and
+\[
+x'=\gamma(x-\beta q),\qquad q'=\gamma(q-\beta x),\qquad\gamma=(1-\beta^2)^{-1/2}.
+\]
+\end{centraltheorem}
+\begin{proof}
+The chain rule gives $\partial_x=a_{11}\partial_{x'}+a_{21}\partial_{q'}$ and $\partial_q=a_{12}\partial_{x'}+a_{22}\partial_{q'}$. Substitute these expressions into $\Box$ and match the coefficients of $\partial_{x'}^2$, $\partial_{q'}^2$, and $\partial_{x'}\partial_{q'}$ with those of $\Box'$. This gives
+\[
+a_{11}^2-a_{12}^2=1,\qquad a_{22}^2-a_{21}^2=1,\qquad a_{11}a_{21}=a_{12}a_{22}.
+\]
+The first equation ensures $a_{11}\ne0$. On the primed origin's worldline, $x'=a_{11}\beta q+a_{12}q=0$ for every $q$, hence $a_{12}=-\beta a_{11}$. The mixed condition then gives $a_{21}=-\beta a_{22}$. Substitution into the second equation yields
+\[
+(1-\beta^2)a_{22}^2=1.
+\]
+Since $a_{22}$ is real, this forces $|\beta|<1$; the future-orientation condition $a_{22}>0$ selects $a_{22}=\gamma$. Finally, the determinant condition fixes the remaining sign:
+\[
+1=\det\mathsf M=a_{11}a_{22}-a_{12}a_{21}=a_{11}\gamma(1-\beta^2)=a_{11}/\gamma.
+\]
+Therefore $a_{11}=\gamma$ and $a_{12}=a_{21}=-\gamma\beta$, giving the displayed boost. Section 3 gives the full argument, the four Lorentz components, and the causal characterization.
+\end{proof}
+\noindent\textbf{Keywords:} wave equation; causal order; causal automorphisms; d'Alembert formula; null coordinates; Lorentz boosts; rapidity; Lie symmetries.
+
+\clearpage
+\section*{Glossary}\label{sec:notation}
+\addcontentsline{toc}{section}{Glossary}
+
+\begingroup
+\renewcommand{\arraystretch}{1.1}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol}&\textbf{Meaning}\\\midrule
+$q=ct$ & Time coordinate with dimensions of length.\\
+$u=q-x$ & First null coordinate.\\
+$w=q+x$ & Second null coordinate.\\
+$\psi(x,q)$ & Scalar field in the unprimed coordinates.\\
+$\Psi(u,w)$ & The same scalar field in null coordinates.\\
+$\varphi(x',q')$ & The same scalar field in primed coordinates.\\
+$\Box$ & Unprimed wave operator.\\
+$\Box'$ & Primed wave operator.\\
+$P_+$ & Transport factor $\partial_q+\partial_x$.\\
+$P_-$ & Transport factor $\partial_q-\partial_x$.\\
+$[O_1,O_2]$ & Operator commutator $O_1O_2-O_2O_1$.\\
+$v,\mathbf v$ & Relative velocity; boldface denotes a spatial vector in Appendix A.\\
+$\beta$ & Dimensionless velocity $v/c$.\\
+$\boldsymbol\beta$ & Dimensionless velocity vector $\mathbf v/c$ in Appendix A.\\
+$\gamma$ & Lorentz factor.\\
+$\chi$ & Rapidity.\\
+$\mathsf M$ & Linear coordinate matrix in the order $(x,q)$.\\
+$a_{ij}$ & Entries of the matrix $\mathsf M$.\\
+$Y$ & Coordinate column $(x,q)^{\mathsf T}$.\\
+$\eta_2$ & Metric $\operatorname{diag}(1,-1)$ in the order $(x,q)$.\\
+$\nabla_{x,q}$ & Derivative column in the order $(x,q)$.\\
+$\Lambda_2(\chi)$ & Collinear boost in the order $(x,q)$.\\
+$\mathsf R$ & Spatial reflection in $1+1$ dimensions.\\
+$\mathsf T$ & Time reversal in $1+1$ dimensions.\\
+$O(1,1)$ & The $1+1$ Lorentz group.\\
+$X$ & Time-first four-coordinate column.\\
+$\eta$ & Four-dimensional metric $\operatorname{diag}(-1,1,1,1)$.\\
+$\Lambda$ & Four-dimensional Lorentz matrix.\\
+$SO^+(1,3)$ & Proper orthochronous Lorentz group.\\
+$B(\boldsymbol\beta)$ & Standard boost in an arbitrary spatial direction.\\
+$B_x(\beta)$ & Standard boost along $x_1$.\\
+$\rho$ & Positive overall scale of a Lorentz map.\\
+$\mathcal C^+$ & Closed future causal cone.\\
+$\preceq$ & Causal order.\\
+$\mathcal S_{\mathrm w}$ & Space of $C^2$ wave solutions.\\
+$\mathsf Z$ & Null-coordinate matrix.\\
+$\mathsf M_{\mathrm n}$ & Null representation $\mathsf Z\mathsf M\mathsf Z^{-1}$.\\
+$\mathcal U$ & One-variable change of the null coordinate $u$.\\
+$\mathcal W$ & One-variable change of the null coordinate $w$.\\
+$r_\beta$ & Ratio $(1-\beta)/(1+\beta)$ in the reciprocal-velocity argument.\\
+$K$ & Boost generator.\\
+$\mathcal V$ & General null-coordinate vector field.\\
+$\widetilde{k}$ & Phase covector; $(k,-\Omega)^{\mathsf T}$ in Appendix B.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\clearpage
+\section{Introduction}\label{sec:introduction}
+Differential equations admit several mathematically distinct kinds of transformations. A change of independent variables represents a field in another coordinate chart. A symmetry of an equation preserves its set of solutions, possibly without leaving the differential expression itself unchanged. These notes connect characteristic solutions, causal order, and the assumptions that determine a Lorentz boost. 
+
+The wave equation provides a common setting for coordinate changes and spacetime symmetries. D'Alembert's eighteenth-century analysis of vibrating strings introduced traveling profiles and stimulated the subsequent discussions of arbitrary functions involving Euler and Bernoulli \cite{mactutorDAlembert}. The method of characteristics and the associated Cauchy problem are treated systematically by Courant and Hilbert \cite{courantHilbert1962}, Strauss \cite{strauss2007}, and Evans \cite{evans2010}. In special relativity, the same constant-coefficient operator arises for a massless scalar disturbance in inertial coordinates, where its null characteristics coincide with the light cone. The geometric structure is fixed by the Lorentz transformations introduced in the special theory of relativity \cite{einstein1905electrodynamics} and discussed in relativistic electrodynamics \cite{jackson1998classical}.
+
+Several pedagogical derivations of the Lorentz transformation illuminate different assumptions. Rothenstein \cite{waveEqRelativity} and Hassani \cite{Hassani_2008} emphasize kinematical and geometric reasoning, whereas Heras \cite{heras2016lorentz} uses the wave operator as the starting point. The accompanying comment and addendum \cite{dirocco2017comment,heras2017addendum}, as well as the analysis of Voigt transformations \cite{heras2017voigt}, expose the distinction between exact invariance and weaker covariance of the homogeneous equation. The relativistic coordinate convention follows the standard treatment of Steane \cite{steane2012}.
+
+Causal structure adds a separate characterization problem. The classical Alexandrov--Zeeman rigidity results and the light-cone formulation of Borchers and Hegerfeldt constrain global transformations in more than two spacetime dimensions \cite{alexandrov1967,zeeman1964,borchersHegerfeldt1972}. In two dimensions, arbitrary increasing changes of the null coordinates give a larger family \cite{low2011,kim2013}. Kim characterizes sufficiently smooth causal automorphisms by preservation of wave solutions with orientation conditions; our linear theorem is a restriction of that result. His subsequent derivation obtains Lorentz transformations without assuming linearity, using reciprocal origin velocities and reciprocal rod measurements \cite{kim2013relativity}. We present these classical arguments in the characteristic coordinates of the wave equation, with their regularity and zero-velocity qualifications explicit.
+
+The organizing question is which operator identity controls a proposed transformation and what it implies for the relevant solution space. Commuting transport factors expose propagation directions. A boost generator commuting with the wave operator describes a symmetry of a fixed equation. In both calculations an operator must be understood through its action on an admissible field: composing differential expressions in a different order need not produce the same result. This observation connects elementary differentiation to the language of infinitesimal symmetries developed systematically by Olver \cite{olver1993}. We begin with explicit products of first-order operators and introduce the boost generator after deriving its finite transformation. The calculations keep the geometric and algebraic interpretations distinct.
+
+\noindent\emph{Prerequisites and roadmap.} The reader is assumed to know multivariable calculus, linear algebra, and ordinary differential equations. The notation $C^k$ means that all derivatives through order $k$ exist and are continuous. No course in Lie theory or causal geometry is assumed: the needed notions of group, covector, cone, causal order, and generator are introduced when they enter the argument. Section\,\ref{sec:wave-characteristics} solves the wave equation through characteristics and initial data; Appendix\,\ref{sec:explicit-characteristics} repeats the reduction with every partial derivative shown. Section\,\ref{sec:wave} distinguishes exact invariance, physical branch choices, scale freedom, and causal characterization. Section\,\ref{sec:hyperbolic} interprets the matrices as hyperbolic rotations and develops the light-cone diagrams. Section\,\ref{sec:covariance} defines symmetry language and compares finite maps with infinitesimal generators. The appendices also supply the general boost, the Fourier symbol, and exercises with hints in the order of the preceding material.
+
+The guiding task is to identify what each assumption actually determines. A differential-operator identity, a choice of time orientation, a prescribed origin velocity, and a statement about all solutions answer different questions; keeping them separate makes the classical connections precise.
+
+\section{The Wave Equation, Characteristics, and Initial Data}\label{sec:wave-characteristics}\label{sec:factorization}
+The wave equation connects factorization, changes of coordinates, and propagation from prescribed data. We first find its characteristic directions, then use them as coordinates. Integration then produces the general traveling profiles and solves the initial-value problem.
+
+\subsection{A constant propagation speed}
+Let $\psi_{\mathrm{phys}}(x,t)$ be a $C^2$ scalar field on $\R^2$, where $x$ is a spatial coordinate and $t$ is physical time. Fix a speed $c>0$. The one-dimensional wave equation is
+\be\label{eq:classical-wave}
+\frac{\partial^2\psi_{\mathrm{phys}}}{\partial t^2}=c^2\frac{\partial^2\psi_{\mathrm{phys}}}{\partial x^2}.
+\ee
+For waves in a material medium, $c$ is a propagation speed and the medium may select a preferred rest frame. In the relativistic application it is the vacuum speed of light, and the field is assumed to transform as a Lorentz scalar. The same differential expression can occur in these different settings. Its mathematical invariance alone does not establish a relativity principle for a medium.
+
+Introduce the time coordinate with dimensions of length, $q=ct$, and define the field using that coordinate by $\psi(x,q)=\psi_{\mathrm{phys}}(x,q/c)$. Conversely $\psi_{\mathrm{phys}}(x,t)=\psi(x,ct)$. The first chain rule gives $\partial_t\psi_{\mathrm{phys}}=c\partial_q\psi$ at $q=ct$. Since $c$ is constant, a second differentiation gives $\partial_t^2\psi_{\mathrm{phys}}=c^2\partial_q^2\psi$. We use the metric signature $(-,+,+,+)$ in time-first coordinates. Define the wave operator acting on functions of $(x,q)$ by
+\be\label{eq:wave-operator-definition}
+\Box_{x,q}=\frac{\partial^2}{\partial x^2}-\frac{\partial^2}{\partial q^2},\qquad \Box\equiv\Box_{x,q}.
+\ee
+Using this notation, division of Eq.\,\eqref{eq:classical-wave} by $c^2$ and rearrangement give
+\be\label{eq:wave-equation}
+\Box\psi=0.
+\ee
+Both independent coordinates now have the same dimension. Throughout the main calculation $q$ denotes the time coordinate; $\dd s^2$ will denote the spacetime interval, not a second time coordinate.
+
+\subsection{Factorization and transport}\label{subsec:transport}
+Factorization will reduce the wave equation to first-order transport equations and reveal their propagation directions. We begin with the operators
+\begin{subequations}\label{eq:wave-factor-definition}
+\begin{align}
+P_+&=\partial_q+\partial_x,\label{eq:wave-factor-plus}\\
+P_-&=\partial_q-\partial_x.\label{eq:wave-factor-minus}
+\end{align}
+\end{subequations} Expanding the product in Eq.\,\eqref{eq:wave-factor-definition} on a $C^2$ field gives $\partial_q^2-\partial_q\partial_x+\partial_x\partial_q-\partial_x^2$. The two mixed derivatives are equal and cancel. Reversing the order gives the same result, so
+\be\label{eq:wave-factorization}
+\Box=-P_+P_-=-P_-P_+.
+\ee
+For two operators $O_1,O_2$, the commutator measures the effect of exchanging their order:
+\be\label{eq:commutator-definition}
+[O_1,O_2]=O_1O_2-O_2O_1.
+\ee
+Products are compositions, with the rightmost operator acting first. Operators commute when both orders agree on every function for which they are defined. Commutators also enter quantum uncertainty relations \cite[Chap.~3]{griffithsSchroeter2018}.
+
+By Eq.\,\eqref{eq:wave-factorization}, $[P_+,P_-]=0$. The product identity does not require either factor to annihilate every wave solution separately; Exercise\,\ref{ex:commuting} asks for a direct counterexample to that inference.
+
+Apply $P_+$ to $r_-=P_-\psi$; Eqs.\,\eqref{eq:wave-factorization} and \eqref{eq:wave-equation} then give transport along one characteristic direction:
+\be\label{eq:transport-plus}
+\partial_qr_-+\partial_xr_-=0.
+\ee
+To interpret it, follow a curve $x=x(q)$ and apply the chain rule:
+\be\label{eq:transport-chain}
+\frac{\dd}{\dd q}r_-(x(q),q)=\partial_qr_-+\frac{\dd x}{\dd q}\partial_xr_-.
+\ee
+Choosing $\dd x/\dd q=1$ in Eq.\,\eqref{eq:transport-chain} makes the right-hand side equal to the left-hand side of Eq.\,\eqref{eq:transport-plus}, hence zero. The function $r_-$ is therefore constant along $x-q=\mathrm{constant}$.
+
+Reverse the factor order in Eq.\,\eqref{eq:wave-factorization} and set $r_+=P_+\psi$. The remaining factor gives
+\be\label{eq:transport-minus}
+\partial_qr_+-\partial_xr_+=0.
+\ee
+The curve calculation in Eq.\,\eqref{eq:transport-chain}, applied to Eq.\,\eqref{eq:transport-minus}, now uses $\dd x/\dd q=-1$, so $r_+$ is constant along $x+q=\mathrm{constant}$. In physical time, these slopes are $\dd x/\dd t=\pm c$. Thus the factorization generates two characteristic families, rather than merely suggesting a convenient change of variables.
+
+\subsection{The characteristic condition}
+A characteristic curve is a curve whose normal direction makes the principal part of the equation degenerate. For the present equation this can be checked with a level-set description $\Phi(x,t)=\mathrm{constant}$, where $\Phi$ is smooth and $(\partial_x\Phi,\partial_t\Phi)\ne(0,0)$ \cite{courantHilbert1962,strauss2007}. To see the condition, substitute a test profile $f(\Phi(x,t))$ into $c^2\partial_x^2-\partial_t^2$. Its terms containing $f''$ have coefficient $c^2(\partial_x\Phi)^2-(\partial_t\Phi)^2$; the other terms contain only $f'$. Vanishing of that highest-order coefficient gives
+\be\label{eq:characteristic-condition}
+c^2(\partial_x\Phi)^2-(\partial_t\Phi)^2=0.
+\ee
+Thus $\partial_t\Phi=\pm c\partial_x\Phi$. Differentiating the level-set equation along its curve gives
+\be\label{eq:level-differentiation}
+0=\partial_t\Phi+\frac{\dd x}{\dd t}\partial_x\Phi.
+\ee
+At a characteristic point $\partial_x\Phi$ cannot vanish, since Eq.\,\eqref{eq:characteristic-condition} would then also give $\partial_t\Phi=0$, contradicting $(\partial_x\Phi,\partial_t\Phi)\ne(0,0)$. Dividing Eq.\,\eqref{eq:level-differentiation} by $\partial_x\Phi$ recovers the two slopes
+$\mathrm{d}x/\mathrm{d}t=\pm c$.
+Integration reproduces the transport families. Fix their labels as the null coordinates
+\be\label{eq:null-coordinates}
+u=q-x,\qquad w=q+x.
+\ee
+\begin{figure}[htbp]
+\centering\begin{tikzpicture}[x=1.45cm,y=1.45cm,>=Latex,font=\small]
+\fill[black!7] (-1.45,0)--(.65,2.1)--(2.75,0)--cycle;
+\begin{scope}
+\clip (-2.7,-.03) rectangle (3.35,2.8);
+\foreach \b in {-4,-3,...,4}{\draw[black!16,thin] (\b,0)--++(3,3);\draw[black!16,thin] (\b,0)--++(-3,3);}
+\end{scope}
+\draw[->] (-2.8,0)--(3.55,0) node[right] {$x$};
+\draw[->] (0,-.20)--(0,2.9) node[above] {$q=ct$};
+\draw[thick] (-1.45,0)--(.65,2.1);
+\draw[thick,dashed] (2.75,0)--(.65,2.1);
+\draw[very thick] (-1.45,0)--(2.75,0);
+\draw[densely dotted] (.65,0)--(.65,2.1)--(0,2.1);
+\fill (.65,2.1) circle(1.6pt) node[above right] {$E_1=(x_0,q_0)$};
+\foreach \x in {-1.45,.65,2.75}{\draw (\x,.05)--(\x,-.05);}
+\node[below=5pt] at(-1.45,0) {$x_0-q_0$};
+\node[below=5pt] at(.65,0) {$x_0$};
+\node[below=5pt] at(2.75,0) {$x_0+q_0$};
+\node[left] at(0,2.1) {$q_0$};
+\node[rotate=45,above,fill=white,inner sep=1.5pt] at(-.68,.78) {$u=\mathrm{constant}$};
+\node[rotate=-45,above,fill=white,inner sep=1.5pt] at(2.03,.75) {$w=\mathrm{constant}$};
+\node[fill=white,inner sep=2pt] at(.65,.45) {domain of dependence};
+\end{tikzpicture}
+
+\caption{The two characteristic families and the domain of dependence of an event $E_1=(x_0,q_0)$ with $q_0>0$. The highlighted characteristics meet the initial line at $x_0-q_0$ and $x_0+q_0$. Initial data outside the intervening interval cannot affect the solution at $E_1$. In the relativistic interpretation, the sides are the past-directed null rays from $E_1$.}\label{fig:characteristics}
+\end{figure}
+
+The adjective \emph{null} will acquire its interval meaning in Sec.\,\ref{sec:hyperbolic}. At this stage the coordinates label the two families of wave characteristics. Figure\,\ref{fig:characteristics} shows them meeting an observation point, which we also call an event when interpreting the same plane as spacetime.
+
+\subsection{The coordinate map and its inverse}
+Adding the two definitions in Eq.\,\eqref{eq:null-coordinates} gives $u+w=2q$. Subtracting them gives $w-u=2x$. Thus
+\be\label{eq:inverse-null-map}
+q=\frac{u+w}{2},\qquad x=\frac{w-u}{2}.
+\ee
+The inverse has a nonzero Jacobian determinant in the displayed order:
+\be\label{eq:jacobian-characteristics}
+\det\frac{\partial(q,x)}{\partial(u,w)}=\begin{vmatrix}1/2&1/2\\-1/2&1/2\end{vmatrix}=\frac12.
+\ee
+The explicit inverse is defined on the whole plane, so invertibility is global. The determinant checks the same fact independently of the operator factorization. Its sign depends on coordinate order, a point expanded in Appendix\,\ref{sec:explicit-characteristics}.
+
+Write the same scalar field in the new coordinates as
+\be\label{eq:field-null}
+\Psi(u,w)=\psi\left(\frac{w-u}{2},\frac{u+w}{2}\right).
+\ee
+At fixed $x$, both $u$ and $w$ have $q$ derivative equal to one. At fixed $q$, their $x$ derivatives are $-1$ and $1$. The first-order chain rules are therefore
+\begin{subequations}\label{eq:first-characteristic}
+\begin{align}
+\partial_q&=\partial_u+\partial_w,\label{eq:first-characteristic-q}\\
+\partial_x&=-\partial_u+\partial_w.\label{eq:first-characteristic-x}
+\end{align}
+\end{subequations}
+Subtracting and adding Eqs.\,\eqref{eq:first-characteristic-q} and \eqref{eq:first-characteristic-x} in the definitions of Eq.\,\eqref{eq:wave-factor-definition} gives
+\be\label{eq:null-wave-factors}
+P_-=2\partial_u,\qquad P_+=2\partial_w.
+\ee
+Using Eq.\,\eqref{eq:wave-factorization} then gives
+\be\label{eq:null-box}
+\Box=-4\partial_u\partial_w,\qquad -4\partial_u\partial_w\Psi=0.
+\ee
+The coefficient is $-4$ for $u=q-x$ and the signature $(-,+,+,+)$. A second check expands $\partial_q^2$ and $\partial_x^2$: the pure second derivatives cancel and the mixed terms add. Appendix\,\ref{sec:explicit-characteristics} writes every partial derivative in this check, tracks its conversion from the earlier undergraduate note, and derives the same reduction from factorization and transport.
+
+\subsection{Integration and traveling profiles}
+On a characteristic rectangle, Eq.\,\eqref{eq:null-box} says that the $w$ derivative of $\Psi_u$ vanishes. Hence $\Psi_u$ may depend on $u$ but not on $w$. Integrating with respect to $u$ introduces an arbitrary function of $w$, because its $u$ derivative is zero. Write the antiderivative as $F(-u)$, which is no restriction because $F$ is arbitrary. We obtain
+\be\label{eq:null-profiles}
+\Psi(u,w)=F(-u)+G(w).
+\ee
+Substituting Eq.\,\eqref{eq:null-coordinates} into Eq.\,\eqref{eq:null-profiles} gives d'Alembert's representation,
+\be\label{eq:dalembert-general}
+\psi(x,q)=F(x-q)+G(x+q).
+\ee
+A fixed value of the first argument travels toward increasing $x$, and a fixed value of the second travels toward decreasing $x$; both have physical speed $c$. On the whole plane this representation holds globally for every $C^2$ solution. On a general open domain the calculation is local on suitable characteristic neighborhoods; a global representation requires information about the domain. Initial and boundary data determine the profiles. Neither the factorization nor the integration assumes a sinusoidal shape or periodicity.
+
+\subsection{The Cauchy problem and finite propagation}
+A Cauchy problem prescribes a field and its time derivative on an initial time slice. Let $g\in C^2(\R)$ be the initial displacement and $h\in C^1(\R)$ the initial physical-time derivative. The two data form one initial-value prescription:
+\begin{subequations}\label{eq:cauchy-data}
+\begin{align}
+\psi(x,0)&=g(x),\label{eq:cauchy-displacement}\\
+c\partial_q\psi(x,0)&=h(x).\label{eq:cauchy-velocity}
+\end{align}
+\end{subequations}
+The factor $c$ in Eq.\,\eqref{eq:cauchy-velocity} follows from $q=ct$. Evaluating Eq.\,\eqref{eq:dalembert-general} at $q=0$ gives $F+G=g$. Differentiating that identity gives $F'+G'=g'$. The second initial datum gives $-F'+G'=h/c$. Solving this two-equation linear system yields
+\be\label{eq:profile-derivatives}
+F'=\frac12\left(g'-\frac hc\right),\qquad G'=\frac12\left(g'+\frac hc\right).
+\ee
+After integrating Eq.\,\eqref{eq:profile-derivatives}, the scalar constants enter $F$ and $G$ with opposite signs, since their sum is already prescribed. They cancel when the profiles are added. The result is d'Alembert's formula for the Cauchy problem \cite{strauss2007,evans2010}:
+\be\label{eq:cauchy-formula}
+\psi(x,q)=\frac{g(x-q)+g(x+q)}{2}+\frac{1}{2c}\int_{x-q}^{x+q}h(\xi)\,\dd\xi.
+\ee
+For $q\ge0$, the displacement contributes its endpoint values and the velocity contributes an integral over $[x-q,x+q]$. Thus a change in either datum outside that closed interval cannot change the value at $(x,q)$. In physical time the interval is $[x-ct,x+ct]$. This is the domain of dependence drawn in Fig.\,\ref{fig:characteristics}. Its null sides and timelike interior will be interpreted in Sec.\,\ref{subsec:light-cone}.
+
+\subsection{A Gaussian pulse from prescribed data}
+Choose a width $a>0$ with dimensions of length and prescribe $g(x)=e^{-x^2/a^2}$ with $h(x)=0$. Substitution into Eq.\,\eqref{eq:cauchy-formula} gives
+\be\label{eq:gaussian-wave}
+\psi(x,q)=\frac12e^{-(x-q)^2/a^2}+\frac12e^{-(x+q)^2/a^2}.
+\ee
+At $q=0$ the two halves add to the prescribed displacement. Their $q$ derivatives have opposite signs and cancel there, verifying zero initial velocity. Later the two profiles move in opposite directions, each with amplitude $1/2$, as Fig.\,\ref{fig:gaussian} shows. The Gaussian has noncompact support and therefore has nonzero initial tails everywhere. Finite propagation refers to dependence on initial data; it does not assert that this pulse has a sharply bounded front.
+
+To check the data explicitly, first set $q=0$ in Eq.\,\eqref{eq:gaussian-wave}:
+\be\label{eq:gaussian-initial-displacement}
+\psi(x,0)=\frac12e^{-x^2/a^2}+\frac12e^{-x^2/a^2}=e^{-x^2/a^2}=g(x).
+\ee
+Differentiation with respect to $q$ gives opposite signs because the two profile arguments have opposite $q$ derivatives:
+\be\label{eq:gaussian-q-derivative}
+\partial_q\psi(x,q)=\frac{x-q}{a^2}e^{-(x-q)^2/a^2}-\frac{x+q}{a^2}e^{-(x+q)^2/a^2}.
+\ee
+The two terms in Eq.\,\eqref{eq:gaussian-q-derivative} cancel at $q=0$, verifying the physical-time datum:
+\be\label{eq:gaussian-initial-velocity}
+c\partial_q\psi(x,0)=0=h(x).
+\ee
+At the spatial origin, Eq.\,\eqref{eq:gaussian-wave} instead gives the central amplitude
+\be\label{eq:gaussian-central-amplitude}
+\psi(0,q)=e^{-q^2/a^2}.
+\ee
+Its decrease in Eq.\,\eqref{eq:gaussian-central-amplitude} comes from the separation of the two halves, not from dissipation: each traveling profile retains its shape.
+
+For forward evolution, take $q\ge0$. The field is even in $x$, so the origin is stationary; differentiating each Gaussian twice determines its curvature:
+\be\label{eq:gaussian-central-curvature}
+\partial_x\psi(0,q)=0,\qquad
+\partial_x^2\psi(0,q)=2e^{-q^2/a^2}\left(\frac{2q^2}{a^4}-\frac{1}{a^2}\right).
+\ee
+Equation\,\eqref{eq:gaussian-central-curvature} makes $x=0$ a maximum for $q<a/\sqrt2$ and a local minimum for $q>a/\sqrt2$. The transition occurs at the dimensionless time
+\be\label{eq:gaussian-splitting-threshold}
+\theta_c=\frac{1}{\sqrt2},\qquad \theta=\frac qa.
+\ee
+The profile is bimodal for $\theta>\theta_c$: Fig.\,\ref{fig:gaussian} shows one peak at $\theta=0$ and two at $\theta=1$. Exercise\,\ref{ex:gaussian-splitting} asks for the exact threshold.
+
+The dependence on data is also explicit. Equation\,\eqref{eq:cauchy-formula} uses $g$ only at $x-q$ and $x+q$, and $h$ only on $[x-q,x+q]$; here $h=0$. Each contribution from $g$ travels along a characteristic. Nonzero Gaussian tails are therefore consistent with finite propagation along the characteristics.
+
+\begin{figure}[htbp]
+\centering\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=9mm},
+ width=.30\linewidth,height=4.5cm,xmin=-4,xmax=4,ymin=0,ymax=1.08,
+ axis lines=left,xlabel={$x/a$},xtick={-4,0,4},ytick={0,.5,1},
+ tick label style={font=\scriptsize},label style={font=\small},
+ title style={font=\small},samples=160,grid=major,grid style={black!10}]
+\nextgroupplot[title={$\theta=0$},ylabel={$\psi$},ylabel style={rotate=-90}]
+\addplot[black,thick,domain=-4:4]{exp(-x^2)};
+\nextgroupplot[title={$\theta=1$}]
+\addplot[black!55,dashed,domain=-4:4]{.5*exp(-(x-1)^2)};
+\addplot[black!55,densely dotted,domain=-4:4]{.5*exp(-(x+1)^2)};
+\addplot[black,thick,domain=-4:4]{.5*exp(-(x-1)^2)+.5*exp(-(x+1)^2)};
+\nextgroupplot[title={$\theta=2$}]
+\addplot[black!55,dashed,domain=-4:4]{.5*exp(-(x-2)^2)};
+\addplot[black!55,densely dotted,domain=-4:4]{.5*exp(-(x+2)^2)};
+\addplot[black,thick,domain=-4:4]{.5*exp(-(x-2)^2)+.5*exp(-(x+2)^2)};
+\end{groupplot}
+\end{tikzpicture}
+
+\caption{Evolution of the Gaussian initial displacement with zero initial velocity. The dimensionless time is $\theta=q/a=ct/a$. The initial pulse splits into two equal profiles moving in opposite directions. Solid curves show the total field; thin curves in the later panels show its components. All panels use the same spatial and amplitude scales.}\label{fig:gaussian}
+\end{figure}
+
+The first-order factors determine the characteristics, and their invertible coordinate map reduces the equation to one mixed derivative. Integration supplies two independent traveling profiles; the initial data select their sum through d'Alembert's formula. The same characteristic lines determine which initial points can influence a later event.
+
+\section{Wave Invariance, Lorentz Components, and Causal Order}\label{sec:wave}\label{sec:boosts}
+The main questions must be distinguished: whether Lorentz transformations preserve the wave operator, which linear maps preserve it exactly, which additional assumptions remove an overall scale, and what causal order alone determines. We answer them separately. The calculations remain in $1+1$ dimensions and use the null coordinates already obtained from the wave equation. We then derive linearity from reciprocal origin velocities and distinguish that extra frame condition from causal order alone. A final comparison identifies the classical results and their dimensional scope.
+
+\subsection{Coordinate and field assumptions}
+Let $S$ and $S'$ be inertial coordinate descriptions with coincident origins. We interpret $c$ as the vacuum speed and use $q=ct$. The coordinate map is passive: $(x,q)$ and $(x',q')$ describe the same event. Homogeneity means that no spacetime origin is preferred. It motivates an affine map, a linear transformation followed by a translation; coincident origins remove the translation. We assume a real invertible linear map
+\be\label{eq:linear}
+\begin{pmatrix}x'\\q'\end{pmatrix}
+=\mathsf M\begin{pmatrix}x\\q\end{pmatrix},\qquad
+\mathsf M=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix},\qquad\det\mathsf M\ne0.
+\ee
+An event is one point of spacetime; the worldline of an origin is the path of that spatial origin through these events. The coefficients are dimensionless. For a scalar field the passive action is
+\be\label{eq:scalar-rule}
+\varphi(x',q')=\psi\bigl(\mathsf M^{-1}(x',q')^{\mathsf T}\bigr).
+\ee
+The primed operator acts on functions of $(x',q')$:
+\be\label{eq:primed-wave-operator-definition}
+\Box_{x',q'}=\frac{\partial^2}{\partial x'^2}-\frac{\partial^2}{\partial q'^2},\qquad \Box'\equiv\Box_{x',q'}.
+\ee
+We use $\Box$ and $\Box'$ after these definitions. An identity such as $\Box=\rho^2\Box'$, with $\rho>0$, means equality after the chain rule, applied to a field and its pullback in Eq.\,\eqref{eq:scalar-rule}. Thus values are compared at the same event. Linearity and this scalar transformation law are independent assumptions \cite{dirocco2017comment,heras2017addendum}. When the primed origin has a finite velocity $v$, write $\beta=v/c\in\R$. We do not assume $|\beta|<1$; that restriction will follow on the physical boost branch.
+
+\subsection{Vectors, covectors, and exact invariance}\label{subsec:exact-invariance}
+We ask which linear changes of inertial coordinates leave the wave operator exactly unchanged. This is a question about its coefficients after the chain rule has been applied. We then ask which of those maps has the prescribed relative velocity and preserves spatial and temporal orientation. Separating these questions keeps the physical branch choice explicit in the algebra.
+
+Use the coordinate column $Y=(x,q)^{\mathsf T}$ and the metric matrix $\eta_2=\operatorname{diag}(1,-1)$. A metric here means the symmetric bilinear form that assigns a squared interval to a displacement; it is not a positive-definite Euclidean length. Thus
+\be\label{eq:interval-operator-pair}
+\dd s^2=\dd Y^{\mathsf T}\eta_2\dd Y=\dd x^2-\dd q^2=-\dd u\,\dd w.
+\ee
+An isometry is a map preserving this interval form.
+The inverse metric acts on derivative components. With $\nabla_{x,q}=(\partial_x,\partial_q)^{\mathsf T}$, the same coefficients give
+\be\label{eq:gradient-operator}
+\Box=\nabla_{x,q}^{\mathsf T}\eta_2^{-1}\nabla_{x,q}.
+\ee
+Although $\eta_2^{-1}=\eta_2$, the two roles should be distinguished: Eq.\,\eqref{eq:interval-operator-pair} is evaluated on displacement vectors, while Eq.\,\eqref{eq:gradient-operator} combines derivatives of a scalar field.
+
+For a concrete $2\times2$ map, Eq.\,\eqref{eq:linear} gives the displacement relations
+\begin{subequations}\label{eq:displacement-components}
+\begin{align}
+\dd x'&=a_{11}\dd x+a_{12}\dd q,\label{eq:displacement-components-a}\\
+\dd q'&=a_{21}\dd x+a_{22}\dd q.\label{eq:displacement-components-b}
+\end{align}
+\end{subequations}
+Their column is multiplied by $\mathsf M$. For derivatives, apply the ordinary chain rule to $\psi(x,q)=\varphi(x'(x,q),q'(x,q))$ instead:
+\begin{subequations}\label{eq:field-chain-components}
+\begin{align}
+\partial_x\psi&=a_{11}\partial_{x'}\varphi+a_{21}\partial_{q'}\varphi,\label{eq:field-chain-components-a}\\
+\partial_q\psi&=a_{12}\partial_{x'}\varphi+a_{22}\partial_{q'}\varphi.\label{eq:field-chain-components-b}
+\end{align}
+\end{subequations}
+The coefficients in Eq.\,\eqref{eq:field-chain-components-a} come from the first column of $\mathsf M$, not its first row. Define the primed derivative column by $\nabla_{x',q'}=(\partial_{x'},\partial_{q'})^{\mathsf T}$. This is precisely the transpose in the derivative identity
+\be\label{eq:first-derivatives}
+\nabla_{x,q}=\mathsf M^{\mathsf T}\nabla_{x',q'}.
+\ee
+Equation\,\eqref{eq:first-derivatives} is understood on fields related by the scalar pullback in Eq.\,\eqref{eq:scalar-rule}. Equivalently, the primed gradient components are obtained from the unprimed components by $\mathsf M^{-\mathsf T}$.
+
+A covector is a linear function of a vector. For example, if a scalar phase is written as $\widetilde{k}^{\mathsf T}Y$, its change on a displacement is $\widetilde{k}^{\mathsf T}\dd Y$. Requiring this number to have the same value in both coordinate systems gives
+\be\label{eq:phase-covector-rule}
+\widetilde{k}'=\mathsf M^{-\mathsf T}\widetilde{k}.
+\ee
+The displacement law and the covector law therefore use different matrices. The next lemma explains why their invariance conditions are nevertheless equivalent.
+
+\begin{lemma}[Metric and wave-operator invariance]\label{lem:metric-wave}
+Let $\mathsf M$ be a real invertible constant matrix acting as in Eq.\,\eqref{eq:linear}. Exact interval invariance is equivalent to exact wave-operator invariance under the scalar field action. Their respective matrix conditions are
+\begin{subequations}\label{eq:two-invariance-conditions}
+\begin{align}
+\mathsf M^{\mathsf T}\eta_2\mathsf M&=\eta_2,\label{eq:vector-isometry}\\
+\mathsf M\eta_2^{-1}\mathsf M^{\mathsf T}&=\eta_2^{-1}.\label{eq:dual-isometry}
+\end{align}
+\end{subequations}
+In particular, every linear Lorentz isometry preserves the scalar wave operator, and exact operator invariance implies interval invariance.
+\end{lemma}
+
+\begin{proof}
+Use Eq.\,\eqref{eq:displacement-components} to substitute $\dd Y'=\mathsf M\dd Y$ into the primed interval of Eq.\,\eqref{eq:interval-operator-pair}. The result is
+\be\label{eq:transformed-interval}
+\dd s'^2=\dd Y^{\mathsf T}(\mathsf M^{\mathsf T}\eta_2\mathsf M)\dd Y.
+\ee
+Equality of Eq.\,\eqref{eq:transformed-interval} with Eq.\,\eqref{eq:interval-operator-pair} for every displacement is equivalent to Eq.\,\eqref{eq:vector-isometry}, since the two coefficient matrices are symmetric.
+
+For the wave operator, substitute Eq.\,\eqref{eq:first-derivatives} into Eq.\,\eqref{eq:gradient-operator}. Constancy of $\mathsf M$ allows the coefficients to pass through the derivatives, giving
+\be\label{eq:transformed-gradient-operator}
+\Box=\nabla_{x',q'}^{\mathsf T}(\mathsf M\eta_2^{-1}\mathsf M^{\mathsf T})\nabla_{x',q'}.
+\ee
+Equality of Eq.\,\eqref{eq:transformed-gradient-operator} with $\Box'$ on arbitrary $C^2$ test functions is equivalent to Eq.\,\eqref{eq:dual-isometry}. One can test the diagonal coefficients on $x'^2$ and $q'^2$, and the mixed coefficient on $x'q'$; thus no coefficient comparison is being assumed without a test.
+
+It remains to relate the two matrix conditions. Invert Eq.\,\eqref{eq:dual-isometry} to obtain
+\be\label{eq:inverse-metric-condition}
+\mathsf M^{-\mathsf T}\eta_2\mathsf M^{-1}=\eta_2.
+\ee
+Multiply on the left by $\mathsf M^{\mathsf T}$ and on the right by $\mathsf M$. In Eq.\,\eqref{eq:inverse-metric-condition}, the outer inverse factors cancel, leaving $\eta_2=\mathsf M^{\mathsf T}\eta_2\mathsf M$. This is Eq.\,\eqref{eq:vector-isometry}.
+
+Conversely, invert Eq.\,\eqref{eq:vector-isometry}. It gives $\mathsf M^{-1}\eta_2^{-1}\mathsf M^{-\mathsf T}=\eta_2^{-1}$. Multiplication on the left by $\mathsf M$ and on the right by $\mathsf M^{\mathsf T}$ yields Eq.\,\eqref{eq:dual-isometry}. The argument uses invertibility and a nondegenerate metric; it does not require the special numerical equality $\eta_2^{-1}=\eta_2$.
+\end{proof}
+
+To name the resulting transformations before stating the existence result, define, for a real parameter $\chi$,
+\be\label{eq:canonical-boost}
+\Lambda_2(\chi)=\begin{pmatrix}\cosh\chi&-\sinh\chi\\-\sinh\chi&\cosh\chi\end{pmatrix}.
+\ee
+The parameter $\chi$ is called rapidity. We write $\operatorname{artanh}$ for the inverse of $\tanh:\R\to(-1,1)$.
+
+\begin{theorem}[Existence and uniqueness of the collinear boost]\label{thm:unique-boost}
+Suppose a real invertible linear map $\mathsf M=(a_{ij})$ preserves $\Box$ exactly under the scalar field rule. Suppose also that $a_{22}>0$, $\det\mathsf M=1$, and the primed origin follows $x=\beta q$, where $\beta$ is a prescribed finite real number. Then $|\beta|<1$, and the only possible matrix is $\Lambda_2(\operatorname{artanh}\beta)$. Conversely, for every $|\beta|<1$ that matrix satisfies all the hypotheses. Its coefficients are
+\be\label{eq:boost-coefficients}
+ a_{11}=a_{22}=\gamma,\qquad a_{12}=a_{21}=-\gamma\beta,\qquad \gamma=(1-\beta^2)^{-1/2}.
+\ee
+\end{theorem}
+
+\begin{proof}
+We solve the coefficient equations and retain the sign choices until their physical meaning is clear. The chain rule in Eqs.\,\eqref{eq:field-chain-components} and \eqref{eq:first-derivatives} reads
+$\partial_x=a_{11}\partial_{x'}+a_{21}\partial_{q'}$ and $\partial_q=a_{12}\partial_{x'}+a_{22}\partial_{q'}$.
+For example, squaring the $q$ derivative in Eq.\,\eqref{eq:field-chain-components} gives
+\be\label{eq:temporal-second-derivative}
+\partial_q^2=a_{12}^2\partial_{x'}^2+2a_{12}a_{22}\partial_{x'}\partial_{q'}+a_{22}^2\partial_{q'}^2.
+\ee
+The analogous expansion of $\partial_x^2$ has coefficients $a_{11}^2$, $2a_{11}a_{21}$, and $a_{21}^2$. Subtracting Eq.\,\eqref{eq:temporal-second-derivative} from the spatial expansion gives
+\begin{align}
+\Box={}&(a_{11}^2-a_{12}^2)\partial_{x'}^2-(a_{22}^2-a_{21}^2)\partial_{q'}^2\nonumber\\
+&+2(a_{11}a_{21}-a_{12}a_{22})\partial_{x'}\partial_{q'}.
+\label{eq:box-transform}
+\end{align}
+The factor two in the mixed term comes from the two equal cross derivatives. Exact equality with $\partial_{x'}^2-\partial_{q'}^2$ in Eq.\,\eqref{eq:box-transform} gives the three conditions
+\begin{subequations}\label{eq:constraints}
+\begin{align}
+a_{12}a_{22}-a_{11}a_{21}&=0,\label{eq:condcross}\\
+a_{22}^2-a_{21}^2&=1,\label{eq:condtime}\\
+a_{11}^2-a_{12}^2&=1.\label{eq:condspace}
+\end{align}
+\end{subequations}
+These are the component form of the operator condition in Lemma\,\ref{lem:metric-wave} \cite{heras2016lorentz,heras2017addendum}.
+
+Equation\,\eqref{eq:condtime} implies $a_{22}\ne0$. Temporarily write $\delta=\operatorname{sgn}(a_{22})\in\{1,-1\}$, so both possible time orientations remain visible. There is a unique real $\chi$ such that
+\be\label{eq:second-row-parameterization}
+a_{22}=\delta\cosh\chi,\qquad a_{21}=-\delta\sinh\chi.
+\ee
+Indeed, $\sinh$ is strictly increasing with range $\R$, so $\sinh\chi=-\delta a_{21}$ determines exactly one $\chi$. The identity $\cosh^2\chi=1+\sinh^2\chi$ and $\cosh\chi>0$ then determine $a_{22}$ with its prescribed sign.
+
+Next solve Eq.\,\eqref{eq:condcross} using Eq.\,\eqref{eq:second-row-parameterization}, dividing by the nonzero coefficient $a_{22}$. This gives
+\be\label{eq:cross-coefficient-solution}
+a_{12}=\frac{a_{11}a_{21}}{a_{22}}=-a_{11}\tanh\chi.
+\ee
+Insert Eq.\,\eqref{eq:cross-coefficient-solution} into Eq.\,\eqref{eq:condspace}. Since $1-\tanh^2\chi=1/\cosh^2\chi$, the result is
+$a_{11}^2(1-\tanh^2\chi)=1$, hence $a_{11}^2=\cosh^2\chi$.
+Thus $a_{11}=\varepsilon\cosh\chi$ for one sign $\varepsilon\in\{1,-1\}$, and the cross condition fixes $a_{12}=-\varepsilon\sinh\chi$. We have obtained the general coefficient matrix
+\be\label{eq:four-components}
+\mathsf M=\operatorname{diag}(\varepsilon,\delta)\Lambda_2(\chi).
+\ee
+Taking the determinant of Eq.\,\eqref{eq:four-components} uses the hyperbolic identity:
+\be\label{eq:component-determinant}
+\det\mathsf M=\varepsilon\delta(\cosh^2\chi-\sinh^2\chi)=\varepsilon\delta.
+\ee
+Equation\,\eqref{eq:component-determinant} shows how the two signs enter: $a_{22}>0$ first selects $\delta=1$, and $\det\mathsf M=1$ then selects $\varepsilon=1$. The hypotheses therefore leave exactly $\Lambda_2(\chi)$.
+
+On the primed origin's worldline $x=\beta q$, substitute into the first component of Eq.\,\eqref{eq:canonical-boost} and divide by $\cosh\chi>0$:
+\be\label{eq:boost-origin-condition}
+0=(\beta\cosh\chi-\sinh\chi)q\quad\text{for all }q
+\quad\Longleftrightarrow\quad\beta=\tanh\chi.
+\ee
+Equation\,\eqref{eq:boost-origin-condition} reduces the prescribed-velocity problem to inverting $\tanh$.
+
+To determine its range and uniqueness, differentiate $\tanh$ and evaluate its limits:
+\be\label{eq:rapidity-monotonicity}
+\frac{\mathrm d}{\mathrm d\chi}\tanh\chi=\frac{1}{\cosh^2\chi}>0,\qquad
+\lim_{\chi\to-\infty}\tanh\chi=-1,\qquad
+\lim_{\chi\to+\infty}\tanh\chi=1.
+\ee
+Equation\,\eqref{eq:rapidity-monotonicity} shows that $\tanh$ is one-to-one with image $(-1,1)$. Thus no finite real solution exists for $|\beta|\ge1$; for $|\beta|<1$, the unique solution is $\chi=\operatorname{artanh}\beta$.
+
+Combining the worldline condition with $\cosh^2\chi-\sinh^2\chi=1$ gives the two boost coefficients:
+\be\label{eq:rapidity-coefficients-derived}
+\cosh\chi=(1-\beta^2)^{-1/2}=\gamma,\qquad\sinh\chi=\gamma\beta.
+\ee
+Equation\,\eqref{eq:rapidity-coefficients-derived} proves Eq.\,\eqref{eq:boost-coefficients} and supplies an explicit candidate for each allowed velocity.
+
+To check existence, substitute those coefficients into each condition of Eq.\,\eqref{eq:constraints}:
+\be\label{eq:boost-existence-check}
+\begin{aligned}
+a_{12}a_{22}-a_{11}a_{21}&=(-\gamma\beta)\gamma-\gamma(-\gamma\beta)=0,\\
+a_{22}^2-a_{21}^2&=\gamma^2(1-\beta^2)=1,\\
+a_{11}^2-a_{12}^2&=\gamma^2(1-\beta^2)=1.
+\end{aligned}
+\ee
+Equation\,\eqref{eq:boost-existence-check} verifies all three coefficient conditions. Moreover, $\gamma>0$, the determinant is one, and $x'=\gamma(x-\beta q)$ vanishes on the required worldline. All hypotheses are satisfied.
+\end{proof}
+
+The proof on page~1 obtains the same result by direct elimination of $a_{12}$ and $a_{21}$, while the hyperbolic parametrization used here also yields the rapidity and the four components of Proposition\,\ref{prop:components}.
+
+\begin{remark}[What each assumption supplies]
+The exact operator identity determines the isometry conditions and their four sign branches. Future orientation and positive determinant select the proper orthochronous branch; the prescribed origin velocity fixes its remaining parameter. The subluminal bound follows from solving those conditions. Preservation of the homogeneous solution space alone is weaker and will leave a scale free in Sec.\,\ref{subsec:scale}.
+\end{remark}
+
+\subsection{Lorentz groups, rotations, and boosts}\label{subsec:lorentz-group}
+A group is a set equipped with an associative composition law, an identity, and an inverse for each element. For coordinate transformations the composition law is matrix multiplication. Before specializing further to one spatial dimension, it is useful to see where the matrices above sit in the usual four-dimensional description \cite{steane2012,gourgoulhon2013}.
+
+Use $X=(q,x_1,x_2,x_3)^{\mathsf T}$, so time is now the first component, and put $\eta=\operatorname{diag}(-1,1,1,1)$. The Lorentz group $O(1,3)$ consists of real $4\times4$ matrices satisfying
+\be\label{eq:lorentz-group-definition}
+\Lambda^{\mathsf T}\eta\Lambda=\eta.
+\ee
+Equation\,\eqref{eq:lorentz-group-definition} preserves $-\dd q^2+\dd x_1^2+\dd x_2^2+\dd x_3^2$. Products preserve it by substitution; the identity matrix preserves it; and rearranging it gives $\Lambda^{-1}=\eta^{-1}\Lambda^{\mathsf T}\eta$. These facts verify the group properties other than associativity, which is already a property of matrix multiplication.
+
+Taking determinants in Eq.\,\eqref{eq:lorentz-group-definition} gives $(\det\Lambda)^2=1$, so the determinant is $+1$ or $-1$. Write $\Lambda^\mu{}_{\nu}$ for the entry in row $\mu$ and column $\nu$, with $\mu,\nu=0,1,2,3$ and index $0$ denoting time. Repeated upper and lower indices are summed over these four values. The first column is the image of the time unit vector $(1,0,0,0)^{\mathsf T}$. Its squared interval, from Eq.\,\eqref{eq:lorentz-group-definition}, gives
+\be\label{eq:lorentz-time-column}
+-(\Lambda^0{}_0)^2+\sum_{i=1}^3(\Lambda^i{}_0)^2=-1.
+\ee
+Consequently $|\Lambda^0{}_0|\ge1$. A transformation is called \emph{proper} when its determinant is $+1$, and \emph{orthochronous} when it preserves the chosen future direction, equivalently $\Lambda^0{}_0\ge1$. The proper orthochronous group is denoted $SO^+(1,3)$. The plus sign specifies time orientation; it does not mean that all matrix entries are positive.
+
+Let $I_d$ denote the identity matrix of size $d$. There are four connected components, distinguished by determinant and time orientation. Here a connected component is a part that can be reached continuously from any one of its elements without leaving that part. Representatives are the identity $I_4$, spatial parity $\mathsf P_4$, time reversal $\mathsf T_4$, and their product, where
+\be\label{eq:four-dimensional-reflections}
+\mathsf P_4=\operatorname{diag}(1,-1,-1,-1),\qquad \mathsf T_4=\operatorname{diag}(-1,1,1,1).
+\ee
+With the signature $(-,+,+,+)$, $\mathsf T_4=\operatorname{diag}(-1,1,1,1)$ coincides numerically with $\eta$, but $\mathsf T_4$ acts as a coordinate transformation and $\eta$ as a bilinear form; this coincidence depends on the signature convention.
+For the representatives in Eq.\,\eqref{eq:four-dimensional-reflections} and the identity, the pairs $(\det\Lambda,\operatorname{sgn}\Lambda^0{}_0)$ are, respectively, $(+1,+1)$, $(-1,+1)$, $(-1,-1)$, and $(+1,-1)$. Neither sign can change continuously within the group, because the determinant cannot vanish and $\Lambda^0{}_0$ cannot cross zero.
+
+Spatial rotations form one familiar subgroup. Write $O\in SO(3)$ to mean a real $3\times3$ matrix with $O^{\mathsf T}O=I_3$ and $\det O=1$. Its four-dimensional action is
+\be\label{eq:rotation-embedding}
+\mathcal{R}(O)=\operatorname{diag}(1,O).
+\ee
+Substituting Eq.\,\eqref{eq:rotation-embedding} into Eq.\,\eqref{eq:lorentz-group-definition} gives
+\be\label{eq:rotation-isometry}
+\mathcal{R}(O)^{\mathsf T}\eta\mathcal{R}(O)=\operatorname{diag}(-1,O^{\mathsf T}O)=\eta.
+\ee
+Thus it is a proper orthochronous Lorentz transformation: time stays unchanged and the spatial Euclidean norm is preserved.
+
+A boost changes the inertial observer rather than merely rotating spatial axes. Along $x_1$, its matrix in the ordering $(q,x_1,x_2,x_3)$ is
+\be\label{eq:collinear-four-boost}
+B_x(\beta)=\begin{pmatrix}\gamma&-\gamma\beta&0&0\\-\gamma\beta&\gamma&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\ee
+Its nontrivial block has the coefficients obtained in Theorem\,\ref{thm:unique-boost}, with the coordinate order explicitly changed. A boost $B(\boldsymbol\beta)$ in an arbitrary spatial direction acts in the plane spanned by time and that direction; the full matrix and its derivation are in Appendix\,\ref{sec:general-boost}. Boldface denotes three-dimensional vectors and $\boldsymbol\beta=\mathbf v/c$.
+
+We state the polar decomposition without proof: every $\Lambda\in SO^+(1,3)$ has a unique factorization, for the displayed order, as
+\be\label{eq:polar-decomposition}
+\Lambda=\mathcal{R}(O)B(\boldsymbol\beta),\qquad O\in SO(3),\quad |\boldsymbol\beta|<1.
+\ee
+Here $B$ is a standard rotation-free boost; uniqueness concerns the two matrices, not an axis-angle parametrization of the rotation. The opposite factor order also exists, with an appropriately changed boost velocity \cite[Sec.~6.5]{gourgoulhon2013}; Giulini gives an explicit polar decomposition and the fixed-order uniqueness statement \cite[Sec.~4.2]{giulini2006}. Two noncollinear boosts can in general be refactored as a boost times a nontrivial rotation, called the Wigner or Thomas rotation \cite[Sec.~6.7]{gourgoulhon2013}. This is a pointer to the higher-dimensional theory, not an ingredient of our one-dimensional proofs. Rotations and boosts can each be varied continuously to the identity; together with the decomposition this explains why the proper orthochronous branch is connected.
+
+Return now to the ordering $(x,q)$ in $1+1$ dimensions. There is no continuous spatial rotation left: a proper rotation of a one-dimensional spatial axis is just the identity. Define the two reflections by
+\be\label{eq:reflections}
+\mathsf R=\operatorname{diag}(-1,1),\qquad \mathsf T=\operatorname{diag}(1,-1).
+\ee
+Here $\mathsf R$ is parity and is distinct from the wave factors $P_\pm$.
+
+\begin{proposition}[The four components of $O(1,1)$]\label{prop:components}
+The real matrices preserving $\eta_2$ are exactly those in Eq.\,\eqref{eq:four-components}, with unique $\varepsilon,\delta\in\{1,-1\}$ and $\chi\in\R$. Their four connected components are represented by $\Lambda_2$, $\mathsf R\Lambda_2$, $\mathsf T\Lambda_2$, and $\mathsf R\mathsf T\Lambda_2$. Future orientation and determinant one select $\Lambda_2(\chi)$, and prescribing its origin velocity gives the unique boost of Theorem\,\ref{thm:unique-boost}.
+\end{proposition}
+
+\begin{proof}
+Lemma\,\ref{lem:metric-wave} equates the metric and operator conditions. The coefficient solution in Theorem\,\ref{thm:unique-boost} kept both signs until Eq.\,\eqref{eq:four-components}, so it already proves the full classification without repeating the algebra. Each sign pair gives a continuous copy of $\R$ through $\chi$. The signs cannot change continuously because neither diagonal entry can vanish.
+
+To see time orientation explicitly, let $q>|x|$. Since $\cosh\chi>|\sinh\chi|$, the quantity $q\cosh\chi-x\sinh\chi$ is positive. Its image time component is $q'=\delta(q\cosh\chi-x\sinh\chi)$, so $\delta$ selects future or past. The determinant $\varepsilon\delta$ then selects the spatial orientation. This identifies all four components and the physical branch.
+\end{proof}
+
+On that branch, define the Lorentz factor and its velocity-weighted counterpart by
+\be\label{eq:gamma-rapidity}
+\gamma=\cosh\chi=(1-\beta^2)^{-1/2},\qquad \gamma\beta=\sinh\chi.
+\ee
+The two coordinate components form one transformation:
+\begin{subequations}\label{eq:boost-1d}
+\begin{align}
+x'&=\gamma(x-\beta q),\label{eq:boost1-x}\\
+q'&=\gamma(q-\beta x).\label{eq:boost1-q}
+\end{align}
+\end{subequations}
+Replacing $q$ by $ct$ in Eq.\,\eqref{eq:boost1-x} gives $x'=\gamma(x-vt)$. Dividing Eq.\,\eqref{eq:boost1-q} by $c$ instead gives
+\be\label{eq:physical-time-boost}
+t'=\gamma\left(t-\frac{vx}{c^2}\right).
+\ee
+The inverse reverses the relative velocity and the rapidity:
+\be\label{eq:inverse1d}
+\begin{pmatrix}x\\q\end{pmatrix}=\begin{pmatrix}\gamma&\gamma\beta\\\gamma\beta&\gamma\end{pmatrix}\begin{pmatrix}x'\\q'\end{pmatrix}.
+\ee
+For every one of the four components, not only this branch, Lemma\,\ref{lem:metric-wave} gives interval invariance. On the physical branch it reads
+\be\label{eq:metric-2d}
+\dd x'^2-\dd q'^2=\dd x^2-\dd q^2.
+\ee
+The same lemma gives $\Box=\Box'$. These statements are equivalent invariances, while parity and time orientation distinguish the branches physically.
+
+\subsection{The scale freedom and its elimination}\label{subsec:scale}
+Exact invariance is stronger than preservation of a homogeneous equation, meaning an equation with zero source term. Multiplying the interval form by a positive factor is called a conformal rescaling; it preserves the null directions. For any positive constant $\rho$, the map $\mathsf M=\rho\Lambda_2(\chi)$ obeys
+\be\label{eq:scale-freedom}
+\Box=\rho^2\Box'.
+\ee
+The displacement law instead multiplies the interval by the square of the scale:
+\be\label{eq:scaled-interval}
+\dd s'^2=\rho^2\dd s^2.
+\ee
+Consequently it preserves the scalar solution space of $\Box\psi=0$ while changing the normalization of the interval. Setting $\rho=1$ by requiring exact invariance is a hypothesis. The next result gives a separate way to remove this freedom for a family of scaled boosts.
+
+\begin{proposition}[Reciprocity and spatial isotropy]\label{prop:scale-removal}
+Let $\rho:(-1,1)\to(0,\infty)$ be any function, and let $\mathsf M(\beta)=\rho(\beta)\Lambda_2(\operatorname{artanh}\beta)$. Assume full inverse-map reciprocity,
+\be\label{eq:inverse-map-reciprocity}
+\mathsf M(\beta)^{-1}=\mathsf M(-\beta).
+\ee
+Also assume spatial isotropy, expressed by the reflection condition
+\be\label{eq:spatial-isotropy}
+\mathsf R\mathsf M(\beta)\mathsf R=\mathsf M(-\beta).
+\ee
+Then $\rho(\beta)=1$ for every $\beta\in(-1,1)$.
+\end{proposition}
+
+\begin{proof}
+Equation\,\eqref{eq:inverse1d}, used in Eq.\,\eqref{eq:inverse-map-reciprocity}, gives $\rho(\beta)\rho(-\beta)=1$. Spatial reflection satisfies $\mathsf R\Lambda_2(\chi)\mathsf R=\Lambda_2(-\chi)$, so Eq.\,\eqref{eq:spatial-isotropy} gives $\rho(\beta)=\rho(-\beta)$. Hence $\rho(\beta)^2=1$, and positivity selects $\rho=1$.
+\end{proof}
+
+The hypotheses play distinct roles. The collinear restriction of Voigt's map has $\rho(\beta)=1/\gamma=\sqrt{1-\beta^2}$ \cite{heras2017voigt}. It is even in $\beta$ and therefore satisfies the isotropy condition, but
+$\rho(\beta)\rho(-\beta)=1-\beta^2\ne1\qquad(\beta\ne0)$.
+It fails reciprocity. Conversely, $\rho(\beta)=\exp[\sigma\operatorname{artanh}\beta]$ with a fixed nonzero dimensionless $\sigma$ satisfies reciprocity but fails isotropy. The two conditions together remove the scale. This argument makes explicit which frame assumptions do the work; homogeneous wave covariance alone does not select the Lorentz normalization.
+
+\subsection{A linear causal characterization in two dimensions}\label{subsec:linear-causal}
+A cone is a set closed under multiplication by nonnegative scalars. Our future causal cone also contains sums of its elements. In null coordinates its definition is particularly simple:
+\be\label{eq:future-cone}
+\mathcal C^+=\{(x,q):u=q-x\ge0,\ w=q+x\ge0\}.
+\ee
+Its interior, written $\operatorname{int}\mathcal C^+$, has $u>0$ and $w>0$. These are future timelike displacements, equivalently $q>|x|$. Its nonzero boundary consists of future null displacements, with one null coordinate zero and the other positive. The origin is included so that equality of events is allowed.
+
+For events $E_1,E_2$, define
+\be\label{eq:causal-order-definition}
+E_1\preceq E_2\quad\Longleftrightarrow\quad E_2-E_1\in\mathcal C^+.
+\ee This is the causal order, including equality. It is a partial order: zero displacement gives reflexivity, membership of both a vector and its negative forces equality, and the two coordinate inequalities are transitive. The word partial allows incomparable pairs, which will be the spacelike separations. Invertible linear maps preserve it in both directions precisely when they map $\mathcal C^+$ onto itself. Let
+\be\label{eq:wave-solution-space}
+\mathcal S_{\mathrm w}=\{\psi\in C^2(\R^2):\Box\psi=0\}.
+\ee
+To preserve this solution space means that the passive action in Eq.\,\eqref{eq:scalar-rule} maps $\mathcal S_{\mathrm w}$ onto itself, including the inverse action. This requirement concerns all solutions, not a single profile.
+
+\begin{theorem}[Linear causal and wave characterizations in $1+1$ dimensions]\label{thm:linear-causal}
+For a real invertible linear map $\mathsf M$ of $\R^2$, the following conditions are equivalent:
+\begin{enumerate}[leftmargin=2.6em,itemsep=2pt]
+\item[\textup{(C)}] $\mathsf M(\mathcal C^+)=\mathcal C^+$.
+\item[\textup{(W)}] $\mathsf M$ preserves $\mathcal S_{\mathrm w}$ in both directions and maps future timelike vectors to future timelike vectors.
+\item[\textup{(L)}] $\mathsf M=\rho\Lambda_2(\chi)$ or $\mathsf M=\rho\mathsf R\Lambda_2(\chi)$, for some $\rho>0$ and $\chi\in\R$.
+\end{enumerate}
+Thus linear causal order determines a positive dilation and a future-directed Lorentz transformation, possibly with spatial reflection. It does not determine the dilation. On the branch without reflection, $\det\mathsf M=1$ fixes $\rho=1$; for a family the assumptions of Proposition\,\ref{prop:scale-removal} do so as well.
+\end{theorem}
+
+\begin{proof}
+In null coordinates put
+\be\label{eq:null-change-matrix}
+\mathsf Z=\begin{pmatrix}-1&1\\1&1\end{pmatrix}.
+\ee
+Its rows give $(u,w)^{\mathsf T}=\mathsf Z(x,q)^{\mathsf T}$. Substituting this relation before and after a map gives its null-coordinate representation:
+\be\label{eq:null-matrix-representation}
+\mathsf M_{\mathrm n}=\mathsf Z\mathsf M\mathsf Z^{-1}.
+\ee
+By Eqs.\,\eqref{eq:future-cone} and \eqref{eq:null-matrix-representation}, the cone is the nonnegative quadrant. Its two extreme rays are the positive coordinate axes. Here an extreme ray means that a nonzero vector on it cannot be written as a sum of two linearly independent cone vectors. On the $u$ axis, the two nonnegative $w$ components of such a sum would have to add to zero, so both would vanish; the same argument applies to the other axis. In the interior, $(u,w)=(u,0)+(0,w)$ is a sum of two independent cone vectors. A linear cone bijection and its inverse preserve these decomposition properties. Therefore condition \textup{(C)} requires that $\mathsf M_{\mathrm n}$ preserve the two rays individually or exchange them. Invertibility and future orientation then give
+\be\label{eq:positive-null-matrices}
+\mathsf M_{\mathrm n}=\begin{pmatrix}a_1&0\\0&a_2\end{pmatrix}
+\quad\hbox{or}\quad
+\mathsf M_{\mathrm n}=\begin{pmatrix}0&a_2\\a_1&0\end{pmatrix},\qquad a_1,a_2>0.
+\ee
+The product of the positive null multipliers sets the scale, $\rho=\sqrt{a_1a_2}$. Their ratio sets $\chi=\tfrac12\ln(a_1/a_2)$. These choices satisfy $\rho e^\chi=a_1$ and $\rho e^{-\chi}=a_2$. Direct multiplication of the coordinate matrices gives
+\be\label{eq:null-boost-matrix}
+\mathsf Z\Lambda_2(\chi)\mathsf Z^{-1}=\operatorname{diag}(e^\chi,e^{-\chi}).
+\ee
+Spatial reflection exchanges the null coordinates, so its representation is
+\be\label{eq:null-spatial-reflection}
+\mathsf Z\mathsf R\mathsf Z^{-1}=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\ee
+Together Eqs.\,\eqref{eq:null-boost-matrix} and \eqref{eq:null-spatial-reflection} give the required factorization.
+$a_1=\rho e^\chi,\qquad a_2=\rho e^{-\chi}$.
+The first matrix in Eq.\,\eqref{eq:positive-null-matrices} is the null representation of $\rho\Lambda_2(\chi)$ and the second is that of $\rho\mathsf R\Lambda_2(\chi)$. This proves \textup{(C)}$\Rightarrow$\textup{(L)}. Conversely, positive scalings of the two axes, with or without their exchange, map the quadrant onto itself, proving \textup{(L)}$\Rightarrow$\textup{(C)}. The factor order matters: $\mathsf R\Lambda_2(\chi)=\Lambda_2(-\chi)\mathsf R$.
+
+Every map in \textup{(L)} has $\Box=\rho^2\Box'$ by Lemma\,\ref{lem:metric-wave} and Eq.\,\eqref{eq:scale-freedom}, and its positive null coefficients preserve the strict positive quadrant. Thus \textup{(L)}$\Rightarrow$\textup{(W)}.
+
+For the converse, write $u'=n_{11}u+n_{12}w$ and $w'=n_{21}u+n_{22}w$. The primed fields $(u')^2$ and $(w')^2$ solve the mixed-derivative equation in Eq.\,\eqref{eq:null-box}. Preservation of the whole solution space in both directions implies that their compositions with $\mathsf M_{\mathrm n}$ solve the unprimed equation. Taking their mixed derivatives gives $2n_{11}n_{12}=0$; repeating the test with the second primed null field gives $2n_{21}n_{22}=0$.
+Each row must have one zero entry. Invertibility forbids an entirely zero row and also forbids the two rows from choosing the same nonzero column. Thus the only possibilities are a diagonal or an antidiagonal matrix, with both nonzero entries. Requiring every $u,w>0$ to map into $u',w'>0$ makes those entries positive. Equation\,\eqref{eq:positive-null-matrices} and the preceding factorization then prove \textup{(W)}$\Rightarrow$\textup{(L)}. Finally, the normalization follows from $\det(\rho\Lambda_2)=\rho^2$ and $\det(\rho\mathsf R\Lambda_2)=-\rho^2$.
+\end{proof}
+
+The quadratic tests also explain the null-cone formulation. Put $Q(Y)=x^2-q^2=-uw$. Consider a homogeneous form $\lambda_1u^2+\lambda_2uw+\lambda_3w^2$, with real coefficients. If it vanishes on $u=0$ for every $w$, then $\lambda_3=0$. Vanishing on $w=0$ likewise gives $\lambda_1=0$, leaving a multiple of $uw$. Diagonal and antidiagonal matrices with nonzero entries consequently satisfy
+\be\label{eq:quadratic-multiplier}
+Q(\mathsf M Y)=\kappa Q(Y),\qquad\kappa\ne0.
+\ee
+Equivalently, the null phase covectors of plane-wave solutions are preserved. Their transformation is the inverse transpose, as in Lemma\,\ref{lem:metric-wave}; Appendix\,\ref{sec:fourier} gives the mode calculation. The elementary quadratic proof above avoids a prerequisite in Fourier analysis.
+
+The sign of $\kappa$ is essential in two dimensions. The exchange $(x',q')=(q,x)$ has $(u',w')=(-u,w)$ and gives $Q'=-Q$ and $\Box=-\Box'$. It preserves the homogeneous wave solution space but sends future timelike vectors to spacelike vectors. It therefore violates condition \textup{(W)}. For a metric with one negative and $n\ge2$ positive directions, a linear quadratic-form identity with $\kappa<0$ is impossible by Sylvester's law of inertia, which preserves the numbers of positive and negative squares under an invertible real change of variables: the inertia pairs $(n,1)$ and $(1,n)$ differ. The extra timelike requirement in the two-dimensional theorem cannot be omitted.
+
+\subsection{Reciprocal velocities without assumed linearity}\label{subsec:nonlinear-reciprocity}
+The preceding theorem assumes linearity. Kim's derivation obtains linearity from reciprocal origin velocities in the two-dimensional causal family, and then fixes the scale by reciprocal rod measurements \cite{kim2013relativity}. A homeomorphism is a continuous bijection with continuous inverse; in the global two-dimensional causal classification, its increasing null-coordinate functions preserve order on the entire real line. We give the argument in our null coordinates and state the zero-velocity exception separately. No homogeneity or spatial isotropy is used in this route.
+
+\begin{proposition}[Causal maps and reciprocal origin velocities; after Kim]\label{prop:nonlinear-reciprocity}
+For a fixed finite $\beta\in\R\setminus\{0\}$, consider a bijection of $\R^2$, differentiable at the origin, that fixes the origin, preserves causal order in both directions, and preserves each of the two null-line families without exchanging them. Suppose the two coordinate origins have constant reciprocal velocities, expressed by
+\begin{subequations}\label{eq:reciprocal-worldlines}
+\begin{align}
+x'=0&\ \Longleftrightarrow\ x=\beta q,\label{eq:reciprocal-worldline-primed}\\
+x=0&\ \Longrightarrow\ x'=-\beta q'.\label{eq:reciprocal-worldline-unprimed}
+\end{align}
+\end{subequations}
+Then $|\beta|<1$, and the map is linear with
+\be\label{eq:nonlinear-reciprocity-result}
+\begin{pmatrix}x'\\q'\end{pmatrix}
+=\rho\Lambda_2(\operatorname{artanh}\beta)
+\begin{pmatrix}x\\q\end{pmatrix},\qquad \rho>0.
+\ee
+Thus reciprocity of these velocities determines linearity and the boost parameter, while leaving a positive scale free.
+\end{proposition}
+
+\begin{proof}
+The global causal classification \cite{low2011,kim2013} represents the map by increasing homeomorphisms $\mathcal U,\mathcal W$ of $\R$ in the form
+\be\label{eq:global-null-map}
+u'=\mathcal U(u),\qquad w'=\mathcal W(w).
+\ee Here the dependence on one coordinate follows directly from the null-family hypothesis: each line $u=\mathrm{constant}$ has constant $u'$ on its image, and likewise for $w$. Bijectivity and causal-order preservation make both functions onto and strictly increasing. Differentiability of the map at the origin gives differentiability of $\mathcal U$ at $0$, and fixing the origin gives $\mathcal U(0)=\mathcal W(0)=0$.
+
+On $x=0$, put $u=w=\xi$ in Eq.\,\eqref{eq:global-null-map}. Expressing Eq.\,\eqref{eq:reciprocal-worldline-unprimed} through $2x'=w'-u'$ and $2q'=u'+w'$ gives the relation
+\be\label{eq:velocity-ratio-first}
+(1+\beta)\mathcal W(\xi)=(1-\beta)\mathcal U(\xi).
+\ee
+For $\xi>0$ both function values are positive. Neither $\beta=1$ nor $\beta=-1$ can satisfy this equality, and its two coefficients must have the same sign. Their sum is $2$, so both are positive. Thus $|\beta|<1$ follows from causal order and the reciprocal-worldline condition, before any interval normalization. Define the dimensionless ratio
+\be\label{eq:velocity-ratio-definition}
+r_\beta=\frac{1-\beta}{1+\beta}>0,\qquad r_\beta\ne1.
+\ee
+Equation\,\eqref{eq:velocity-ratio-first} gives $\mathcal W(\xi)=r_\beta\mathcal U(\xi)$. On $x=\beta q$ one has $u=r_\beta w$, while $x'=0$ gives $\mathcal U(u)=\mathcal W(w)$. Since $w=(1+\beta)q$ ranges over $\R$, it follows that
+\be\label{eq:reciprocal-functional}
+\mathcal U(r_\beta w)=r_\beta\mathcal U(w)\qquad(w\in\R).
+\ee
+Equation\,\eqref{eq:reciprocal-functional} can be iterated in both directions. Choose integers $m_j=j$ when $r_\beta<1$ and $m_j=-j$ when $r_\beta>1$, so $r_\beta^{m_j}\to0$. For every fixed $w\ne0$, differentiability at the origin gives
+\be\label{eq:reciprocal-limit}
+\frac{\mathcal U(w)}{w}
+=\frac{\mathcal U(r_\beta^{m_j}w)}{r_\beta^{m_j}w}
+\longrightarrow\mathcal U'(0)=\alpha.
+\ee
+Equation\,\eqref{eq:reciprocal-limit} gives $\mathcal U(w)=\alpha w$ and $\mathcal W(w)=r_\beta\alpha w$. Strict increase forces $\alpha>0$: if the slope were zero, the linear function just obtained would be constant and could not be a bijection. Thus no nonsingular derivative needed to be assumed in advance. The null-coordinate matrix is $\operatorname{diag}(\alpha,r_\beta\alpha)$. By Eq.\,\eqref{eq:null-boost-matrix}, its scale and rapidity are
+\be\label{eq:reciprocal-scale-rapidity}
+\rho=\alpha\sqrt{r_\beta},\qquad
+\chi=-\tfrac12\ln r_\beta=\operatorname{artanh}\beta.
+\ee
+This proves Eq.\,\eqref{eq:nonlinear-reciprocity-result}. Differentiability at the common origin supplies the limiting step; causality alone permits arbitrary increasing null functions.
+\end{proof}
+
+Kim fixes the remaining scale by comparing two rods with the same proper length $L>0$, expressed in the same unit \cite{kim2013relativity}. Proper length means the distance between endpoints measured simultaneously in the rod's rest frame. A moving length also requires simultaneous endpoint events, but simultaneity is then imposed in the measuring observer's frame. These are different pairs of events on the endpoint worldlines. The strip swept out by a rod is its worldsheet; Fig.\,\ref{fig:reciprocal-rods} shows the endpoint events $E_a,E_b$ for the first measurement and $E_c,E_d$ for the second.
+
+First place a rod at rest in $S$. Its endpoints have a fixed coordinate difference $\Delta x=L$. To measure its length in $S'$, choose endpoint events with $\Delta q'=0$. Equations\,\eqref{eq:nonlinear-reciprocity-result} and \eqref{eq:boost1-q} give
+$0=\rho\gamma(\Delta q-\beta L)$.
+The factor $\rho\gamma$ is nonzero, so these events must satisfy $\Delta q=\beta L$ in the unprimed coordinates. Substitute that value into the spatial component of Eq.\,\eqref{eq:nonlinear-reciprocity-result}:
+\be\label{eq:first-rod-spatial-difference}
+\Delta x'=\rho\gamma(L-\beta^2L)=\rho\gamma(1-\beta^2)L.
+\ee
+Using Eq.\,\eqref{eq:gamma-rapidity} in Eq.\,\eqref{eq:first-rod-spatial-difference} gives the first measured moving length,
+\be\label{eq:reciprocal-rod-first}
+L'_{\mathrm{mov}}=\frac{\rho L}{\gamma}.
+\ee
+
+Now place an equal-proper-length rod at rest in $S'$. Its rest endpoints differ by $\Delta x'=L$. The unprimed observer uses $\Delta q=0$, so Eq.\,\eqref{eq:nonlinear-reciprocity-result} gives $L=\rho\gamma\Delta x$. Solving for the measured unprimed difference gives
+\be\label{eq:reciprocal-rod-second}
+L_{\mathrm{mov}}=\frac{L}{\rho\gamma}.
+\ee
+The reciprocal measurement condition is $L'_{\mathrm{mov}}=L_{\mathrm{mov}}$. Insert Eqs.\,\eqref{eq:reciprocal-rod-first} and \eqref{eq:reciprocal-rod-second}, cancel the positive proper length and the common Lorentz factor, and obtain $\rho^2=1$. Since $\rho>0$, the scale is one. Both moving lengths then equal $L/\gamma$. The condition compares the moving lengths of two rods of equal proper length, each observed from the other frame.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=Latex,font=\small]
+\begin{scope}
+\draw[->] (-.55,0)--(2.9,0) node[right]{$x$};
+\draw[->] (0,-.65)--(0,2.65) node[above]{$q$};
+\draw[thick] (0,-.5)--(0,2.3);
+\draw[thick] (1.4,-.5)--(1.4,2.3);
+\draw[densely dotted] (-.35,0)--(2.6,0);
+\draw[dashed,thick] (-.35,-.175)--(2.5,1.25);
+\fill (0,0) circle (1.5pt) node[above left,xshift=-3pt,yshift=2pt]{$E_a$};
+\fill (1.4,.7) circle (1.5pt) node[above left,xshift=-3pt,yshift=3pt]{$E_b$};
+\node[anchor=west] at (1.58,2.03) {$x=L$};
+\node[anchor=west] at (2.0,-.25) {$q=0$};
+\node[anchor=west] at (2.52,1.35) {$q'=0$};
+\node[align=center] at (1.2,-1.07) {(a) Rod at rest in $S$\\$L'_{\mathrm{mov}}=L/\gamma$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\draw[->] (-.55,0)--(2.9,0) node[right]{$x$};
+\draw[->] (0,-.65)--(0,2.65) node[above]{$q$};
+\draw[thick] (-.25,-.5)--(1.15,2.3);
+\draw[thick] (.9624,-.5)--(2.3624,2.3);
+\draw[dashed,thick] (-.35,0)--(2.6,0);
+\draw[densely dotted] (-.35,-.175)--(2.5,1.25);
+\fill (0,0) circle (1.5pt) node[above left,xshift=-3pt,yshift=2pt]{$E_c$};
+\fill (1.2124,0) circle (1.5pt) node[below right,xshift=3pt,yshift=-4pt]{$E_d$};
+\node[anchor=south] at (2.3624,2.45) {$x'=L$};
+\node[anchor=south] at (1.15,2.45) {$x'=0$};
+\node[anchor=west] at (2.12,-.25) {$q=0$};
+\node[anchor=west] at (2.65,1.35) {$q'=0$};
+\node[align=center] at (1.2,-1.07) {(b) Rod at rest in $S'$\\$L_{\mathrm{mov}}=L/\gamma$};
+\end{scope}
+\end{tikzpicture}
+\caption{Reciprocal rod measurements, illustrated with $\beta=1/2$ and the normalized scale $\rho=1$. In each panel the strip between the two solid endpoint worldlines is the rod's worldsheet. In (a), $E_a$ and $E_b$ are simultaneous in $S'$, so their coordinate difference gives the moving length $L'_{\mathrm{mov}}$. In (b), $E_c$ and $E_d$ are simultaneous in $S$, giving $L_{\mathrm{mov}}$. The dotted slices indicate the other frame's simultaneity. The two rods have the same proper length $L$, and both moving lengths are $L/\gamma$; Eqs.\,\eqref{eq:reciprocal-rod-first} and \eqref{eq:reciprocal-rod-second} keep the scale $\rho$ general.}\label{fig:reciprocal-rods}
+\end{figure}
+
+
+Velocity reciprocity is weaker than the full inverse-map condition in Proposition\,\ref{prop:scale-removal}. In particular, velocity reciprocity together with spatial isotropy still allows any positive even scale $\rho(\beta)$; the collinear Voigt family is an example. To remove that scale, one may use the reciprocal rod condition just derived, exact interval normalization, or full inverse-map reciprocity together with spatial isotropy. Isotropy alone does not supply this last step.
+
+At $\beta=0$, Eq.\,\eqref{eq:reciprocal-functional} is an identity, and the worldline conditions give only $\mathcal U=\mathcal W$. Arbitrary common increasing functions remain possible. One may specify the identity map at zero relative velocity. Alternatively, for a family of these maps that is pointwise continuous in $\beta$ at zero, the linear expressions at nonzero $\beta$ force the zero-velocity limit to be a positive scalar multiple of the identity: evaluation at one fixed positive point of the time axis determines the scale limit, and the linear expression then fixes the limit at every point. Reciprocal rod measurements set that limiting scale to one. Thus continuity alone supplies linearity at zero; identity normalization also requires the scale condition.
+
+
+\subsection{The dimensional boundary of the result}
+Theorem\,\ref{thm:linear-causal} is a linear restriction of classical causal-characterization results. A global causal automorphism means a bijection preserving the causal relation in both directions; it is a condition on every event pair, not just on one cone with a fixed apex. The Alexandrov--Zeeman rigidity result concerns global causal automorphisms of Minkowski spacetime in total dimension at least three: they are translations composed with positive dilations and orthochronous Lorentz transformations, allowing spatial reflection \cite{alexandrov1967}. Linearity or continuity is not assumed. Zeeman gives the four-dimensional result using the strict future timelike ordering, and identifies the two-dimensional exception \cite{zeeman1964}. Borchers and Hegerfeldt prove the light-cone-preserving version in total dimension at least three; without time orientation its group also includes time reversal \cite{borchersHegerfeldt1972}.
+
+In $1+1$ dimensions causal order alone allows independent increasing homeomorphisms of the two null coordinates, optionally followed by their exchange. A $C^2$ diffeomorphism is a $C^2$ bijection whose inverse is also $C^2$. Low describes this family, and Kim relates its $C^2$ diffeomorphisms to the wave equation with the required orientation conditions \cite{low2011,kim2013}. The equivalence \textup{(C)}$\Leftrightarrow$\textup{(W)} in Theorem\,\ref{thm:linear-causal} is the linear restriction of Kim's characterization, with its orientation requirements written geometrically. It is presented here with an elementary proof for instructional use.
+
+The nonlinear freedom does not survive all frame assumptions. Proposition\,\ref{prop:nonlinear-reciprocity} reconstructs Kim's derivation from reciprocal origin velocities and differentiability at their common origin; reciprocal rod measurements then remove the scale \cite{kim2013relativity}. Section\,\ref{subsec:nonlinear-causal} supplies a smooth global causal map that fails those velocity conditions. The characteristic coordinates that solve the Cauchy problem therefore organize both the larger causal family and the extra assumptions selecting Lorentz transformations. Causality alone and causality supplemented by reciprocal frame measurements have different conclusions.
+
+
+The exact operator calculation determines isometries; choosing orientation and velocity selects a boost. Causal order alone leaves a positive scale and, without linearity in two dimensions, a larger nonlinear family. Reciprocal origin velocities and reciprocal rod measurements are additional assumptions that remove those freedoms under the stated regularity conditions.
+
+\section{Hyperbolic Geometry and Causal Structure}\label{sec:hyperbolic}
+
+The normalization of the linear coefficients is structurally the same as the identity for hyperbolic functions. Introducing the rapidity therefore replaces the square-root Lorentz factor by a single additive parameter and clarifies the interpretation of a boost as a hyperbolic rotation. The invariant interval then classifies event separations, while the chosen time orientation determines which transformations preserve causal order.
+
+\subsection{Rapidity and composition}
+The rapidity introduced in Eq.\,\eqref{eq:canonical-boost} satisfies
+\be\label{eq:rapidity-relations}
+\tanh\chi=\beta,\qquad
+\cosh\chi=\gamma,\qquad
+\sinh\chi=\gamma\beta.
+\ee
+The identity $\cosh^2\chi-\sinh^2\chi=1$ implies $\gamma^2(1-\beta^2)=1$. Equation~\eqref{eq:boost-1d} then becomes
+\be\label{eq:hyperbolic-matrix}
+\begin{pmatrix}x'\\q'\end{pmatrix}=
+\begin{pmatrix}
+\cosh\chi&-\sinh\chi\\
+-\sinh\chi&\cosh\chi
+\end{pmatrix}
+\begin{pmatrix}x\\q\end{pmatrix}.
+\ee
+In contrast to an ordinary rotation preserving $x^2+q^2$, this matrix preserves the indefinite quadratic form $x^2-q^2$. Indeed, inserting Eq.\,\eqref{eq:hyperbolic-matrix} and expanding the squares gives
+\be\label{eq:hyperbolic-square-expansion}
+x'^2-q'^2=(x\cosh\chi-q\sinh\chi)^2-(q\cosh\chi-x\sinh\chi)^2.
+\ee
+Expanding Eq.\,\eqref{eq:hyperbolic-square-expansion} cancels the two mixed $qx$ contributions. Collecting the pure terms gives
+$x'^2-q'^2=(\cosh^2\chi-\sinh^2\chi)(x^2-q^2)$.
+The hyperbolic identity then leaves $x'^2-q'^2=x^2-q^2$.
+This is the algebraic meaning of a hyperbolic rotation with the interval in Eq.\,\eqref{eq:metric-2d}.
+
+Rapidity also makes composition transparent. Using the notation $\Lambda_2(\chi)$ of Eq.\,\eqref{eq:canonical-boost}, a succession of collinear boosts with rapidities $\chi_1$ and $\chi_2$ satisfies
+\be\label{eq:boost-composition}
+\Lambda_2(\chi_2)\Lambda_2(\chi_1)=\Lambda_2(\chi_1+\chi_2).
+\ee
+Applying the addition formula for $\tanh$ to Eq.\,\eqref{eq:boost-composition} gives the velocity law
+\be\label{eq:velocity-addition}
+\beta_{12}=\frac{\beta_1+\beta_2}{1+\beta_1\beta_2}.
+\ee
+The rapidity sum and the velocity law express the same composition in different parameters. It reproduces the relativistic velocity-addition rule and shows why rapidity, rather than velocity, is the natural parameter of the one-dimensional boost group.
+
+
+
+
+\subsection{Boosts as reciprocal characteristic dilations}\label{subsec:null-dilation}
+The null coordinates $u=q-x$ and $w=q+x$, already introduced in Eq.\,\eqref{eq:null-coordinates}, also diagonalize a Lorentz boost. Using the transformation in Eq.\,\eqref{eq:boost-1d}, together with Eq.\,\eqref{eq:rapidity-relations}, which gives $\gamma(1\pm\beta)=\exp(\pm\chi)$, yields
+\begin{subequations}\label{eq:null-boost}
+\begin{align}
+u'&=q'-x'=\gamma(1+\beta)(q-x)=e^\chi u,\label{eq:u-boost}\\
+w'&=q'+x'=\gamma(1-\beta)(q+x)=e^{-\chi}w.\label{eq:w-boost}
+\end{align}
+\end{subequations}
+The Lorentz transformation is therefore a pair of reciprocal dilations along the characteristic directions. Multiplying Eqs.\,\eqref{eq:u-boost} and \eqref{eq:w-boost} leaves their product unchanged:
+\be\label{eq:null-product}
+u'w'=uw=-Q(Y).
+\ee
+In this representation the invariance of the spacetime interval and the preservation of both families of characteristics follow from the same two scalar relations in Eqs.\,\eqref{eq:u-boost} and \eqref{eq:w-boost}. The null coordinate axes are unchanged as sets; the labels assigned to their points are rescaled by positive factors. This is the central intersection between the characteristic analysis and Lorentz kinematics.
+
+For a scalar traveling-wave solution $\Psi(u,w)=F(-u)+G(w)$, the transformed field can be written in the primed coordinates as $\varphi(u',w')=F(-e^{-\chi}u')+G(e^\chi w')$. Each profile still depends on only one null coordinate. A boost changes the coordinate description of the profiles and their wavelengths, while preserving the space of solutions of the massless equation.
+
+
+
+Figure\,\ref{fig:boost-geometry} compares the hyperbolic and null-coordinate pictures of the same boost.
+\begin{figure}[htbp]
+\centering\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=Latex,font=\small]
+\begin{scope}
+\draw[->] (-2.55,0)--(2.65,0) node[right] {$x$};
+\draw[->] (0,-.25)--(0,3.15) node[above] {$q$};
+\draw[black!40,dashed] (-2.5,2.5)--(0,0)--(2.5,2.5);
+\draw[thick,domain=-2.4:2.4,samples=100] plot(\x,{sqrt(1+\x*\x)});
+\draw[->,black!65] (0,0)--(1.45,2.9) node[right] {$q'\text{ axis}$};
+\draw[->,black!65] (0,0)--(2.5,1.25) node[right] {$x'\text{ axis}$};
+\fill(0,1) circle(1.4pt);
+\node[below left] at(0,1) {$1$};
+\node[fill=white,inner sep=1pt] at(-1.5,2.7) {$x^2-q^2=-1$};
+\node at(0,-.7) {(a) Hyperbolic geometry};
+\end{scope}
+\begin{scope}[xshift=7.1cm]
+\draw[->] (0,0)--(3.5,0) node[right] {$u$};
+\draw[->] (0,0)--(0,3.15) node[above] {$w$};
+\draw[thick,domain=.34:3.1,samples=100] plot(\x,{1/\x});
+\fill(1,1) circle(1.5pt) node[above right] {$E_1$};
+\fill(2,.5) circle(1.5pt) node[above right] {$E'_1$};
+\draw[->,thick] (1.13,.86) to[bend right=12] (1.85,.52);
+\draw[densely dotted] (1,0)--(1,1)--(0,1);
+\draw[densely dotted] (2,0)--(2,.5)--(0,.5);
+\node[below] at(1,0) {$1$};\node[below] at(2,0) {$2$};
+\node[left] at(0,1) {$1$};\node[left] at(0,.5) {$\frac12$};
+\node[align=center] at(2.15,2.35) {$u'=e^\chi u$\\$w'=e^{-\chi}w$};
+\node[align=center] at(1.7,-.7) {(b) Reciprocal dilations};
+\end{scope}
+\end{tikzpicture}
+
+\caption{Two views of boost geometry, in dimensionless coordinates. (a) The future unit hyperbola $x^2-q^2=-1$ and the primed coordinate axes for $\beta=1/2$; dashed lines are null directions. (b) In the positive null quadrant, the unit hyperbola is $uw=1$. The example $\chi=\ln 2$ maps $(u,w)=(1,1)$ to $(u',w')=(2,1/2)$, preserving the product.}
+\label{fig:boost-geometry}
+\end{figure}
+\subsection{Events, worldlines, and the light cone}\label{subsec:light-cone}
+An event is a point of spacetime, specified here by one place and one time, $(x,q)$. A worldline is the sequence of events traced by an object or signal. An object at rest has a vertical worldline $x=\mathrm{constant}$; an inertial object moving with constant velocity has a straight worldline. A light signal has slope $\dd x/\dd q=\pm1$ because $q=ct$.
+
+Fix an event $E=(x_0,q_0)$. The future light cone in $1+1$ dimensions consists of the two rays
+\be\label{eq:future-light-cone}
+q-q_0=|x-x_0|,\qquad q>q_0.
+\ee
+The past light cone has $q_0-q=|x-x_0|$ with $q<q_0$. The word \emph{cone} describes the union of these null rays, even though the drawing contains straight lines rather than a circular surface. Future-directed timelike worldlines lie inside the future causal cone; future null signals lie on its boundary. Events outside cannot be joined to $E$ by a signal at or below $c$ in flat spacetime. Figure\,\ref{fig:light-cone-1d} marks examples of the three kinds of separation.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{.49\linewidth}
+\centering
+\begin{adjustbox}{max width=\linewidth,max height=6.2cm}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=Latex,font=\small]
+\draw[->] (-2.65,0)--(2.95,0) node[right]{$\Delta x$};
+\draw[->] (0,-2.9)--(0,3.05) node[above]{$\Delta q$};
+\draw[thick] (-2.35,-2.35)--(2.35,2.35);
+\draw[thick] (-2.35,2.35)--(2.35,-2.35);
+\node[anchor=west] at (.35,2.75) {future timelike};
+\node[anchor=west] at (.35,-2.75) {past timelike};
+\node at (-2.0,.4) {spacelike};
+\node at (2.0,-.4) {spacelike};
+\node[anchor=west] at (2.0,1.65) {future null};
+\node[anchor=east] at (-2.0,1.65) {future null};
+\node[anchor=west] at (2.0,-1.65) {past null};
+\node[anchor=east] at (-2.0,-1.65) {past null};
+\fill (0,0) circle (1.7pt);
+\node at (-.2,.65) {$E$};
+\fill (.4,1.6) circle (1.7pt) node[right,xshift=2pt]{$E_{\mathrm t}$};
+\fill (1.15,1.15) circle (1.7pt) node[below right,xshift=3pt,yshift=-2pt]{$E_{\mathrm n}$};
+\fill (2.0,.35) circle (1.7pt) node[above,yshift=2pt]{$E_{\mathrm s}$};
+\draw[densely dotted] (.4,1.6)--(0,0);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{One spatial dimension.}\label{fig:light-cone-1d}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.49\linewidth}
+\centering
+\begin{adjustbox}{max width=\linewidth,max height=6.2cm}
+\begin{tikzpicture}[x=1.25cm,y=1.05cm,>=Latex,font=\small]
+\draw[->] (-2.1,0)--(2.35,0) node[right]{$x_1$};
+\draw[->] (-.8,-.4)--(1.05,.52) node[right]{$x_2$};
+\draw[->] (0,-2.75)--(0,2.95) node[above]{$q$};
+\draw[thick] (-1.65,2.1)--(0,0)--(1.65,2.1);
+\draw[thick] (-1.65,-2.1)--(0,0)--(1.65,-2.1);
+\draw[dashed] (1.65,2.1) arc[start angle=0,end angle=180,x radius=1.65,y radius=.4];
+\draw[thick] (-1.65,2.1) arc[start angle=180,end angle=360,x radius=1.65,y radius=.4];
+\draw[dashed] (1.65,-2.1) arc[start angle=0,end angle=180,x radius=1.65,y radius=.4];
+\draw[thick] (-1.65,-2.1) arc[start angle=180,end angle=360,x radius=1.65,y radius=.4];
+\fill (0,0) circle (1.7pt);
+\node at (-.55,.25) {$E$};
+\node[right] at (1.8,1.95) {future};
+\node[right] at (1.8,-1.95) {past};
+\node at (-2.0,2.85) {$q^2=x_1^2+x_2^2$};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Two spatial dimensions.}\label{fig:light-cone-2d}
+\end{subfigure}
+\caption{Light cones in one and two spatial dimensions. (a) The light cone of $E$ in displacement coordinates: upper rays are future null and lower rays are past null; $E_{\mathrm t}$ is future timelike, $E_{\mathrm n}$ is future null, and $E_{\mathrm s}$ is spacelike. A causal worldline stays on or inside the appropriate cone, and Euclidean angles on the page have no invariant significance. (b) A perspective sketch with two spatial dimensions: fixed nonzero $q$ cuts the cone in a spatial circle, drawn as an ellipse. A slice containing time and one spatial direction recovers panel (a). Only this illustration uses $2+1$ dimensions; the main proofs remain in $1+1$.}\label{fig:light-cones}
+\end{figure}
+
+
+With two spatial coordinates, the null equation becomes $(q-q_0)^2=(x_1-x_{1,0})^2+(x_2-x_{2,0})^2$. At a fixed time difference the spatial section is a circle, giving the usual double-cone picture in Fig.\,\ref{fig:light-cone-2d}. A slice containing the time axis and one spatial direction returns the $1+1$ diagram. This explains the relationship between the familiar picture and the dimension used in our proofs.
+
+
+
+
+The characteristic sides in Fig.\,\ref{fig:characteristics} are the past light-cone rays of the observation event in the relativistic interpretation. Their intersections with $q=0$ delimit its domain of dependence. The differential-equation and spacetime descriptions therefore use the same lines: one describes how data enter the solution, and the other describes the boundary of causal influence.
+
+\subsection{Classification of separations}\label{sec:causal}
+
+For two distinct events $E_1$ and $E_2$, let $\Delta q=c(t_2-t_1)$ and $\Delta x=x_2-x_1$. Their squared separation is then defined by
+\be\label{eq:separation-interval}
+\Delta s^2=|\Delta x|^2-(\Delta q)^2.
+\ee
+The possible types are characterized by
+\be\label{eq:classification}
+\Delta s^2\begin{cases}<0&\text{timelike},\\=0&\text{null (lightlike)},\\>0&\text{spacelike}.\end{cases}
+\ee
+For timelike separations, a physical observer moving slower than light can pass through both events. Null separations can be connected by an ideal light signal in vacuum. Spacelike-separated events require superluminal propagation to be joined directly in flat spacetime and therefore cannot be connected by a causal signal within special relativity. The closed future causal cone is $\mathcal C^+$ of Eq.\,\eqref{eq:future-cone}, including the zero displacement. For distinct events, its nonzero part $\mathcal C^+\setminus\{0\}$ satisfies $\Delta q\ge|\Delta x|$ and $\Delta q>0$. The nonzero null boundary is the future light cone, $\Delta q=|\Delta x|>0$; $\operatorname{int}\mathcal C^+$ consists of future timelike displacements. The past sets are defined with negative time separation. The null sides of Fig.\,\ref{fig:characteristics} bound the triangular domain of dependence.
+
+Because of Eq.\,\eqref{eq:metric-2d}, every Lorentz transformation preserves the three possibilities in Eq.\,\eqref{eq:classification}. In particular, a null direction cannot become a timelike or a spacelike direction under a boost.
+
+\subsection{Preservation of causal order}\label{subsec:causal-order}
+
+We now show explicitly why a proper orthochronous boost cannot reverse the time order of causally related events. Applied to the separation between $E_1$ and $E_2$, Eq.\,\eqref{eq:boost1-q} gives
+\be\label{eq:causal-time}
+\Delta q'=\gamma\bigl(\Delta q-\beta\Delta x\bigr).
+\ee
+Suppose $E_2$ is distinct from $E_1$ and lies in its causal future. Its null increments satisfy $\Delta u,\Delta w\ge0$ and $\Delta u+\Delta w>0$. By Eqs.\,\eqref{eq:u-boost} and \eqref{eq:w-boost}, under the boost they become $e^\chi\Delta u$ and $e^{-\chi}\Delta w$. Adding the transformed increments gives the primed time separation
+\be\label{eq:positive-boost-time}
+\Delta q'=\frac12\bigl(e^\chi\Delta u+e^{-\chi}\Delta w\bigr)>0.
+\ee
+This proves preservation of future orientation for timelike and nonzero null displacements without an additional inequality. A positive dilation multiplies Eq.\,\eqref{eq:positive-boost-time} by $\rho>0$, and a spatial reflection exchanges the null increments. Thus the entire family in Theorem\,\ref{thm:linear-causal} preserves causal order in both directions. A temporal reversal does not.
+
+Figure\,\ref{fig:null-order} illustrates these positive null-coordinate multipliers on one future timelike displacement.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.1cm,y=2.1cm,>=Latex,font=\small]
+\draw[->] (0,0)--(2.25,0) node[right]{$\Delta u$};
+\draw[->] (0,0)--(0,1.85) node[above]{$\Delta w$};
+\draw[->,thick] (0,0)--(.8,.8);
+\draw[->,thick,dashed] (0,0)--(1.6,.4);
+\fill (.8,.8) circle (1.6pt) node[above right]{$(\Delta u,\Delta w)$};
+\fill (1.6,.4) circle (1.6pt) node[above right]{$(e^\chi\Delta u,e^{-\chi}\Delta w)$};
+\draw[densely dotted] (.8,0)--(.8,.8)--(0,.8);
+\draw[densely dotted] (1.6,0)--(1.6,.4)--(0,.4);
+\node[anchor=west] at (.25,1.6) {$\chi=\ln2$};
+\node[anchor=west] at (.25,1.35) {$\Delta u\,\Delta w\text{ unchanged}$};
+\end{tikzpicture}
+\caption{Causal-order preservation is a sign statement in null coordinates. A future timelike displacement $(0.8,0.8)$ is sent to $(1.6,0.4)$ by the boost with $\chi=\ln2$; both arrows remain in the positive quadrant. A future null displacement stays on one of its boundary rays. The axis numbers use a common unit of length.}\label{fig:null-order}
+\end{figure}
+
+Spacelike separations behave differently. In the one-dimensional case, $|\Delta q|<|\Delta x|$ and Eq.\,\eqref{eq:boost1-q} gives $\Delta q'=\gamma(\Delta q-\beta\Delta x)$. For a suitable boost with $|\beta|<1$, the quantity $\Delta q'$ can be zero or have either sign. Hence the temporal order of spacelike-separated events is frame dependent, without violating causality: neither event can influence the other using a signal traveling at or below $c$.
+
+\subsection{Worked examples}\label{subsec:worked-separations}
+
+Consider first two events with $\Delta q=5L$ and $\Delta x=3L$, where $L>0$ is a fixed unit of length. The separation is timelike: $\Delta s^2=(9-25)L^2=-16L^2$. A boost with $\beta=3/5$ has $\gamma=5/4$. From Eq.\,\eqref{eq:boost-1d},
+\be\label{eq:timelike-worked-example}
+\Delta x'=\frac54\left(3-\frac35\,5\right)L=0,
+\qquad
+\Delta q'=\frac54\left(5-\frac35\,3\right)L=4L.
+\ee
+The events occur at the same spatial position in the primed frame, while the interval remains $\Delta s'^2=-(4L)^2=-16L^2$. Their time order has not changed.
+
+For a spacelike example, take $\Delta q=L$ and $\Delta x=2L$, giving $\Delta s^2=3L^2$. With $\beta=3/4$ and $\gamma=4/\sqrt7$, the time separation becomes
+\be\label{eq:spacelike-worked-example}
+\Delta q'=\frac{4}{\sqrt7}\left(1-\frac34\,2\right)L
+=-\frac{2L}{\sqrt7}<0.
+\ee
+The negative primed time separation is consistent with the invariance of $\Delta s^2>0$: the example changes chronological order only for events that were never causally connected. Finally, for a future-directed null displacement $\Delta q=\Delta x>0$, Eq.\,\eqref{eq:boost-1d} gives $\Delta q'=\Delta x'=\gamma(1-\beta)\Delta q>0$, confirming that a future light ray remains a future light ray.
+
+
+
+
+
+Figure\,\ref{fig:simultaneity} shows the spacelike example with $\beta=3/4$: the line through $E_2$ at constant $q'$ reaches the negative part of the primed time axis, in agreement with Eq.\,\eqref{eq:spacelike-worked-example}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1.65cm,>=Latex,font=\small]
+\draw[->] (-1.15,0)--(3.0,0) node[right]{$x/L$};
+\draw[->] (0,-1.45)--(0,2.8) node[above]{$q/L$};
+\draw[gray,densely dotted] (-1.0,-1.0)--(2.6,2.6);
+\draw[->,thick] (-.75,-1)--(1.95,2.6) node[above right]{$q'\text{ axis}$};
+\draw[->,thick] (-1.0,-.75)--(2.95,2.2125) node[right]{$x'\text{ axis}:q'=0$};
+\draw[dashed] (-.55,1)--(2.7,1) node[right]{$q=L$};
+\draw[densely dashed] (-1.0,-1.25)--(2.75,1.5625);
+\fill (0,0) circle (1.6pt) node[below right]{$E_1$};
+\fill (2,1) circle (1.6pt) node[below right]{$E_2=(2L,L)$};
+\fill (-.8571429,-1.1428571) circle (1.3pt);
+\node[anchor=east,align=right] at (-1.0,-1.42) {$q'=-2L/\sqrt7$};
+\node[anchor=west] at (.3,-1.1) {$\beta=3/4$};
+\end{tikzpicture}
+\caption{Reading time coordinates with simultaneity lines for the spacelike example in Sec.\,\ref{subsec:worked-separations}. $E_2$ lies on the unprimed line $q=L>0$, whereas $E_1$ is the origin. The primed axis $q'=0$ tilts upward, and $E_2$ lies below it. The dashed line through $E_2$ parallel to that axis reaches the negative part of the primed time axis: $q'_2=-2L/\sqrt7<q'_1=0$. The events are not simultaneous in the unprimed frame; the horizontal line is the slice used to read $q_2$.}\label{fig:simultaneity}
+\end{figure}
+
+Rapidity turns boost composition into addition and makes causal orientation a positivity statement in null coordinates. The interval distinguishes which event pairs can be causally connected, while simultaneity lines show why the time order of a spacelike pair can change without reversing any causal influence.
+
+\section{Wave Covariance and Infinitesimal Symmetries}\label{sec:covariance}
+The previous sections found transformations that preserve the wave equation under different assumptions. We now name the distinctions and connect finite coordinate maps to their derivatives at the identity. The calculations use the product rule and the same two null coordinates throughout.
+
+\subsection{Symmetries, invariance, and covariance}\label{subsec:symmetry-language}
+A symmetry of a differential equation is a transformation that maps solutions to solutions, with the domain and field transformation law specified. Here the coordinate maps are invertible, and the scalar field is carried to the new coordinates by composition with the inverse map. When we speak of preserving the whole solution space, the inverse transformation must have the same property. This is stronger than taking one specially chosen solution into another.
+
+An operator is exactly invariant when its transformed differential expression has the same coefficients: for a Lorentz map, $\Box=\Box'$. The equality holds as an identity on arbitrary test fields before the wave equation is imposed. By contrast, the equation is covariant in the sense used here when its transformed expression is a nowhere-zero multiple of the same homogeneous expression. If $\Box=\rho^2\Box'$ with $\rho>0$, dividing by $\rho^2$ shows that $\Box\psi=0$ and $\Box'\varphi=0$ have corresponding solutions, even though the operators are not equal unless $\rho=1$.
+
+The distinction matters because the two questions have different answers. Exact invariance in the linear setting led to the Lorentz isometries. Constant-scale covariance also allows dilations. In two dimensions, the factorization into one derivative along each null direction permits separate nonlinear reparametrizations with a nonzero variable factor. The global causal maps among them require additional conditions on the coordinate functions. Thus ``the wave equation is preserved'' must be accompanied by a statement of whether it refers to an operator identity or a homogeneous solution set.
+
+A finite transformation gives the coordinates after a nonzero parameter change. An infinitesimal generator gives their tangent change at the identity, represented as a vector field. For example, the finite boost $u'=e^\chi u$, $w'=e^{-\chi}w$ has tangent components $u$ and $-w$ at $\chi=0$. Its generator, denoted $K$ below, organizes the same transformation through differential equations. Lie symmetry methods study such smooth local families and their generators; a prior course in Lie groups is not needed for the calculations here \cite{olver1993}. For the scalar field the pullback uses the inverse flow, so its first variation at fixed coordinates has the opposite sign, $-K\Psi$. The linear wave equation admits either sign of this infinitesimal solution.
+
+\subsection{Constant conformal rescalings}
+Consider the map $(x',q')^{\mathsf T}=\rho\Lambda_2(\chi)(x,q)^{\mathsf T}$ with constant $\rho>0$. Each first derivative contributes one factor of $\rho$ to the chain rule, so the second-order operator satisfies
+\be\label{eq:conformal-operator}
+\Box=\rho^2\Box'.
+\ee
+For the scalar field, multiplying a zero by a nonzero constant preserves zero. Thus Eq.\,\eqref{eq:conformal-operator} gives
+\be\label{eq:wave-solution-equivalence}
+\Box\psi=0\quad\Longleftrightarrow\quad\Box'\varphi=0.
+\ee
+The interval instead changes to $\dd s'^2=\rho^2\dd s^2$. The term \emph{conformal} means that the quadratic form is multiplied by a positive factor, so its null directions remain unchanged. Exact interval preservation fixes $\rho=1$; Proposition\,\ref{prop:scale-removal} derives that normalization from full inverse-map reciprocity and spatial isotropy. Appendix\,\ref{sec:general-boost} supplies the corresponding higher-dimensional boost matrix. The distinction between exact invariance and the scale freedom is discussed in the wave-equation and Voigt literature \cite{heras2017voigt,heras2017addendum}.
+
+\subsection{Nonlinear causal automorphisms in two dimensions}\label{subsec:nonlinear-causal}
+Let $u'=\mathcal U(u)$ and $w'=\mathcal W(w)$ be independent $C^2$ changes with $\mathcal U'(u)\mathcal W'(w)\ne0$. Rewrite the scalar field as $\varphi(u',w')=\Psi(u,w)$. Differentiating first with respect to $u$ gives $\Psi_u=\mathcal U'(u)\varphi_{u'}$. Now differentiate that equality with respect to $w$. The factor $\mathcal U'$ is independent of $w$, so no derivative of it appears. We obtain
+\be\label{eq:null-transformation}
+\Box\Psi=-4\mathcal U'(u)\mathcal W'(w)\varphi_{u'w'}.
+\ee
+The nonzero multiplier can be divided out. Therefore the two mixed-derivative equations have corresponding solutions on domains where the coordinate change is invertible. Generally $\dd u'\dd w'=\mathcal U'(u)\mathcal W'(w)\dd u\dd w$ differs from $\dd u\dd w$, so the transformation need not be an isometry. Positive derivatives also preserve future null directions. This calculation uses the independent dependence on $u$ and $w$; it does not assert that arbitrary changes of coordinates preserve a flat wave operator in higher dimensions.
+
+For a global causal automorphism, a local nonzero Jacobian is insufficient: the coordinate functions must take the whole real line onto itself. Recall the definition of homeomorphism in Sec.\,\ref{subsec:nonlinear-reciprocity}. Let $\mathcal U,\mathcal W:\R\to\R$ be increasing homeomorphisms. Writing $\land$ for \emph{and}, strict monotonicity gives the order equivalence
+\be\label{eq:global-order-equivalence}
+(u_1\le u_2\ \land\ w_1\le w_2)\quad\Longleftrightarrow\quad(\mathcal U(u_1)\le\mathcal U(u_2)\ \land\ \mathcal W(w_1)\le\mathcal W(w_2)).
+\ee
+Their product map is onto and one-to-one, so it preserves causal order in both directions. Exchanging the two outputs adds spatial reflection. This is the known global two-dimensional family \cite{low2011,kim2013}; the equivalence proves the direction needed for the example below. The $C^2$ maps with positive derivatives in Eq.\,\eqref{eq:null-transformation} are its smooth local counterparts. When they are also global bijections, they preserve the global causal order and the wave solution space.
+
+Choose a length $\ell>0$ and define
+\be\label{eq:nonlinear-causal-example}
+\mathcal U(u)=u+\frac{u^3}{\ell^2},\qquad\mathcal W(w)=w.
+\ee
+The derivative $\mathcal U'(u)=1+3u^2/\ell^2$ is positive everywhere. The function $\mathcal U$ tends to $-\infty$ as $u\to-\infty$ and to $+\infty$ as $u\to+\infty$, so it is an increasing bijection. The inverse function theorem gives a smooth inverse because the derivative never vanishes. The function $\mathcal W$ is the identity. Returning to spacetime coordinates gives the two components
+\begin{subequations}\label{eq:nonlinear-spacetime-example}
+\begin{align}
+q'&=\frac12\left(u+\frac{u^3}{\ell^2}+w\right),\label{eq:nonlinear-q}\\
+x'&=\frac12\left(w-u-\frac{u^3}{\ell^2}\right).\label{eq:nonlinear-x}
+\end{align}
+\end{subequations}
+The map fixes the origin, is globally causal, and is nonlinear. Equation\,\eqref{eq:null-transformation} gives its variable wave-operator factor $1+3u^2/\ell^2$. The interval has the same factor: $\dd s'^2=(1+3u^2/\ell^2)\dd s^2$. It therefore cannot be a constant dilation composed with a Lorentz transformation.
+
+The missing frame assumption can be tested on the unprimed origin. Set $x=0$, hence $u=w=q$, in Eqs.\,\eqref{eq:nonlinear-q} and \eqref{eq:nonlinear-x}. This gives $x'=-q^3/(2\ell^2)$ and $q'=q+q^3/(2\ell^2)$. Divide the derivative of the first expression by that of the second to obtain its dimensionless velocity:
+\be\label{eq:nonlinear-origin-velocity}
+\left.\frac{\dd x'}{\dd q'}\right|_{x=0}=-\frac{3q^2}{2\ell^2+3q^2}.
+\ee
+This is not constant. The map fails the reciprocal constant-origin-velocity hypothesis of Proposition\,\ref{prop:nonlinear-reciprocity}. It demonstrates the freedom of causality alone, not a failure of the conclusion after the additional relativity assumptions have been imposed.
+
+\subsection{The boost generator}\label{sec:lie}
+To find the tangent change of the finite boost, differentiate Eq.\,\eqref{eq:null-boost} with respect to its parameter at the identity:
+\be\label{eq:boost-tangent-components}
+\left.\frac{\dd u'}{\dd\chi}\right|_{\chi=0}=u,\qquad\left.\frac{\dd w'}{\dd\chi}\right|_{\chi=0}=-w.
+\ee
+A vector field combines these tangent components with their coordinate derivatives. The tangent components in Eq.\,\eqref{eq:boost-tangent-components} therefore give the boost generator
+\be\label{eq:boost-generator-null}
+K=u\partial_u-w\partial_w.
+\ee
+The inverse null map gives $\partial_u=(-\partial_x+\partial_q)/2$ and $\partial_w=(\partial_x+\partial_q)/2$. Inserting these derivatives into Eq.\,\eqref{eq:boost-generator-null} and collecting the $\partial_x$ and $\partial_q$ coefficients gives
+\be\label{eq:boost-generator-cartesian}
+K=-q\partial_x-x\partial_q.
+\ee
+The coordinate flow generated by Eq.\,\eqref{eq:boost-generator-null} solves $\dd u/\dd\chi=u$ and $\dd w/\dd\chi=-w$. Solving these two ordinary differential equations with initial coordinates $u_0,w_0$ gives $u=e^\chi u_0$, $w=e^{-\chi}w_0$, recovering the finite boost. Reversing the convention for boost direction reverses the sign of $K$ and of the parameter; it leaves the underlying one-parameter group unchanged.
+
+\subsection{Commutators with the wave operator}\label{subsec:commutators}
+For a smooth test function $f(u,w)$, use the commutator convention in Eq.\,\eqref{eq:commutator-definition}. The product rule gives
+$K(\partial_u f)-\partial_u(Kf)=-\partial_u f$.
+The derivative $\partial_u(u)=1$ produces the surviving term; all second derivatives cancel. Differentiating the coefficient $-w$ instead yields $[K,\partial_w]f=\partial_w f$. These two identities are
+\be\label{eq:generator-coordinate-commutators}
+[K,\partial_u]=-\partial_u,\qquad[K,\partial_w]=\partial_w.
+\ee
+Apply $[K,O_1O_2]=[K,O_1]O_2+O_1[K,O_2]$ to Eq.\,\eqref{eq:null-box}, with $O_1=\partial_u$ and $O_2=\partial_w$, using Eq.\,\eqref{eq:generator-coordinate-commutators}. The two contributions are opposite, giving
+\be\label{eq:boost-wave-commutator}
+[K,\Box]=-4\bigl(-\partial_u\partial_w+\partial_u\partial_w\bigr)=0.
+\ee
+This is the infinitesimal version of the finite exact operator invariance.
+
+Now let $p$ and $s$ be $C^2$ functions of their respective single variables, and define
+\be\label{eq:general-null-vector}
+\mathcal V=p(u)\partial_u+s(w)\partial_w.
+\ee
+Apply $\partial_u\partial_w$ to Eq.\,\eqref{eq:general-null-vector} acting on $f$, term by term. Since $\partial_wp=0$ and $\partial_us=0$, the result is
+\be\label{eq:null-generator-product-rule}
+\partial_u\partial_w(\mathcal V f)=p'(u)f_{uw}+p(u)f_{uuw}+s'(w)f_{uw}+s(w)f_{uww}.
+\ee
+On the other hand, $\mathcal V(\Box f)=-4p(u)f_{uuw}-4s(w)f_{uww}$. Using Eq.\,\eqref{eq:null-generator-product-rule} to subtract $\Box(\mathcal V f)$ cancels the third derivatives and leaves $4[p'(u)+s'(w)]f_{uw}$. Define the coefficient $\mu(u,w)=-[p'(u)+s'(w)]$. We have proved
+\be\label{eq:general-commutator}
+[\mathcal V,\Box]=\mu(u,w)\Box.
+\ee
+For any sufficiently smooth solution, Eq.\,\eqref{eq:general-commutator} gives
+\be\label{eq:generator-on-solution}
+\Box(\mathcal V\Psi)=\mathcal V(\Box\Psi)-[\mathcal V,\Box]\Psi=0.
+\ee
+Thus $\mathcal V\Psi$ is again a solution. The sign change needed for the scalar pullback discussed in Sec.\,\ref{subsec:symmetry-language} also gives a solution, by linearity.
+
+For $p(u)=u$ and $s(w)=-w$, one has $\mu=0$ and $\mathcal V=K$. More generally, Eq.\,\eqref{eq:general-commutator} shows that exact infinitesimal operator invariance requires $p'(u)+s'(w)=0$ for all independent $u,w$. Fixing $w$ first shows that $p'$ is constant; fixing $u$ then gives the opposite constant for $s'$. For real constants $\nu_0,\nu_u,\nu_w$, integration gives
+\be\label{eq:affine-null-coefficients}
+p(u)=\nu_0u+\nu_u,\qquad s(w)=-\nu_0w+\nu_w.
+\ee
+Substituting Eq.\,\eqref{eq:affine-null-coefficients} into Eq.\,\eqref{eq:general-null-vector} gives $\mathcal V=\nu_0K+\nu_u\partial_u+\nu_w\partial_w$: these are a boost generator and two null translations. Their commutators give the infinitesimal algebra of the affine isometries considered here. For general coefficient functions, Eq.\,\eqref{eq:general-commutator} instead expresses preservation of the homogeneous solution set up to a variable operator factor.
+
+\subsection{Finite versus infinitesimal statements}
+The flow of $\mathcal V$ can be considered locally wherever its ordinary differential equations have a solution and define an invertible coordinate change. Its two coordinates evolve independently, so the resulting maps have the form $u'=\mathcal U(u)$ and $w'=\mathcal W(w)$. The chain-rule identity in Eq.\,\eqref{eq:null-transformation} is the finite covariance statement. Positive derivatives retain future orientation, but global invertibility still requires the onto conditions on the full real line.
+
+An infinitesimal operator identity alone should not be mistaken for a global existence theorem about a flow. Here $[K,\Box]=0$ identifies the exact boost symmetry, while Eq.\,\eqref{eq:general-commutator} permits broader local solution symmetries. Both calculations rely on one derivative in each null direction, which is the special two-dimensional structure of this massless wave equation.
+
+The distinction between operator invariance and equation covariance organizes both the finite and infinitesimal results. Generators recover coordinate flows locally; their commutators expose the restrictions needed for an exact isometry, while global causal maps also require hypotheses that hold on the whole domain.
+\section{Comparison and Conclusions}\label{sec:conclusions}
+The constructions can now be compared by the object transformed, the controlling identity, and the corresponding invertibility requirement. Table\,\ref{tab:comparison} keeps these distinctions explicit. Coordinate admissibility is checked by a Jacobian.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Transformation mechanisms and their operator structure.}\label{tab:comparison}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{3.2cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Construction}&\textbf{Operator structure}&\textbf{Effect on solutions and invertibility}\\\midrule
+Characteristics & $\Box=-P_+P_-$,\newline $[P_+,P_-]=0$ & Invertible coordinate map; reduction to a mixed derivative and two traveling profiles.\\\addlinespace
+Lorentz boost & $[K,\Box]=0$ & Exact operator symmetry and interval isometry; inverse obtained by reversing rapidity.\\\addlinespace
+Linear causal map & $\mathsf M=\rho\Lambda_2$\newline or $\rho\mathsf R\Lambda_2$ & Preserves causal order and the wave solution space with future timelike vectors; retains a free positive scale.\\\addlinespace
+\mbox{Reciprocal-velocity}\newline route & $\mathcal U(r_\beta w)=r_\beta\mathcal U(w)$ & Linearity for $\beta\ne0$ from reciprocal origin velocities and differentiability at the origin; scale fixed by reciprocal rod measurements.\\\addlinespace
+Null\newline reparametrization & $\Box=\mathcal U'\mathcal W'\Box'$ & Homogeneous solution set preserved locally where $\mathcal U'\mathcal W'\ne0$; generally not an isometry.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For the wave equation, commuting first-order factors generate transport along two characteristic families. The invertible null-coordinate map converts the equation into a mixed derivative, and integration gives d'Alembert's representation and its initial-value formula. The same characteristics bound the region from which initial data can affect an event. The calculation treats material and vacuum wave speeds alike, although their physical interpretations differ.
+
+The metric--operator lemma proves direct Lorentz invariance and its converse for invertible linear maps. Classification of all four components then identifies the unique proper future-directed boost and derives its velocity bound. Homogeneous wave covariance retains a positive dilation. Full inverse-map reciprocity and spatial isotropy remove that freedom for a boost family; causal order alone does not. The linear two-dimensional theorem makes the relation between wave solutions and causal order precise, including the timelike condition needed to exclude the time--space exchange. Rapidity diagonalizes the boost in null coordinates, and infinitesimal commutators distinguish exact operator symmetries from the broader solution symmetries.
+
+The common method is to identify an operator identity, state its domain, and determine its consequence for solutions. The global nonlinear example shows the freedom allowed by causal order alone in two dimensions. Following Kim, reciprocal origin velocities and differentiability at the common origin imply linearity for nonzero relative velocity; reciprocal measurements of rods of equal proper length fix the scale. At zero relative velocity, an identity convention or a continuous family with scale normalization completes the statement. Theorem\,\ref{thm:linear-causal} is the linear restriction of Kim's wave-equation characterization, and Proposition\,\ref{prop:nonlinear-reciprocity} is an expository reconstruction of his relativity argument \cite{kim2013,kim2013relativity}. The purpose of these notes is to compare these classical mechanisms and make their assumptions explicit.
+
+\FloatBarrier
+\begingroup
+\small\setlength{\bibsep}{3pt plus .2ex}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+\appendix
+
+\section{A Boost in an Arbitrary Spatial Direction}\label{sec:general-boost}
+
+The boost introduced in Sec.\,\ref{subsec:lorentz-group} extends to three spatial dimensions by splitting the spatial vector along and across the relative velocity. We derive its components in that adapted basis, then write the full matrix in an arbitrary Cartesian basis.
+
+\subsection{Conventions and invariant interval}
+
+Let $S$ and $S'$ be inertial reference frames, with $S'$ moving at constant velocity $\mathbf v$ relative to $S$. Their coordinate origins coincide when $t=t'=0$, and their axes are parallel. Here $c$ denotes the vacuum speed of light. We write $q=ct$ and collect the coordinates in the column vector $X=(q,x_1,x_2,x_3)^{\mathsf T}$. In this notation $q$, $x_1$, $x_2$, and $x_3$ have dimensions of length. With the metric and summation convention of Sec.\,\ref{subsec:lorentz-group}, the squared interval is
+\be\label{eq:four-dimensional-interval}
+\dd s^2=\eta_{\mu\nu}\dd X^\mu\dd X^\nu=-\dd q^2+\dd x_1^2+\dd x_2^2+\dd x_3^2.
+\ee
+This appendix uses the time-first ordering and signature $(-,+,+,+)$; Sec.\,\ref{subsec:exact-invariance} used $(x,q)$ and $\eta_2=\operatorname{diag}(1,-1)$. The coordinate relation is
+\be\label{eq:passive-four-map}
+X'=\Lambda X.
+\ee
+Equation\,\eqref{eq:passive-four-map} is interpreted \emph{passively}: $X'$ denotes the coordinates assigned in $S'$ to the same spacetime event represented by $X$ in $S$. The inverse map expresses $X$ in terms of $X'$, and is not to be confused with changing an event or actively boosting a field configuration.
+
+The Lorentz group, its proper orthochronous component, and their defining condition in Eq.\,\eqref{eq:lorentz-group-definition} were introduced in Sec.\,\ref{subsec:lorentz-group}; we use those definitions here.
+
+\subsection{A boost in an arbitrary direction}
+
+Let $\mathbf x=(x_1,x_2,x_3)^{\mathsf T}$ be the three-dimensional spatial position vector in $S$, and let $\boldsymbol\beta=\mathbf v/c$ denote the velocity of $S'$ in units of $c$, with magnitude $\beta=|\boldsymbol\beta|<1$. For $\boldsymbol\beta\ne0$, the unit vector along the motion is $\hat{\boldsymbol\beta}=\boldsymbol\beta/|\boldsymbol\beta|$. The parallel part is the orthogonal projection $\mathbf x_{\parallel}=(\hat{\boldsymbol\beta}\cdot\mathbf x)\hat{\boldsymbol\beta}$: it is a vector, whereas $\hat{\boldsymbol\beta}\cdot\mathbf x$ is its scalar component along the motion. Define the perpendicular part as the remainder $\mathbf x_{\perp}=\mathbf x-\mathbf x_{\parallel}$. Since $\hat{\boldsymbol\beta}$ is a unit vector, this remainder is orthogonal to it:
+\[
+\hat{\boldsymbol\beta}\cdot\mathbf x_{\perp}
+=\hat{\boldsymbol\beta}\cdot\mathbf x
+-(\hat{\boldsymbol\beta}\cdot\mathbf x)(\hat{\boldsymbol\beta}\cdot\hat{\boldsymbol\beta})=0.
+\]
+Geometrically, $\mathbf x_{\parallel}$ lies on the line of motion and $\mathbf x_{\perp}$ lies in the plane orthogonal to it. When the motion is along $x_1$, the two vectors are $\mathbf x_{\parallel}=(x_1,0,0)^{\mathsf T}$ and $\mathbf x_{\perp}=(0,x_2,x_3)^{\mathsf T}$, recovering the collinear case. The Lorentz factor is
+\be\label{eq:general-boost-gamma}
+\gamma=(1-|\boldsymbol\beta|^2)^{-1/2}.
+\ee
+The decomposition is therefore
+\be\label{eq:parallel-decomposition}
+\mathbf x=\mathbf x_{\parallel}+\mathbf x_{\perp},\qquad
+\mathbf x_{\parallel}=(\hat{\boldsymbol\beta}\cdot\mathbf x)\hat{\boldsymbol\beta},\qquad
+\hat{\boldsymbol\beta}=\frac{\boldsymbol\beta}{\beta}.
+\ee
+A standard boost acts trivially on the transverse coordinates and as a two-dimensional Lorentz transformation in the $(q,\mathbf x_{\parallel})$ plane. Explicitly,
+\begin{subequations}\label{eq:split-boost}
+\begin{align}
+q'&=\gamma\bigl(q-\boldsymbol\beta\cdot\mathbf x\bigr),\label{eq:split-time}\\
+\mathbf x'_{\parallel}&=\gamma\bigl(\mathbf x_{\parallel}-q\boldsymbol\beta\bigr),\label{eq:split-par}\\
+\mathbf x'_{\perp}&=\mathbf x_{\perp}.\label{eq:split-perp}
+\end{align}
+\end{subequations}
+Equation\,\eqref{eq:split-par} is a vector equation along $\hat{\boldsymbol\beta}$, since both $\mathbf x_{\parallel}$ and $q\boldsymbol\beta$ are parallel to that direction, so it contains one scalar equation, the collinear boost of Sec.\,\ref{subsec:lorentz-group}, while Eq.\,\eqref{eq:split-perp} states that the two transverse components are unchanged.
+Adding the parallel and perpendicular components of Eq.\,\eqref{eq:split-boost} gives
+\be\label{eq:boost-vector}
+\mathbf x'=\mathbf x+\frac{\gamma-1}{\beta^2}
+(\boldsymbol\beta\cdot\mathbf x)\boldsymbol\beta
+-\gamma q\boldsymbol\beta.
+\ee
+The coefficient has the regular equivalent form $(\gamma-1)/\beta^2=\gamma^2/(1+\gamma)$, whose limiting value as $\beta\to0$ is $1/2$. Writing Eqs.\,\eqref{eq:split-time} and \eqref{eq:boost-vector} as a matrix produces the standard general expression \cite{steane2012}:
+\be\label{eq:general-boost-matrix}
+\adjustbox{max width=\dimexpr\linewidth-3em\relax}{$\displaystyle
+\begin{pmatrix}q'\\x'_1\\x'_2\\x'_3\end{pmatrix}=
+\begin{pmatrix}
+\gamma &-\gamma\beta_1&-\gamma\beta_2&-\gamma\beta_3\\
+-\gamma\beta_1&1+\frac{\gamma^2}{1+\gamma}\beta_1^2&\frac{\gamma^2}{1+\gamma}\beta_1\beta_2&\frac{\gamma^2}{1+\gamma}\beta_1\beta_3\\
+-\gamma\beta_2&\frac{\gamma^2}{1+\gamma}\beta_2\beta_1&1+\frac{\gamma^2}{1+\gamma}\beta_2^2&\frac{\gamma^2}{1+\gamma}\beta_2\beta_3\\
+-\gamma\beta_3&\frac{\gamma^2}{1+\gamma}\beta_3\beta_1&\frac{\gamma^2}{1+\gamma}\beta_3\beta_2&1+\frac{\gamma^2}{1+\gamma}\beta_3^2
+\end{pmatrix}
+\begin{pmatrix}q\\x_1\\x_2\\x_3\end{pmatrix}.$}
+\ee
+From Eqs.\,\eqref{eq:split-boost} and \eqref{eq:general-boost-gamma}, within the plane spanned by time and the boost direction, the determinant of the nontrivial $2\times2$ block is $\gamma^2(1-\beta^2)=1$. The identity action on the remaining directions therefore gives the full determinant
+\be\label{eq:boost-determinant}
+\det\Lambda=1.
+\ee
+The nontrivial block contributes $2\gamma$ to the trace, and the transverse identity contributes two:
+\be\label{eq:boost-trace}
+\operatorname{tr}\Lambda=2(1+\gamma).
+\ee
+Reversing the relative velocity inverts the nontrivial block and leaves the transverse identity unchanged. The full inverse is therefore
+\be\label{eq:boost-vector-inverse}
+\Lambda(\boldsymbol\beta)^{-1}=\Lambda(-\boldsymbol\beta).
+\ee
+The inverse agrees with Eq.\,\eqref{eq:inverse1d} in the collinear case. For any future causal displacement, $\Delta q\ge|\Delta\mathbf x|$ and $\Delta q>0$, the bound $\Delta q^{\prime}\ge\gamma(1-|\boldsymbol\beta|)\Delta q>0$ proves preservation of its time orientation, extending the argument in Sec.\,\ref{subsec:causal-order}.
+
+
+
+
+The arbitrary-direction matrix is the collinear boost on a time--parallel plane and the identity on the transverse plane. This decomposition explains its inverse, determinant, trace, and preservation of future orientation without a full component expansion.
+
+\section{Wave Modes and the Fourier Symbol}\label{sec:fourier}
+A plane wave is a scalar field whose phase is linear in the coordinates. Its derivatives turn a differential operator into an algebraic expression, called its Fourier symbol. We obtain the dual null cone from one mode before introducing an integral transform. Consider a nonzero complex amplitude $\mathcal A$ and the plane wave
+\be\label{eq:plane-wave}
+\psi(x,q)=\mathcal A e^{\mathrm i(kx-\Omega q)},\qquad \Omega=\omega/c.
+\ee
+Real and imaginary parts give real solutions whenever this complex field solves the equation. Differentiating Eq.\,\eqref{eq:plane-wave} gives the substitutions
+$\partial_x\longmapsto\mathrm i k$ and $\partial_q\longmapsto-\mathrm i\Omega$.
+Substitution in the operator of Eq.\,\eqref{eq:wave-operator-definition} gives the Fourier symbol
+\be\label{eq:fourier-symbol}
+\sigma_\Box(\Omega,k)=\Omega^2-k^2.
+\ee
+By Eq.\,\eqref{eq:fourier-symbol}, acting on the mode multiplies it by this symbol, so $\Box\psi=(\Omega^2-k^2)\psi$. Since its complex amplitude is nonzero, the mode solves the wave equation precisely when $\Omega^2-k^2=0$. With $\omega=c\Omega$, this is
+\be\label{eq:dispersion-relation}
+\omega^2=c^2k^2.
+\ee
+The frequency variable $\Omega$ and wave number $k$ have dimensions of inverse length. The physical angular frequency is $\omega=c\Omega$, so Eq.\,\eqref{eq:dispersion-relation} is the usual wave dispersion relation. They are components in the dual space. In the coordinate ordering $(x,q)$ the phase is $(k,-\Omega)Y$, so $\widetilde{k}=(k,-\Omega)^{\mathsf T}$ is precisely the covector of Eq.\,\eqref{eq:phase-covector-rule}. The related quadratic forms $x^2-q^2$ and $k^2-\Omega^2$ arise from the metric acting on vectors and its inverse acting on covectors. The Fourier symbol is the negative of the latter because each derivative contributes a factor of $\mathrm i$.
+
+The phase is scalar: $kx-\Omega q=k'x'-\Omega'q'$. Substituting the inverse boost gives
+\be\label{eq:wavevector-boost}
+k'=\gamma(k-\beta\Omega),\qquad
+\Omega'=\gamma(\Omega-\beta k).
+\ee
+Thus $k'^2-\Omega'^2=k^2-\Omega^2$. More generally, the phase covector transforms by the inverse transpose of the coordinate matrix. A boost consequently preserves the dual null cone and maps individual wave modes into wave modes with the same dispersion relation.
+
+An integral superposition uses the same modes with coefficient $\widetilde\psi(\Omega,k)$. For fields for which Fourier inversion and differentiation under the integral are justified, the calculation applies to
+\be\label{eq:fourier-representation}
+\psi(x,q)=\int_{\R^2}\frac{\dd\Omega\,\dd k}{(2\pi)^2}
+\widetilde\psi(\Omega,k)e^{\mathrm i(kx-\Omega q)}.
+\ee
+A tempered distribution is a generalized function acting continuously on smooth test functions that, together with all their derivatives, decrease faster than every inverse power at infinity. For plane waves and, more generally, wave solutions defining tempered distributions, this spacetime Fourier representation is interpreted in the distributional sense, with support on $\Omega^2-k^2=0$. That extension is not needed for the mode calculation or any argument in the main text.
+
+The Fourier symbol records the negative of the inverse-metric quadratic form in the dual variables. Covectors transform by the inverse transpose, so phase invariance and preservation of the null dispersion relation are the dual description of the coordinate-space calculation.
+
+\section{Factorization and explicit derivatives in null coordinates}\label{sec:explicit-characteristics}
+This appendix repeats the reduction of Sec.\,\ref{sec:wave-characteristics} with every derivative written explicitly, following only Secs.~2.1--2.2 of the earlier undergraduate note \cite{undergraduateWaveV2}. Its time coordinate becomes $q$, its characteristic labels become $\alpha=-u$ and $\beta_{\mathrm{source}}=w$, and its auxiliary functions become $\phi_-$ and $\phi_+$; the coordinate conversion and the overall operator sign are tracked below.
+\begingroup
+\setlength{\abovedisplayskip}{12pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{12pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{8pt plus 1pt}
+\setlength{\belowdisplayshortskip}{10pt plus 1pt}
+\subsection{Factorization and characteristics}
+For a $C^2$ field $\psi(x,q)$, the wave equation of Sec.\,\ref{sec:wave-characteristics} is
+\be\label{eq:C-wave}
+\frac{\partial^2\psi}{\partial x^2}-\frac{\partial^2\psi}{\partial q^2}=0.
+\ee
+Equality of mixed derivatives factors Eq.\,\eqref{eq:C-wave} as
+\be\label{eq:C-factors}
+-\left(\frac{\partial}{\partial q}+\frac{\partial}{\partial x}\right)\left(\frac{\partial}{\partial q}-\frac{\partial}{\partial x}\right)\psi=0.
+\ee
+Define $\phi_-$ by the first relation below. After division by $-1$, Eq.\,\eqref{eq:C-factors} gives the second:
+\be\label{eq:C-transport}
+\phi_-=\frac{\partial\psi}{\partial q}-\frac{\partial\psi}{\partial x},\qquad
+\frac{\partial\phi_-}{\partial q}+\frac{\partial\phi_-}{\partial x}=0.
+\ee
+Along $x=x(q)$ the ordinary chain rule is
+\be\label{eq:C-total}
+\frac{\mathrm d\phi_-}{\mathrm dq}=\frac{\partial\phi_-}{\partial q}+\frac{\mathrm dx}{\mathrm dq}\frac{\partial\phi_-}{\partial x}.
+\ee
+With $\mathrm{d}x/\mathrm{d}q=1$, Eq.\,\eqref{eq:C-transport} makes Eq.\,\eqref{eq:C-total} vanish, so $\phi_-$ is constant on $u=q-x=\mathrm{constant}$. Exchanging the commuting factors in Eq.\,\eqref{eq:C-factors} gives
+\be\label{eq:C-other-transport}
+\phi_+=\frac{\partial\psi}{\partial q}+\frac{\partial\psi}{\partial x},\qquad
+\frac{\partial\phi_+}{\partial q}-\frac{\partial\phi_+}{\partial x}=0.
+\ee
+Using Eq.\,\eqref{eq:C-other-transport} in the chain rule of Eq.\,\eqref{eq:C-total}, now with $\mathrm{d}x/\mathrm{d}q=-1$, shows that $\phi_+$ is constant on $w=q+x=\mathrm{constant}$. Thus factorization identifies both propagation directions directly.
+
+\subsection{Characteristic coordinates}
+The inverse of Eq.\,\eqref{eq:null-coordinates} and its Jacobian are
+\be\label{eq:C-inverse}
+q=\frac{u+w}{2},\qquad x=\frac{w-u}{2},\qquad
+\det\frac{\partial(q,x)}{\partial(u,w)}=\begin{vmatrix}\frac12&\frac12\\-\frac12&\frac12\end{vmatrix}=\frac12.
+\ee
+The ordering $(q,x)$ agrees with Eq.\,\eqref{eq:jacobian-characteristics}; Eq.\,\eqref{eq:C-inverse} is invertible on the whole plane. With $\psi$ ordered as $\psi(x,q)$, define
+\be\label{eq:C-field}
+\Psi(u,w)=\psi\left(\frac{w-u}{2},\frac{u+w}{2}\right).
+\ee
+The first-order chain rule for Eq.\,\eqref{eq:C-field}, using $u=q-x$ and $w=q+x$, gives
+\be\label{eq:C-first}
+\frac{\partial}{\partial q}=\frac{\partial}{\partial u}+\frac{\partial}{\partial w},\qquad
+\frac{\partial}{\partial x}=-\frac{\partial}{\partial u}+\frac{\partial}{\partial w}.
+\ee
+Subtracting and adding the two rules in Eq.\,\eqref{eq:C-first} yields the two factors,
+\be\label{eq:C-null-factors}
+\frac{\partial}{\partial q}-\frac{\partial}{\partial x}=2\frac{\partial}{\partial u},\qquad
+\frac{\partial}{\partial q}+\frac{\partial}{\partial x}=2\frac{\partial}{\partial w}.
+\ee
+Substitution of Eq.\,\eqref{eq:C-null-factors} into Eq.\,\eqref{eq:C-factors} gives
+\be\label{eq:C-reduction}
+-4\frac{\partial^2\Psi}{\partial w\,\partial u}=0,\qquad
+\frac{\partial^2\Psi}{\partial u\,\partial w}=0.
+\ee
+The source operator transforms as
+\be\label{eq:C-source-operator}
+-4\,\frac{\partial^2}{\partial\alpha\,\partial\beta_{\mathrm{source}}}
+=4\,\frac{\partial^2}{\partial u\,\partial w}
+=-\Box,\qquad \alpha=-u.
+\ee
+Equation\,\eqref{eq:C-source-operator} shows that our metric convention uses the negative of the source operator, giving the $-4$ in Eq.\,\eqref{eq:C-reduction}. Equations\,\eqref{eq:C-transport} and \eqref{eq:C-null-factors} also give $\phi_-=2\,\partial\Psi/\partial u$, so the transport equation is precisely $\partial(\partial\Psi/\partial u)/\partial w=0$, as in Eq.\,\eqref{eq:C-reduction}. Hence $\partial\Psi/\partial u$ depends only on $u$; integrating in $u$ adds an arbitrary function of $w$. This gives
+\be\label{eq:C-profiles}
+\Psi(u,w)=F(-u)+G(w),\qquad\psi(x,q)=F(x-q)+G(x+q).
+\ee
+Equation\,\eqref{eq:C-profiles} agrees with Eq.\,\eqref{eq:dalembert-general}; setting $q=ct$ gives $F(x-ct)+G(x+ct)$.
+
+For the independent check in Eq.\,\eqref{eq:C-second}, apply the chain rule twice to Eq.\,\eqref{eq:C-field}, using Eq.\,\eqref{eq:C-first}. Keep both mixed terms until their equality is used:
+\begin{subequations}\label{eq:C-second}
+\begin{align}
+\frac{\partial^2\psi}{\partial q^2}&=\frac{\partial^2\Psi}{\partial u^2}+\frac{\partial^2\Psi}{\partial u\,\partial w}+\frac{\partial^2\Psi}{\partial w\,\partial u}+\frac{\partial^2\Psi}{\partial w^2},\label{eq:C-second-q}\\
+\frac{\partial^2\psi}{\partial x^2}&=\frac{\partial^2\Psi}{\partial u^2}-\frac{\partial^2\Psi}{\partial u\,\partial w}-\frac{\partial^2\Psi}{\partial w\,\partial u}+\frac{\partial^2\Psi}{\partial w^2}.\label{eq:C-second-x}
+\end{align}
+\end{subequations}
+Subtracting Eq.\,\eqref{eq:C-second-q} from Eq.\,\eqref{eq:C-second-x} cancels the pure terms. Equality of mixed derivatives for the $C^2$ field then gives
+\be\label{eq:C-check}
+\frac{\partial^2\psi}{\partial x^2}-\frac{\partial^2\psi}{\partial q^2}=-4\frac{\partial^2\Psi}{\partial u\,\partial w}.
+\ee
+Thus Eq.\,\eqref{eq:C-check} independently confirms Eq.\,\eqref{eq:C-reduction}. Factorization finds the propagation directions; characteristic coordinates turn them into a mixed-derivative equation. The direct second-order chain rule verifies the same reduction independently.
+\endgroup
+
+
+\Needspace{14\baselineskip}
+\section{Exercises with hints}\label{sec:exercises}
+The exercises follow the main sections and then Appendices\,\ref{sec:general-boost}--\ref{sec:explicit-characteristics}. Each hint gives a starting identity, an intermediate calculation, and the expected form of the result. They are intended to help the reader start a calculation without replacing it.
+
+\begingroup
+\allowdisplaybreaks[1]
+\begin{enumerate}[leftmargin=*,itemsep=7pt,topsep=4pt]
+
+\item\textbf{Traveling profiles.}\label{ex:profiles} For $F,G\in C^2(\R)$, verify that $\psi(x,q)=F(x-q)+G(x+q)$ solves $\Box\psi=0$. Recover physical time by setting $q=ct$. Identify which first-order factor annihilates each profile.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Set $\xi=x-q$ and apply the chain rule:
+\[
+\partial_qF(x-q)=-F'(\xi),\qquad \partial_xF(x-q)=F'(\xi).
+\]
+Thus $P_+F=-F'+F'=0$; repeat for $G(x+q)$ with $P_-$. You should obtain the corresponding annihilating factor for each profile, and then use $\Box=-P_+P_-$ in Eq.\,\eqref{eq:wave-factorization} to check their sum. Check separately what happens for a constant profile.
+\par\endgroup
+
+\item\textbf{Transport and characteristics.}\label{ex:transport} Starting with $r_-=P_-\psi$, derive its transport equation and constant-value curves. Repeat with $r_+=P_+\psi$, and compare with the characteristic condition for a level-set function.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Start from $P_+P_-\psi=-\Box\psi=0$ and set $r_-=P_-\psi$. Along $x=x(q)$, the chain rule gives
+\[
+\mathrm{d}r_-/\mathrm{d}q=\partial_qr_-+x'(q)\partial_xr_-.
+\]
+Choose $x'(q)=1$ and repeat for $r_+$ with $x'(q)=-1$. Then $\mathrm{d}r_-/\mathrm{d}q=0$ on the first family. You should obtain the curves $x\mp q=\mathrm{constant}$, matching the level-set slopes.
+\par\endgroup
+
+\item\textbf{Inverse Jacobian.}\label{ex:jacobian} For $u=q-x$ and $w=q+x$, compute $\partial(u,w)/\partial(q,x)$ and check that its determinant is reciprocal to that in Eq.\,\eqref{eq:jacobian-characteristics}. Explain the sign of $\det\mathsf Z$ when the original coordinate order is $(x,q)$.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Use $J=\partial(u,w)/\partial(q,x)$ and its inverse from Eq.\,\eqref{eq:jacobian-characteristics}:
+\[
+J=\begin{pmatrix}1&-1\\1&1\end{pmatrix},\qquad
+(JJ^{-1})_{11}=\frac12+\frac12=1.
+\]
+Check the other entries. You should obtain reciprocal determinants; exchanging the $q,x$ columns should reverse the sign and give $\det\mathsf Z=-2$.
+\par\endgroup
+
+\item\textbf{Cauchy data.}\label{ex:cauchy} Derive Eq.\,\eqref{eq:cauchy-formula} from the profile representation, including cancellation of integration constants. Verify both data for the Gaussian example.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} At $q=0$, use $F+G=g$ and $-F'+G'=h/c$. Differentiate the first identity and add:
+\[
+F'+G'=g',\qquad 2G'=g'+h/c.
+\]
+Integrate one profile and recover the other from $F=g-G$. Retain the integration constant until the two profiles are added. You should obtain Eq.\,\eqref{eq:cauchy-formula}, with opposite integration constants, and recover the Gaussian initial data using $c\partial_q$.
+\par\endgroup
+
+\item\textbf{Pure initial velocity.}\label{ex:velocity-data} Let $\psi(x,0)=0$ and $c\partial_q\psi(x,0)=h_0e^{-x^2/a^2}$ with $a>0$. Express the solution as an integral and identify its domain of dependence.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Put $g=0$ in Eq.\,\eqref{eq:cauchy-formula} and set $\zeta=\xi/a$. The integration measure and endpoints become
+\[
+\mathrm{d}\xi=a\,\mathrm{d}\zeta,\qquad
+(x-q)/a\le\zeta\le(x+q)/a.
+\]
+Track the prefactor $h_0/(2c)$ before substitution. You should obtain a constant times a definite integral of $e^{-\zeta^2}$, with endpoints expressed using $q=ct$.
+\par\endgroup
+
+\item\textbf{Commuting factors.}\label{ex:commuting} Expand $P_+P_-\psi$ and explain why $P_+P_-\psi=0$ need not imply $P_+\psi=0$ or $P_-\psi=0$. Give a sum of two nonconstant profiles demonstrating this fact.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Use $\psi=F(x-q)+G(x+q)$ with nonconstant profiles. One first-order application gives
+\[
+P_+\psi=(\partial_q+\partial_x)\psi=2G'(x+q).
+\]
+Apply $P_-$ to this expression and calculate $P_-\psi$ separately. You should obtain a vanishing product although neither first-order result need vanish; choose explicit profiles to exhibit this.
+\par\endgroup
+
+\item\textbf{When the Gaussian pulse splits.}\label{ex:gaussian-splitting} For $q\ge0$, show that the profile in Eq.\,\eqref{eq:gaussian-wave} is bimodal exactly when $q>a/\sqrt2$. Relate the threshold to the panels of Fig.\,\ref{fig:gaussian}.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Set $\partial_x\psi=0$ in Eq.\,\eqref{eq:gaussian-wave} and rearrange:
+\[
+\begin{aligned}
+(q-x)e^{-(x-q)^2/a^2}&=(q+x)e^{-(x+q)^2/a^2},\\
+x&=q\tanh(2qx/a^2).
+\end{aligned}
+\]
+For $q>0$, the right-hand side has slope $2q^2/a^2$ at zero and is concave for $x>0$; handle $q=0$ directly. You should obtain one central maximum or two symmetric maxima with the stated strict threshold.
+\par\endgroup
+
+\item\textbf{Lorentz components and the velocity bound.}\label{ex:components} Starting with Eq.\,\eqref{eq:constraints}, obtain Eq.\,\eqref{eq:four-components}. Identify determinant and time orientation in each component. Explain why $|\beta|=1$ cannot describe the primed origin for an invertible exact isometry.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Use $a_{22}^2-a_{21}^2=1$ to parametrize the second row, then solve the mixed condition:
+\[
+a_{22}=\delta\cosh\chi,\quad a_{21}=-\delta\sinh\chi,\quad
+a_{12}=a_{11}a_{21}/a_{22}.
+\]
+Insert this ratio into $a_{11}^2-a_{12}^2=1$, retaining the first-row sign. You should obtain $\operatorname{diag}(\varepsilon,\delta)\Lambda_2(\chi)$ and recover the velocity bound from the origin worldline.
+\par\endgroup
+
+\item\textbf{Rotations inside the Lorentz group.}\label{ex:rotations} Let $O^{\mathsf T}O=I_3$ and $\det O=1$. Verify the Lorentz condition for $\operatorname{diag}(1,O)$ and determine its component. Use the first column of a general Lorentz matrix to derive $|\Lambda^0{}_0|\ge1$.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Put $\mathcal R=\operatorname{diag}(1,O)$ and use $O^{\mathsf T}O=I_3$ in block multiplication:
+\[
+\mathcal R^{\mathsf T}\eta\mathcal R=\operatorname{diag}(-1,O^{\mathsf T}O),\qquad
+-(\Lambda^0{}_0)^2+\sum_i(\Lambda^i{}_0)^2=-1.
+\]
+Read off the determinant and time entry, then move the sum of squares. You should identify the proper orthochronous component and obtain the required bound on $\Lambda^0{}_0$.
+\par\endgroup
+
+\item\textbf{Scale assumptions.}\label{ex:scales} Check full inverse-map reciprocity and spatial isotropy separately for $\rho=\sqrt{1-\beta^2}$ and for $\rho=\exp(\sigma\operatorname{artanh}\beta)$. Determine when exact operator invariance holds.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Begin with $\Lambda_2(\chi)^{-1}=\Lambda_2(-\chi)$. Reciprocity and isotropy reduce to
+\[
+\rho(\beta)\rho(-\beta)=1,\qquad\rho(\beta)=\rho(-\beta).
+\]
+For the square-root scale the first product is $1-\beta^2$; test the exponential scale's evenness separately. You should find which assumption each scale violates and when the operator factor $\rho^2$ equals one.
+\par\endgroup
+
+\item\textbf{The two-dimensional sign exception.}\label{ex:sign-exception} For $(x',q')=(q,x)$, compute $u',w'$, the interval multiplier, and the wave-operator multiplier. Exhibit a future timelike vector with spacelike image. Explain why preserving null waves alone cannot exclude this map.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Insert $x'=q$, $q'=x$ into the definitions of the null coordinates:
+\[
+u'=q'-x'=x-q=-u,\qquad w'=q'+x'=w.
+\]
+Test $(x,q)=(0,1)$ and exchange the derivatives in $\Box=\partial_x^2-\partial_q^2$. You should obtain sign-changing interval and operator factors, while the null solution set remains preserved.
+\par\endgroup
+
+\item\textbf{Velocity reciprocity and the origin limit.}\label{ex:reciprocity-limit} Derive Eq.\,\eqref{eq:reciprocal-functional} from the two origin worldlines. Prove the limiting identity in Eq.\,\eqref{eq:reciprocal-limit} for both $0<r_\beta<1$ and $r_\beta>1$. Explain why it does not constrain a common nonlinear null function at $\beta=0$.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Write $r=(1-\beta)/(1+\beta)$. The two origin conditions give
+\[
+\mathcal W(\xi)=r\mathcal U(\xi),\qquad\mathcal W(w)=\mathcal U(rw).
+\]
+For $0<r<1$, iterate $\mathcal U(r^nw)=r^n\mathcal U(w)$; for $r>1$, use negative powers. You should obtain a quotient tending to $\mathcal U'(0)$ and see why $r=1$ leaves the zero-velocity case unrestricted.
+\par\endgroup
+
+\item\textbf{Reciprocal rod measurements.}\label{ex:rods} Derive Eqs.\,\eqref{eq:reciprocal-rod-first} and \eqref{eq:reciprocal-rod-second} from simultaneity in the measuring frame. Show that equality fixes $\rho=1$. Verify that reciprocal origin velocities and spatial isotropy alone also admit Voigt's nonunit scale.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Start from $x'=\rho\gamma(x-\beta q)$ and $q'=\rho\gamma(q-\beta x)$. For the first measurement,
+\[
+\Delta q'=0\quad\Longrightarrow\quad\Delta q=\beta\Delta x.
+\]
+Set $\Delta x=L$ to obtain one moving length, then use $\Delta q=0$ for the other rod. You should obtain reciprocal scale factors and an equality fixing $\rho$; test Voigt's scale separately.
+\par\endgroup
+
+\item\textbf{Boosts and null coordinates.}\label{ex:null-boost} Derive Eq.\,\eqref{eq:null-boost} from Eq.\,\eqref{eq:boost-1d}. Verify $u'w'=uw$ and show that the inverse reverses rapidity. Explain the positive-quadrant argument in Fig.\,\ref{fig:null-order} for a future null displacement as well as a timelike one.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Use $(u',w')=(q'-x',q'+x')$ in Eq.\,\eqref{eq:boost-1d}; subtraction and addition give:
+\[
+u'=\gamma(1+\beta)u,\qquad w'=\gamma(1-\beta)w.
+\]
+Now use $\gamma(1\pm\beta)=e^{\pm\chi}$ when taking the product and inverse. You should obtain reciprocal positive factors, with both the boundary rays and the positive null quadrant preserved.
+\par\endgroup
+
+\item\textbf{Reading light cones.}\label{ex:light-cones} Classify the three marked events in Fig.\,\ref{fig:light-cone-1d} relative to its apex. Explain how the two characteristic families of Fig.\,\ref{fig:characteristics} are recovered from a slice of the double cone in Fig.\,\ref{fig:light-cone-2d}.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Use $\Delta s^2=(\Delta x)^2-(\Delta q)^2$ and read the marked displacements:
+\[
+|\Delta x_{\mathrm t}|<\Delta q_{\mathrm t},\qquad
+|\Delta x_{\mathrm n}|=\Delta q_{\mathrm n}>0.
+\]
+Check the remaining event, then set $x_2=0$ in $q^2=x_1^2+x_2^2$. You should obtain the three causal types and the two characteristic lines in the slice.
+\par\endgroup
+
+\item\textbf{Time order and simultaneity.}\label{ex:simultaneity} For $E_1=(0,0)$ and $E_2=(2L,L)$, determine the values of $\beta$ for which $\Delta q'$ is positive, zero, or negative. Check the $\beta=3/4$ construction in Fig.\,\ref{fig:simultaneity} and explain why it cannot be used to reverse the order of a future timelike pair.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Insert $(\Delta x,\Delta q)=(2L,L)$ into $\Delta q'=\gamma(\Delta q-\beta\Delta x)$:
+\[
+\Delta q'=\gamma L(1-2\beta),\qquad\gamma L>0.
+\]
+Locate the zero in $-1<\beta<1$ and substitute $\beta=3/4$. Test $\beta=0$ first to fix which side of the zero is positive. You should obtain three velocity ranges and explain why $\Delta q>|\Delta x|$ prevents the same reversal for a future timelike pair.
+\par\endgroup
+
+\item\textbf{Symmetry, invariance, and covariance.}\label{ex:invariance} Use a boost and a nonunit constant dilation to illustrate the definitions in Sec.\,\ref{subsec:symmetry-language}. Explain why both act on the wave solution space, although their operator identities are different.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Use $\mathsf M=\rho\Lambda_2$ and $\nabla_{x,q}=\mathsf M^{\mathsf T}\nabla_{x',q'}$ in the operator contraction:
+\[
+\mathsf M\eta_2^{-1}\mathsf M^{\mathsf T}=\rho^2\eta_2^{-1},\qquad
+\Box=\rho^2\Box'.
+\]
+Compare $\rho=1$ with $\rho\ne1$, then divide the homogeneous equation by $\rho^2$. Keep $\rho$ arbitrary until the operator expressions have been compared. You should distinguish equality of operators from equivalence of their zero-solution sets.
+\par\endgroup
+
+\item\textbf{A global nonlinear causal map.}\label{ex:nonlinear} For Eq.\,\eqref{eq:nonlinear-causal-example}, prove surjectivity and strict monotonicity, verify the order equivalence, and calculate the factors in the interval and the wave operator. Calculate the nonconstant origin velocity and identify the absent hypotheses of Theorem\,\ref{thm:linear-causal} and Proposition\,\ref{prop:nonlinear-reciprocity}.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Use $\mathcal U(u)=u+u^3/\ell^2$ and $\mathcal W(w)=w$ to calculate
+\[
+\mathcal U'(u)=1+3u^2/\ell^2>0,\qquad
+\lim_{u\to\pm\infty}\mathcal U(u)=\pm\infty.
+\]
+Use the limits to establish surjectivity before considering the inverse. Compare coordinate orders using monotonicity; on $x=0$, put $u=w=q$ and form $(\mathrm{d}x'/\mathrm{d}q)/(\mathrm{d}q'/\mathrm{d}q)$. You should obtain a positive variable factor and a nonconstant origin velocity, identifying the missing hypotheses.
+\par\endgroup
+
+\item\textbf{Infinitesimal covariance.}\label{ex:infinitesimal} For $\mathcal V=p(u)\partial_u+s(w)\partial_w$, verify Eq.\,\eqref{eq:general-commutator} on a smooth test function. Determine all $p,s$ for which it vanishes on an open rectangle.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Start from $\Box=-4\partial_u\partial_w$. The product rule gives
+\[
+\begin{aligned}
+\partial_u\partial_w(pf_u)&=p'f_{uw}+pf_{uuw},\\
+\partial_u\partial_w(sf_w)&=s'f_{uw}+sf_{uww}.
+\end{aligned}
+\]
+Subtract $\Box(\mathcal V f)$ from $\mathcal V(\Box f)$. Only first derivatives of $p,s$ should survive the commutator. You should obtain $\mu\Box$ and the condition $p'(u)+s'(w)=0$; differentiate this condition in each variable to determine $p,s$.
+\par\endgroup
+
+\item\textbf{An arbitrary boost direction.}\label{ex:general-boost} Use the parallel and perpendicular decomposition of Appendix\,\ref{sec:general-boost} to verify preservation of the interval. Recover the determinant in Eq.\,\eqref{eq:boost-determinant}, the trace in Eq.\,\eqref{eq:boost-trace}, and the inverse in Eq.\,\eqref{eq:boost-vector-inverse} without expanding the full $4\times4$ determinant.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Choose a spatial basis with $\mathbf e_1=\hat{\boldsymbol\beta}$. In the corresponding time-first basis,
+\[
+\Lambda_{\mathrm{adapted}}=\operatorname{diag}(B_{\parallel},I_2),\qquad
+B_{\parallel}=\begin{pmatrix}\gamma&-\gamma\beta\\-\gamma\beta&\gamma\end{pmatrix}.
+\]
+Use $\gamma^2(1-\beta^2)=1$ on this block. You should obtain interval preservation and Eqs.\,\eqref{eq:boost-determinant}--\eqref{eq:boost-vector-inverse}; basis independence returns the arbitrary-direction result.
+\par\endgroup
+
+\item\textbf{Dual transformation.}\label{ex:dual} Derive Eq.\,\eqref{eq:wavevector-boost} from invariance of the plane-wave phase in Appendix\,\ref{sec:fourier}. Check that the null dispersion relation is preserved and identify the two components of $\widetilde{k}$ in the ordering $(x,q)$.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Begin with the scalar phase $kx-\Omega q=k'x'-\Omega'q'$. Inserting the inverse boost gives
+\[
+kx-\Omega q=\gamma(k-\beta\Omega)x'-\gamma(\Omega-\beta k)q'.
+\]
+Read the two coefficients without changing the phase convention, then test the quadratic form. You should obtain Eq.\,\eqref{eq:wavevector-boost} and preservation of the dual null cone.
+\par\endgroup
+
+\item\textbf{Every mixed term.}\label{ex:explicit-partials} Reproduce the second-order check in Eqs.\,\eqref{eq:C-second-q} and \eqref{eq:C-second-x} with every mixed term, and explain the sign difference from the source coordinate $\alpha=-u$ in Eq.\,\eqref{eq:C-check}.
+\par\nopagebreak\smallskip\begingroup\small\noindent\emph{Hint.} Use Eq.\,\eqref{eq:C-first}, beginning with $\partial/\partial q=\partial/\partial u+\partial/\partial w$:
+\[
+(\partial/\partial u+\partial/\partial w)^2\Psi
+=\frac{\partial^2\Psi}{\partial u^2}+\frac{\partial^2\Psi}{\partial u\,\partial w}
++\frac{\partial^2\Psi}{\partial w\,\partial u}+\frac{\partial^2\Psi}{\partial w^2}.
+\]
+Keep the mixed terms distinct until using the $C^2$ hypothesis, and expand the spatial operator with its opposite sign. You should obtain Eq.\,\eqref{eq:C-check} and track the conversion $\alpha=-u$.
+\par\endgroup
+\end{enumerate}
+\endgroup
+
+The calculations separate three checks: the transformed expression, the assumptions on its domain, and the physical interpretation. When one of them fails, identify that failure before changing the formula.
+
+\end{document}

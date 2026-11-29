@@ -1,0 +1,375 @@
+01. PASS: Wave operator in null coordinates
+02. PASS: Wave factorization
+03. PASS: Wave factor commutator
+04. PASS: Boost generator commutes with wave operator
+05. PASS: General null-generator covariance
+06. PASS: Inverse null-coordinate determinant
+07. PASS: Lorentz interval
+08. PASS: Boost determinant
+09. PASS: Inverse boost entry 0
+10. PASS: Inverse boost entry 1
+11. PASS: Inverse boost entry 2
+12. PASS: Inverse boost entry 3
+13. PASS: Dual Lorentz invariant
+14. PASS: Timelike worked example time
+15. PASS: Timelike worked example position
+16. PASS: Spacelike worked example time
+17. PASS: Gaussian wave equation
+18. PASS: Gaussian initial displacement
+19. PASS: Gaussian initial velocity
+20. PASS: Cauchy formula in q coordinates
+21. PASS: Cauchy formula initial displacement
+22. PASS: Physical-time initial velocity c partial_q psi
+23. PASS: Direct null profile representation F(-u)+G(w)
+24. PASS: Recovery of the physical-time wave equation
+25. PASS: O(1,1) component eps=-1, delta=-1 vector metric, entry 0
+26. PASS: O(1,1) component eps=-1, delta=-1 vector metric, entry 1
+27. PASS: O(1,1) component eps=-1, delta=-1 vector metric, entry 2
+28. PASS: O(1,1) component eps=-1, delta=-1 vector metric, entry 3
+29. PASS: O(1,1) component eps=-1, delta=-1 dual metric, entry 0
+30. PASS: O(1,1) component eps=-1, delta=-1 dual metric, entry 1
+31. PASS: O(1,1) component eps=-1, delta=-1 dual metric, entry 2
+32. PASS: O(1,1) component eps=-1, delta=-1 dual metric, entry 3
+33. PASS: O(1,1) component eps=-1, delta=-1 determinant
+34. PASS: O(1,1) component eps=-1, delta=1 vector metric, entry 0
+35. PASS: O(1,1) component eps=-1, delta=1 vector metric, entry 1
+36. PASS: O(1,1) component eps=-1, delta=1 vector metric, entry 2
+37. PASS: O(1,1) component eps=-1, delta=1 vector metric, entry 3
+38. PASS: O(1,1) component eps=-1, delta=1 dual metric, entry 0
+39. PASS: O(1,1) component eps=-1, delta=1 dual metric, entry 1
+40. PASS: O(1,1) component eps=-1, delta=1 dual metric, entry 2
+41. PASS: O(1,1) component eps=-1, delta=1 dual metric, entry 3
+42. PASS: O(1,1) component eps=-1, delta=1 determinant
+43. PASS: O(1,1) component eps=1, delta=-1 vector metric, entry 0
+44. PASS: O(1,1) component eps=1, delta=-1 vector metric, entry 1
+45. PASS: O(1,1) component eps=1, delta=-1 vector metric, entry 2
+46. PASS: O(1,1) component eps=1, delta=-1 vector metric, entry 3
+47. PASS: O(1,1) component eps=1, delta=-1 dual metric, entry 0
+48. PASS: O(1,1) component eps=1, delta=-1 dual metric, entry 1
+49. PASS: O(1,1) component eps=1, delta=-1 dual metric, entry 2
+50. PASS: O(1,1) component eps=1, delta=-1 dual metric, entry 3
+51. PASS: O(1,1) component eps=1, delta=-1 determinant
+52. PASS: O(1,1) component eps=1, delta=1 vector metric, entry 0
+53. PASS: O(1,1) component eps=1, delta=1 vector metric, entry 1
+54. PASS: O(1,1) component eps=1, delta=1 vector metric, entry 2
+55. PASS: O(1,1) component eps=1, delta=1 vector metric, entry 3
+56. PASS: O(1,1) component eps=1, delta=1 dual metric, entry 0
+57. PASS: O(1,1) component eps=1, delta=1 dual metric, entry 1
+58. PASS: O(1,1) component eps=1, delta=1 dual metric, entry 2
+59. PASS: O(1,1) component eps=1, delta=1 dual metric, entry 3
+60. PASS: O(1,1) component eps=1, delta=1 determinant
+61. PASS: Lorentz inverse, entry 0
+62. PASS: Lorentz inverse, entry 1
+63. PASS: Lorentz inverse, entry 2
+64. PASS: Lorentz inverse, entry 3
+65. PASS: Null boost conjugation, entry 0
+66. PASS: Null boost conjugation, entry 1
+67. PASS: Null boost conjugation, entry 2
+68. PASS: Null boost conjugation, entry 3
+69. PASS: Spatial reflection exchanges null rays, entry 0
+70. PASS: Spatial reflection exchanges null rays, entry 1
+71. PASS: Spatial reflection exchanges null rays, entry 2
+72. PASS: Spatial reflection exchanges null rays, entry 3
+73. PASS: Reflection reverses rapidity, entry 0
+74. PASS: Reflection reverses rapidity, entry 1
+75. PASS: Reflection reverses rapidity, entry 2
+76. PASS: Reflection reverses rapidity, entry 3
+77. PASS: Velocity from primed-origin worldline
+78. PASS: Velocity normalization identity
+79. PASS: Scaled vector metric, entry 0
+80. PASS: Scaled vector metric, entry 1
+81. PASS: Scaled vector metric, entry 2
+82. PASS: Scaled vector metric, entry 3
+83. PASS: Scaled dual metric, entry 0
+84. PASS: Scaled dual metric, entry 1
+85. PASS: Scaled dual metric, entry 2
+86. PASS: Scaled dual metric, entry 3
+87. PASS: Voigt isotropy, entry 0
+88. PASS: Voigt isotropy, entry 1
+89. PASS: Voigt isotropy, entry 2
+90. PASS: Voigt isotropy, entry 3
+91. PASS: Voigt reciprocity defect, entry 0
+92. PASS: Voigt reciprocity defect, entry 1
+93. PASS: Voigt reciprocity defect, entry 2
+94. PASS: Voigt reciprocity defect, entry 3
+95. PASS: Voigt homogeneous wave factor, entry 0
+96. PASS: Voigt homogeneous wave factor, entry 1
+97. PASS: Voigt homogeneous wave factor, entry 2
+98. PASS: Voigt homogeneous wave factor, entry 3
+99. PASS: Reciprocal scale example
+100. PASS: Isotropy defect of reciprocal scale example
+101. PASS: Positive null factorization diagonal, entry 0
+102. PASS: Positive null factorization diagonal, entry 1
+103. PASS: Positive null factorization diagonal, entry 2
+104. PASS: Positive null factorization diagonal, entry 3
+105. PASS: Positive null interval factor diagonal
+106. PASS: Positive null factorization exchanged, entry 0
+107. PASS: Positive null factorization exchanged, entry 1
+108. PASS: Positive null factorization exchanged, entry 2
+109. PASS: Positive null factorization exchanged, entry 3
+110. PASS: Positive null interval factor exchanged
+111. PASS: First null quadratic test
+112. PASS: Second null quadratic test
+113. PASS: Time-space exchange changes interval sign, entry 0
+114. PASS: Time-space exchange changes interval sign, entry 1
+115. PASS: Time-space exchange changes interval sign, entry 2
+116. PASS: Time-space exchange changes interval sign, entry 3
+117. PASS: Time-space exchange in null coordinates, entry 0
+118. PASS: Time-space exchange in null coordinates, entry 1
+119. PASS: Time-space exchange in null coordinates, entry 2
+120. PASS: Time-space exchange in null coordinates, entry 3
+121. PASS: Nonlinear interval multiplier, entry 0
+122. PASS: Nonlinear interval multiplier, entry 1
+123. PASS: Nonlinear interval multiplier, entry 2
+124. PASS: Nonlinear interval multiplier, entry 3
+125. PASS: Nonlinear wave-operator multiplier
+126. PASS: Nonlinear map pulls back arbitrary wave profiles
+127. PASS: Global monotonicity difference factorization
+128. PASS: Positive quadratic factor as a sum of squares
+129. PASS: Reciprocal-velocity null factorization, entry 0
+130. PASS: Reciprocal-velocity null factorization, entry 1
+131. PASS: Reciprocal-velocity null factorization, entry 2
+132. PASS: Reciprocal-velocity null factorization, entry 3
+133. PASS: Velocity ratio inversion
+134. PASS: Subluminal ratio identity
+135. PASS: Primed-origin reciprocal worldline
+136. PASS: Unprimed-origin reciprocal worldline
+137. PASS: Scale remains free under velocity reciprocity
+138. PASS: First moving rod from simultaneous primed endpoints
+139. PASS: First rod simultaneity
+140. PASS: Second moving rod from simultaneous unprimed endpoints
+141. PASS: Reciprocal rod length ratio
+142. PASS: Rod equality scale equation
+143. PASS: Functional equation after linearity
+144. PASS: Two-sided iteration identity for the derived linear map
+145. PASS: Nonlinear origin velocity
+146. PASS: Nonlinear origin velocity changes with time
+147. PASS: Zero-velocity nonlinear map fixes the shared origin worldline
+148. PASS: Zero-velocity nonlinear map has zero origin speed
+149. PASS: Zero-velocity common null map remains nonlinear
+150. PASS: Zero-velocity map retains a nonlinear time function
+151. PASS: Coefficient cross condition on physical branch
+152. PASS: Coefficient temporal condition on physical branch
+153. PASS: Coefficient spatial condition on physical branch
+154. PASS: Four-dimensional spatial rotation metric, entry 0
+155. PASS: Four-dimensional spatial rotation metric, entry 1
+156. PASS: Four-dimensional spatial rotation metric, entry 2
+157. PASS: Four-dimensional spatial rotation metric, entry 3
+158. PASS: Four-dimensional spatial rotation metric, entry 4
+159. PASS: Four-dimensional spatial rotation metric, entry 5
+160. PASS: Four-dimensional spatial rotation metric, entry 6
+161. PASS: Four-dimensional spatial rotation metric, entry 7
+162. PASS: Four-dimensional spatial rotation metric, entry 8
+163. PASS: Four-dimensional spatial rotation metric, entry 9
+164. PASS: Four-dimensional spatial rotation metric, entry 10
+165. PASS: Four-dimensional spatial rotation metric, entry 11
+166. PASS: Four-dimensional spatial rotation metric, entry 12
+167. PASS: Four-dimensional spatial rotation metric, entry 13
+168. PASS: Four-dimensional spatial rotation metric, entry 14
+169. PASS: Four-dimensional spatial rotation metric, entry 15
+170. PASS: Four-dimensional spatial rotation determinant
+171. PASS: Four-dimensional collinear boost metric, entry 0
+172. PASS: Four-dimensional collinear boost metric, entry 1
+173. PASS: Four-dimensional collinear boost metric, entry 2
+174. PASS: Four-dimensional collinear boost metric, entry 3
+175. PASS: Four-dimensional collinear boost metric, entry 4
+176. PASS: Four-dimensional collinear boost metric, entry 5
+177. PASS: Four-dimensional collinear boost metric, entry 6
+178. PASS: Four-dimensional collinear boost metric, entry 7
+179. PASS: Four-dimensional collinear boost metric, entry 8
+180. PASS: Four-dimensional collinear boost metric, entry 9
+181. PASS: Four-dimensional collinear boost metric, entry 10
+182. PASS: Four-dimensional collinear boost metric, entry 11
+183. PASS: Four-dimensional collinear boost metric, entry 12
+184. PASS: Four-dimensional collinear boost metric, entry 13
+185. PASS: Four-dimensional collinear boost metric, entry 14
+186. PASS: Four-dimensional collinear boost metric, entry 15
+187. PASS: Four-dimensional collinear boost determinant
+188. PASS: Discrete 4D component identity, entry 0
+189. PASS: Discrete 4D component identity, entry 1
+190. PASS: Discrete 4D component identity, entry 2
+191. PASS: Discrete 4D component identity, entry 3
+192. PASS: Discrete 4D component identity, entry 4
+193. PASS: Discrete 4D component identity, entry 5
+194. PASS: Discrete 4D component identity, entry 6
+195. PASS: Discrete 4D component identity, entry 7
+196. PASS: Discrete 4D component identity, entry 8
+197. PASS: Discrete 4D component identity, entry 9
+198. PASS: Discrete 4D component identity, entry 10
+199. PASS: Discrete 4D component identity, entry 11
+200. PASS: Discrete 4D component identity, entry 12
+201. PASS: Discrete 4D component identity, entry 13
+202. PASS: Discrete 4D component identity, entry 14
+203. PASS: Discrete 4D component identity, entry 15
+204. PASS: Discrete 4D component parity, entry 0
+205. PASS: Discrete 4D component parity, entry 1
+206. PASS: Discrete 4D component parity, entry 2
+207. PASS: Discrete 4D component parity, entry 3
+208. PASS: Discrete 4D component parity, entry 4
+209. PASS: Discrete 4D component parity, entry 5
+210. PASS: Discrete 4D component parity, entry 6
+211. PASS: Discrete 4D component parity, entry 7
+212. PASS: Discrete 4D component parity, entry 8
+213. PASS: Discrete 4D component parity, entry 9
+214. PASS: Discrete 4D component parity, entry 10
+215. PASS: Discrete 4D component parity, entry 11
+216. PASS: Discrete 4D component parity, entry 12
+217. PASS: Discrete 4D component parity, entry 13
+218. PASS: Discrete 4D component parity, entry 14
+219. PASS: Discrete 4D component parity, entry 15
+220. PASS: Discrete 4D component time reversal, entry 0
+221. PASS: Discrete 4D component time reversal, entry 1
+222. PASS: Discrete 4D component time reversal, entry 2
+223. PASS: Discrete 4D component time reversal, entry 3
+224. PASS: Discrete 4D component time reversal, entry 4
+225. PASS: Discrete 4D component time reversal, entry 5
+226. PASS: Discrete 4D component time reversal, entry 6
+227. PASS: Discrete 4D component time reversal, entry 7
+228. PASS: Discrete 4D component time reversal, entry 8
+229. PASS: Discrete 4D component time reversal, entry 9
+230. PASS: Discrete 4D component time reversal, entry 10
+231. PASS: Discrete 4D component time reversal, entry 11
+232. PASS: Discrete 4D component time reversal, entry 12
+233. PASS: Discrete 4D component time reversal, entry 13
+234. PASS: Discrete 4D component time reversal, entry 14
+235. PASS: Discrete 4D component time reversal, entry 15
+236. PASS: Discrete 4D component product, entry 0
+237. PASS: Discrete 4D component product, entry 1
+238. PASS: Discrete 4D component product, entry 2
+239. PASS: Discrete 4D component product, entry 3
+240. PASS: Discrete 4D component product, entry 4
+241. PASS: Discrete 4D component product, entry 5
+242. PASS: Discrete 4D component product, entry 6
+243. PASS: Discrete 4D component product, entry 7
+244. PASS: Discrete 4D component product, entry 8
+245. PASS: Discrete 4D component product, entry 9
+246. PASS: Discrete 4D component product, entry 10
+247. PASS: Discrete 4D component product, entry 11
+248. PASS: Discrete 4D component product, entry 12
+249. PASS: Discrete 4D component product, entry 13
+250. PASS: Discrete 4D component product, entry 14
+251. PASS: Discrete 4D component product, entry 15
+252. PASS: Simultaneity figure event time
+253. PASS: Simultaneity figure primed-time-axis projection
+254. PASS: Primed simultaneity slice through E2
+255. PASS: Rod figure first slice
+256. PASS: Rod figure moving length
+257. PASS: Rod figure primed rest endpoint
+258. PASS: Appendix D second q derivative
+259. PASS: Appendix D second x derivative
+260. PASS: Appendix D reduction sign
+261. PASS: Appendix D old-coordinate sign conversion
+262. PASS: Metric interval in main coordinate order
+263. PASS: Metric in null coordinates, entry 0
+264. PASS: Metric in null coordinates, entry 1
+265. PASS: Metric in null coordinates, entry 2
+266. PASS: Metric in null coordinates, entry 3
+267. PASS: Null interval is negative product
+268. PASS: Timelike unprimed squared interval
+269. PASS: Timelike primed squared interval
+270. PASS: Spacelike squared interval
+271. PASS: Metric wave operator on a generic Fourier mode
+272. PASS: Fourier symbol is minus inverse-metric norm
+273. PASS: Boost preserves the negative unit timelike hyperbola
+274. PASS: Expanded transformed metric wave operator
+275. PASS: Arbitrary-direction 4D boost metric, entry 0
+276. PASS: Arbitrary-direction 4D boost metric, entry 1
+277. PASS: Arbitrary-direction 4D boost metric, entry 2
+278. PASS: Arbitrary-direction 4D boost metric, entry 3
+279. PASS: Arbitrary-direction 4D boost metric, entry 4
+280. PASS: Arbitrary-direction 4D boost metric, entry 5
+281. PASS: Arbitrary-direction 4D boost metric, entry 6
+282. PASS: Arbitrary-direction 4D boost metric, entry 7
+283. PASS: Arbitrary-direction 4D boost metric, entry 8
+284. PASS: Arbitrary-direction 4D boost metric, entry 9
+285. PASS: Arbitrary-direction 4D boost metric, entry 10
+286. PASS: Arbitrary-direction 4D boost metric, entry 11
+287. PASS: Arbitrary-direction 4D boost metric, entry 12
+288. PASS: Arbitrary-direction 4D boost metric, entry 13
+289. PASS: Arbitrary-direction 4D boost metric, entry 14
+290. PASS: Arbitrary-direction 4D boost metric, entry 15
+291. PASS: Arbitrary-direction 4D boost dual metric, entry 0
+292. PASS: Arbitrary-direction 4D boost dual metric, entry 1
+293. PASS: Arbitrary-direction 4D boost dual metric, entry 2
+294. PASS: Arbitrary-direction 4D boost dual metric, entry 3
+295. PASS: Arbitrary-direction 4D boost dual metric, entry 4
+296. PASS: Arbitrary-direction 4D boost dual metric, entry 5
+297. PASS: Arbitrary-direction 4D boost dual metric, entry 6
+298. PASS: Arbitrary-direction 4D boost dual metric, entry 7
+299. PASS: Arbitrary-direction 4D boost dual metric, entry 8
+300. PASS: Arbitrary-direction 4D boost dual metric, entry 9
+301. PASS: Arbitrary-direction 4D boost dual metric, entry 10
+302. PASS: Arbitrary-direction 4D boost dual metric, entry 11
+303. PASS: Arbitrary-direction 4D boost dual metric, entry 12
+304. PASS: Arbitrary-direction 4D boost dual metric, entry 13
+305. PASS: Arbitrary-direction 4D boost dual metric, entry 14
+306. PASS: Arbitrary-direction 4D boost dual metric, entry 15
+307. PASS: Arbitrary-direction 4D boost inverse, entry 0
+308. PASS: Arbitrary-direction 4D boost inverse, entry 1
+309. PASS: Arbitrary-direction 4D boost inverse, entry 2
+310. PASS: Arbitrary-direction 4D boost inverse, entry 3
+311. PASS: Arbitrary-direction 4D boost inverse, entry 4
+312. PASS: Arbitrary-direction 4D boost inverse, entry 5
+313. PASS: Arbitrary-direction 4D boost inverse, entry 6
+314. PASS: Arbitrary-direction 4D boost inverse, entry 7
+315. PASS: Arbitrary-direction 4D boost inverse, entry 8
+316. PASS: Arbitrary-direction 4D boost inverse, entry 9
+317. PASS: Arbitrary-direction 4D boost inverse, entry 10
+318. PASS: Arbitrary-direction 4D boost inverse, entry 11
+319. PASS: Arbitrary-direction 4D boost inverse, entry 12
+320. PASS: Arbitrary-direction 4D boost inverse, entry 13
+321. PASS: Arbitrary-direction 4D boost inverse, entry 14
+322. PASS: Arbitrary-direction 4D boost inverse, entry 15
+323. PASS: Arbitrary-direction 4D boost determinant
+324. PASS: Arbitrary-direction 4D boost trace
+325. PASS: Negative norm of the 4D time column
+326. PASS: Gaussian explicit initial displacement
+327. PASS: Gaussian explicit q derivative
+328. PASS: Gaussian explicit physical initial velocity
+329. PASS: Gaussian central amplitude
+330. PASS: Gaussian stationary origin
+331. PASS: Gaussian central curvature
+332. PASS: Gaussian critical central curvature
+333. PASS: Gaussian flat maximum at the critical time
+334. PASS: Stationary-point equation slope at zero
+335. PASS: Stationary-point equation is strictly concave for positive x and q
+336. PASS: Gaussian stationary-point factorization
+337. PASS: Unit boost direction normalization
+338. PASS: Transverse remainder is orthogonal to the direction
+339. PASS: Projection is idempotent, entry 0
+340. PASS: Projection is idempotent, entry 1
+341. PASS: Projection is idempotent, entry 2
+342. PASS: Projection is idempotent, entry 3
+343. PASS: Projection is idempotent, entry 4
+344. PASS: Projection is idempotent, entry 5
+345. PASS: Projection is idempotent, entry 6
+346. PASS: Projection is idempotent, entry 7
+347. PASS: Projection is idempotent, entry 8
+348. PASS: Projection is symmetric, entry 0
+349. PASS: Projection is symmetric, entry 1
+350. PASS: Projection is symmetric, entry 2
+351. PASS: Projection is symmetric, entry 3
+352. PASS: Projection is symmetric, entry 4
+353. PASS: Projection is symmetric, entry 5
+354. PASS: Projection is symmetric, entry 6
+355. PASS: Projection is symmetric, entry 7
+356. PASS: Projection is symmetric, entry 8
+357. PASS: Collinear parallel vector, entry 0
+358. PASS: Collinear parallel vector, entry 1
+359. PASS: Collinear parallel vector, entry 2
+360. PASS: Collinear perpendicular vector, entry 0
+361. PASS: Collinear perpendicular vector, entry 1
+362. PASS: Collinear perpendicular vector, entry 2
+363. PASS: Parallel boost has one scalar component
+364. PASS: Parallel boost remains along the direction, entry 0
+365. PASS: Parallel boost remains along the direction, entry 1
+366. PASS: Parallel boost remains along the direction, entry 2
+367. PASS: Hint inverse Jacobian product, entry 0
+368. PASS: Hint inverse Jacobian product, entry 1
+369. PASS: Hint inverse Jacobian product, entry 2
+370. PASS: Hint inverse Jacobian product, entry 3
+371. PASS: Hint unprimed Jacobian determinant
+372. PASS: Hint exchanged-coordinate determinant
+373. PASS: Hint time-order formula
+
+All 373 symbolic checks passed.

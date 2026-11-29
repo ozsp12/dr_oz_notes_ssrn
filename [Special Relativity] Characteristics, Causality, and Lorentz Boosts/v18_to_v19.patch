@@ -1,0 +1,46 @@
+--- Lie_Symmetries_of_Lorentz_Equations_v18.tex
++++ Lie_Symmetries_of_Lorentz_Equations_v19.tex
+@@ -176,9 +176,7 @@
+ Both independent coordinates now have the same dimension. Throughout the main calculation $q$ denotes the time coordinate; $\dd s^2$ will denote the spacetime interval, not a second time coordinate.
+ 
+ \subsection{Factorization and transport}\label{subsec:transport}
+-Factoring a differential operator is analogous to factoring a polynomial, but the factors act on functions and their order can matter. We will write the second-order wave operator as a product of two first-order operators, check that these factors commute, and use each factor to derive a transport equation. The resulting characteristic curves identify the directions along which the two traveling profiles propagate.
+-
+-Define the first-order operators
++Factorization will reduce the wave equation to first-order transport equations and reveal their propagation directions. We begin with the operators
+ \begin{subequations}\label{eq:wave-factor-definition}
+ \begin{align}
+ P_+&=\partial_q+\partial_x,\label{eq:wave-factor-plus}\\
+@@ -192,13 +190,7 @@
+ \be\label{eq:commutator-definition}
+ [O_1,O_2]=O_1O_2-O_2O_1.
+ \ee
+-Here the product means composition: $O_1O_2f=O_1(O_2f)$, so the rightmost operator acts first. More formally, let $O_1,O_2$ be linear operators and let $f$ belong to a common class on which both compositions are defined. Their commutator is the operator whose action is
+-\[
+-[O_1,O_2]f=O_1(O_2f)-O_2(O_1f).
+-\]
+-The operators commute on that class if this expression vanishes for every admissible $f$. Vanishing on one particular function does not establish an operator identity. Thus Eq.\,\eqref{eq:commutator-definition} compares two orders of performing the same pair of operations.
+-
+-The same construction is fundamental in quantum mechanics, where position and momentum act, in the position representation, as $\widehat{x}f=xf$ and $\widehat{p}f=-i\hbar\,\mathrm{d}f/\mathrm{d}x$. Here $i^2=-1$ and $\hbar$ is the reduced Planck constant. On smooth functions with compact support, the product rule gives $[\widehat{x},\widehat{p}]f=i\hbar f$. This nonzero commutator underlies the position--momentum uncertainty relation \cite[Chap.~3]{griffithsSchroeter2018}. It illustrates why differential factors must be checked as operators rather than treated as ordinary numerical factors.
++Products are compositions, with the rightmost operator acting first. Operators commute when both orders agree on every function for which they are defined. Commutators also enter quantum uncertainty relations \cite[Chap.~3]{griffithsSchroeter2018}.
+ 
+ By Eq.\,\eqref{eq:wave-factorization}, $[P_+,P_-]=0$. The product identity does not require either factor to annihilate every wave solution separately; Exercise\,\ref{ex:commuting} asks for a direct counterexample to that inference.
+ 
+@@ -233,8 +225,6 @@
+ \be\label{eq:null-coordinates}
+ u=q-x,\qquad w=q+x.
+ \ee
+-The adjective \emph{null} will acquire its interval meaning in Sec.\,\ref{sec:hyperbolic}. At this stage the coordinates label the two families of wave characteristics. Figure\,\ref{fig:characteristics} shows them meeting an observation point, which we also call an event when interpreting the same plane as spacetime.
+-
+ \begin{figure}[htbp]
+ \centering\begin{tikzpicture}[x=1.45cm,y=1.45cm,>=Latex,font=\small]
+ \fill[black!7] (-1.45,0)--(.65,2.1)--(2.75,0)--cycle;
+@@ -261,6 +251,8 @@
+ 
+ \caption{The two characteristic families and the domain of dependence of an event $E_1=(x_0,q_0)$ with $q_0>0$. The highlighted characteristics meet the initial line at $x_0-q_0$ and $x_0+q_0$. Initial data outside the intervening interval cannot affect the solution at $E_1$. In the relativistic interpretation, the sides are the past-directed null rays from $E_1$.}\label{fig:characteristics}
+ \end{figure}
++
++The adjective \emph{null} will acquire its interval meaning in Sec.\,\ref{sec:hyperbolic}. At this stage the coordinates label the two families of wave characteristics. Figure\,\ref{fig:characteristics} shows them meeting an observation point, which we also call an event when interpreting the same plane as spacetime.
+ 
+ \subsection{The coordinate map and its inverse}
+ Adding the two definitions in Eq.\,\eqref{eq:null-coordinates} gives $u+w=2q$. Subtracting them gives $w-u=2x$. Thus

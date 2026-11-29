@@ -1,0 +1,187 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{MacTutor History of Mathematics Archive}(n.d.)]{mactutorDAlembert}
+{MacTutor History of Mathematics Archive}.
+\newblock Jean {d'Alembert} (1717--1783).
+\newblock School of Mathematics and Statistics, University of St Andrews, n.d.
+\newblock URL
+  \url{https://mathshistory.st-andrews.ac.uk/Biographies/DAlembert/}.
+\newblock Accessed 15 November 2026.
+
+\bibitem[Courant and Hilbert(1962)]{courantHilbert1962}
+Richard Courant and David Hilbert.
+\newblock \emph{Methods of Mathematical Physics. Volume II: Partial
+  Differential Equations}.
+\newblock Interscience Publishers, 1962.
+\newblock \doi{10.1002/9783527617234}.
+
+\bibitem[Strauss(2007)]{strauss2007}
+Walter~A. Strauss.
+\newblock \emph{Partial Differential Equations: An Introduction}.
+\newblock John Wiley \& Sons, second edition, 2007.
+\newblock ISBN 9780470054567.
+
+\bibitem[Evans(2010)]{evans2010}
+Lawrence~C. Evans.
+\newblock \emph{Partial Differential Equations}, volume~19 of \emph{Graduate
+  Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, second edition, 2010.
+\newblock URL \url{https://www.ams.org/books/gsm/019/}.
+
+\bibitem[Einstein(1905)]{einstein1905electrodynamics}
+Albert Einstein.
+\newblock {Zur Elektrodynamik bewegter K{\"o}rper}.
+\newblock \emph{Annalen der Physik}, 322\penalty0 (10):\penalty0 891--921,
+  1905.
+\newblock \doi{10.1002/andp.19053221004}.
+\newblock English title: On the Electrodynamics of Moving Bodies.
+
+\bibitem[Jackson(1998)]{jackson1998classical}
+John~David Jackson.
+\newblock \emph{Classical Electrodynamics}.
+\newblock John Wiley \& Sons, New York, third edition, 1998.
+\newblock ISBN 978-0471309321.
+
+\bibitem[Rothenstein(1995)]{waveEqRelativity}
+Bernhard Rothenstein.
+\newblock The {Lorentz} transformation: a transparent derivation.
+\newblock \emph{European Journal of Physics}, 16\penalty0 (5):\penalty0
+  218--219, 1995.
+\newblock \doi{10.1088/0143-0807/16/5/004}.
+
+\bibitem[Hassani(2008)]{Hassani_2008}
+Sadri Hassani.
+\newblock A heuristic derivation of {Minkowski} distance and {Lorentz}
+  transformation.
+\newblock \emph{European Journal of Physics}, 29\penalty0 (1):\penalty0
+  103--111, 2008.
+\newblock \doi{10.1088/0143-0807/29/1/010}.
+\newblock Published online in November 2007.
+
+\bibitem[Heras(2016)]{heras2016lorentz}
+Ricardo Heras.
+\newblock {Lorentz} transformations and the wave equation.
+\newblock \emph{European Journal of Physics}, 37\penalty0 (2):\penalty0 025603,
+  2016.
+\newblock \doi{10.1088/0143-0807/37/2/025603}.
+
+\bibitem[Di~Rocco(2017)]{dirocco2017comment}
+H{\'e}ctor~O. Di~Rocco.
+\newblock Comment on `{Lorentz} transformations and the wave equation'.
+\newblock \emph{European Journal of Physics}, 38\penalty0 (1):\penalty0 018001,
+  2017.
+\newblock \doi{10.1088/0143-0807/38/1/018001}.
+
+\bibitem[Heras(2017{\natexlab{a}})]{heras2017addendum}
+Ricardo Heras.
+\newblock Four easy routes to the {Lorentz} transformations: addendum to
+  `{Lorentz} transformations and the wave equation'.
+\newblock \emph{European Journal of Physics}, 38\penalty0 (1):\penalty0 019401,
+  2017{\natexlab{a}}.
+\newblock \doi{10.1088/0143-0807/38/1/019401}.
+
+\bibitem[Heras(2017{\natexlab{b}})]{heras2017voigt}
+Ricardo Heras.
+\newblock A review of {Voigt}'s transformations in the framework of special
+  relativity.
+\newblock arXiv:1411.2559v4 [physics.hist-ph], 2017{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/1411.2559v4}.
+\newblock Version 4, revised 21 December 2017.
+
+\bibitem[Steane(2012)]{steane2012}
+Andrew~M. Steane.
+\newblock \emph{Relativity Made Relatively Easy}.
+\newblock Oxford University Press, Oxford, 2012.
+\newblock ISBN 9780199662869.
+
+\bibitem[Alexandrov(1967)]{alexandrov1967}
+A.~D. Alexandrov.
+\newblock A contribution to chronogeometry.
+\newblock \emph{Canadian Journal of Mathematics}, 19:\penalty0 1119--1128,
+  1967.
+\newblock \doi{10.4153/CJM-1967-102-6}.
+
+\bibitem[Zeeman(1964)]{zeeman1964}
+E.~C. Zeeman.
+\newblock Causality implies the {Lorentz} group.
+\newblock \emph{Journal of Mathematical Physics}, 5\penalty0 (4):\penalty0
+  490--493, 1964.
+\newblock \doi{10.1063/1.1704140}.
+\newblock URL
+  \url{https://www.math.tecnico.ulisboa.pt/~jnatar/nonarxivpapers/Zeeman1964.pdf}.
+
+\bibitem[Borchers and Hegerfeldt(1972)]{borchersHegerfeldt1972}
+H.~J. Borchers and G.~C. Hegerfeldt.
+\newblock The structure of space-time transformations.
+\newblock \emph{Communications in Mathematical Physics}, 28\penalty0
+  (3):\penalty0 259--266, 1972.
+\newblock \doi{10.1007/BF01645780}.
+
+\bibitem[Low(2011)]{low2011}
+Robert~J. Low.
+\newblock Characterizing the causal automorphisms of {2D Minkowski} space.
+\newblock \emph{Classical and Quantum Gravity}, 28\penalty0 (22):\penalty0
+  225009, 2011.
+\newblock \doi{10.1088/0264-9381/28/22/225009}.
+
+\bibitem[Kim(2013{\natexlab{a}})]{kim2013}
+Do-Hyung Kim.
+\newblock A characterization of causal automorphisms on two-dimensional
+  {Minkowski} spacetime.
+\newblock \emph{Journal of Mathematical Physics}, 54\penalty0 (10):\penalty0
+  102502, 2013{\natexlab{a}}.
+\newblock \doi{10.1063/1.4826353}.
+\newblock URL \url{https://arxiv.org/abs/1304.2220}.
+
+\bibitem[Kim(2013{\natexlab{b}})]{kim2013relativity}
+Do-Hyung Kim.
+\newblock Relativity on two-dimensional spacetimes.
+\newblock arXiv:1307.6956 [gr-qc], 2013{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/1307.6956}.
+\newblock Version 1, submitted 26 July 2013.
+
+\bibitem[Olver(1993)]{olver1993}
+Peter~J. Olver.
+\newblock \emph{Applications of Lie Groups to Differential Equations}, volume
+  107 of \emph{Graduate Texts in Mathematics}.
+\newblock Springer, New York, second edition, 1993.
+\newblock \doi{10.1007/978-1-4612-4350-2}.
+
+\bibitem[Griffiths and Schroeter(2018)]{griffithsSchroeter2018}
+David~J. Griffiths and Darrell~F. Schroeter.
+\newblock \emph{Introduction to Quantum Mechanics}.
+\newblock Cambridge University Press, Cambridge, third edition, 2018.
+\newblock ISBN 9781107189638.
+\newblock \doi{10.1017/9781316995433}.
+
+\bibitem[Gourgoulhon(2013)]{gourgoulhon2013}
+{\'{E}}ric Gourgoulhon.
+\newblock \emph{Special Relativity in General Frames: From Particles to
+  Astrophysics}.
+\newblock Graduate Texts in Physics. Springer, Berlin, Heidelberg, 2013.
+\newblock ISBN 9783642372759.
+\newblock \doi{10.1007/978-3-642-37276-6}.
+
+\bibitem[Giulini(2006)]{giulini2006}
+Domenico Giulini.
+\newblock Algebraic and geometric structures in {Special Relativity}.
+\newblock In J{\"u}rgen Ehlers and Claus L{\"a}mmerzahl, editors, \emph{Special
+  Relativity}, volume 702 of \emph{Lecture Notes in Physics}, pages 45--111.
+  Springer, Berlin, Heidelberg, 2006.
+\newblock \doi{10.1007/3-540-34523-X_4}.
+\newblock URL \url{https://arxiv.org/abs/math-ph/0602018}.
+\newblock arXiv:\mbox{math-ph/0602018v2}.
+
+\bibitem[Santos-Pereira(n.d.)]{undergraduateWaveV2}
+Osvaldo~L. Santos-Pereira.
+\newblock Transformations of differential equations: The wave equation and
+  {Hermite} polynomials.
+\newblock Unpublished undergraduate lecture note, English version 2; Secs.
+  2.1--2.2, pp. 2--4, n.d.
+
+\end{thebibliography}
