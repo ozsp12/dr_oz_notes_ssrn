@@ -1,0 +1,1186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{a4paper,margin=1in,headheight=14pt,headsep=18pt,footskip=27pt}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage[section]{placeins}
+\usepackage{needspace,multicol}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{27,62,99}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,pdfauthor={Osvaldo L. Santos-Pereira},pdftitle={The Riemann Hypothesis and Its Dirichlet Generalization: From Counting Primes to Current Research}]{hyperref}
+\usepackage{aliascnt}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newcommand{\pythonlisting}[1]{%
+  \VerbatimInput[fontsize=\small,baselinestretch=1.052]{scripts/#1.py}}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{2}
+
+\setcounter{topnumber}{1}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.82}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+
+\newaliascnt{lemma}{theorem}
+
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+
+\newaliascnt{proposition}{theorem}
+
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+
+\newaliascnt{corollary}{theorem}
+
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\newaliascnt{conjecture}{theorem}
+\newtheorem{conjecture}[conjecture]{Conjecture}
+\aliascntresetthe{conjecture}
+\crefname{theorem}{Theorem}{Theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{definition}{Definition}{Definitions}
+\Crefname{definition}{Definition}{Definitions}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{example}{Example}{Examples}
+\Crefname{example}{Example}{Examples}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{section}{Section}{Sections}
+\Crefname{section}{Section}{Sections}
+\crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+
+\newaliascnt{example}{theorem}
+
+\newtheorem{example}[example]{Example}
+\aliascntresetthe{example}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Om}{\Omega_{\pm}}
+\newcommand{\Ei}{\operatorname{Ei}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\lastcase}[1]{\raisebox{\dimexpr\depth-\dp\strutbox\relax}{\(\displaystyle #1\)}}
+\newcommand{\email}[1]{\href{mailto:#1}{\nolinkurl{#1}}}
+\newcommand{\orcid}[1]{\href{https://orcid.org/#1}{ORCID: \texttt{#1}}}
+\newcommand{\affiliation}[1]{\textit{#1}}
+\newcommand{\authorcontact}{\email{olsp@if.ufrj.br}; \orcid{0000-0003-2231-517X}}
+\title{\vspace{-1.3em}\bfseries A Gentle Introduction to the Riemann Hypothesis and Its Dirichlet Generalization:\\[0.3em]
+\large From Counting Primes to Current Research}
+\author{Osvaldo L. Santos-Pereira\thanks{\authorcontact.}\\[0.4em]
+\normalsize\affiliation{Physics Institute, Federal University of Rio de Janeiro (UFRJ), Brazil}}
+\date{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Riemann and Dirichlet Hypotheses}
+% Record the outgoing section before a mid-page heading; a page break at
+% that heading leaves the outgoing mark on the preceding page.
+\makeatletter
+\AddToHook{cmd/section/before}{%
+  \par\ifdim\pagetotal>0pt
+    \begingroup\toks@\expandafter{\@themark}\mark{\the\toks@}\endgroup%
+  \fi}
+\newcommand*{\FirstSectionOnPage}{\expandafter\@leftmark\firstmark\@empty\@empty}
+\makeatother
+\fancyhead[R]{\small\nouppercase{\FirstSectionOnPage}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}}
+\begin{document}
+\raggedbottom
+% Authoring source: 00_front.tex
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+For a complex variable $s$ with real part $\Ree s$, the Riemann zeta function is initially defined by the convergent series
+\begin{equation*}
+\zeta(s)=\sum_{n=1}^{\infty}n^{-s},\qquad \Ree s>1.
+\end{equation*}
+Its meromorphic continuation to the complex plane has a simple pole at $s=1$. Its zeros at the negative even integers $-2,-4,\ldots$ are called trivial. The Riemann hypothesis states that every other zero $\rho$ has real part one half. To generalize this assertion, let $q\geq1$ be an integer and $\chi$ a Dirichlet character modulo $q$: a function with $\chi(1)=1$ that is completely multiplicative and $q$-periodic, vanishing precisely when its integer argument has a common prime divisor with $q$. The associated series and the two zero-location assertions are
+\begin{equation*}
+L(s,\chi)=\sum_{n=1}^{\infty}\chi(n)n^{-s}\quad(\Ree s>1),\qquad
+\Ree\rho=\frac12,\qquad \Ree\rho_\chi=\frac12.
+\end{equation*}
+The last assertion, the generalized Riemann hypothesis for Dirichlet functions, concerns every nontrivial zero $\rho_\chi$ of every primitive character, meaning a character not induced from a smaller modulus. Nontrivial zeros lie in the critical strip $0<\Ree s<1$, whose middle line $\Ree s=1/2$ is the critical line.
+
+The arithmetic content is a square-root scale, with logarithmic factors, for the error in counting primes and in counting primes in reduced arithmetic progressions. We begin with a historical introduction for a broad readership and elementary preliminaries, then develop undergraduate proofs of the Euler product, continuation, the functional equation, and nonvanishing on the line $\Ree s=1$. At the graduate level, we prove the equivalence with ordinary prime-counting error estimates and sketch the parallel progression estimate. We cite the prime number theorem, zero-counting laws, truncated explicit formulas, and the analytic results needed for Dirichlet functions. The final sections treat specialist estimates, oscillations, equivalent criteria, and spectral and statistical approaches.
+
+The historical account reaches the 2026 announcements and summarizes in a single dated record what the sources report about verification.
+\end{abstract}
+\noindent\textbf{Keywords:} Riemann hypothesis; Riemann zeta function; von Koch theorem; zero-free region; Schoenfeld bound; prime number theorem; explicit formula; Chebyshev functions; zero-density estimates; generalized Riemann hypothesis; Dirichlet $L$-functions; primes in arithmetic progressions.\\
+\noindent\textbf{Mathematics Subject Classification 2020:} 11M26, 11N05, 11M06, 11M20, 11N13.
+\clearpage
+
+\section*{Glossary of symbols}
+\markboth{Glossary of symbols}{Glossary of symbols}
+\addcontentsline{toc}{section}{Glossary of symbols}
+\begingroup\small
+\renewcommand{\arraystretch}{1.415}
+\noindent\begin{tabular*}{\textwidth}{@{}l@{\hspace{1.5em}}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\textbf{Symbol}&\textbf{Meaning}&\textbf{Reference}\\
+\midrule
+$\pi(x)$ & Number of primes at most $x$ & \cref{eq:pi}\\
+$\operatorname{li}(x),\Li(x)$ & Principal-value logarithmic integral and its offset at $2$ & \cref{eq:Li}\\
+$\zeta(s)$ & Riemann zeta function & \cref{eq:zeta_series}\\
+$S_N(s)$ & Partial sum of the first $N$ terms $n^{-s}$ & \cref{fig:spiral}\\
+$\ell(s)$ & Analytic logarithm from the Euler product & \cref{eq:log_zeta}\\
+$\Lambda(n)$ & Von Mangoldt weight of a prime power & \cref{eq:lambda}\\
+$\theta(x),\psi(x)$ & Logarithmic sums over primes and over prime powers & \cref{eq:cheby}\\
+$\psi_0(x)$ & Midpoint value of the prime-power staircase & \cref{eq:psi_symmetric}\\
+$E(x)$ & Weighted counting error $\psi(x)-x$ & \cref{eq:error_definition}\\
+$S(u)$ & Cumulative coefficient sum in partial summation & \cref{lem:abel}\\
+$\eta_q(s)$ & Series with mean-zero periodic coefficients & \cref{eq:etaq}\\
+$\vartheta(u)$ & Jacobi theta function & \cref{eq:theta_transform}\\
+$\xi(s)$ & Entire completed zeta function & \cref{eq:xi}\\
+$\rho=\beta+i\gamma$ & Nontrivial zeta zero with real part $\beta$ and height $\gamma$ & \cref{eq:rh}\\
+$N(T)$ & Zero count in the strip for $0<\gamma\leq T$, with multiplicity & \cref{eq:zeros_count}\\
+$N_0(T)$ & Zero count on the critical line for $0<\gamma\leq T$, with multiplicity & \cref{sec:known}\\
+$N(\sigma,T)$ & Zero count restricted to $\beta\geq\sigma$ & \cref{eq:zero_density_def}\\
+$\vartheta_H(t),Z(t)$ & Hardy phase and real critical-line function & \cref{eq:hardy_z}\\
+$\Theta$ & Upper exponent for the real parts of the nontrivial zeros & \cref{rem:landau_one_sided}\\
+$\chi,\chi_0$ & Dirichlet character and principal character & \cref{sec:characters}\\
+$\chi_4$ & Real nonprincipal character modulo four & \cref{eq:chi4}\\
+$\chi^*$ & Primitive character inducing $\chi$ & \cref{sec:characters}\\
+$\varphi(q)$ & Number of reduced residue classes modulo $q$ & \cref{eq:principal_character}\\
+$L(s,\chi)$ & Dirichlet function associated with $\chi$ & \cref{eq:dirichlet_series_product}\\
+$\psi(x,\chi)$ & Character-weighted prime-power sum & \cref{eq:dirichlet_logder}\\
+$\psi(x;q,a)$ & Prime-power sum in the reduced class $a$ modulo $q$ & \cref{eq:progression_decomposition}\\
+$\rho_\chi$ & Nontrivial zero of $L(s,\chi)$ & \cref{eq:grh}\\
+$\kappa_\chi,\tau(\chi),\varepsilon_\chi$ & Parity, Gauss sum, and root number & \cref{eq:dirichlet_completion}\\
+$\mathcal L(s,\chi)$ & Completed Dirichlet function & \cref{eq:dirichlet_completion}\\
+$R_\chi(x)$ & Contributions at zero and the trivial zeros & \cref{eq:dirichlet_explicit}\\
+$b_\chi$ & Constant Laurent coefficient of $L'/L$ at zero & \cref{sec:dirichlet-explicit}\\
+$\Omega_\pm$ & Oscillations of both signs on the stated scale & \cref{eq:omega_definition}\\
+$w$ & Difference of zero heights in units of the mean spacing & \cref{eq:pair_correlation}\\
+$H_\lambda(z)$ & Heat deformation of the theta-derived kernel & \cref{eq:heat_flow}\\
+$\Lambda_{\rm dBN}$ & De Bruijn--Newman heat-flow threshold & \cref{sec:heat}\\
+$\sigma_1(n)$ & Sum of all positive divisors of $n$ & \cref{eq:robin}\\
+$\lambda_n^{\mathrm{Li}}$ & Coefficient in Li's criterion for the zeta zeros & \cref{eq:li_criterion}\\
+$\pi_2(x)$ & Number of twin-prime pairs with smaller prime at most $x$ & \cref{eq:twin}\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\clearpage
+\begingroup
+\setcounter{tocdepth}{2}
+\makeatletter
+\let\originalstarttoc\@starttoc
+\renewcommand{\@starttoc}[1]{\begin{multicols}{2}\renewcommand{\baselinestretch}{1.23}\selectfont\originalstarttoc{#1}\end{multicols}}
+\tableofcontents
+\makeatother
+\endgroup
+\clearpage
+
+% Authoring source: 01_introduction.tex
+\section{Introduction}\label{sec:introduction}
+\input{data/intro_values.tex}
+A prime number is a whole number greater than one that can be divided without remainder only by one and by itself. Multiplying primes builds every whole number greater than one: for example, $12=2\times2\times3$. This factorization is unique apart from the order of its factors. Euclid proved that there are infinitely many primes. Given any finite collection, multiply its members and add one; some prime outside the collection must divide the new number. The argument leaves a counting question: how often do new primes appear as we move along the integers? The sieve in \cref{fig:sieve} begins to answer it by crossing out multiples of the smaller primes \citep{Lang1999,Edwards1974}.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.58\textwidth]{figs/sieve.pdf}
+\caption{The sieve up to $100$. Highlighted cells survive the deletion of multiples of smaller primes; $1$ is excluded. Every crossed-out number has a prime divisor no larger than its square root.}\label{fig:sieve}
+\end{figure}%
+
+Read across one row of the sieve. A surviving number contributes a single prime to the count. A crossed-out number can have several prime factors, yet deleting it once is enough. The same factorization that lets us discard a composite number also tells us how to build it from primes.
+
+Euler found a way to connect prime multiplication with infinite sums. For each prime, he used a geometric series containing its reciprocal powers. Multiplying these series brings together the reciprocals of all positive integers, because each integer has its own prime factorization. This is Euler's product. He also showed that $1/2+1/3+1/5+1/7+\cdots$, the sum of the reciprocals of the primes, has no finite total. Primes become less frequent among large integers, yet their reciprocals still accumulate without bound \citep{Edwards1974,MontgomeryVaughan2006}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figs/prime_comparison.pdf}
+\caption{The prime count $\pi(x)$ compared with $x/\log x$ and $\operatorname{li}(x)$: (a) up to $10^3$ and (b) up to $10^6$. The logarithmic integral follows the count closely on these scales; the difference becomes visible when plotted separately.}\label{fig:prime-small}\label{fig:prime-large}
+\end{figure}
+Write $x$ for a threshold and $\pi(x)$ for the number of primes no larger than it. Gauss and Legendre searched for numerical rules describing this count. In a letter to Encke in 1849, Gauss recalled investigations begun in 1792 or 1793, while he was a teenager: counting primes in blocks of a thousand had suggested a density near $x$ of $1/\log x$, where $\log$ is the natural logarithm \citep{GaussLetter1849,Edwards1974}. The fraction $x/\log x$ gives a first approximation to the total count. A second approximation, the logarithmic integral $\operatorname{li}(x)$, integrates this varying density. We use its conventional principal-value definition, given in \cref{eq:Li}. At $x=10^{12}$ the exact count is $\IntroPrimeCount$, and $\operatorname{li}(x)$ exceeds it by approximately $\IntroLiError$: a relative discrepancy of about $\IntroRelativePPM$ parts per million. \Cref{fig:prime-small} compares both estimates with the staircase.
+
+At the scale of panel (b), the staircase and the logarithmic integral almost merge. For a numerical reading, go back to the right edge of panel (a). At $x=1000$ there are $168$ primes, while the logarithmic integral is about $177.61$. A gap of almost ten primes already looks small on that scale. Panel (b) carries the threshold a thousand times farther. Its higher vertical scale makes it harder to read a small gap directly from the drawing. That vertical distance is precisely the quantity we would like to estimate. There is a second question we can ask of the same staircase. Suppose we record the remainder of each prime on division by four. How are the steps shared between the two odd remainder classes?
+
+In 1837 Dirichlet proved that a progression contains infinitely many primes whenever its first term and step have no common prime divisor. Thus both $5,9,13,17,\ldots$ and $3,7,11,15,\ldots$, the numbers of the forms $4k+1$ and $4k+3$ with integer $k$, contain infinitely many primes. To distinguish these two classes, his proof attached periodic weights to integers. These weights became Dirichlet characters, and the functions built from them became Dirichlet $L$-functions \citep{Dirichlet1837,Davenport2000}.
+
+To see how a character separates the classes, consider its running contribution to a count. The real character modulo four gives opposite signs to the two odd classes and zero to the even numbers. Summing these weights over primes leaves precisely the difference between the two counts, with the sign determined by which class receives the positive weight. We shall draw this difference in \cref{sec:remainder-classes}. For the moment, the important choice is which feature of a prime we want our count to retain.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.59\textwidth]{figs/ulam.pdf}
+\caption{Primes in a square spiral of side length $101$, starting with $1$ at the center. Diagonal alignments reflect the quadratic sequences traced by the spiral.}\label{fig:ulam}
+\end{figure}
+The counting problem now has two forms: count all primes, or count those leaving a specified remainder after division. In the first count every prime contributes the same unit. In the second, a prime also carries a remainder, so two primes can make different contributions to a weighted sum. There is a geometric way to change the question once more: write the integers in order around a square spiral and mark the primes. Now a straight line on the page selects some of the integers. Pictures such as the square spiral in \cref{fig:ulam} reveal further patterns, including diagonals whose entries follow quadratic rules; for most such rules, whether they supply infinitely many primes is still an open question.
+
+Trace a diagonal of the square spiral for a few turns. The direction stays fixed on the page while the integers you encounter grow farther apart. A diagonal thus gives a different sequence from the one obtained by counting by fours. The spiral makes the pattern easy to see, but a finite patch alone cannot settle what happens along the whole diagonal.
+
+Riemann (\cref{fig:riemann-portrait}) approached the counting problem through complex numbers in his memoir of 1859, his only paper on number theory \citep{Riemann1859,Edwards1974}. Its original publication occupies ten printed pages.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.31\textwidth]{figs/riemann_portrait.jpg}
+\caption{Bernhard Riemann (1826--1866). Photograph by an unidentified photographer, 1863. Smithsonian Libraries, Dibner Library, SIL14-R003-02.}\label{fig:riemann-portrait}
+\end{figure}%
+
+% Historical page count uses the original printed span 671--680, rather than a reprint's pagination.
+
+% Optional facsimile insertion point: figs/memoir_p1.jpg, once supplied with a verified source credit.
+% VERIFY IMAGE: optional memoir_p1.jpg and its author-supplied source credit are absent.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.87\textwidth]{figs/domain_zeta.pdf}
+\caption{Size of $\zeta(\sigma+it)$ across the critical strip. Blue indicates small values and red large ones on a base-ten logarithmic scale. Circles locate zeros, the cross marks the pole at $s=1$, and contours connect points of equal log modulus. The vertical guides mark $\sigma=0,1/2,1$.}\label{fig:domain-zeta}
+\end{figure}
+The portrait dates from four years after the memoir. To read the picture of Riemann's function that follows, begin with its two coordinates. A complex number $s=\sigma+it$ has horizontal coordinate $\sigma$ and vertical coordinate $t$, with $i^2=-1$. Riemann studied the zeta function $\zeta(s)$, initially the sum of the powers $n^{-s}$ over positive integers $n$. Analytic continuation, explained in \cref{sec:counting}, extends this function across the plane except for its pole at $s=1$. A zero is a point where its value is zero. Apart from the zeros at negative even integers, the zeros lie between the vertical lines $\sigma=0$ and $\sigma=1$. Riemann proposed that they all lie on the middle line, $\sigma=1/2$. He called the assertion ``very probable'' and set the search for a proof aside to pursue the prime-counting formula \citep{RiemannWilkins1998}. \Cref{fig:domain-zeta} shows the first zeros inside this strip.
+
+In \cref{fig:domain-zeta} the guides are fixed as we move upward in height. Each marked zero is a location in the plane of the argument $s$. The color measures the size of the function at that location. Pick a height and read across the strip at that level. Small modulus means the value is close to zero; the circle singles out the location of a zero. Now keep the horizontal coordinate fixed and follow the middle guide upward. This produces a one-dimensional slice through the same color map. Each circle on the guide corresponds to a height where that slice reaches zero.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.846\textwidth]{figs/hardy_comparison.pdf}
+\caption{Two views of the same critical-line values for $0\leq t\leq60$. The modulus in (a) touches zero; Hardy's real function in (b) crosses at the marked zeros. Sign changes can therefore locate line zeros, while a certified total zero count is needed to check that none have been missed.}\label{fig:zeta-modulus}\label{fig:critical-strip}
+\end{figure}
+The hypothesis links the zeros' horizontal position to the size of prime-counting errors. A zero farther to the right contributes a larger oscillation as the counting threshold grows. Placing all nontrivial zeros on the middle line would keep those errors at a square-root scale, with logarithmic factors in the bounds \citep{vonKoch1901,Titchmarsh1986}. To see zeros on that line, one can plot the magnitude $|\zeta(1/2+it)|$. It touches zero without becoming negative. Hardy's function $Z(t)$ removes a complex phase from the same zeta values, keeping their magnitude while giving a real-valued curve that can cross zero. This change of viewpoint preserves the sign information that is lost when we take an absolute value. Close to a marked crossing one can ask which side of zero the real curve lies on. For the modulus both sides of the dip have positive values. The paired views in \cref{fig:zeta-modulus} show this distinction. For Hardy's function, see \cref{eq:hardy_z}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.64\textwidth]{figs/critical_strip.pdf}
+\caption{The first ten positive-height zeros on the central line of the critical strip. Their vertical coordinates specify the frequencies of the oscillatory terms in the prime-counting formula.}\label{fig:strip-intro}
+\end{figure}
+Choose a marked height in \cref{fig:zeta-modulus} and read the two panels vertically. The upper curve reaches the axis where the lower one changes sign. To place that height back in the complex plane, hold the real part at one half and mark a point at the corresponding ordinate. Doing this for the first ten positive heights gives \cref{fig:strip-intro}.
+
+The dots in \cref{fig:strip-intro} share a horizontal coordinate, but their heights differ. These two coordinates play separate roles in counting primes. The real part sets the size of a zero's contribution; the height sets how quickly that contribution oscillates as $\log x$ increases.
+
+Hadamard and de la Vall\'ee Poussin proved the prime number theorem independently in 1896. Their result justified the leading counting law anticipated by Gauss and Legendre. Hilbert included the Riemann hypothesis in his eighth problem in 1900. In 1914 Hardy proved that infinitely many zeros lie on the middle line, and Littlewood proved that the error $\pi(x)-\operatorname{li}(x)$ changes sign infinitely often. The logarithmic integral therefore sometimes overcounts the primes and sometimes undercounts them. Later Selberg proved that a positive proportion of zeros lie on the line; Levinson obtained more than one third, Conrey more than two fifths, and Pratt, Robles, Zaharescu, and Zeindler more than five twelfths \citep{Hadamard1896,ValleePoussin1896,Hilbert1902,Hardy1914,Littlewood1914,Selberg1942,Levinson1974,Conrey1989,PRZZ2020}.
+
+Riemann's formula makes the connection with counting visible. It is convenient to weight each prime $p$ by $\log p$ and to give the same weight to each of its powers $p^2,p^3,\ldots$. The resulting staircase is written $\psi(x)$; its value halfway up each jump is $\psi_0(x)$. Write $\rho$ for a nontrivial zero, counting repeated zeros with their multiplicity. For $x>1$, the explicit formula connects this weighted count with the zeros:
+\begin{equation}\label{eq:explicit-intro}
+\psi_0(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\log(2\pi)-\frac12\log(1-x^{-2}).
+\end{equation}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.729\textwidth]{figs/reconstruction.pdf}
+\caption{The weighted prime-power staircase $\psi_0(x)$ reconstructed from $10$, $50$, and $200$ conjugate pairs of zeros. Each prime power $p^k$ contributes $\log p$, with the midpoint value at a jump. More zero terms sharpen the reconstruction, with oscillations near the jumps.}\label{fig:reconstruct-intro}
+\end{figure}
+The term $x$ gives the overall growth. The sum over zeros adds oscillations, and the last two terms complete the identity; the sum is interpreted by symmetric truncation in the zeros' heights. \Cref{fig:reconstruct-intro} shows that adding more zero terms recovers the steps. Logarithmic weights make this formula possible because differentiating Euler's product attaches exactly these weights to prime powers; \cref{sec:explicit} derives the identity \citep{Edwards1974,Davenport2000}.
+
+Compare the three reconstructions at the same jump in \cref{fig:reconstruct-intro}. Adding zero pairs changes the curve near that jump even though the staircase being approximated is the same in every panel. This raises a practical question about the input to the calculation: which zeros have actually been located?
+
+A list of computed zeros comes with a further question about completeness over the stated range. Turing developed a method for comparing the zeros located on the line with a count of all zeros in that range. Later computations combined this approach with interval arithmetic, which encloses numerical values within certified bounds. \Cref{fig:verification-history} traces these computations through the 2004 result of Gourdon and Demichel, which was not published in a journal, and the 2021 result of Platt and Trudgian, certified by interval arithmetic. Montgomery's work on the spacing of high zeros revealed a connection with eigenvalue spacings in random matrices; Odlyzko's computations investigated it further \citep{Turing1953,PlattTrudgian2021,Montgomery1973,Odlyzko1987,KeatingSnaith2000}. The Clay Mathematics Institute included the hypothesis among its Millennium Prize Problems in 2000. Guth and Maynard's work, announced in 2024 and published in 2026, improved bounds on zeros away from the middle line and on prime counts in short intervals \citep{Bombieri2000,GuthMaynard2026}. Announcements in 2026 concern a larger critical-line proportion, zero-free half-planes, exceptional real zeros, and proposed proofs of both hypotheses; their dates, scope, and verification records are collected in \cref{sec:formal}.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figs/zero_verification.pdf}
+\caption{Selected counts of consecutive zeros on the critical line, starting with the first zero of positive height, from the historical computations recorded by Brent and collaborators, by van de Lune, te Riele, and Winter, and by Gourdon \citep{BrentEtAl1982,VanDeLuneEtAl1986,Gourdon2004}. For the height $T=3\cdot10^{12}$ certified by Platt and Trudgian \citep{PlattTrudgian2021}, the plotted count of approximately $1.2362\cdot10^{13}$ uses the two main terms of \eqref{eq:zeros_count}.}\label{fig:verification-history}
+\end{figure}%
+
+The vertical scale in \cref{fig:verification-history} counts zeros. A step of the same size on this logarithmic scale represents the same factor in the count. For instance, the point labeled Gourdon--Demichel reaches $10^{13}$. For the Platt--Trudgian point the starting information is a height, $3\cdot10^{12}$. Inserting it into the zero-counting formula places that point on the same axis as the others. The height and the estimated number of zeros below it are two different quantities.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figs/timeline.pdf}
+\caption{Selected stages in prime counting and the study of zeta zeros, arranged chronologically with equal spacing between entries. Red markers identify the 2026 announcements discussed in \cref{sec:formal}.}\label{fig:timeline}
+\end{figure}
+There is a second reading of the graph. Following the marker shapes takes us from hand or desk calculation to electronic computation and interval arithmetic. Following the vertical coordinates tells us how far each check extends. Even a certified check to a specified height leaves open the original question at greater heights. To place those checks among the theorems that motivated them, follow the dates in \cref{fig:timeline} from top to bottom.
+
+In \cref{fig:timeline} the equal vertical gaps put the events in order. The printed dates give the elapsed time between them. Reading down the list brings us back to the same two objects at different stages of the story: a staircase of primes and a set of zeros. We now build the notation needed to pass between them, beginning with integer arithmetic, sums, areas, and complex numbers. The next stages prove the product and continuation formulas, then connect the zeros with prime-counting errors. Dirichlet characters carry the argument to primes in progressions. The final sections examine specialist estimates, numerical verification, and research directions, building on the definitions and proofs introduced along the way.
+
+% Authoring source: 02_preliminaries.tex
+\section{Preliminaries}\label{sec:counting}
+We develop the notation from integer arithmetic, sums, areas, and the geometry of complex numbers. Each analytic expression first appears as a way of organizing a familiar calculation. The later sections supply the convergence arguments and the deeper theorems needed to connect these expressions with prime-counting errors.
+
+\subsection{Primes and factorization}
+A positive integer $d$ divides an integer $n$ when $n=dk$ for some integer $k$. A prime $p$ is an integer greater than one with no positive divisors other than $1$ and $p$; an integer greater than one that is not prime is composite. Repeated division by a prime factor expresses every integer greater than one as a product of primes. Uniqueness follows from Euclid's divisibility lemma: a prime dividing a product divides one of its factors. We use this factorization to translate between integers and their prime constituents \citep{Lang1999}.
+
+\begin{theorem}[Euclid]\label{thm:euclid}
+There are infinitely many primes.
+\end{theorem}
+\begin{proof}
+Suppose the primes were the finite list $p_1,\ldots,p_r$. To test its completeness, form the integer
+\begin{equation}\label{eq:euclid}
+N=p_1p_2\cdots p_r+1.
+\end{equation}
+A prime divisor of $N$ cannot belong to the list, since division by any listed prime leaves a remainder of one. Hence no finite list is complete.
+\end{proof}
+
+Euclid's argument tells us that the sieve will always have more primes to find. It gives no threshold at which a prescribed number of them must have appeared. To ask that question we attach a count to each position on the number line.
+
+\subsection{Counting and logarithms}
+For a real threshold $x\geq2$, the prime-counting function $\pi(x)$ records the number of primes $p\leq x$. Writing one contribution for each such prime gives
+\begin{equation}\label{eq:pi}
+\pi(x)=\sum_{p\leq x}1.
+\end{equation}
+Throughout the article $\log$ denotes the natural logarithm, often written $\ln$ in school. It turns multiplication into addition and grows more slowly than any positive power. The heuristic density $1/\log x$ describes an average frequency near a large threshold. Lang's discussion motivates this approximation, and Cram\'er's independent random model gives it a precise probabilistic interpretation in \cref{sec:cramer} \citep{Lang1999,Cramer1936}.
+
+To accumulate the reciprocal logarithm, we measure the area below its graph from $2$ to $x$. We call this auxiliary offset integral $\Li(x)$. The conventional logarithmic integral $\operatorname{li}(x)$ includes the range below $2$ and uses a symmetric cancellation around the singularity at $1$, called a Cauchy principal value. Their definitions and relation are
+\begin{equation}\label{eq:Li}
+\Li(x)=\int_2^x\frac{\dd t}{\log t},\qquad
+\operatorname{li}(x)=\operatorname{PV}\int_0^x\frac{\dd t}{\log t},\qquad
+\Li(x)=\operatorname{li}(x)-\operatorname{li}(2).
+\end{equation}
+Only $\operatorname{li}(x)$ is used as the principal approximation to prime counting. The picture in \cref{fig:log-area} represents the finite area defining $\Li(x)$ without crossing the singularity. In a principal value, the intervals immediately below and above the singular point are removed with the same small width before taking a limit.
+\begin{figure}[htbp]\centering\includegraphics[width=.92\textwidth]{figs/log_area.pdf}
+\caption{The shaded area from $2$ to $20$ represents $\Li(20)$; the curve is the reciprocal natural logarithm.}\label{fig:log-area}\end{figure}%
+
+Follow the upper edge of the shaded region in \cref{fig:log-area} from left to right. A short interval near the right edge contributes less area than one of the same width near the left edge because its height is smaller. The accumulated area therefore keeps increasing as the rate of growth decreases. A series also accumulates contributions, one term at a time.
+
+\subsection{Infinite sums}
+An infinite series is defined by the limit of its finite partial sums, when that limit exists. The geometric series illustrates convergence: if a real or complex number $z$ satisfies $|z|<1$, multiplication of its partial sum by $1-z$ leaves only a final remainder. The exact finite identity and its limit are
+\begin{equation}\label{eq:geometric}
+\sum_{k=0}^{m}z^k=\frac{1-z^{m+1}}{1-z},\qquad
+\sum_{k=0}^{\infty}z^k=\frac{1}{1-z}\quad(|z|<1).
+\end{equation}
+For the harmonic series, the terms from $2^{j-1}+1$ through $2^j$ have a sum of at least $1/2$, because there are $2^{j-1}$ terms and each is at least $2^{-j}$. Every additional block contributes at least that amount, so the partial sums have no finite limit. Terms tending to zero are therefore compatible with both convergence and divergence, as \cref{fig:series} illustrates.
+\begin{figure}[htbp]\centering\includegraphics[width=.94\textwidth]{figs/series.pdf}
+\caption{Partial sums of a convergent geometric series and the divergent harmonic series. The first sequence approaches a horizontal limit; the second continues to grow.}\label{fig:series}\end{figure}%
+
+Read the two panels of \cref{fig:series} against the same horizontal variable, the number of terms retained. In the left panel doubling the number of terms soon produces almost no visible change. In the right panel each doubling adds a whole new block of the kind estimated above. This distinction matters when we begin to multiply infinite series.
+
+For a real exponent $s>1$, summing $n^{-s}$ over the positive integers gives a finite result. Replacing each prime's geometric series by its sum suggests Euler's product: selecting a power of each prime generates one integer through unique factorization. At this stage the identity serves as a guide to the proof in \cref{sec:zeta}; it reads
+\begin{equation}\label{eq:euler_heuristic}
+\sum_{n=1}^{\infty}n^{-s}=\prod_p(1-p^{-s})^{-1},\qquad s>1.
+\end{equation}
+A finite product permits every multiplication directly. Passing from finite to infinite products requires the convergence control supplied in the next section.
+
+\subsection{Complex arguments}
+A complex number $s=\sigma+it$ has real coordinates $\sigma$ and $t$, with $i^2=-1$; its modulus $|s|=\sqrt{\sigma^2+t^2}$ is its distance from zero. For a real angle $v$, the identity $e^{iv}=\cos v+i\sin v$ describes a rotation on the unit circle. A positive integer raised to a complex power therefore combines a positive amplitude and a phase:
+\begin{equation}\label{eq:complex_power}
+n^{-s}=e^{-s\log n}=n^{-\sigma}e^{-it\log n}.
+\end{equation}
+The factor $n^{-\sigma}$ gives the length of the $n$th step and $-t\log n$ its direction. In \cref{fig:spiral}(a) each step is drawn from the origin. To add the terms, start each step where the preceding one ended. Panel (b) joins the successive endpoints $S_N(s)=\sum_{n=1}^{N}n^{-s}$. Both panels use $s=0.6+4i$.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figs/complex_spiral.pdf}
+\caption{Terms and partial sums at $s=0.6+4i$. (a) The first $500$ terms wind toward zero; color records $\log n$. (b) The first $2000$ partial sums spiral outward around the marked value $\zeta(s)$. In $0<\sigma<1$ the sums diverge, although $S_N(s)-N^{1-s}/(1-s)$ tends to $\zeta(s)$.}\label{fig:spiral}\end{figure}%
+
+Look first at the origin in panel (a), then at the marked point in panel (b). The individual steps shrink, yet the distance of the running sum from $\zeta(s)$ grows on the scale $N^{1-\sigma}/|1-s|$. The direction of the leading displacement $N^{1-s}/(1-s)$ turns with $-t\log N$ when $t\ne0$. For real $s$ in this strip the displacement stays on the real axis. Subtracting it exposes the center: at the plotted $s$, the absolute difference between the corrected sum and $\zeta(s)$ falls from $0.124595$ to $0.0315170$ to $0.00792368$ for $N=10,100,1000$. How can we assign a value to the function when the original sums diverge? \Cref{sec:continuation-intro} starts with a geometric series for which the same distinction can be seen directly.
+
+\subsection{Continuation and zeros}\label{sec:continuation-intro}
+A convergent series may describe only part of a function that has a larger domain. The geometric series in \cref{eq:geometric} converges inside the unit circle, whereas its expression $1/(1-z)$ is defined at every complex number except $1$. Analytic continuation means extending a function consistently through overlapping regions where it has locally convergent power-series descriptions. The continuation agrees with the original function wherever both are defined. \Cref{fig:continuation} shows the distinction for geometric partial sums and the rational function they represent.
+\begin{figure}[htbp]\centering\includegraphics[width=.94\textwidth]{figs/continuation.pdf}
+\caption{The rational function $1/(1-z)$ and two finite geometric sums on the real axis. In the shaded range the sums diverge as their length grows, while the rational function continues beyond the interval of convergence.}\label{fig:continuation}\end{figure}%
+
+Pick a negative $z$ in the shaded region of \cref{fig:continuation}, to the left of $-1$. Substitution into $1/(1-z)$ gives a definite value there. Adding another power to the finite sum changes it by a term whose magnitude grows with the degree. The rational expression lets us follow the function into a range where that summation procedure fails. For the zeta function we need a different expression with the same kind of overlap.
+
+For zeta, alternating coefficients improve cancellation. Pairing neighboring terms in the alternating sum, denoted $\eta_2(s)$, gives a representation valid throughout the right half-plane. In the original region of convergence, separating the even terms shows
+\begin{equation}\label{eq:eta_intro}
+\eta_2(s)=\sum_{n=1}^{\infty}(-1)^{n-1}n^{-s},\qquad
+\eta_2(s)=(1-2^{1-s})\zeta(s)\quad(\sigma>1).
+\end{equation}
+Division by the factor on the right continues zeta wherever that factor is nonzero. Repeating the construction with the periodic weights $1,1,-2$ supplies a second quotient when the first denominator vanishes. \Cref{sec:continuation} proves that their only shared obstruction in the right half-plane is the pole at $1$; the functional equation later extends the function to the whole plane. Its negative even zeros are called trivial zeros; its other zeros lie in the critical strip $0<\sigma<1$. We call $\sigma=1/2$ the critical line. The Riemann hypothesis states that every nontrivial zero lies on that line.
+
+\subsection{Remainder classes}\label{sec:remainder-classes}
+Two integers are congruent modulo a positive integer $q$ when their difference is divisible by $q$. A Dirichlet character modulo $q$ is a periodic weight $\chi$ with $\chi(1)=1$, with $\chi(mn)=\chi(m)\chi(n)$, and with $\chi(n)=0$ exactly when $n$ shares a prime divisor with $q$. The real character modulo $4$ separates its two odd remainder classes. Denoting it by $\chi_4$, we define
+\begin{equation}\label{eq:chi4}
+\lastcase{\chi_4(n)=\begin{cases}1,&n\equiv1\pmod4,\\-1,&n\equiv3\pmod4,\\0,&n\equiv0,2\pmod4.\end{cases}}
+\end{equation}
+The corresponding Dirichlet $L$-function sums $\chi_4(n)n^{-s}$ for $\sigma>1$; for real positive $s$ it also has the alternating representation $1-3^{-s}+5^{-s}-7^{-s}+\cdots$. Its prime factors distinguish primes of the form $4k+1$ from those of the form $4k+3$. For coprime integers $a$ and $q$, we write $\pi(x;q,a)$ for the number of primes no larger than $x$ in the class $a$ modulo $q$. The difference plotted in \cref{fig:bias} displays the finite-range Chebyshev bias between the two odd classes \citep{Dirichlet1837,Davenport2000,RubinsteinSarnak1994}.
+\begin{figure}[htbp]\centering\includegraphics[width=.94\textwidth]{figs/chebyshev_bias.pdf}
+\caption{The difference $\pi(x;4,3)-\pi(x;4,1)$ at thresholds up to $10^6$. Positive values mean that the class $3$ leads the class $1$ in the prime count.}\label{fig:bias}\end{figure}%
+
+Read the vertical coordinate in \cref{fig:bias} as a lead measured in primes. A prime in the class $3$ adds one to the difference, a prime in the class $1$ subtracts one, and a composite threshold leaves it where it was. A positive value says which class leads at that threshold. An assertion about infinitely many primes in both classes leaves open the question of how large that lead can become.
+
+\subsection{Framework}
+The next section gives undergraduate-level proofs of results on products, weighted sums, and continuation. \Cref{sec:zeros} uses final-year complex analysis to derive the functional equation and explain the explicit formula. \Cref{sec:equivalence,sec:dirichlet} give graduate-level arguments, first proving the equivalence between zeta-zero location and prime-counting errors, then extending the framework to characters and progressions. \Cref{sec:known,sec:research} use specialist estimates and distinguish established results, conditional consequences, numerical certificates, and dated announcements. \Cref{app:forward} retains the specialist truncation argument. For further study we proceed from Davenport to Montgomery--Vaughan, then to Titchmarsh--Heath-Brown and Iwaniec--Kowalski \citep{Davenport2000,MontgomeryVaughan2006,Titchmarsh1986,IwaniecKowalski2004}.
+
+% Authoring source: 03_arithmetic.tex
+\section{Arithmetic identities}\label{sec:zeta}
+We now work with convergent series and prove the identities linking their coefficients to primes. A single partial-summation lemma supplies the passage from discrete sums to integrals. The prime number theorem is cited from the literature; the elementary estimates proved here lay the groundwork for the more precise error bounds developed later.
+
+\subsection{Convergence and asymptotic notation}
+For a complex variable $s=\sigma+it$, with real $\sigma,t$, absolute convergence of a series means convergence of the sum of the moduli of its terms. Since $|n^{-s}|=n^{-\sigma}$, comparison with $\int_1^\infty u^{-\sigma}\dd u$ proves absolute convergence when $\sigma>1$. We define the Riemann zeta function on that half-plane by
+\begin{equation}\label{eq:zeta_series}
+\zeta(s)=\sum_{n=1}^{\infty}n^{-s},\qquad \Ree s>1.
+\end{equation}
+The same comparison is uniform on compact subsets of this half-plane, so the series defines a holomorphic function there and may be differentiated term by term. Here holomorphic means complex-differentiable in a neighborhood of every point; locally uniform convergence allows the limiting process to preserve that property.
+
+We use asymptotic notation to separate the scale of a quantity from constants independent of its large argument. For functions $f$ and an eventually positive function $g$, the notation $f=O(g)$, also written $f\ll g$, means that $|f(x)|\leq Cg(x)$ for all sufficiently large $x$ and some constant $C$. A subscript on $O$ or $\ll$ lists parameters on which that constant may depend. The sharper comparisons $f\sim g$ and $f=o(g)$ mean, respectively,
+\begin{equation}\label{eq:asymptotic_notation}
+\frac{f(x)}{g(x)}\longrightarrow1,\qquad
+\frac{f(x)}{g(x)}\longrightarrow0\qquad(x\to\infty).
+\end{equation}
+Thus $o(1)$ is a quantity tending to zero. The two-sided oscillation notation $\Omega_{\pm}$ is defined at its first use in \cref{eq:omega_definition}.
+
+\subsection{Euler's product}
+\looseness=1 To expose the prime factors underlying \cref{eq:zeta_series}, we first multiply finitely many geometric series. Think of choosing one term from each factor. Choosing the constant term omits that prime; choosing its $k$th power fixes the exponent of the prime in the integer we are building. Unique factorization lets us read the choices back from the integer. Absolute convergence will justify passing from this finite collection of factors to all primes.
+\begin{proposition}[Euler product]\label{prop:euler}
+For every $s\in\C$ with $\Ree s>1$,
+\begin{equation}\label{eq:euler_product}
+\zeta(s)=\prod_{p\ \mathrm{prime}}\frac{1}{1-p^{-s}}.
+\end{equation}
+Consequently, $\zeta(s)$ has no zeros in this half-plane.
+\end{proposition}
+\begin{proof}
+For a finite set of primes $P$, multiply absolutely convergent geometric series. Unique factorization identifies each monomial with a positive integer whose prime divisors belong to $P$:
+\begin{equation}\label{eq:finite_product}
+\prod_{p\in P}\biggl(\sum_{k=0}^{\infty}p^{-ks}\biggr)
+=\sum_{\substack{n\geq1\\p\mid n\Rightarrow p\in P}}n^{-s}.
+\end{equation}
+As $P$ exhausts the primes, the absolutely convergent Dirichlet series on the right tends to $\zeta(s)$. An analytic logarithm turns the product into a sum that can later be differentiated to extract prime-power weights. To establish nonvanishing and construct that logarithm, first define
+\begin{equation}\label{eq:log_zeta}
+\ell(s)=\sum_p\sum_{k=1}^{\infty}\frac{p^{-ks}}{k},\qquad\Ree s>1.
+\end{equation}
+This series converges absolutely and locally uniformly since
+$\sum_p\sum_{k\geq1}p^{-k\sigma}/k\leq
+\sum_{n\geq2}n^{-\sigma}/(1-2^{-\sigma})<\infty$
+for any fixed $\sigma>1$. The power series
+$\exp(\sum_{k\geq1}z^k/k)=(1-z)^{-1}$ for $|z|<1$
+therefore shows, first for finite products and then by passage to the limit, that
+\begin{equation}\label{eq:exp_product}
+\exp \ell(s)=\prod_p(1-p^{-s})^{-1}=\zeta(s).
+\end{equation}
+Since the exponential never vanishes, $\zeta(s)\neq0$ for $\Ree s>1$.
+Only now may we define the analytic logarithm $\log\zeta(s):=\ell(s)$ on this half-plane.
+\end{proof}
+
+The reciprocal-prime sum also diverges. Indeed, the finite product over primes at most $X$ contains the reciprocal of every integer at most $X$ in its geometric expansion, and therefore dominates the harmonic partial sum. If the sum of prime reciprocals converged, the estimate $-\log(1-1/p)\leq1/p+2/p^2$ would bound the logarithms of all these finite products. Their boundedness would contradict the divergence proved in \cref{sec:counting}. This proves Euler's assertion in the form
+\begin{equation}\label{eq:prime_reciprocals}
+\sum_p\frac1p=\infty.
+\end{equation}
+
+There are two ways of reading the product we have just proved. Expanding it lists the integers. Taking its logarithm first separates the contribution of each prime. Differentiating that sum will tell us which integers contribute to the weighted count drawn in \cref{fig:reconstruct-intro}.
+
+\subsection{Weighted prime sums}
+Logarithmic differentiation of the product assigns the same logarithmic weight to every positive power of a prime. We encode that weight in the von Mangoldt function $\Lambda(n)$, defined for each positive integer $n$ by
+\begin{equation}\label{eq:lambda}
+\lastcase{\Lambda(n)=\begin{cases}\log p,&n=p^k\text{ for a prime }p\text{ and integer }k\geq1,\\0,&\text{otherwise}.\end{cases}}
+\end{equation}
+\begin{proposition}[Logarithmic derivative]\label{prop:log_deriv}
+For $\Ree s>1$, the logarithmic derivative satisfies
+\begin{equation}\label{eq:logder}
+-\frac{\zeta'(s)}{\zeta(s)}=\sum_{n=1}^{\infty}\frac{\Lambda(n)}{n^s}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Termwise differentiation of the absolutely and locally uniformly convergent series in \cref{eq:log_zeta} yields
+\begin{equation}\label{eq:logder_expanded}
+-\frac{\zeta'(s)}{\zeta(s)}
+=\sum_p\sum_{k=1}^{\infty}(\log p)\,p^{-ks}.
+\end{equation}
+Regrouping the terms by $n=p^k$ gives \cref{eq:logder} and its claimed domain of validity.
+\end{proof}
+
+This identity explains the choice of staircase in \cref{fig:reconstruct-intro}. An integer such as $12$ is built from two different primes. It appears in the expansion of Euler's product, but its von Mangoldt weight is zero. A power of a single prime contributes that prime's logarithm. Increasing its exponent moves the jump along the horizontal axis while leaving the height of the jump unchanged.
+
+\begin{definition}[Chebyshev functions]\label{def:cheby}
+For real $x\geq1$, the first Chebyshev function $\theta(x)$ sums the logarithms of primes, and the second Chebyshev function $\psi(x)$ sums the von Mangoldt weights:
+\begin{equation}\label{eq:cheby}
+\theta(x)=\sum_{p\leq x}\log p,\qquad
+\psi(x)=\sum_{n\leq x}\Lambda(n).
+\end{equation}
+\end{definition}
+Writing each prime power as $p^k$ gives the identity
+\begin{equation}\label{eq:psi_theta}
+\psi(x)=\sum_{k\geq1}\theta(x^{1/k}),
+\end{equation}
+whose sum is finite because terms with $x^{1/k}<2$ vanish. The elementary estimate $\theta(y)\leq y\log y$ bounds the contribution from squares by $O(\sqrt{x}\log x)$. The remaining exponents contribute $O(x^{1/3}(\log x)^2)$, so
+\begin{equation}\label{eq:theta_psi_bound}
+0\leq\psi(x)-\theta(x)=O(\sqrt{x}\log x).
+\end{equation}
+
+The two staircases agree on what to add at a prime. At a higher prime power, only $\psi$ jumps. In \cref{eq:psi_theta} we can read the difference one exponent at a time: the term with $k=2$ collects the squares, and successive terms collect the higher powers. We now need a way to use a whole staircase inside an integral.
+
+\subsection{Partial summation}
+To convert weighted discrete sums into integrals we use the cumulative coefficient sum. This operation, often called Abel summation, is the discrete counterpart of integration by parts.
+\begin{lemma}[Partial summation]\label{lem:abel}
+Let $a_n$ be complex coefficients, let $S(u)=\sum_{n\leq u}a_n$ for real $u\geq1$, and let $f$ be continuously differentiable on $[1,x]$. Then
+\begin{equation}\label{eq:abel}
+\sum_{n\leq x}a_nf(n)=S(x)f(x)-\int_1^x S(u)f'(u)\dd u.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each integer $n\leq x$, the fundamental theorem of calculus gives $f(n)=f(x)-\int_n^x f'(u)\dd u$. Multiply by $a_n$ and sum. Interchanging a finite sum with the integral makes its coefficient at $u$ equal to $\sum_{n\leq u}a_n=S(u)$, proving the identity. Values at the finitely many endpoints do not affect the integral.
+\end{proof}
+If $S(u)$ is bounded, then the tail of $\sum a_nn^{-s}$ is bounded by a constant times $M^{-\sigma}(1+|s|/\sigma)$ when $\sigma>0$ and the tail begins after $M$. This follows from \cref{eq:abel} with $f(u)=u^{-s}$ and bounds the tails uniformly on every compact subset of $\Ree s>0$.
+
+In the tail estimate, the individual coefficients can be sizable even when their running total stays small. Partial summation transfers the work to that running total and the derivative of a smooth weight. We shall use this distinction again when a periodic sequence of coefficients cancels over each full period.
+
+\subsection{Chebyshev's bound}
+A linear bound for $\theta$ follows from central binomial coefficients. If $m$ is a positive integer, every prime in $(m,2m]$ divides $\binom{2m}{m}$, since it occurs in $(2m)!$ and not in either copy of $m!$. The binomial theorem bounds this coefficient by the sum of its row. Taking logarithms gives
+\begin{equation}\label{eq:chebyshev_binomial}
+\theta(2m)-\theta(m)\leq\log\binom{2m}{m}\leq 2m\log2.
+\end{equation}
+Apply this inequality with $m$ a power of two and add the resulting intervals. For $2^{r-1}<x\leq2^r$, monotonicity gives $\theta(x)\leq\theta(2^r)<2^{r+1}\log2<4x\log2$. Hence $\theta(x)=O(x)$ \citep{MontgomeryVaughan2006,IwaniecKowalski2004}. Returning to \cref{eq:psi_theta}, the term $k=2$ is now $O(\sqrt{x})$ and the terms $k\geq3$ contribute $O(x^{1/3}\log x)$. We obtain the sharper comparison
+\begin{equation}\label{eq:theta_psi_sharp}
+\psi(x)-\theta(x)=O(\sqrt{x}).
+\end{equation}
+
+Compare \cref{eq:theta_psi_sharp} with \cref{eq:theta_psi_bound}. The sums on the left are exactly the same. The logarithm has disappeared from the upper bound because we now have a sharper estimate for the contribution from squares. In the next calculation cancellation in a sum of coefficients will serve a different purpose: extending the region where a series converges.
+
+\subsection{A first continuation}\label{sec:continuation}
+To extend zeta while retaining a convergent series, we introduce periodic coefficients of mean zero. For an integer $q\geq2$, set $a_q(n)=1$ if $q$ does not divide $n$, and $a_q(n)=1-q$ otherwise. Each block of $q$ coefficients sums to zero, so their cumulative sums are bounded. The tail estimate following \cref{lem:abel} proves locally uniform convergence and holomorphy of
+\begin{equation}\label{eq:etaq}
+\eta_q(s)=\sum_{n=1}^{\infty}a_q(n)n^{-s},\qquad \Ree s>0.
+\end{equation}
+On $\Ree s>1$, absolute convergence allows us to separate multiples of $q$, yielding
+\begin{equation}\label{eq:etaq_zeta}
+\eta_q(s)=(1-q^{1-s})\zeta(s).
+\end{equation}
+The cases $q=2$ and $q=3$ give the alternating weights and the weights $(1,1,-2)$ used in the preliminaries. Their respective denominators vanish only at
+\begin{equation}\label{eq:commonfactors}
+s=1+\frac{2\pi i k}{\log2},\qquad
+s=1+\frac{2\pi i j}{\log3},\qquad k,j\in\mathbb Z.
+\end{equation}
+Their only common point is $1$: any other coincidence would make $\log2/\log3$ rational, forcing equality between positive powers of $2$ and $3$. The two quotients in \cref{eq:etaq_zeta} agree where originally defined and hence on overlapping continuation domains by the identity theorem. They continue zeta throughout $\Ree s>0$ except at $1$. Since $\eta_2(1)=\log2$ and $1-2^{1-s}=(s-1)\log2+O((s-1)^2)$, the pole there is simple with residue one. The functional equation in the next section extends the function to the rest of the plane \citep{Titchmarsh1986,DLMF2026}.
+
+\subsection{The prime number theorem}
+We first analyze the integral approximation itself. Integration by parts, using the derivative of $1/\log t$, gives the exact identity
+\begin{equation}\label{eq:Li_parts}
+\Li(x)=\frac{x}{\log x}-\frac2{\log2}+\int_2^x\frac{\dd t}{(\log t)^2}.
+\end{equation}
+Split the last integral at $\sqrt{x}$. On $[2,\sqrt{x}]$ it is $O(\sqrt{x})$, and on $[\sqrt{x},x]$ it is $O(x/(\log x)^2)$. Consequently,
+\begin{equation}\label{eq:Li_asymptotic}
+\Li(x)=\frac{x}{\log x}+O\!\left(\frac{x}{(\log x)^2}\right).
+\end{equation}
+\begin{theorem}[Prime number theorem]\label{thm:pnt}
+As $x\to\infty$, the prime-counting function satisfies
+\begin{equation}\label{eq:pnt}
+\pi(x)\sim\frac{x}{\log x}\sim\operatorname{li}(x).
+\end{equation}
+\end{theorem}
+What does the chain of equivalences tell us about a particular count? Divide $\pi(x)$ by either approximation and the quotient tends to one. Subtract them instead, and the theorem gives neither the sign nor the size of the resulting gap at a chosen $x$. This is the gap we first tried to read off the curves in \cref{fig:prime-small}. Recording it in a column makes its size visible even when the curves appear to coincide.
+
+We cite this theorem from the classical analytic theory \citep{Hadamard1896,ValleePoussin1896,Davenport2000}. \Cref{sec:zeros} proves nonvanishing on $\Ree s=1$, the principal analytic ingredient, while the passage from that boundary information to the counting asymptotic is taken from the literature. The numerical comparison in \cref{tab:counts} records exact counts and computed logarithmic integrals; the last column is the scale of Schoenfeld's conditional inequality, stated with its range in \cref{eq:schoenfeld}.
+\begin{table}[htbp]\centering\small
+\renewcommand{\arraystretch}{1.3}
+\caption{Prime counts at powers of ten compared with the logarithmic integral and the square-root error scale. Decimal quantities are rounded to three places.}\label{tab:counts}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrr@{}}\toprule
+$x$ & $\pi(x)$ & $\operatorname{li}(x)$ & $\operatorname{li}(x)-\pi(x)$ & $\dfrac{\sqrt{x}\log x}{8\pi}$\\\midrule
+\input{data/table1_rows.tex}
+\end{tabular*}\end{table}%
+
+Read across a row of \cref{tab:counts}. Subtracting the exact count in the second column from the integral in the third gives the signed difference in the fourth, up to the displayed rounding. The last column also has units of a count, so the discrepancy can be compared directly with the proposed scale.
+
+To ask what a density of $1/\log x$ predicts for fluctuations, we turn to a model in which the individual contributions are random.
+
+\subsection{The probabilistic model}\label{sec:cramer}
+Cram\'er's model replaces integers $n\geq3$ by independent Bernoulli variables $X_n$, meaning variables taking the value one with probability $p_n=1/\log n$ and zero otherwise. The model count is $\sum_{3\leq n\leq x}X_n$, whose expected value is the sum of these probabilities and is asymptotic to $x/\log x$. It gives a framework for testing the local-density heuristic, while Maier's short-interval theorem and Granville's analysis show the role of divisibility correlations in arithmetic \citep{Cramer1936,Maier1985,Granville1995}. For patterns such as twin primes, local residue restrictions lead to the additional factors described in \cref{sec:extensions}. The variance and its relation to square-root cancellation are discussed after the analytic oscillation results in \cref{sec:fluctuations}.
+
+% Authoring source: 04_complex.tex
+\section{Symmetry and zeros}\label{sec:zeros}
+Extending $\zeta(s)$ from the half-plane of Euler's product into the critical strip reveals how its zeros contribute to the difference between the weighted prime count $\psi(x)$ and its main term $x$. We assume complex integration, residues, locally uniform convergence, and the identity theorem. The theta transformation gives the continuation and functional equation of zeta, while the product from \cref{sec:zeta} supplies nonvanishing on the boundary of the critical strip. We then connect the zeros with arithmetic through a discontinuous integral kernel and the explicit formula.
+
+\subsection{Gamma and theta}
+The gamma function converts powers in a Mellin integral into factorial-type factors. For $\Ree s>0$ we define $\Gamma(s)$ by integrating $e^{-u}u^{s-1}$ on the positive real axis. Integration by parts gives its recurrence:
+\begin{equation}\label{eq:gamma}
+\Gamma(s)=\int_0^\infty e^{-u}u^{s-1}\dd u,\qquad
+\Gamma(s+1)=s\Gamma(s).
+\end{equation}
+\looseness=1 Thus $\Gamma(n+1)=n!$ for nonnegative integers $n$. Its meromorphic extension has simple poles at the nonpositive integers and has no zeros; we use these classical facts along with the reflection formula and Stirling's asymptotic formula for the gamma function \citep{Titchmarsh1986,DLMF2026}. They explain the normalizing factor in the completed zeta function and its growth in vertical strips.
+
+The theta transformation replaces the small-variable part of an integral with a large-variable part, producing the symmetry $s\leftrightarrow1-s$. For $u>0$, the Jacobi theta function $\vartheta(u)$ sums a Gaussian over the integer lattice. Poisson summation exchanges that lattice sum with its Fourier transform, another Gaussian. With the Fourier convention $\widehat f(v)=\int_{\mathbb R}f(y)e^{-2\pi ivy}\dd y$, the transform of $e^{-\pi uy^2}$ is $u^{-1/2}e^{-\pi v^2/u}$. We therefore have
+\begin{equation}\label{eq:theta_transform}
+\vartheta(u)=\sum_{n\in\mathbb Z}e^{-\pi n^2u},\qquad
+\vartheta(1/u)=\sqrt u\,\vartheta(u).
+\end{equation}
+For $\Ree s>1$, termwise integration is justified by absolute convergence; substitution $v=\pi n^2u$ in each positive-$n$ term yields
+\begin{equation}\label{eq:theta_mellin}
+\pi^{-s/2}\Gamma(s/2)\zeta(s)
+=\frac12\int_0^\infty[\vartheta(u)-1]u^{s/2}\frac{\dd u}{u}.
+\end{equation}
+On $(0,1)$, put $v=1/u$. The reversal of the limits cancels the minus sign in $\dd u/u=-\dd v/v$, and \cref{eq:theta_transform} gives
+\begin{equation}\label{eq:theta_split}
+\int_0^1[\vartheta(u)-1]u^{s/2}\frac{\dd u}{u}
+=\int_1^\infty\bigl[v^{1/2}\vartheta(v)-1\bigr]v^{-s/2}\frac{\dd v}{v}.
+\end{equation}
+Writing $\vartheta(v)=[\vartheta(v)-1]+1$ in \cref{eq:theta_split} leaves the two powers $v^{(1-s)/2}$ and $v^{-s/2}$, whose integrals against $\dd v/v$ converge for $\Ree s>1$ and give
+\begin{equation}\label{eq:theta_powers}
+\int_0^1[\vartheta(u)-1]u^{s/2}\frac{\dd u}{u}
+=\int_1^\infty[\vartheta(v)-1]v^{(1-s)/2}\frac{\dd v}{v}
++\frac{2}{s-1}-\frac2s.
+\end{equation}
+Combining \cref{eq:theta_powers} with the integral over $(1,\infty)$ in \cref{eq:theta_mellin} gives the meromorphic expression
+\begin{equation}\label{eq:theta_continuation}
+\pi^{-s/2}\Gamma(s/2)\zeta(s)
+=\frac1{s-1}-\frac1s+\frac12\int_1^\infty[\vartheta(u)-1]
+\bigl(u^{s/2}+u^{(1-s)/2}\bigr)\frac{\dd u}{u}.
+\end{equation}
+The integral on the right is entire in $s$, since the theta tail decays exponentially and all its $s$-derivatives are locally uniformly integrable. This yields continuation to the plane after multiplication by the entire reciprocal gamma factor \citep{Titchmarsh1986,Davenport2000}.
+
+\subsection{The functional equation}
+We remove the elementary poles and normalize the symmetry by defining the completed zeta function $\xi(s)$. Multiplying \cref{eq:theta_continuation} by $s(s-1)/2$ gives both its original definition and its integral representation:
+\begin{equation}\label{eq:xi}
+\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
+\end{equation}
+Inserting the theta integral into this definition gives a form in which the symmetry is visible,
+
+\begin{equation}\label{eq:xi_theta}
+\xi(s)=\frac12+\frac{s(s-1)}4\int_1^\infty[\vartheta(u)-1]
+\bigl(u^{s/2}+u^{(1-s)/2}\bigr)\frac{\dd u}{u}.
+\end{equation}
+The integral establishes that $\xi$ is entire and unchanged by replacing $s$ with $1-s$. We obtain the functional equation
+\begin{equation}\label{eq:functional}
+\xi(s)=\xi(1-s).
+\end{equation}
+The theta-derived kernel also supplies the Fourier representation whose deformation defines the heat flow in \cref{sec:heat}. Combining the gamma reflection and duplication identities with \cref{eq:functional} yields the meromorphic identity
+\begin{equation}\label{eq:functional_zeta}
+\zeta(s)=2^s\pi^{s-1}\sin\!\left(\frac{\pi s}{2}\right)\Gamma(1-s)\zeta(1-s).
+\end{equation}
+In $\Ree s<0$, the factors other than the sine are finite and nonzero. Hence the zeros there are precisely the negative even integers. The same formula at zero gives $\zeta(0)=-1/2$ by cancellation of the sine zero with the pole of $\zeta(1-s)$. Complex conjugation, first valid termwise in the Dirichlet series and then by continuation, supplies $\zeta(\overline s)=\overline{\zeta(s)}$.
+
+\subsection{The boundary and the strip}
+To exclude zeros on the line $\Ree s=1$ we combine the real parts of Euler-product logarithms with nonnegative coefficients. For real $t\ne0$ and $\sigma>1$, taking the real part of \cref{eq:log_zeta} and using $3+4\cos v+\cos2v=2(1+\cos v)^2\geq0$ gives
+\begin{equation}\label{eq:one_line_product}
+\begin{aligned}[b]
+&\log\bigl|\zeta^3(\sigma)\zeta^4(\sigma+it)\zeta(\sigma+2it)\bigr|\\
+&\qquad=\sum_p\sum_{k\geq1}\frac{3+4\cos(kt\log p)+\cos(2kt\log p)}{kp^{k\sigma}}\geq0.
+\end{aligned}
+\end{equation}
+If $\zeta(1+it)$ had a zero of order $m\geq1$, the modulus of this product would be $O((\sigma-1)^{4m-3})$ as $\sigma\downarrow1$, because $\zeta$ has a simple pole at $1$ and is holomorphic at $1+2it$. The modulus would tend to zero, contradicting the lower bound of one given by \cref{eq:one_line_product}. This proves nonvanishing on $\Ree s=1$ away from its pole. The functional equation excludes zeros on $\Ree s=0$, and Euler's product excludes them for $\Ree s>1$. Consequently every nontrivial zero has the form $\rho=\beta+i\gamma$ with $0<\beta<1$. This boundary nonvanishing is also the analytic input used in the classical proof of the prime number theorem \citep{Davenport2000,Titchmarsh1986}.
+
+\begin{conjecture}[Riemann hypothesis]\label{thm:rh}
+Every nontrivial zero $\rho=\beta+i\gamma$ of $\zeta$ satisfies
+\begin{equation}\label{eq:rh}
+\beta=\frac12.
+\end{equation}
+\end{conjecture}
+The functional equation and complex conjugation reflect zeros about the critical line and the real axis. For nonreal $\rho$, these symmetries give the set $\rho$, $\overline\rho$, $1-\rho$, and $1-\overline\rho$, with coincidences when a zero already lies on the critical line.
+
+\subsection{Counting zeros}
+The completed function is entire of order one and admits a Hadamard product. With $B_\xi$ denoting its exponential normalization constant, the canonical product is
+\begin{equation}\label{eq:hadamard}
+\xi(s)=\xi(0)e^{B_\xi s}\prod_\rho\left(1-\frac{s}{\rho}\right)e^{s/\rho},
+\end{equation}
+where each nontrivial zero is included according to its multiplicity. We cite the growth estimate and product theorem from Davenport; logarithmic differentiation, the argument principle, and Stirling's formula underlie both the zero count and the explicit formula below \citep[Chs.~12 and 15]{Davenport2000}. Write $N(T)$ for the number of nontrivial zeros with $0<\gamma\leq T$, including multiplicity. The Riemann--von Mangoldt formula states
+\begin{equation}\label{eq:zeros_count}
+N(T)=\frac{T}{2\pi}\log\!\left(\frac{T}{2\pi}\right)-\frac{T}{2\pi}+O(\log T),\qquad T\to\infty.
+\end{equation}
+Subtracting its values at $T+1$ and $T$ gives the local estimate used in the appendix:
+\begin{equation}\label{eq:local_zeros}
+N(T+1)-N(T)=O(\log T),\qquad T\geq2.
+\end{equation}
+These zero-counting theorems are cited from the literature \citep{RiemannMangoldt1905,Davenport2000,Titchmarsh1986}. Grouping zeros in unit intervals converts this local count into the reciprocal-height bound in \cref{eq:reciprocals}.
+
+\subsection{Hardy's function}
+The completed functional equation makes a phase-corrected zeta value real on the critical line. Define Hardy's phase $\vartheta_H(t)$ using the continuous logarithm of gamma along $1/4+it/2$, chosen so that its imaginary part vanishes at $t=0$. Hardy's real function $Z(t)$ is then
+\begin{equation}\label{eq:hardy_z}
+\vartheta_H(t)=\Imm\log\Gamma(1/4+it/2)-\frac t2\log\pi,\qquad
+Z(t)=e^{i\vartheta_H(t)}\zeta(1/2+it)\in\R.
+\end{equation}
+A sign change of $Z$ locates a zero on the critical line with odd multiplicity. Certified counting compares the number of such zeros with $N(T)$ to establish completeness on a finite height interval \citep{Turing1953,PlattTrudgian2021}. The lower panel of \cref{fig:critical-strip} shows $Z(t)$ and its sign changes over the same interval as the modulus in the upper panel.
+
+
+
+\subsection{Perron's kernel}
+To extract a partial sum from a Dirichlet series, we need a kernel that decides whether a positive ratio exceeds one. For positive real $y$ and a real abscissa $c>0$, the discontinuous Perron kernel is
+\begin{equation}\label{eq:perron_kernel}
+\lastcase{\lim_{T\to\infty}\frac{1}{2\pi i}\int_{c-iT}^{c+iT}\frac{y^s}{s}\dd s
+=\begin{cases}1,&y>1,\\1/2,&y=1,\\0,&0<y<1.\end{cases}}
+\end{equation}
+For $y>1$, close the contour to the left with a rectangle whose opposite vertical side has real part $-T$. The enclosed residue at zero is one. The integral over each horizontal segment is bounded by $y^c/(T\log y)$ up to a fixed factor, and the integral over the far vertical segment tends to zero exponentially. For $y<1$, close to the right with real part $T$; there is no pole, and the same estimate with $|\log y|$ bounds the horizontal sides. At $y=1$, pairing the heights $t$ and $-t$ gives $\pi^{-1}\arctan(T/c)$, which tends to $1/2$. This proves \cref{eq:perron_kernel}.
+
+We apply the kernel to the coefficients $\Lambda(n)$ in \cref{eq:logder}. At a jump we use the symmetric value $\psi_0(x)$, meaning the average of the right and left limits of the weighted staircase. For $x>1$ and $c>1$, Perron's formula gives
+\begin{equation}\label{eq:psi_symmetric}
+\psi_0(x)=\frac{\psi(x+0)+\psi(x-0)}2,
+\end{equation}
+With this convention at the jump, the same quantity is represented by the vertical integral
+
+\begin{equation}\label{eq:perron_formal}
+\psi_0(x)=\lim_{T\to\infty}\frac1{2\pi i}\int_{c-iT}^{c+iT}
+-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}{s}\dd s.
+\end{equation}
+For fixed $T$, absolute convergence allows the series to pass through the integral. Integration by parts in the oscillatory kernel bounds its truncated values, for $y\ne1$, by a constant times $y^c(1+|\log y|^{-1})$. For fixed $x$, this bound is summable against $\Lambda(n)$ with $y=x/n$; the finitely many indices near $x$, including a possible equality, are treated individually. Dominated convergence then proves \cref{eq:perron_formal}. Estimates that are simultaneously uniform in $x$ and $T$ require the truncation theorem retained in \cref{app:forward} \citep{Davenport2000,MontgomeryVaughan2006}.
+
+\subsection{Residues and the explicit formula}\label{sec:explicit}
+Shifting Perron's contour to the left identifies its residues. The pole at $s=1$ contributes $x$, each nontrivial zero $\rho$ contributes $-x^\rho/\rho$ with multiplicity, and the pole introduced by $1/s$ at zero contributes $-(\zeta'/\zeta)(0)=-\log(2\pi)$. The trivial zeros contribute $\sum_{n\geq1}x^{-2n}/(2n)=-\tfrac12\log(1-x^{-2})$. The evaluation at zero follows by differentiating the functional equation; the contour limits and the symmetric convention for the sum over zeros are classical results \citep{Edwards1974,Davenport2000,Titchmarsh1986}. We obtain
+\begin{equation}\label{eq:explicit}
+\psi_0(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\log(2\pi)-\frac12\log(1-x^{-2}),\qquad x>1.
+\end{equation}
+The sum over zeros is taken symmetrically in height along admissible truncations. The uniform remainder needed for the error theorem is stated separately in \cref{eq:truncated}; the residue calculation explains the individual terms without replacing that estimate.
+
+For a zero $\rho=\beta+i\gamma$, separating amplitude and phase gives its contribution as
+\begin{equation}\label{eq:zero_oscillation}
+\frac{x^\rho}{\rho}=\frac{x^\beta}{\rho}e^{i\gamma\log x}.
+\end{equation}
+The exponent $\beta$ controls amplitude, and the height $\gamma$ controls frequency in $\log x$. The finite reconstructions in \cref{fig:reconstruct-intro} replace the symmetric sum by partial sums over the first several conjugate pairs, all computed on the critical line. They illustrate how increasingly many oscillatory terms recover the jumps of the weighted count. At a jump the symmetric limiting value is its midpoint, as prescribed by Perron's kernel.
+
+% Authoring source: 05_error.tex
+\section{Prime-counting errors}\label{sec:equivalence}
+The explicit formula leads us to ask how the real parts of the zeros govern the size of $\psi(x)-x$. We now prove the equivalence between the critical-line condition and square-root-scale arithmetic errors. We use the weighted functions from \cref{sec:zeta}, the functional equation from \cref{sec:zeros}, and two cited analytic results: the truncated explicit formula and the zero-counting law. The corresponding argument for progressions in the next section uses the same estimates with the conductor included in their logarithms.
+
+To compare the weighted count with its main term, we define the error function $E(x)$ for $x\geq1$ by
+\begin{equation}\label{eq:error_definition}
+E(x)=\psi(x)-x.
+\end{equation}
+The next theorem expresses one restriction on the zeros through either of the two counting functions.
+
+\begin{theorem}[Classical equivalent error estimates]\label{thm:equiv}
+The following three assertions are equivalent:
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em,itemsep=2pt,topsep=3pt]
+\item Every nontrivial zero of $\zeta(s)$ has real part $1/2$.
+\item The Chebyshev function satisfies
+\begin{equation}\label{eq:psi_rh}
+\psi(x)=x+O\!\left(\sqrt{x}\,(\log x)^2\right).
+\end{equation}
+\item The prime-counting function satisfies
+\begin{equation}\label{eq:pi_rh}
+\pi(x)=\operatorname{li}(x)+O\!\left(\sqrt{x}\log x\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+The theorem uses asymptotic bounds with unspecified implied constants. The equivalence is a classical consequence of the explicit formula and analytic continuation, with the formulation in terms of $\pi(x)$ going back to von Koch \citep{vonKoch1901,Titchmarsh1986,MontgomeryVaughan2006}. We prove all implications in the theorem, citing the classical truncated explicit formula as the principal analytic ingredient for the critical-line-to-error direction.
+
+\begin{lemma}[From $\psi$ to $\pi$]\label{lem:psi_pi}
+If \cref{eq:psi_rh} holds, then \cref{eq:pi_rh} holds.
+\end{lemma}
+\begin{proof}
+First, the prime-power comparison in \cref{eq:theta_psi_bound} yields
+\begin{equation}\label{eq:theta_error}
+\theta(x)=x+O\!\left(\sqrt{x}\,(\log x)^2\right).
+\end{equation}
+\Cref{lem:abel}, applied to the weighted prime jumps of $\theta$, gives the exact identity
+\begin{equation}\label{eq:partial_pi}
+\pi(x)=\frac{\theta(x)}{\log x}
++\int_2^x\frac{\theta(t)}{t(\log t)^2}\dd t.
+\end{equation}
+If $\theta(t)$ is replaced by the main term $t$, then the resulting expression equals $\Li(x)+2/\log2$; the additive constant is irrelevant to the desired asymptotic bound. The error from the first term is $O(\sqrt{x}\log x)$, and the integral error is at most
+\begin{equation}\label{eq:partial_error}
+O\!\left(\int_2^x t^{-1/2}\dd t\right)=O(\sqrt{x}).
+\end{equation}
+Combining the terms and using the constant difference between $\Li$ and $\operatorname{li}$ proves \cref{eq:pi_rh}.
+\end{proof}
+
+The converse relation between the two real-variable estimates is also elementary. Indeed, \cref{lem:abel}, applied to the prime jumps with weight $\log t$, shows that
+\begin{equation}\label{eq:partial_theta}
+\theta(x)=\pi(x)\log x-\int_2^x\frac{\pi(t)}{t}\dd t.
+\end{equation}
+After we substitute \cref{eq:pi_rh}, the contribution of $\operatorname{li}$ is $x-2+\operatorname{li}(2)\log2=x+O(1)$, and the error is $O(\sqrt{x}(\log x)^2)$. Together with \cref{eq:theta_psi_bound}, this recovers \cref{eq:psi_rh}.
+
+\begin{proposition}[An error estimate excludes zeros to the right]\label{prop:exclude}
+If \cref{eq:psi_rh} holds, then $\zeta(s)$ has no zeros in the open half-plane $\Ree s>1/2$.
+\end{proposition}
+\begin{proof}
+For $\Ree s>1$, applying \cref{lem:abel} to \cref{eq:logder} and then letting the upper endpoint tend to infinity gives the Mellin--Stieltjes identity
+\begin{equation}\label{eq:mellin}
+-\frac{\zeta'(s)}{\zeta(s)}
+=s\int_1^{\infty}\frac{\psi(x)}{x^{s+1}}\dd x.
+\end{equation}
+Use \cref{eq:psi_rh} and write $\psi(x)=x+E(x)$ with the error $E$ defined in \cref{eq:error_definition}. The integral of the main term is elementary, giving
+\begin{equation}\label{eq:mellin_error}
+-\frac{\zeta'(s)}{\zeta(s)}
+=\frac{s}{s-1}
++s\int_1^{\infty}\frac{E(x)}{x^{s+1}}\dd x.
+\end{equation}
+The integral over $[1,2]$ is entire in $s$, since $E$ is bounded on this compact interval. On $[2,\infty)$, the bound $|E(x)|\leq C\sqrt{x}(\log x)^2$, after enlarging $C$, gives absolute and locally uniform convergence for $\Ree s>1/2$, so this part is holomorphic there. By analytic continuation, the right side of \cref{eq:mellin_error} can have no poles in $\Ree s>1/2$ except at $s=1$. A zero of $\zeta$ in the same region would produce a pole of its logarithmic derivative and hence a contradiction.
+\end{proof}
+
+The functional equation now excludes nontrivial zeros in $0<\Ree s<1/2$, because a zero there would be reflected to the half-plane just excluded. This establishes the implication (ii)$\Rightarrow$(i) of \cref{thm:equiv}. The remaining implication (i)$\Rightarrow$(ii) follows by the three-step argument presented in \cref{app:forward}: apply the \emph{truncated} explicit formula, estimate the weighted count of zeros using \cref{eq:local_zeros}, and choose $T=\lfloor\sqrt{x}\rfloor$. The proof is therefore complete, given the cited classical contour-integration estimate \citep{Davenport2000,Titchmarsh1986}.
+
+\begin{remark}[Landau's one-sided criterion]\label{rem:landau_one_sided}
+Let $1/2\leq\Theta<1$. If there are $C>0$ and $x_0\geq1$ such that $\psi(x)-x\leq Cx^\Theta$ for every $x\geq x_0$, then $\zeta(s)\neq0$ for $\Ree s>\Theta$; the same conclusion holds under $\psi(x)-x\geq-Cx^\Theta$. To prove the upper-bound case, we set $E(x)=\psi(x)-x$ and use \cref{eq:mellin} to define, for $\Ree s>1$,
+\begin{equation*}
+F(s)=\int_1^\infty\bigl(Cx^\Theta-E(x)\bigr)x^{-s-1}\dd x
+=\frac{C}{s-\Theta}+\frac{1}{s}\frac{\zeta'(s)}{\zeta(s)}+\frac{1}{s-1}.
+\end{equation*}
+The poles at $s=1$ cancel. For $0<\sigma<1$, we have $(1-2^{1-\sigma})\zeta(\sigma)=\eta_2(\sigma)>0$, since pairing consecutive terms of the alternating series gives positive summands. Together with the Euler product for real $s>1$, this shows that $F$ is analytic on the real half-line $(\Theta,\infty)$. The integral over $[1,x_0]$ is entire in $s$, and the tail weight $Cx^\Theta-E(x)$ is nonnegative. By Landau's theorem, a Mellin transform of an eventually nonnegative function has a singularity at its real abscissa of convergence whenever that abscissa is finite \citep{Landau1905}; see \citep[Theorem~1.7, Lemma~15.1 and Theorem~15.2]{MontgomeryVaughan2006} and \citep[Chapter~V, \S2, Theorem~H]{Ingham1932}. Its abscissa is therefore at most $\Theta$, so $F$ is holomorphic for $\Ree s>\Theta$. The displayed identity then makes $\zeta'/\zeta$ holomorphic there except for its known pole at $s=1$, excluding zeros in that half-plane. For the lower-bound case, we replace the integrand by $Cx^\Theta+E(x)$; the last two terms of the displayed identity change sign, and the same argument applies.
+\end{remark}
+
+A more explicit conditional form was obtained by Schoenfeld \citep{Schoenfeld1976}. Under the Riemann hypothesis, the absolute prime-counting error satisfies
+\begin{equation}\label{eq:schoenfeld}
+\bigl|\pi(x)-\operatorname{li}(x)\bigr|
+<\frac{1}{8\pi}\sqrt{x}\log x,
+\qquad x\geq2657.
+\end{equation}
+
+
+
+For a general exponent $\Theta$ with $1/2\leq\Theta<1$, the same explicit-formula argument gives a conditional error of order $x^\Theta(\log x)^2$ when all nontrivial zeros have real part at most $\Theta$. The last paragraph of \cref{app:forward} supplies the truncation choice and the converse. \Cref{rem:landau_one_sided} additionally shows that an eventual one-sided pure-power bound suffices to exclude zeros to its right. In \cref{sec:known} this general form is applied conditionally to the reported $7/8$ half-plane.
+
+% Authoring source: 06_dirichlet.tex
+\section{Dirichlet functions}\label{sec:dirichlet}
+To count primes in a single reduced residue class, we need to isolate its contribution to the weighted sum over all prime powers. We extend the preceding argument by separating residue classes through finite Fourier analysis. Characters encode each progression, and their $L$-functions replace zeta in the explicit formula. We prove the character decomposition and reduce the progression error to character errors, citing the functional equation, nonvanishing at one, and the analytic explicit-formula estimates. These results are developed in Davenport and Iwaniec--Kowalski \citep[Chs.~4--9, 19--22 and 28]{Davenport2000}~\citep[Ch.~5]{IwaniecKowalski2004}.
+
+\subsection{Characters and the conductor}\label{sec:characters}
+Let $q\geq1$ be an integer modulus. Its reduced residue classes form the finite abelian group $(\mathbb Z/q\mathbb Z)^\times$ under multiplication. Euler's totient $\varphi(q)$ is the number of these classes, equivalently the number of integers $1\leq a\leq q$ with greatest common divisor $\gcd(a,q)=1$. A Dirichlet character modulo $q$ is a homomorphism from this group to the unit complex numbers, extended periodically to all integers, with value zero on nonunits. Thus $\chi(1)=1$, $\chi(mn)=\chi(m)\chi(n)$, and $\chi(n)=0$ precisely when $\gcd(n,q)>1$. The principal character $\chi_0$ takes the value one on every reduced residue class:
+\begin{equation}\label{eq:principal_character}
+\lastcase{\varphi(q)=\#(\mathbb Z/q\mathbb Z)^\times,\qquad
+\chi_0(n)=\begin{cases}1,&\gcd(n,q)=1,\\0,&\gcd(n,q)>1.\end{cases}}
+\end{equation}
+We use $\overline\chi$ for the character obtained by taking the complex conjugate of each value. A character modulo $q$ is induced by a character $\chi^*$ modulo a divisor $q^*$ of $q$ when their values agree on integers coprime to $q$. It is primitive when it is not induced from any proper divisor; the least inducing modulus $q^*$ is its conductor. A unique primitive character induces every character, and the conductor of $\chi_0$ is one \citep{Davenport2000,DLMFCharacters}. These definitions specify which completed function carries the functional equation without the extra Euler factors of an induced modulus.
+
+Characters provide an orthogonal basis for functions on the reduced residue classes. To isolate a class $a$ with $\gcd(a,q)=1$, sum over all $\varphi(q)$ characters:
+\begin{equation}\label{eq:character_orthogonality}
+\lastcase{\frac1{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(a)}\chi(n)
+=\begin{cases}1,&n\equiv a\pmod q,\\0,&\text{otherwise}.\end{cases}}
+\end{equation}
+For $q=4$ and $a=1$, the two characters are $\chi_0$ and $\chi_4$, and $\overline{\chi_4}=\chi_4$ because $\chi_4$ is real. For odd $n$, the left-hand side of \eqref{eq:character_orthogonality} is $(1+\chi_4(n))/2$, which equals $1$ for $n\equiv1\pmod4$ and $0$ for $n\equiv3\pmod4$.
+
+If $n$ is coprime to $q$, this is the character sum at the group element $na^{-1}$. At the identity all terms are one. At any other element a character takes a value different from one, as follows by decomposing the finite abelian group into cyclic groups; multiplication by that character leaves the sum unchanged while multiplying its value by a unit complex scalar different from one, forcing zero. If $n$ is not coprime to $q$, every character value vanishes. This proves \cref{eq:character_orthogonality} \citep{Davenport2000,DLMFCharacters}.
+
+\subsection{Products and the functional equation}
+For a character $\chi$ modulo $q$, its Dirichlet $L$-function is initially the absolutely convergent series on $\Ree s>1$. Complete multiplicativity permits the same finite-product proof used for zeta, yielding
+\begin{equation}\label{eq:dirichlet_series_product}
+L(s,\chi)=\sum_{n=1}^{\infty}\frac{\chi(n)}{n^s}
+=\prod_p\left(1-\frac{\chi(p)}{p^s}\right)^{-1},\qquad \Ree s>1.
+\end{equation}
+Its logarithmic derivative weights prime powers by the character values. Define $\psi(x,\chi)$ as the cumulative sum of these weights; then
+\begin{equation}\label{eq:dirichlet_logder}
+-\frac{L'}{L}(s,\chi)=\sum_{n=1}^{\infty}\frac{\chi(n)\Lambda(n)}{n^s},\qquad
+\psi(x,\chi)=\sum_{n\leq x}\chi(n)\Lambda(n).
+\end{equation}
+The character of conductor one gives $L(s,\chi)=\zeta(s)$. For an induced character, comparing Euler factors gives
+\begin{equation}\label{eq:induced_L}
+L(s,\chi)=L(s,\chi^*)\prod_{p\mid q}\bigl(1-\chi^*(p)p^{-s}\bigr).
+\end{equation}
+Factors with $p$ dividing the conductor are one. The remaining factors have no zeros with $\Ree s>0$, so zeros in the critical strip are those of the primitive function.
+
+For a primitive character of conductor $q$, let its parity $\kappa_\chi\in\{0,1\}$ be determined by $\chi(-1)=(-1)^{\kappa_\chi}$. Its Gauss sum $\tau(\chi)$, completed function $\mathcal L(s,\chi)$, and root number $\varepsilon_\chi$ are defined by
+\begin{equation}\label{eq:dirichlet_completion}
+\begin{aligned}[b]
+\tau(\chi)&=\sum_{a=1}^{q}\chi(a)e^{2\pi ia/q},\qquad
+\varepsilon_\chi=\frac{\tau(\chi)}{i^{\kappa_\chi}\sqrt q},\\
+\mathcal L(s,\chi)&=\left(\frac q\pi\right)^{(s+\kappa_\chi)/2}
+\Gamma\!\left(\frac{s+\kappa_\chi}{2}\right)L(s,\chi).
+\end{aligned}
+\end{equation}
+For primitive characters, $|\tau(\chi)|=\sqrt q$ and hence $|\varepsilon_\chi|=1$. The functional equation is
+\begin{equation}\label{eq:dirichlet_functional}
+\mathcal L(s,\chi)=\varepsilon_\chi\mathcal L(1-s,\overline\chi).
+\end{equation}
+We cite its proof by the Fourier transform of a character-weighted Gaussian and Poisson summation \citep[Ch.~9]{Davenport2000}~\citep[Secs.~4.6 and 5.9]{IwaniecKowalski2004}~\citep{DLMFDirichlet}. A nonprincipal $L(s,\chi)$ is entire; the principal one is meromorphic with a simple pole at one. The classical nonvanishing theorem gives $L(1,\chi)\ne0$ for nonprincipal characters, and there are no zeros on the rest of $\Ree s=1$ \citep[Chs.~4 and 14]{Davenport2000}. Together with orthogonality, nonvanishing at one supplies Dirichlet's infinitude theorem; the prime number theorem in progressions uses the corresponding boundary nonvanishing and an analytic passage to partial sums.
+
+\subsection{The generalized hypothesis}
+For a primitive character $\chi$, write a nontrivial zero as $\rho_\chi=\beta_\chi+i\gamma_\chi$, where $0<\beta_\chi<1$. The gamma factor accounts for the trivial zeros at negative integers of the appropriate parity and at zero for a nonprincipal even character. The generalized Riemann hypothesis for Dirichlet $L$-functions asserts
+\begin{conjecture}[Generalized Riemann hypothesis]\label{conj:grh}
+For every primitive Dirichlet character $\chi$, every nontrivial zero satisfies
+\begin{equation}\label{eq:grh}
+L(\rho_\chi,\chi)=0,\quad0<\beta_\chi<1
+\quad\Longrightarrow\quad\beta_\chi=\frac12.
+\end{equation}
+\end{conjecture}
+The case of conductor one is the Riemann hypothesis. For a nonreal character, the functional equation couples $\chi$ with $\overline\chi$; complex conjugation relates their zeros as well. This is the symmetry needed when the assertion is formulated across all primitive characters \citep{Davenport2000,IwaniecKowalski2004}.
+
+For a reduced residue class $a$ modulo $q$, the weighted progression count $\psi(x;q,a)$ sums the same von Mangoldt weights only over that class. Multiplying \cref{eq:character_orthogonality} by $\Lambda(n)$ and summing proves the exact decomposition
+\begin{equation}\label{eq:progression_decomposition}
+\psi(x;q,a)=\sum_{\substack{n\leq x\\n\equiv a\ (\mathrm{mod}\ q)}}\Lambda(n)
+=\frac1{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(a)}\psi(x,\chi).
+\end{equation}
+The principal character contributes the main term; every other character measures a discrepancy between residue classes.
+
+\subsection{The explicit formula and the error}\label{sec:dirichlet-explicit}
+For a primitive character define $\delta_\chi=1$ for the character of conductor one and $\delta_\chi=0$ otherwise, and let $\psi_0(x,\chi)$ be the mean of the two one-sided limits of $\psi(x,\chi)$. The explicit formula for a character follows from Perron's integral of $-(L'/L)(s,\chi)x^s/s$. Its symmetric limiting form is
+\begin{equation}\label{eq:dirichlet_explicit}
+\psi_0(x,\chi)=\delta_\chi x-\sum_{\rho_\chi}\frac{x^{\rho_\chi}}{\rho_\chi}+R_\chi(x),\qquad x>1.
+\end{equation}
+Here the sum over zeros includes multiplicities and is symmetric in height, and $R_\chi(x)$ consists of the residue at zero and the residues at the trivial zeros. For the conductor-one character, it equals the sum of the last two terms of \cref{eq:explicit}. For a primitive nonprincipal character, write $b_\chi$ for the constant term of the Laurent expansion of $L'/L$ at zero. If the character is even, $R_\chi(x)=-b_\chi-\log x-\tfrac12\log(1-x^{-2})$; if it is odd, $R_\chi(x)=-b_\chi+\tfrac12\log((x+1)/(x-1))$. These formulas and their truncated remainder bounds are cited from the literature \citep[Ch.~19]{Davenport2000}~\citep[Secs.~5.5 and 5.9]{IwaniecKowalski2004}.
+
+Under the generalized hypothesis, the classical truncated formula gives a character estimate uniform in the conductor. The proof follows the steps in \cref{app:forward}: the local count of character zeros in a unit height interval is $O(\log(q(T+2)))$, including the bounded-height range, and $|x^{\rho_\chi}|=\sqrt x$. Partial summation in height, using \cref{lem:abel}, bounds the weighted sum over zeros by $O(\sqrt x(\log(q(T+2)))^2)$. Take $T=\lfloor\sqrt n\rfloor$ at integer arguments $n\geq4$, as in \cref{app:forward}; the truncation remainder $O(nT^{-1}(\log(qnT))^2)$ then has size $O(\sqrt n(\log(qn))^2)$. Absorb the zero-height and trivial-zero terms using the standard truncated formula, and pass to real $x$ by the staircase property, with the bounded initial interval included in the error. This yields
+\begin{equation}\label{eq:dirichlet_rh_error}
+\psi(x,\chi)=\delta_\chi x+O\!\left(\sqrt x\,(\log(qx))^2\right),\qquad x\geq2.
+\end{equation}
+For induced characters, the missing Euler factors alter the weighted sum by at most $O(\log q\log x)$, absorbed by the displayed bound. Thus the same estimate holds for every character modulo $q$ with $\delta_\chi$ indicating the principal character \citep{Davenport2000,IwaniecKowalski2004}.
+
+Insert \cref{eq:dirichlet_rh_error} into \cref{eq:progression_decomposition}. The principal term is $x/\varphi(q)$, and the average of $\varphi(q)$ error bounds retains their common size. We obtain, uniformly in all $q\geq1$ and all reduced classes $a$,
+\begin{equation}\label{eq:grh_progressions}
+\psi(x;q,a)=\frac{x}{\varphi(q)}+O\!\left(\sqrt x\,(\log(qx))^2\right),\qquad x\geq2.
+\end{equation}
+Uniformity describes the implied constant; an asymptotic interpretation requires the main term to exceed this error. Applying \cref{lem:abel} to remove the logarithmic prime weights gives the corresponding bound $\pi(x;q,a)=\operatorname{li}(x)/\varphi(q)+O(\sqrt x(\log(qx))^2/\log x)$, with prime-power and lower-end contributions absorbed in the error. This common reduction places the ordinary and progression problems at the same analytic level.
+
+\subsection{Exceptional zeros and averages}
+Unconditionally, real primitive characters may have a real zero close to one, conventionally called a Landau--Siegel exceptional zero. If such a zero is denoted $\beta_\chi$, its term $-x^{\beta_\chi}/\beta_\chi$ in \cref{eq:dirichlet_explicit} can dominate the expected error. The classical zero-free region permits at most one such exceptional real zero in the relevant conductor family; Siegel's theorem controls its distance from one ineffectively \citep[Chs.~14 and 21]{Davenport2000}. The Siegel--Walfisz theorem states that, for fixed positive $A$ and $B$, uniformly for $q\leq(\log x)^B$ and $\gcd(a,q)=1$,
+\begin{equation}\label{eq:siegel_walfisz}
+\psi(x;q,a)=\frac{x}{\varphi(q)}+O_{A,B}\!\left(\frac{x}{(\log x)^A}\right).
+\end{equation}
+The implied constant is ineffective in this classical formulation. Its logarithmic range of moduli differs from the power-sized ranges that enter averaged distribution theorems \citep[Ch.~22]{Davenport2000}.
+
+The Bombieri--Vinogradov theorem controls the total discrepancy over many moduli. For every $A>0$ there exists $B=B(A)>0$ such that, if $Q\leq\sqrt{x}/(\log x)^B$, then
+\begin{equation}\label{eq:bombieri_vinogradov}
+\sum_{q\leq Q}\max_{\gcd(a,q)=1}\max_{2\leq y\leq x}
+\left|\psi(y;q,a)-\frac y{\varphi(q)}\right|
+\ll_A\frac{x}{(\log x)^A}.
+\end{equation}
+This unconditional theorem is often described as the generalized hypothesis on average: it reaches a square-root range of moduli after averaging and allowing logarithmic losses. It does not identify each character's zeros or supply a uniform individual estimate of the form \cref{eq:grh_progressions} \citep[Ch.~28]{Davenport2000}~\citep[Sec.~17.4]{IwaniecKowalski2004}. The consequences of the exceptional-zero claim are discussed in \cref{sec:landau_status}, with the announcement record in \cref{sec:formal}.
+
+\subsection{Conditional consequences}
+To test an odd integer $m>2$ for primality, write $m-1=2^r d$ with $d$ odd. The strong probable-prime condition for a coprime base $b$ requires $b^d\equiv1\pmod m$ or $b^{2^j d}\equiv-1\pmod m$ for some $0\leq j<r$; a failure certifies compositeness. Under the generalized hypothesis for the relevant Dirichlet functions, Bach's bound guarantees a compositeness witness no larger than $2(\log m)^2$. Testing all bases up to that bound, with greatest-common-divisor checks, gives the deterministic form of the Miller test \citep{Miller1976}~\citep[\S6, pp.~372--373]{Bach1990}. The logarithm and the constant refer to this conditional witness theorem.
+
+For $q\geq3$ and a reduced class $a$ modulo $q$, the least prime in that class is bounded conditionally by a quantity of order $(q\log q)^2$, with an absolute implied constant, through the character explicit formula and a positive smoothing argument. Bach and Sorenson give explicit bounds \citep{BachSorenson1996}. The unsmoothed estimate \cref{eq:grh_progressions} by itself incurs additional logarithmic losses when used to force positivity, so this least-prime statement uses the cited refined argument.
+
+Artin's primitive-root problem asks whether a fixed integer $g$, with $g\ne-1$ and $g$ not a square, generates the nonzero residues modulo infinitely many primes. Hooley's conditional theorem establishes the predicted asymptotic under the Riemann hypotheses for the Dedekind zeta functions of the Kummer fields appearing in his argument. His theorem states the hypothesis for the fields $\mathbb Q(\zeta_k,g^{1/k'})$, where $k$ is squarefree, $k'\mid k$, and $\zeta_k=e^{2\pi i/k}$ is a primitive $k$th root of unity \citep[\S7, pp.~219--220]{Hooley1967}. This hypothesis concerns a larger family than the Dirichlet $L$-functions in \cref{conj:grh}. The conductor, degree, and discriminant dependencies in these families determine the estimates needed when the field varies.
+
+% Authoring source: 07_known.tex
+\section{What is known}\label{sec:known}
+For the weighted prime count, we ask how closely the error bounds available without either hypothesis approach the square-root scale. We compare unconditional regions and density estimates with the square-root bounds established conditionally above. The conductor-dependent theory in \cref{sec:dirichlet} also supplies the context for claims about exceptional real zeros. Computational verification is recorded with its finite height or finite arithmetic range; for the 2026 announcements we record the dates, the reported verification, and the publication status.
+
+\subsection{Zero-free regions}\label{sec:unconditional}
+The prime number theorem alone provides $\pi(x)\sim\operatorname{li}(x)$, without specifying a power-saving error. De la Vall\'ee Poussin established a zero-free region of the form
+\begin{equation}\label{eq:vallee_region}
+\zeta(\sigma+it)\neq0\qquad\text{if}\quad
+\sigma>1-\frac{c}{\log(|t|+3)}
+\end{equation}
+for a suitable constant $c>0$, together with an unconditional estimate
+\begin{equation}\label{eq:vallee_error}
+\pi(x)=\operatorname{li}(x)+O\!\left(x\exp[-c_1\sqrt{\log x}]\right).
+\end{equation}
+The numerical values of the constants in the zero-free region and the error estimate need not coincide. The later Vinogradov--Korobov method gives a wider zero-free region near $\Ree s=1$,
+\begin{equation}\label{eq:vk_region}
+\sigma>1-\frac{c_2}{(\log |t|)^{2/3}(\log\log |t|)^{1/3}}
+\qquad(|t|\text{ sufficiently large}),
+\end{equation}
+and the unconditional error estimate
+\begin{equation}\label{eq:vk_error}
+\pi(x)=\operatorname{li}(x)+O\!\left(x\exp\left[-c_3\frac{(\log x)^{3/5}}{(\log\log x)^{1/5}}\right]\right).
+\end{equation}
+
+Here $c_1,c_2,c_3$ are suitable positive constants; the conclusion holds for sufficiently large $x$. The zero-free-region and error-term mechanisms are classical, while modern explicit treatments provide usable numerical constants \citep{ValleePoussin1899,Davenport2000,MontgomeryVaughan2006,MossinghoffTrudgianYang2024}. These unconditional estimates are smaller than $x/(\log x)^A$ for every fixed $A>0$, yet are asymptotically much larger than the $\sqrt{x}\log x$ error predicted by the hypothesis. The gap between them is a quantitative description of how far the established theory lies from the critical line.
+
+The claimed $7/8$ half-plane recorded in \cref{sec:formal} would, if confirmed, confine every nontrivial zeta zero to $1/8\leq\beta\leq7/8$ by the functional equation and give $\psi(x)-x=O(x^{7/8}(\log x)^2)$ by the $\Theta$-form of \cref{app:forward}. For the claimed Dirichlet-family statement, the character explicit formula and orthogonality in \cref{sec:dirichlet} would likewise give $\psi(x;q,a)=x/\varphi(q)+O(x^{7/8}(\log(qx))^2)$, uniformly for $x\geq2$, $q\geq1$, and $\gcd(a,q)=1$, with an absolute implied constant. The remaining exponent gap would be between $7/8$ and $1/2$.
+
+\subsection{Zero density and short intervals}
+We quantify zeros to the right of a vertical line by their number $N(\sigma,T)$. For $1/2\leq\sigma<1$ and $T\geq2$, counting multiplicities, we define
+\begin{equation}\label{eq:zero_density_def}
+N(\sigma,T)=\#\{\rho=\beta+i\gamma:\beta\geq\sigma,\ 0<\gamma\leq T\}.
+\end{equation}
+Ingham's zero-density estimate \citep{Ingham1940} is
+\begin{equation}\label{eq:ingham}
+N(\sigma,T)\ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^5.
+\end{equation}
+For $3/4\leq\sigma<1$, Huxley's estimate \citep{Huxley1972} gives
+\begin{equation}\label{eq:huxley}
+N(\sigma,T)\ll T^{3(1-\sigma)/(3\sigma-1)}(\log T)^{44}.
+\end{equation}
+Combining Ingham's estimate for $\sigma\leq3/4$ with Huxley's estimate for $\sigma\geq3/4$ gives the uniform density exponent $12/5$, in the form $N(\sigma,T)\leq T^{(12/5)(1-\sigma)+o(1)}$, and the prime number theorem in intervals of length $x^{7/12+\varepsilon}$ for each fixed $\varepsilon>0$.
+
+Guth and Maynard's preprint appeared in May 2024; their paper was published in \emph{Annals of Mathematics} \textbf{203}(2), 623--675, in March 2026. Their large-value estimates for Dirichlet polynomials \citep{GuthMaynard2026} imply
+\begin{equation}\label{eq:guth_maynard}
+N(\sigma,T)\leq T^{30(1-\sigma)/13+o(1)}.
+\end{equation}
+Since $30/13<12/5$, this is the first improvement of the uniform density exponent since Huxley. They also obtain prime-counting asymptotics in intervals of length $x^{17/30+o(1)}$, with $17/30<7/12$. If the $7/8$ zero-free half-plane reported in \cref{sec:unconditional} is confirmed, then $N(\sigma,T)=0$ for $\sigma>7/8$, so the density estimates above carry information only for $1/2<\sigma\leq7/8$. 
+
+\subsection{Critical-line proportions}
+Hardy proved that infinitely many zeros lie on the critical line \citep{Hardy1914}. With $N_0(T)$ denoting the number on that line, counted with multiplicity, the ratio $\liminf_{T\to\infty}N_0(T)/N(T)$ is known to be positive (Selberg, 1942), greater than $1/3$ (Levinson, 1974), greater than $2/5$ (Conrey, 1989), and greater than $5/12$ (Pratt--Robles--Zaharescu--Zeindler, 2020) \citep{Selberg1942,Levinson1974,Conrey1989,PRZZ2020}.
+The work announced on 10 August 2026 gives a $67.25\%$ critical-line simplicity bound; the argument, attribution, and source-reported checks are recorded in \cref{sec:formal} \citep{AnthropicZeta2026,AlpogeFurman2026}.
+
+\subsection{Numerical verification}\label{sec:numerical}
+Platt and Trudgian used rigorous interval arithmetic to establish that all nontrivial zeros with $0<\gamma\leq3\cdot10^{12}$ lie on the critical line and are simple \citep{PlattTrudgian2021}. The numerical task combines zero location with a certified count of all zeros in the region. A list of approximate ordinates alone would leave open the possibility that other zeros had been missed. Johnston combined that finite-height result with analytic estimates to establish the unconditional bound \citep{Johnston2022}
+\begin{equation}\label{eq:johnston}
+|\pi(x)-\operatorname{li}(x)|<\frac{\sqrt{x}\log x}{8\pi}
+\qquad(2657\leq x\leq1.101\cdot10^{26})
+\end{equation}
+The range is finite and the inequality is unconditional there; extending it to all $x\geq2657$ is the conditional assertion in \cref{eq:schoenfeld}.
+
+The Dirichlet setting has a corresponding finite verification. Platt's computations cover all primitive characters of conductor $q\leq400\,000$, to conductor-dependent heights at least $10^8/q$; the paper gives larger ranges in its parity-dependent formulas \citep{Platt2016}. Thus the common range $|\gamma_\chi|\leq10^8/q$ is covered for those conductors. The algorithms combine interval evaluations of a real normalization of $L(1/2+it,\chi)$ with a Turing-type total count, so the finite claim includes a completeness check. In \cref{fig:zeta-modulus}, the sign changes of $Z(t)$ exhibit the corresponding location mechanism for zeta; matching a certified total count supplies the further step needed for verification.
+
+\Cref{fig:normalized-error} shows that, at the plotted thresholds, the logarithmic integral exceeds the prime count. Dividing by $\sqrt{x}\log x$ compares that discrepancy with the scale of Schoenfeld's inequality.
+\begin{figure}[htbp]\centering\includegraphics[width=.94\textwidth]{figs/normalized_error.pdf}
+\caption{The signed error $(\pi(x)-\operatorname{li}(x))/(\sqrt{x}\log x)$ at sampled thresholds, compared with the dashed levels $\pm1/(8\pi)$. Johnston's unconditional theorem covers the displayed range \citep{Johnston2022}.}\label{fig:normalized-error}\end{figure}%
+
+The vertical distance from zero in \cref{fig:normalized-error} measures the size of the normalized error over the sampled range. Its sign leads to a further question about the same error along unbounded sequences of thresholds.
+
+\subsection{Oscillations and fluctuation scales}\label{sec:fluctuations}
+To state two-sided oscillation, let $f$ be real-valued and $g$ eventually positive. We write $f=\Omega_{\pm}(g)$ if there exist a constant $c>0$ and sequences $x_j,y_j\to\infty$ for which
+\begin{equation}\label{eq:omega_definition}
+f(x_j)\geq c g(x_j),\qquad f(y_j)\leq-c g(y_j).
+\end{equation}
+Littlewood's theorem gives the following unconditional oscillations, including infinitely many sign changes of the prime-counting error \citep{Littlewood1914,Titchmarsh1986}:
+\begin{subequations}\label{eq:littlewood}
+\begin{align}
+\psi(x)-x&=\Omega_{\pm}\!\left(\sqrt{x}\log\log\log x\right),\label{eq:littlewood_psi}\\
+\pi(x)-\operatorname{li}(x)&=\Omega_{\pm}\!\left(\frac{\sqrt{x}}{\log x}\log\log\log x\right).\label{eq:littlewood_pi}
+\end{align}
+\end{subequations}
+These lower scales explain why the observed sign in \cref{fig:normalized-error} cannot be extrapolated to all thresholds. They also constrain any proposed improvement of the error term's exponent, while leaving room to improve logarithmic factors in upper bounds.
+
+For comparison, in the independent model of \cref{sec:cramer} the variance is the sum of the Bernoulli variances. With the probabilities $p_n=1/\log n$ already defined there, the calculation gives
+\begin{equation}\label{eq:cramer_variance}
+\operatorname{Var}\!\left(\sum_{3\leq n\leq x}X_n\right)
+=\sum_{3\leq n\leq x}p_n(1-p_n)\sim\frac{x}{\log x}.
+\end{equation}
+The associated standard-deviation scale is $\sqrt{x/\log x}$, the scale of square-root cancellation in a centered independent sum. This comparison motivates the exponent one half; Littlewood's theorem supplies arithmetic oscillations on unbounded sequences, and congruence restrictions limit the independent model's predictions in short intervals \citep{Cramer1936,Maier1985,Granville1995}.
+
+\subsection{Exceptional-zero claims}\label{sec:landau_status}
+The exceptional real zero in \cref{sec:dirichlet} is also the obstruction to making the classical Siegel--Walfisz constants effective. If the claimed uniform exclusion in \cref{sec:formal} is confirmed with an effectively computable constant, it would give an effective Siegel--Walfisz theorem and, through the Dirichlet class-number formula, effective lower bounds for class numbers of imaginary quadratic fields \citep[Chs.~21--22]{Davenport2000}~\citep{OpenAILandau2026}.
+
+% Authoring source: 08_directions.tex
+\section{Structures and directions}\label{sec:research}\label{sec:criteria}
+The arithmetic error admits several reformulations, each retaining a global quantifier over zeros or integers. We review statistical and spectral descriptions, equivalent criteria, local factors in prime patterns, and the formal verification of dated claims. Definitions and normalizations matter here because a change in the function family or the scaling of a deformation changes the statement being investigated.
+
+\subsection{Pair correlation and spectra}
+Montgomery's pair-correlation analysis concerns differences between high zero ordinates after scaling by their local mean density. For ordinates $\gamma$ near height $T$, the mean spacing suggested by \cref{eq:zeros_count} is $2\pi/\log(T/(2\pi))$. If $w$ denotes a difference divided by that spacing, the conjectural off-diagonal two-point density has the sine-kernel form
+\begin{equation}\label{eq:pair_correlation}
+1-\left(\frac{\sin\pi w}{\pi w}\right)^2.
+\end{equation}
+The diagonal contribution is treated separately. Under the Riemann hypothesis, Montgomery proved the prediction for test functions whose Fourier transforms have restricted support; the full conjecture extends beyond that range \citep{Montgomery1973}. Odlyzko's computations of high zeros test these spacing statistics, and the random-matrix model connects these statistics with eigenvalues of large unitary matrices. Keating and Snaith use characteristic-polynomial moments to predict zeta moments \citep{Odlyzko1987,KeatingSnaith2000}.
+
+Berry and Keating investigate a spectral interpretation associated with the classical Hamiltonian given by the product of position and momentum. Its proposed quantization requires an operator domain and boundary conditions yielding a self-adjoint spectral problem with the required counting law \citep{BerryKeating1999}.
+
+\subsection{Heat flow}\label{sec:heat}
+To fix the normalization of the de Bruijn--Newman deformation, let $z$ be a complex Fourier variable and $\lambda$ a real deformation parameter. Using the theta-derived kernel $\Phi(u)$ in the standard Newman scaling, define
+\begin{equation}\label{eq:heat_flow}
+\begin{aligned}[b]
+\Phi(u)&=\sum_{n=1}^{\infty}\bigl(2\pi^2n^4e^{9u}-3\pi n^2e^{5u}\bigr)e^{-\pi n^2e^{4u}},\\
+H_\lambda(z)&=\int_0^\infty e^{\lambda u^2}\Phi(u)\cos(zu)\dd u.
+\end{aligned}
+\end{equation}
+The kernel decays faster than any exponential in $u$, so this defines an entire function of $z$ for each real $\lambda$. In this scaling $H_0(z)=\xi(1/2+iz/2)/8$. The de Bruijn--Newman constant $\Lambda_{\mathrm{dBN}}$ is the threshold such that all zeros of $H_\lambda$ are real exactly when $\lambda\geq\Lambda_{\mathrm{dBN}}$ \citep{RodgersTao2020,NewmanWu2020}. The factor $e^{\lambda u^2}$ corresponds to the backward heat equation $\partial_\lambda H_\lambda=-\partial_z^2H_\lambda$.
+
+The Riemann hypothesis is equivalent to $\Lambda_{\mathrm{dBN}}\leq0$. Rodgers and Tao proved $\Lambda_{\mathrm{dBN}}\geq0$, making the hypothesis equivalent to $\Lambda_{\mathrm{dBN}}=0$ \citep{RodgersTao2020}. The upper bound $0.22$ of Polymath 15 and its improvement to $0.2$ in Corollary~2 of Platt--Trudgian give the established interval $0\leq\Lambda_{\mathrm{dBN}}\leq0.2$ \citep{Polymath2019,PlattTrudgian2021}. Newman and Wu place these deformations in the context of Lee--Yang type results for Fourier transforms of measures in statistical mechanics \citep{NewmanWu2020}.
+
+\subsection{Equivalent criteria}
+Arithmetic criteria can express the same zero-location assertion without explicitly naming individual zeros. Define the divisor sum $\sigma_1(n)=\sum_{d\mid n}d$ and the Euler--Mascheroni constant $\gamma_E=\lim_{m\to\infty}(\sum_{k=1}^m k^{-1}-\log m)$. Robin's theorem gives the equivalence of the Riemann hypothesis with
+\begin{equation}\label{eq:robin}
+\sigma_1(n)<e^{\gamma_E}n\log\log n\qquad(n>5040).
+\end{equation}
+At $n=5040$, the divisor sum is $\sigma_1(5040)=19\,344$, whereas $e^{\gamma_E}n\log\log n\approx19\,237.06$. The inequality therefore fails at $5040$, which explains the strict threshold $n>5040$ in \eqref{eq:robin}.
+The quantifier covers every integer beyond the stated threshold \citep{Robin1984}. For Li's criterion, let $\lambda_n^{\mathrm{Li}}$ be the coefficients obtained from the completed function by
+\begin{equation}\label{eq:li_criterion}
+\lambda_n^{\mathrm{Li}}=\left.\frac1{(n-1)!}\frac{\dd^n}{\dd s^n}
+\bigl[s^{n-1}\log\xi(s)\bigr]\right|_{s=1},\qquad n\geq1.
+\end{equation}
+Here the logarithm is defined locally near $1$, where $\xi(1)=1/2$. Li proved that the hypothesis is equivalent to $\lambda_n^{\mathrm{Li}}\geq0$ for every positive integer $n$ \citep{Li1997}. Define also the harmonic number $h_n=\sum_{k=1}^n1/k$. Lagarias's criterion is the inequality
+\begin{equation}\label{eq:lagarias}
+\sigma_1(n)\leq h_n+e^{h_n}\log h_n\qquad(n\geq1),
+\end{equation}
+again required for all the indicated integers \citep{Lagarias2002}.
+
+\subsection{Prime patterns}\label{sec:extensions}
+For twin primes, define $\pi_2(x)$ as the number of primes $p\leq x$ for which $p+2$ is prime. Hardy and Littlewood's conjectural count uses the twin-prime constant $C_2$, whose factors account for the allowed residue classes modulo each odd prime:
+\begin{equation}\label{eq:twin}
+\pi_2(x)\sim2C_2\frac{x}{(\log x)^2},\qquad
+C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\end{equation}
+For an odd prime, two residue classes are forbidden to a twin pair, compared with the independent model's two separate exclusions; the ratio gives the displayed factor. The prime $2$ supplies the leading factor two \citep{HardyLittlewood1923}.
+
+For an irreducible polynomial $f$ with integer coefficients, a positive leading coefficient, and no fixed prime divisor, the one-polynomial Bateman--Horn prediction uses its local factor $C_f$. It applies to quadratic sequences satisfying these hypotheses along diagonals of the square spiral in \cref{fig:ulam}. If $\nu_f(p)$ counts roots of $f$ modulo $p$, that factor is the product of $(1-\nu_f(p)/p)/(1-1/p)$ over primes, interpreted in the conjecture's prescribed order. The predicted count is
+\begin{equation}\label{eq:BH_schematic}
+\#\{n\leq x:f(n)\text{ is prime}\}\sim C_f\int_2^x\frac{\dd t}{\log f(t)},
+\end{equation}
+with the finite lower endpoint adjusted to a range where $f(t)>1$. Families of polynomials require the corresponding multi-polynomial local factors \citep{BatemanHorn1962,Lang1999}. These conjectures address correlations beyond the individual prime-counting errors controlled by the Riemann and generalized hypotheses.
+
+\subsection{2026 announcements and verification}\label{sec:formal}
+This record was checked on 24 November 2026. It collects the announcements referenced in the historical account and the specialist estimates, with the function families and the reported checks attached to each result.
+
+Anthropic's announcement of 10 August introduced a new critical-line proportion. The accompanying argument gives the $67.25\%$ bound for simple zeros on the line; the accompanying paper attributes the argument and its verification to Claude, records that Jarred Sumner posed the problem and guided the investigation, and credits Ralph Furman and Levent Alp\"oge with an independent re-derivation and responsibility for communication \citep{AnthropicZeta2026,ClaudePaper2026}. Anthropic reports that Brian Conrey and Dan Goldston examined the argument and that it was formalized in Lean. Alp\"oge and Furman's arXiv note, revised on 19 August, gives the constant $0.6725$ with a Montgomery--Taylor window and states an extension to primitive Dirichlet functions; its arXiv record lists no journal reference \citep{AlpogeFurman2026}.
+
+OpenAI's collection released on 6 October includes the preprint dated 30 September claiming a zero-free half-plane $\Ree s>7/8$ \citep{OpenAIMath2026,OpenAIQuasi2026}. The cited revision of the repository scope note reports a Lean formalization of this bound for $\zeta(s)$, for Dirichlet $L$-functions uniformly over all characters of every positive modulus, and for finite-order Hecke $L$-functions over $\mathbb Q(\sqrt{-3})$. The Dirichlet and Hecke statements exclude principal-character poles at $s=1$ \citep{OpenAIScope2026}. The separate preprint dated 1 October claims a uniform logarithmic exclusion for real exceptional zeros: there is a constant $c>0$ such that every primitive nonprincipal real character of conductor $q\geq3$ and every real zero $0<\beta_\chi<1$ satisfy
+\begin{equation}\label{eq:landau_claim}
+1-\beta_\chi\geq\frac c{\log q}.
+\end{equation}
+Both character parities are included in the scope note, which gives no explicit value of $c$ \citep{OpenAILandau2026,OpenAIScope2026}. The effective consequences in \cref{sec:landau_status} require a computable uniform constant. The release supplies preprints and formalization records; the cited material gives no journal reference for these two claims.
+
+A compiled Lean proof establishes a formal theorem relative to its definitions, accepted axioms, and checking kernel. Axiom inspection identifies its logical dependencies. Statement comparison tests its agreement with an independently specified target, and independent kernel replay checks the exported proof terms. The mathematical family certified by those checks is the family quantified in the target statement \citep{LeanTheoremProving}.
+
+On 20 November Levent Alp\"oge announced a claimed proof of the Riemann hypothesis and its Dirichlet generalization, developed with Claude and released as Lean source; his note states that a human-readable exposition remains to be written \citep{AlpogeAnnouncement2026}. On 24 November Sutherland reported that the source compiled, that the five headline theorems depended only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, and that independent kernels accepted the exported proof. Independent comparisons confirmed that all five statements matched their targets. The checked statements cover zeta and Dirichlet functions for all moduli and characters; Dedekind zeta functions and general Hecke or automorphic families are outside that reported scope \citep{Sutherland2026}.
+
+Ravi Vakil released Alessandro Maria Masullo's separate proposed proof on 20 November and described it as written without artificial intelligence. His update of 22 November reports that problems had been identified in the proposed proof and that the review was continuing \citep{VakilMasullo2026}. The announcement and verification records consulted list no journal reference for either November proposal. As of that date, the Clay Mathematics Institute's page on the Riemann hypothesis retained its ``Active'' classification \citep{ClayStatus2026}.
+
+% Authoring source: 09_conclusion.tex
+\section{Conclusion}\label{sec:conclusion}
+Gauss's question begins with a count: how many primes lie below a given number? The prime number theorem supplies its leading answer through the logarithmic integral. As the threshold grows, the ratio between the actual count and that approximation tends to one. The error remains a separate question, visible even when the two curves look indistinguishable on the same graph. Riemann's formula expresses the weighted error through the zeros of the zeta function and makes their positions relevant to an arithmetic count.
+
+The Riemann hypothesis places every nontrivial zero on the central line. Through the explicit formula, it gives a square-root bound with logarithmic factors for the weighted prime count, and the corresponding bound for the ordinary staircase. The converse developed here shows that sufficiently strong control of this error forces the zeros onto that line. The location of zeros and the accuracy of prime counting therefore express the same global restriction in two forms.
+
+For primes in a reduced arithmetic progression, Dirichlet characters separate the remainder classes. Their $L$-functions replace zeta in the formula, and the generalized hypothesis gives the corresponding square-root error, with the modulus entering the logarithmic factors. This describes how closely each reduced class follows its expected share of the primes. Finite computations test the zero assertions over specified ranges, while zero-free regions, density estimates, and oscillation theorems control other parts of the problem.
+
+The 2026 proposals and their reported checks are recorded in \cref{sec:formal}. As of that date, the Clay problem was still classified as active \citep{ClayStatus2026}. The proposed proofs of the full hypotheses were still under review at that time. Establishing the asserted location of every zero would settle the corresponding counting-error question. Gauss's original question continues in the effort to account for the discrepancy between a smooth prediction and the individual steps of the prime count.
+
+\appendix
+\section{From the critical line to the error bound}\label[appendix]{app:forward}
+This appendix proves the critical-line-to-error direction in \cref{thm:equiv}. We present the argument in three steps: a standard truncated explicit formula, a weighted zero-counting estimate, and a choice of truncation height. The truncated explicit formula is taken from the classical literature, and the remaining estimates are derived explicitly. The distinction matters because its error term has additional local qualifications at prime-power jumps for general real $x$.
+
+\needspace{4\baselineskip}
+\subsection{Truncated explicit formula}
+The following uniform integer-argument form is a standard consequence of Perron inversion and contour displacement \citep[Chs.~17--18]{Davenport2000}, with equivalent formulations in \citep{Titchmarsh1986,MontgomeryVaughan2006}. For integers $n\geq3$ and $2\leq T\leq n$, one has
+\begin{equation}\label{eq:truncated}
+\psi(n)=n-\sum_{|\gamma|\leq T}\frac{n^\rho}{\rho}
++O\!\left(\frac{n}{T}[\log(nT)]^2\right),
+\end{equation}
+where zeros at the truncation height may be treated by a consistent convention and any bounded-height perturbation of $T$ is absorbed in the remainder. In full real-variable formulations, the contour error may contain an additional term accounting for the distance to the nearest prime power; at integer arguments this term can be bounded by the displayed remainder when $T\leq n$. At a prime-power jump the difference between $\psi$ and its symmetric value is at most $\tfrac12\log n$, which is likewise absorbed.
+
+\subsection{A weighted estimate for the zeros}
+\Cref{eq:zeros_count} yields \cref{eq:local_zeros}. Since $|\rho|\geq|\gamma|$ and finitely many low zeros contribute $O(1)$, grouping the remaining zeros into unit height intervals gives the unconditional estimate
+\begin{align}\label{eq:reciprocals}
+\sum_{0<|\gamma|\leq T}\frac{1}{|\rho|}
+&\ll1+\sum_{m=2}^{\lceil T\rceil}\frac{N(m+1)-N(m)}{m}\notag\\
+&\ll1+\sum_{m=2}^{\lceil T\rceil}\frac{\log m}{m}
+=O((\log T)^2).
+\end{align}
+The Riemann hypothesis enters at the single additional step $|n^\rho|=n^\beta=\sqrt n$. Thus
+\begin{equation}\label{eq:zeros_sum_bound}
+\left|\sum_{|\gamma|\leq T}\frac{n^\rho}{\rho}\right|
+\leq\sqrt{n}\sum_{|\gamma|\leq T}\frac{1}{|\rho|}
+=O(\sqrt n(\log T)^2).
+\end{equation}
+The factor $(\log T)^2$ comes from summing the reciprocal heights of the zeros.
+
+\subsection{Optimizing the truncation height}
+Choose $T=\lfloor\sqrt n\rfloor$ for $n\geq4$ in \cref{eq:truncated}. \Cref{eq:truncated,eq:zeros_sum_bound} give
+\begin{equation}\label{eq:conditional_psi}
+\psi(n)-n
+=O(\sqrt n(\log n)^2)+O\!\left(\frac{n}{\sqrt n}(\log n)^2\right)
+=O(\sqrt n(\log n)^2).
+\end{equation}
+\looseness=1 To pass from positive integers to real $x\geq4$, write $n=\lfloor x\rfloor$. Because $\psi(x)=\psi(n)$ and $|x-n|<1$, the same error holds for $x$. Adjusting the implied constant covers bounded $x$. This proves (i)$\Rightarrow$(ii). The main text proves (ii)$\Rightarrow$(i) using analytic continuation of $-\zeta'/\zeta$ and the functional equation. Together with partial summation, this completes the proof of the theorem, given the standard truncated explicit formula and the Riemann--von Mangoldt theorem.
+
+More generally, suppose every nontrivial zero satisfies $\beta\leq\Theta$, with $1/2\leq\Theta<1$. Replacing $\sqrt n$ by $n^\Theta$ in \cref{eq:zeros_sum_bound} and taking $T=\lfloor n^{1-\Theta}\rfloor$ in \cref{eq:truncated} gives $\psi(x)-x=O(x^\Theta(\log x)^2)$. Conversely, this error bound excludes zeros in $\Ree s>\Theta$ by \cref{rem:landau_one_sided}, applied with any exponent $\Theta'$ satisfying $\Theta<\Theta'<1$; an eventual one-sided bound of order $x^{\Theta'}$ already suffices, and $x^\Theta(\log x)^2=O(x^{\Theta'})$.
+
+\section{Python validation}\label[appendix]{app:python}
+\Cref{tab:validation} summarizes the numerical checks used in the article. Run \nolinkurl{scripts/verify_identities.py} and \nolinkurl{scripts/validate_data.py} from the project root with Python assertions enabled.
+
+\subsection{Analytic identities}
+At $s=2.2+0.7i$, the first script evaluates the two sides of the theta integral in \cref{eq:theta_continuation} and the functional equation for the primitive character modulo four in \cref{eq:dirichlet_functional}. At $z=2.3$, it compares $H_0(z)$ in \cref{eq:heat_flow} with $\xi(1/2+iz/2)/8$. For this last check, the kernel uses $1\le n\le14$ and the quadrature covers $0\le u\le2$. Each absolute residual must fall below $10^{-35}$ at 40 decimal digits of working precision. These are tests at the stated arguments.
+
+\subsection{Figure and table data}
+The second script checks the sieve counts, the eleven rows of \cref{tab:counts}, and the example at $x=10^{12}$. For the heat map it compares four floating-point zeta values against higher-precision evaluations. It checks the order of the 200 stored ordinates and evaluates $\lvert\zeta(1/2+i\gamma)\rvert$ at each. Finally, it checks that the corrected residual in \cref{fig:spiral} decreases strictly with each successive $N$ through $2000$ at the plotted argument. The three reported residuals correspond to $N=10$, $100$, and $1000$, respectively. The figure generators call the same checking routines.
+
+\begin{table}[htbp]
+\centering
+\caption{Numerical checks at the indicated arguments. Precision is in decimal digits. The identity and partial-sum checks report absolute residuals.}\label{tab:validation}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Check & Argument or range & Working precision & Reported residual or result \\
+\midrule
+Theta integral & $s=2.2+0.7i$ & 40 digits & $6.42\times10^{-42}$ \\
+Functional equation for $\chi_4$ & $s=2.2+0.7i$ & 40 digits & $1.72\times10^{-41}$ \\
+Heat normalization & $z=2.3$ & 40 digits & $3.72\times10^{-43}$ \\
+Prime counts and estimates & $x=10^k$, $2\le k\le12$ & Exact counts, 60 digits & All 11 rows agree with \cref{tab:counts}. \\
+Opening example & $x=10^{12}$ & Exact count, 60 digits & $\pi(x)=\IntroPrimeCount$, $\operatorname{li}(x)-\pi(x)\approx\IntroLiError$. \\
+Stored zero ordinates & $s=\tfrac12+i\gamma$, first 200 heights & 60 digits & All 200 are ordered and satisfy $|\zeta(s)|<10^{-27}$. \\
+Corrected partial sums & $s=0.6+4i$, $N=10,100,1000$ & 50 digits & $0.124595$, $0.031517$, $0.007924$, respectively. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Code and data availability}
+\markboth{Code and data availability}{}
+\addcontentsline{toc}{section}{Code and data availability}
+The accompanying source archive contains one Python entry point per computed figure, shared numerical helpers, the prime-count table and the example in the introduction, a computed-zero cache, and the source-keyed timeline data. The scripts use Matplotlib, mpmath, and primecountpy, with a primecount executable available as an alternative exact-count backend. The README gives Anaconda instructions for Windows and the LaTeX build sequence; the figure manifest maps each figure to its script and generated files. The script \texttt{generate\_zero\_verification.py} contains the historical counts and computes the 2021 ordinate for \cref{fig:verification-history}. \Cref{app:python} summarizes the checks on the analytic identities and the numerical data.
+
+\bibliographystyle{unsrtnat}
+\begingroup
+\footnotesize
+\raggedright
+\setlength{\bibsep}{0.65pt}
+\renewcommand{\bibsection}{%
+  \section*{\refname}\markboth{\refname}{\refname}%
+  \addcontentsline{toc}{section}{\refname}}
+\bibliography{references}
+\endgroup
+\end{document}
