@@ -16,7 +16,7 @@ Manuscripts may be revised as the research develops. The corresponding SSRN reco
 
 1. [Algebra — Tenth-Degree Cyclotomic Polynomial](%5BAlgebra%5D%20Tenth-Degree%20Cyclotomic%20Polynomial/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7604359)
 2. [Analysis — A Gentle Introduction to the Riemann Hypothesis](%5BAnalysis%5D%20A%20Gentle%20Introduction%20to%20the%20Riemann%20Hipothesis/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771938)
-3. [Analysis — Helmholtz Theorem](%5BAnalysis%5D%20Helmholtz%20Theorem/) — SSRN link not available on the author's profile.
+3. [Analysis — Helmholtz Theorem](%5BAnalysis%5D%20Helmholtz%20Theorem/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7778798)
 4. [Analysis — IME Entrance Examination Problem](%5BAnalysis%5D%20IME%20Entrance%20Examination%20Problem/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6779078)
 5. [Artificial Intelligence — DeepSeek vs. GPT in Warp Drive Theory](%5BArtificial%20Intelligence%5D%20DeepSeek%20vs.%20GPT%20in%20Warp%20Drive%20Theory/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5133419)
 6. [Classical Mechanics — Power of a Point and Centripetal Acceleration](%5BClassical%20Mechanics%5D%20Power%20of%20a%20Point%20and%20Centripetal%20Acceleration/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6827064)
