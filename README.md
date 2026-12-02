@@ -10,6 +10,19 @@ The repository is intended to accompany the papers deposited on SSRN. Each manus
 
 Manuscripts may be revised as the research develops. The corresponding SSRN record should be consulted for the recommended citation and the version deposited there. Dissemination as a preprint or working paper does not, by itself, imply peer review or acceptance by a scientific journal.
 
+## Research notes
+
+- [Algebra — Tenth-Degree Cyclotomic Polynomial](%5BAlgebra%5D%20Tenth-Degree%20Cyclotomic%20Polynomial/)
+- [Analysis — A Gentle Introduction to the Riemann Hipothesis](%5BAnalysis%5D%20A%20Gentle%20Introduction%20to%20the%20Riemann%20Hipothesis/)
+- [Analysis — Helmholtz Theorem](%5BAnalysis%5D%20Helmholtz%20Theorem/)
+- [Analysis — IME Entrance Examination Problem](%5BAnalysis%5D%20IME%20Entrance%20Examination%20Problem/)
+- [Artificial Intelligence — DeepSeek vs. GPT in Warp Drive Theory](%5BArtificial%20Intelligence%5D%20DeepSeek%20vs.%20GPT%20in%20Warp%20Drive%20Theory/)
+- [Classical Mechanics — Power of a Point and Centripetal Acceleration](%5BClassical%20Mechanics%5D%20Power%20of%20a%20Point%20and%20Centripetal%20Acceleration/)
+- [Differential Equations — Flows, Conservation Laws, and Spectral Methods](%5BDifferential%20Equations%5D%20Flows%2C%20Conservation%20Laws%2C%20and%20Spectral%20Methods/)
+- [Geometry — Stereographic Projection](%5BGeometry%5D%20Stereographic%20Projection/)
+- [Special Relativity — Characteristics, Causality, and Lorentz Boosts](%5BSpecial%20Relativity%5D%20Characteristics%2C%20Causality%2C%20and%20Lorentz%20Boosts/)
+- [Special Relativity — Derivation of the Lorentz Transformations from the Wave Operator](%5BSpecial%20Relativity%5D%20Derivation%20of%20the%20Lorentz%20Transformations%20from%20the%20Wave%20Operator/)
+
 ## Citation and reuse
 
 When citing a paper, please use its individual bibliographic record and DOI rather than citing the repository as a whole. No repository-wide license is asserted by this README; individual manuscripts and supplementary materials remain subject to their applicable copyright and licensing terms.
