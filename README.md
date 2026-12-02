@@ -12,16 +12,18 @@ Manuscripts may be revised as the research develops. The corresponding SSRN reco
 
 ## Research notes
 
-- [Algebra — Tenth-Degree Cyclotomic Polynomial](%5BAlgebra%5D%20Tenth-Degree%20Cyclotomic%20Polynomial/)
-- [Analysis — A Gentle Introduction to the Riemann Hipothesis](%5BAnalysis%5D%20A%20Gentle%20Introduction%20to%20the%20Riemann%20Hipothesis/)
-- [Analysis — Helmholtz Theorem](%5BAnalysis%5D%20Helmholtz%20Theorem/)
-- [Analysis — IME Entrance Examination Problem](%5BAnalysis%5D%20IME%20Entrance%20Examination%20Problem/)
-- [Artificial Intelligence — DeepSeek vs. GPT in Warp Drive Theory](%5BArtificial%20Intelligence%5D%20DeepSeek%20vs.%20GPT%20in%20Warp%20Drive%20Theory/)
-- [Classical Mechanics — Power of a Point and Centripetal Acceleration](%5BClassical%20Mechanics%5D%20Power%20of%20a%20Point%20and%20Centripetal%20Acceleration/)
-- [Differential Equations — Flows, Conservation Laws, and Spectral Methods](%5BDifferential%20Equations%5D%20Flows%2C%20Conservation%20Laws%2C%20and%20Spectral%20Methods/)
-- [Geometry — Stereographic Projection](%5BGeometry%5D%20Stereographic%20Projection/)
-- [Special Relativity — Characteristics, Causality, and Lorentz Boosts](%5BSpecial%20Relativity%5D%20Characteristics%2C%20Causality%2C%20and%20Lorentz%20Boosts/)
-- [Special Relativity — Derivation of the Lorentz Transformations from the Wave Operator](%5BSpecial%20Relativity%5D%20Derivation%20of%20the%20Lorentz%20Transformations%20from%20the%20Wave%20Operator/)
+[Author's SSRN profile](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100)
+
+1. [Algebra — Tenth-Degree Cyclotomic Polynomial](%5BAlgebra%5D%20Tenth-Degree%20Cyclotomic%20Polynomial/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7604359)
+2. [Analysis — A Gentle Introduction to the Riemann Hypothesis](%5BAnalysis%5D%20A%20Gentle%20Introduction%20to%20the%20Riemann%20Hipothesis/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771938)
+3. [Analysis — Helmholtz Theorem](%5BAnalysis%5D%20Helmholtz%20Theorem/) — SSRN link not available on the author's profile.
+4. [Analysis — IME Entrance Examination Problem](%5BAnalysis%5D%20IME%20Entrance%20Examination%20Problem/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6779078)
+5. [Artificial Intelligence — DeepSeek vs. GPT in Warp Drive Theory](%5BArtificial%20Intelligence%5D%20DeepSeek%20vs.%20GPT%20in%20Warp%20Drive%20Theory/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5133419)
+6. [Classical Mechanics — Power of a Point and Centripetal Acceleration](%5BClassical%20Mechanics%5D%20Power%20of%20a%20Point%20and%20Centripetal%20Acceleration/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6827064)
+7. [Differential Equations — Flows, Conservation Laws, and Spectral Methods](%5BDifferential%20Equations%5D%20Flows%2C%20Conservation%20Laws%2C%20and%20Spectral%20Methods/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7751284)
+8. [Geometry — Stereographic Projection](%5BGeometry%5D%20Stereographic%20Projection/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7758458)
+9. [Special Relativity — Characteristics, Causality, and Lorentz Boosts](%5BSpecial%20Relativity%5D%20Characteristics%2C%20Causality%2C%20and%20Lorentz%20Boosts/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7751281)
+10. [Special Relativity — Derivation of the Lorentz Transformations from the Wave Operator](%5BSpecial%20Relativity%5D%20Derivation%20of%20the%20Lorentz%20Transformations%20from%20the%20Wave%20Operator/) — [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7778759)
 
 ## Citation and reuse
 
