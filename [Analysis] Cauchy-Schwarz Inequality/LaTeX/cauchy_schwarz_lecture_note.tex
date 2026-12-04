@@ -1,0 +1,968 @@
+\documentclass[11pt,a4paper]{article}
+
+% Typography and page layout
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=26mm,
+  headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,skip=7pt]{caption}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{25,52,92}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,
+  urlcolor=inkblue,pdfborder={0 0 0}]{hyperref}
+\hypersetup{pdftitle={The Cauchy--Schwarz Inequality: From Quadratic Polynomials to Inner Product Spaces},
+  pdfauthor={Osvaldo L. Santos-Pereira},pdfsubject={Lecture note on the Cauchy--Schwarz inequality: quadratic polynomials, inner product spaces, and applications},
+  pdfkeywords={Cauchy--Schwarz inequality; quadratic polynomials; reduced discriminant; sums of squares; linear dependence; Lagrange identity; inner product space; correlation coefficient; uncertainty relation}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\va}{\mathbf{a}}
+\newcommand{\vb}{\mathbf{b}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Lecture note}}
+\fancyhead[R]{\small Cauchy--Schwarz inequality}
+\fancyfoot[L]{\footnotesize O. L. Santos-Pereira}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[L]{\footnotesize O. L. Santos-Pereira}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title{\bfseries The Cauchy--Schwarz Inequality\\[3pt]
+  \large\normalfont From Quadratic Polynomials to Inner Product Spaces}
+\author{Osvaldo L. Santos-Pereira\\[2pt]
+  \small Institute of Physics, Federal University of Rio de Janeiro\\[3pt]
+  \small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\enspace\textbar\enspace
+  \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This lecture note establishes the Cauchy--Schwarz inequality using elementary
+algebra and extends the proof to general inner product spaces.
+
+\medskip
+\noindent\textbf{Theorem (Cauchy--Schwarz inequality).}
+Let $n\geq1$ be an integer, and let $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$
+be arbitrary real numbers. Then
+\[
+ \left(\sum_{k=1}^{n}a_kb_k\right)^2
+ \leq \left(\sum_{k=1}^{n}a_k^2\right)
+      \left(\sum_{k=1}^{n}b_k^2\right).
+\]
+Equality holds if and only if the vectors
+$\va=(a_1,\ldots,a_n)$ and $\vb=(b_1,\ldots,b_n)$ are linearly dependent.
+If $\va\neq\mathbf{0}$, this is equivalent to the existence of a real
+number $x_0$ satisfying $a_kx_0+b_k=0$ for every $k=1,\ldots,n$.
+If $\va=\mathbf{0}$, equality holds for every $\vb$.
+
+\medskip
+The proof is based on the auxiliary polynomial
+\[
+f(x)=\sum_{k=1}^{n}(a_kx+b_k)^2=Ax^2+2Bx+C,
+\]
+where $A=\sum_{k=1}^n a_k^2$, $B=\sum_{k=1}^n a_kb_k$, and $C=\sum_{k=1}^n b_k^2$.
+When $A>0$, nonnegativity forces the reduced discriminant
+$\delta=B^2-AC$ to be nonpositive. Completing the square identifies the
+minimum and establishes the equality condition. The case $A=0$ is treated
+separately. A second proof follows from Lagrange's identity, which expresses
+the deficit $AC-B^2$ as a sum of squares of two-by-two minors. The deficit
+is also the squared area of the parallelogram spanned by the two vectors
+and equals their Gram determinant.
+
+The quadratic argument extends to real inner product spaces and, through
+a phase adjustment, to complex inner product spaces. Neither finite
+dimensionality nor completeness is required. The integral inequality for
+square-integrable functions follows from the same construction, with
+pointwise equality for continuous functions distinguished from equality
+almost everywhere for general square-integrable functions.
+
+Two applications illustrate the role of equality. The Pearson correlation
+coefficient has absolute value at most one, attaining one precisely for
+nonconstant observations related by an exact affine function. Applied to
+the centered state vectors of self-adjoint operators, the inequality yields
+the Robertson and Robertson--Schr\"odinger uncertainty relations. The
+position--momentum example identifies Gaussian wave packets as equality
+states of the Robertson relation under the stated domain assumptions.
+The conclusion discusses the historical development of the inequality,
+and seven exercises in the appendix reinforce the arguments.
+
+\medskip
+\noindent\textbf{Keywords:} Cauchy--Schwarz inequality; quadratic polynomials;
+reduced discriminant; sums of squares; linear dependence; Lagrange identity;
+inner product space; correlation coefficient; uncertainty relation.
+
+\end{abstract}
+\clearpage
+
+\section{Introduction}
+The Cauchy--Schwarz inequality is a fundamental result of real analysis and
+functional analysis, and it also appears in mathematical physics, particularly
+in quantum mechanics; see Robertson \cite{robertson1929} and
+Section~\ref{sec:robertson}. We begin with finite sequences of real numbers
+and develop a proof accessible to readers familiar with elementary algebra.
+Sections~\ref{sec:aux}--\ref{sec:equal} develop the elementary proof and the
+equality condition, and Section~\ref{sec:lagrange} establishes Lagrange's
+identity and the deficit. Section~\ref{sec:inner} treats real and complex
+inner product spaces and the integral version, and Section~\ref{sec:applications}
+develops applications. Section~\ref{sec:conclusion} concludes the exposition
+with historical context, and Appendix~\ref{sec:exercises} contains exercises. Classical treatments of mathematical inequalities may
+be found in \cite{hardy1952,steele2004}.
+
+\begin{theorem}[Cauchy--Schwarz inequality]\label{thm:cs}
+Let $n\geq 1$ be an integer and let $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$
+be arbitrary real numbers. Then
+\begin{equation}\label{eq:cs}
+ \left(\sum_{k=1}^{n}a_k b_k\right)^2
+ \leq \left(\sum_{k=1}^{n}a_k^2\right)
+       \left(\sum_{k=1}^{n}b_k^2\right).
+\end{equation}
+If at least one $a_k$ is nonzero, equality holds if and only if there exists
+$x_0\in\R$ such that
+\begin{equation}\label{eq:commonzero}
+ a_k x_0+b_k=0,\qquad k=1,\ldots,n.
+\end{equation}
+For arbitrary real sequences, equality holds precisely when the vectors
+$\va=(a_1,\ldots,a_n)$ and $\vb=(b_1,\ldots,b_n)$ are linearly dependent.
+\end{theorem}
+
+The demonstration consists of two parts. First we establish the inequality
+\eqref{eq:cs}. We then prove the necessary and sufficient condition for equality,
+including the case where all the $a_k$ vanish.
+
+\section{The auxiliary polynomial}\label{sec:aux}
+The main idea is to construct a function whose sign is known independently of
+the inequality we wish to establish. Define $f:\R\to\R$ by
+\begin{equation}\label{eq:f}
+ f(x)=\sum_{k=1}^{n}(a_k x+b_k)^2.
+\end{equation}
+Since each summand is the square of a real number, it follows that
+\begin{equation}\label{eq:positive}
+ f(x)\geq 0\qquad\text{for every }x\in\R.
+\end{equation}
+The function is nonnegative, not necessarily strictly positive. This
+distinction is essential because the equality case will be related to the
+zeros of $f$.
+
+By the distributive law and the linearity of finite sums,
+\begin{align}
+ f(x)&=\sum_{k=1}^{n}\left(a_k^2x^2+2a_kb_kx+b_k^2\right)\notag\\
+ &=x^2\sum_{k=1}^{n}a_k^2+2x\sum_{k=1}^{n}a_kb_k
+   +\sum_{k=1}^{n}b_k^2.\label{eq:expand}
+\end{align}
+Introduce the real coefficients
+\begin{equation}\label{eq:ABC}
+ A=\sum_{k=1}^{n}a_k^2,\qquad
+ B=\sum_{k=1}^{n}a_kb_k,\qquad
+ C=\sum_{k=1}^{n}b_k^2.
+\end{equation}
+Equation \eqref{eq:expand} therefore takes the compact form
+\begin{equation}\label{eq:quadratic}
+ f(x)=Ax^2+2Bx+C.
+\end{equation}
+In particular, $A,C\geq 0$. If $A>0$, this is a genuine quadratic polynomial
+with an upward-opening parabola as its graph. If $A=0$, then every $a_k$ is zero,
+so $B=0$ and $f(x)=C$ is constant. The desired inequality is now equivalent to
+\begin{equation}\label{eq:BC}
+ B^2\leq AC.
+\end{equation}
+
+\section{Nonnegative quadratic polynomials}\label{sec:quad}
+We recall the elementary algebraic fact on which the proof rests. For a
+quadratic polynomial with positive leading coefficient, global nonnegativity
+is equivalent to a nonpositive reduced discriminant.
+
+\begin{lemma}\label{lem:quad}
+Let $A,B,C\in\R$, with $A>0$, and let $q(x)=Ax^2+2Bx+C$. Denote its
+reduced discriminant by $\delta=B^2-AC$. Then
+\begin{equation}\label{eq:discrcriterion}
+ q(x)\geq 0\ \text{for all }x\in\R
+ \quad\Longleftrightarrow\quad
+ \delta\leq 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Completing the square gives
+\begin{align}
+ q(x)&=Ax^2+2Bx+\frac{B^2}{A}-\frac{B^2}{A}+C\notag\\
+ &=A\left(x+\frac{B}{A}\right)^2+C-\frac{B^2}{A}\notag\\
+ &=A\left(x+\frac{B}{A}\right)^2-\frac{\delta}{A}.
+ \label{eq:complete}
+\end{align}
+Because $A>0$, the first term is nonnegative and vanishes exactly at
+$x_*=-B/A$. Consequently,
+\begin{equation}\label{eq:min}
+ \min_{x\in\R}q(x)=q(x_*)=C-\frac{B^2}{A}=-\frac{\delta}{A}=\frac{AC-B^2}{A}.
+\end{equation}
+This minimum is nonnegative if and only if $\delta\leq 0$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=0.65cm,>=stealth,font=\small]
+ \foreach \offset/\c/\sgn/\p/\desc in {0/1/{<0}/a/{No real roots},5.05/0/{=0}/b/{One double root},10.10/-1/{>0}/c/{Two real roots}}{
+  \begin{scope}[shift={(\offset,0)}]
+   \draw[->,gray!85!black,thin] (-1.8,0)--(1.95,0) node[right] {$x$};
+   \draw[->,gray!85!black,thin] (0,-1.45)--(0,3.45) node[above] {$q(x)$};
+   \draw[inkblue,very thick,domain=-1.5:1.5,samples=81,smooth]
+     plot (\x,{\x*\x+\c});
+   \ifnum\c=0 \fill[inkblue] (0,0) circle (2.1pt);\fi
+   \ifnum\c=-1 \fill[inkblue] (-1,0) circle (2.1pt);\fill[inkblue] (1,0) circle (2.1pt);\fi
+   \node[font=\small\bfseries] at (0,-2.04) {(\p) $\delta\sgn$};
+   \node[font=\footnotesize] at (0,-2.48) {\desc};
+  \end{scope}
+ }
+\end{tikzpicture}
+\caption{The three possible configurations of an upward-opening parabola.
+The examples are (a) $q(x)=x^2+1$, (b) $q(x)=x^2$, and (c) $q(x)=x^2-1$.
+Only (a) and (b) are compatible with nonnegativity on all of $\R$.
+The dots indicate the real roots.}\label{fig:parabolas}
+\end{figure}
+
+Figure~\ref{fig:parabolas} gives a geometric interpretation of the lemma.
+When $\delta<0$, the parabola lies strictly above the horizontal axis and its
+roots are nonreal. When $\delta=0$, it touches that axis at its vertex, and
+\begin{equation}\label{eq:doubleroot}
+ q(x)=A\left(x+\frac{B}{A}\right)^2.
+\end{equation}
+Thus $x_*$ is a real root of multiplicity two. Finally, if $\delta>0$,
+the parabola intersects the axis at two distinct real roots and takes negative
+values between them.
+
+\section{Proof of the inequality}\label{sec:proof}
+We now return to the auxiliary polynomial \eqref{eq:quadratic}. If $A=0$,
+then $B=0$, and \eqref{eq:BC} reduces to $0\leq 0$, which holds with equality.
+
+Suppose henceforth that $A>0$. Since $f$ is nonnegative on the entire real
+line by \eqref{eq:positive}, Lemma~\ref{lem:quad} implies that its reduced discriminant
+satisfies
+\begin{equation}\label{eq:ineqDelta}
+ \delta=B^2-AC\leq 0.
+\end{equation}
+Rearranging, we find $B^2\leq AC$. Substitution of the coefficients in
+\eqref{eq:ABC} gives the desired finite-sum bound.
+This proves \eqref{eq:cs}; the equality condition is established in Section~\ref{sec:equal}.
+
+\section{The equality condition}\label{sec:equal}
+It remains to establish the second part of Theorem~\ref{thm:cs}. For $A>0$,
+we must prove the equivalence
+\begin{equation}\label{eq:iff}
+ B^2=AC\quad\Longleftrightarrow\quad
+ \exists\,x_0\in\R:\ a_k x_0+b_k=0\quad(k=1,\ldots,n).
+\end{equation}
+
+\subsection{Sufficiency: a common zero implies equality}\label{sec:direct}
+Suppose there exists a real number $x_0$ such that \eqref{eq:commonzero}
+holds. Then $\vb=-x_0\va$, so substitution into \eqref{eq:ABC} gives
+\begin{align}
+ B&=-x_0 A,\label{eq:suffB}\\
+ C&=x_0^2 A.\label{eq:suffC}
+\end{align}
+Consequently,
+\begin{equation}\label{eq:suff}
+ B^2=x_0^2A^2=AC.
+\end{equation}
+This direction of the equivalence holds without the hypothesis $A>0$.
+
+\subsection{Necessity: equality implies a common zero}\label{sec:converse}
+Conversely, assume $A>0$ and suppose that equality holds in the
+Cauchy--Schwarz inequality, that is, $B^2=AC$. It follows that
+\begin{equation}\label{eq:convdisc}
+ \delta=B^2-AC=0.
+\end{equation}
+The auxiliary polynomial has a unique real double root by
+\eqref{eq:doubleroot}. It is the minimizer $x_*$. Set $x_0=x_*=-B/A$.
+Then
+\begin{equation}\label{eq:convroot}
+ 0=f(x_0)=\sum_{k=1}^{n}(a_kx_0+b_k)^2.
+\end{equation}
+Each summand on the right-hand side is nonnegative. A finite sum of
+nonnegative real numbers can vanish only if every summand vanishes.
+It follows that
+\begin{equation}\label{eq:convcommon}
+ (a_kx_0+b_k)^2=0
+ \quad\Longrightarrow\quad a_kx_0+b_k=0,
+ \qquad k=1,\ldots,n.
+\end{equation}
+This proves that $x_0$ is a common zero and completes the proof of
+\eqref{eq:iff}.
+
+For every index $k$ for which $a_k\neq0$, this result may also be written as
+\begin{equation}\label{eq:ratio}
+ x_0=-\frac{b_k}{a_k}.
+\end{equation}
+For an index where $a_k=0$, the equality condition requires $b_k=0$;
+no division by $a_k$ is then permissible.
+
+\subsection{The degenerate case and linear dependence}
+If $A=0$, then $\va=\mathbf{0}$ and $B=0$. Equality in \eqref{eq:cs} holds
+for every $\vb$. However, a real number $x_0$ satisfying
+$a_kx_0+b_k=0$ for all $k$ exists only when $\vb=\mathbf{0}$.
+For instance, when $\va=(0,0)$ and $\vb=(1,0)$, both sides of
+\eqref{eq:cs} vanish, but the first equation $0x_0+1=0$ is impossible.
+This is why the common-zero formulation requires $A>0$.
+
+In the nondegenerate case, the componentwise equations \eqref{eq:commonzero}
+are equivalent to $\vb=-x_0\va$. To establish the connection with linear
+dependence, suppose $\va\neq\mathbf{0}$ and
+\begin{equation}\label{eq:lin_hyp}
+ \alpha\va+\beta\vb=\mathbf{0},\qquad
+ (\alpha,\beta)\in\R^2\setminus\{(0,0)\}.
+\end{equation}
+If $\beta=0$, then $\alpha\neq0$ and $\alpha\va=\mathbf{0}$, which forces
+$\va=\mathbf{0}$, a contradiction. Thus $\beta\neq0$, and
+\begin{equation}\label{eq:lin_multiple}
+ \vb=-\frac{\alpha}{\beta}\va.
+\end{equation}
+This yields \eqref{eq:commonzero} with $x_0=\alpha/\beta$. Conversely, if
+$\vb=-x_0\va$, then the coefficients $(\alpha,\beta)=(x_0,1)$ satisfy
+\eqref{eq:lin_hyp}. If $\va=\mathbf{0}$, the pair is linearly dependent
+regardless of $\vb$, as witnessed by $(\alpha,\beta)=(1,0)$.
+Thus equality in \eqref{eq:cs} is equivalent to the existence of coefficients
+satisfying \eqref{eq:lin_hyp}, without any nonzero hypothesis.
+This completes the proof of Theorem~\ref{thm:cs}. \hfill$\square$
+
+\section{Lagrange's identity}\label{sec:lagrange}
+The difference between the two sides of \eqref{eq:BC} admits a direct
+algebraic representation. This identity also gives a second proof of the
+inequality, without introducing an auxiliary variable.
+
+\begin{theorem}[Lagrange's identity]\label{thm:lagrange}
+For the real sequences in Theorem~\ref{thm:cs},
+\begin{equation}\label{eq:lagrange}
+ \left(\sum_{k=1}^n a_k^2\right)\left(\sum_{k=1}^n b_k^2\right)
+ -\left(\sum_{k=1}^n a_kb_k\right)^2
+ =\frac12\sum_{j=1}^n\sum_{k=1}^n(a_jb_k-a_kb_j)^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Expanding the square on the right-hand side gives
+\begin{align}
+ &\frac12\sum_{j=1}^n\sum_{k=1}^n(a_jb_k-a_kb_j)^2\notag\\
+ &\quad=\frac12\sum_{j=1}^n\sum_{k=1}^n
+   (a_j^2b_k^2+a_k^2b_j^2-2a_jb_j a_kb_k)\label{eq:lag_expand}\\
+ &\quad=\frac12\left[
+  2\left(\sum_{j=1}^n a_j^2\right)\left(\sum_{k=1}^n b_k^2\right)
+  -2\left(\sum_{j=1}^n a_jb_j\right)\left(\sum_{k=1}^n a_kb_k\right)
+ \right].\label{eq:lag_factor}
+\end{align}
+The two double sums of squared products agree after interchanging the summation
+indices; the mixed double sum factors into a product of two identical sums.
+Simplifying \eqref{eq:lag_factor} gives the left-hand side of
+\eqref{eq:lagrange}.
+\end{proof}
+
+\subsection{Inequality and equality}
+Every term on the right of \eqref{eq:lagrange} is nonnegative, so
+$AC-B^2\geq0$, which is \eqref{eq:cs}. Equality holds if and only if
+\begin{equation}\label{eq:minors}
+ a_jb_k-a_kb_j=0,\qquad j,k=1,\ldots,n.
+\end{equation}
+These expressions are the two-by-two minors of the matrix
+$M=[\va\ \vb]$, whose columns are the two vectors. If the columns are
+linearly dependent, every pair of rows has determinant zero. Conversely,
+if all these minors vanish, no two rows of $M$ can be linearly independent
+in $\R^2$: two independent rows would have a nonzero determinant. The row
+space therefore has dimension at most one, so there is a nonzero vector
+$(\alpha,\beta)$ perpendicular to every row. Thus $\alpha a_j+\beta b_j=0$
+for every $j$, which is \eqref{eq:lin_hyp}. This argument covers the
+zero-vector cases without separate treatment. For $n=1$ the right-hand side of \eqref{eq:lagrange} is the single term
+$(a_1b_1-a_1b_1)^2=0$, equality always holds, and any two vectors in
+$\R^1$ are linearly dependent.
+
+\subsection{The deficit and its geometric interpretation}
+Define the deficit $D=AC-B^2$. The diagonal terms in the double sum vanish,
+and the terms with indices $(j,k)$ and $(k,j)$ coincide. Hence
+\begin{equation}\label{eq:deficit}
+ D=\sum_{1\leq j<k\leq n}(a_jb_k-a_kb_j)^2.
+\end{equation}
+For $n=3$, the components of the cross product are
+\begin{equation}\label{eq:cross}
+ \va\times\vb=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1).
+\end{equation}
+Taking the squared Euclidean length and comparing with \eqref{eq:deficit}
+yields
+\begin{equation}\label{eq:area}
+ D=\norm{\va\times\vb}^2.
+\end{equation}
+For $\va\neq\mathbf{0}$, the perpendicular component of $\vb$ relative to
+$\va$ is $\vb_\perp=\vb-(B/A)\va$. Here the dot denotes the Euclidean
+inner product, written $\langle\cdot,\cdot\rangle$ in Section~\ref{sec:inner}.
+Direct expansion gives
+\begin{align}
+ \va\cdot\vb_\perp&=B-(B/A)A=0,\label{eq:perp}\\
+ \norm{\vb_\perp}^2&=C-2(B/A)B+(B/A)^2A=C-B^2/A.\label{eq:perplength}
+\end{align}
+For vectors in $\R^n$ with $\va\neq\mathbf{0}$, the area of the
+parallelogram with sides $\va$ and $\vb$ is defined as the product of the
+base length $\norm{\va}=\sqrt{A}$ and the height $\norm{\vb_\perp}$,
+measured in the plane spanned by the vectors when they are independent.
+When they are dependent, the height and area are zero. Its squared area is
+therefore
+\begin{equation}\label{eq:baseheight}
+ A\norm{\vb_\perp}^2=A\left(C-\frac{B^2}{A}\right)=D.
+\end{equation}
+If $\va=\mathbf{0}$, both the area and $D$ are zero. Hence $D$ is the
+squared area of the parallelogram in every dimension. For $n=3$,
+this squared area also equals
+$\norm{\va\times\vb}^2$ by \eqref{eq:area}.
+The Gram matrix of $\va,\vb$ has diagonal entries $A,C$ and off-diagonal
+entries $B$, so its determinant is $D=AC-B^2$, the squared area; see
+Exercise~\ref{ex:gram}.
+
+We now extend the quadratic-polynomial proof to general inner product spaces.
+
+\section{Inner product spaces}\label{sec:inner}
+\subsection{The real case}\label{sec:real}
+Let $V$ be a vector space over $\R$. A real inner product is a map
+$\langle\cdot,\cdot\rangle:V\times V\to\R$ satisfying bilinearity,
+symmetry, and positive definiteness. In particular, for all $u,v,w\in V$
+and $\alpha,\beta\in\R$,
+\begin{align}
+ \langle\alpha u+\beta v,w\rangle
+ &=\alpha\langle u,w\rangle+\beta\langle v,w\rangle,\label{eq:bilinear}\\
+ \langle u,v\rangle&=\langle v,u\rangle,\label{eq:symmetric}\\
+ \langle u,u\rangle&\geq0,\quad
+ \langle u,u\rangle=0\Longleftrightarrow u=0.\label{eq:pd}
+\end{align}
+Linearity in the second argument follows from symmetry and
+\eqref{eq:bilinear}. Write $\norm{u}=\sqrt{\langle u,u\rangle}$ for the
+associated length; the triangle inequality for this length is established
+in Exercise~\ref{ex:triangle}.
+
+\begin{theorem}[Real inner product spaces]\label{thm:real}
+For any $u,v\in V$,
+\begin{equation}\label{eq:realcs}
+ \langle u,v\rangle^2\leq\norm{u}^2\norm{v}^2.
+\end{equation}
+Equality holds if and only if $u$ and $v$ are linearly dependent over $\R$.
+\end{theorem}
+\begin{proof}
+If $v=0$, both sides vanish and the pair is linearly dependent. Suppose
+$v\neq0$. The function $p(t)=\norm{u+tv}^2$ is nonnegative for every
+$t\in\R$. Expanding by bilinearity and symmetry,
+\begin{align}
+ p(t)&=\langle u+tv,u+tv\rangle\notag\\
+ &=\norm{v}^2t^2+2\langle u,v\rangle t+\norm{u}^2.
+ \label{eq:realpoly}
+\end{align}
+Its leading coefficient is positive. Applying Lemma~\ref{lem:quad} with
+$A=\norm{v}^2$, $B=\langle u,v\rangle$, and $C=\norm{u}^2$ gives
+\eqref{eq:realcs}. The minimum occurs at
+\begin{equation}\label{eq:realmin}
+ t_*=-\frac{\langle u,v\rangle}{\norm{v}^2},\qquad
+ p(t_*)=\norm{u}^2-\frac{\langle u,v\rangle^2}{\norm{v}^2}.
+\end{equation}
+Equality holds precisely when $p(t_*)=0$. By positive definiteness this is
+equivalent to $u+t_*v=0$, which implies linear dependence. Conversely, if
+$u$ and $v$ are linearly dependent and $v\neq0$, there exist real
+$\alpha,\beta$, not both zero, such that $\alpha u+\beta v=0$.
+If $\alpha=0$, then $\beta\neq0$ and $\beta v=0$, contradicting $v\neq0$.
+Hence $\alpha\neq0$ and $u=\lambda v$ with $\lambda=-\beta/\alpha$.
+Substitution yields
+$\langle u,v\rangle^2=\lambda^2\norm{v}^4=\norm{u}^2\norm{v}^2$.
+\end{proof}
+
+Taking $V=\R^n$ and defining the Euclidean inner product by
+\begin{equation}\label{eq:euclidean}
+ \langle\va,\vb\rangle=\sum_{k=1}^n a_kb_k,
+\end{equation}
+we recover \eqref{eq:cs}. The axioms hold because finite sums distribute
+over addition and scalar multiplication, real multiplication is commutative,
+and a sum of real squares vanishes only when each square vanishes. No
+finite-dimensionality or completeness assumption on $V$ is used in the
+proof of Theorem~\ref{thm:real}.
+
+\subsection{The complex case}\label{sec:complex}
+Let $V$ now be a vector space over $\mathbb{C}$ with an inner product that
+is linear in the first argument, conjugate-linear in the second argument,
+conjugate-symmetric, and positive definite. In this convention,
+\begin{align}
+ \langle\alpha u+\beta v,w\rangle
+ &=\alpha\langle u,w\rangle+\beta\langle v,w\rangle,\label{eq:cplxfirst}\\
+ \langle u,\alpha v+\beta w\rangle
+ &=\overline{\alpha}\langle u,v\rangle+\overline{\beta}\langle u,w\rangle,
+ \label{eq:cplxsecond}\\
+ \langle u,v\rangle&=\overline{\langle v,u\rangle}.
+ \label{eq:cplxsym}
+\end{align}
+Positive definiteness is as in \eqref{eq:pd}. For real $t$, expansion of
+$\norm{u+tv}^2$ now gives
+\begin{equation}\label{eq:complexreal}
+ \norm{u+tv}^2=\norm{v}^2t^2+2\operatorname{Re}\langle u,v\rangle t
+ +\norm{u}^2.
+\end{equation}
+The real discriminant controls only the real part of the inner product.
+To obtain a bound on its modulus, we must account for its phase.
+
+\begin{theorem}[Complex inner product spaces]\label{thm:complex}
+For any $u,v\in V$,
+\begin{equation}\label{eq:complexcs}
+ \abs{\langle u,v\rangle}^2\leq\norm{u}^2\norm{v}^2.
+\end{equation}
+Equality holds if and only if $u,v$ are linearly dependent over $\mathbb{C}$.
+\end{theorem}
+\begin{proof}
+If $v=0$, the result follows directly. Otherwise, write
+$\langle u,v\rangle=\abs{\langle u,v\rangle}e^{i\theta}$, taking
+$\theta=0$ when the inner product is zero. Define $w=e^{i\theta}v$.
+Conjugate-linearity in the second argument gives
+\begin{equation}\label{eq:phase}
+ \langle u,w\rangle=e^{-i\theta}\langle u,v\rangle
+ =\abs{\langle u,v\rangle},\qquad \norm{w}^2=\norm{v}^2.
+\end{equation}
+The second equality follows from
+$\langle w,w\rangle=e^{i\theta}e^{-i\theta}\langle v,v\rangle$.
+The real part of the complex inner product defines a real inner product on
+$V$ considered as a real vector space: it is real-bilinear, symmetric by
+\eqref{eq:cplxsym}, and positive definite by \eqref{eq:pd}. Since
+$\langle u,u\rangle$ is real, the length induced by this real inner product
+coincides with $\norm{u}$. Applying Theorem~\ref{thm:real} to $u,w$ in this real inner product gives
+\eqref{eq:complexcs}, by \eqref{eq:phase}.
+
+If equality holds in \eqref{eq:complexcs}, then
+$\operatorname{Re}\langle u,w\rangle=\abs{\langle u,v\rangle}$ and
+$\norm{w}=\norm{v}$ by \eqref{eq:phase}, so equality holds in the real
+Cauchy--Schwarz inequality for $u,w$. Theorem~\ref{thm:real} therefore
+implies real linear dependence of $u,w$. Since $w\neq0$, we have
+$u=\lambda w=\lambda e^{i\theta}v$ for some $\lambda\in\R$, hence complex
+linear dependence of $u,v$. Conversely, if $u=\gamma v$ for
+$\gamma\in\mathbb{C}$, then
+\begin{equation}\label{eq:complexeq}
+ \abs{\langle u,v\rangle}^2=|\gamma|^2\norm{v}^4
+ =\norm{u}^2\norm{v}^2,
+\end{equation}
+by linearity in the first argument and conjugate-linearity in the second.
+\end{proof}
+
+For finite complex sequences, the inner product
+$\langle\va,\vb\rangle=\sum_{k=1}^n a_k\overline{b_k}$ satisfies the same
+axioms by the rules of complex conjugation and the nonnegativity of
+$|a_k|^2$. Thus \eqref{eq:complexcs} reads
+\begin{equation}\label{eq:complexfinite}
+ \abs{\sum_{k=1}^n a_k\overline{b_k}}^2\leq
+ \left(\sum_{k=1}^n|a_k|^2\right)\left(\sum_{k=1}^n|b_k|^2\right).
+\end{equation}
+The equality condition is complex linear dependence of the two sequences.
+
+\subsection{The integral version}\label{sec:integral}
+In this subsection $f$ and $g$ denote functions, and the auxiliary
+polynomial is denoted by $F$. Let $c<d$ and let $f,g$ be real square-integrable
+functions on $[c,d]$.
+All integrals in this subsection are Lebesgue integrals; for continuous
+functions on $[c,d]$ they agree with the Riemann integrals.
+The product $fg$ is measurable as a product of measurable functions. Moreover,
+\begin{equation}\label{eq:productbound}
+ 0\leq(|f(x)|-|g(x)|)^2=f(x)^2+g(x)^2-2|f(x)g(x)|,
+\end{equation}
+so $2|fg|\leq f^2+g^2$. Hence $fg$ is integrable. The function
+\begin{align}
+ F(t)&=\int_c^d(f(x)+tg(x))^2\,dx\notag\\
+ &=t^2\int_c^d g(x)^2\,dx+2t\int_c^d f(x)g(x)\,dx
+   +\int_c^d f(x)^2\,dx\label{eq:intpoly}
+\end{align}
+is therefore finite and nonnegative for every real $t$. If
+$\int_c^d g(x)^2\,dx>0$, Lemma~\ref{lem:quad} applies directly and gives
+\begin{equation}\label{eq:intcs}
+ \left(\int_c^d f(x)g(x)\,dx\right)^2\leq
+ \left(\int_c^d f(x)^2\,dx\right)\left(\int_c^d g(x)^2\,dx\right).
+\end{equation}
+If the leading coefficient is zero, \eqref{eq:intpoly} is an affine
+function nonnegative for all real $t$; its linear coefficient must vanish,
+since otherwise $F(t)$ becomes negative in one direction. Both sides of
+\eqref{eq:intcs} are then zero.
+
+For continuous $f,g$ with $g$ not identically zero, equality occurs precisely
+when the minimum of $F$ vanishes. By \eqref{eq:complete} and \eqref{eq:min}, this minimum is attained
+at
+\begin{equation}\label{eq:intmin}
+ t_*=-\frac{\int_c^d f(x)g(x)\,dx}{\int_c^d g(x)^2\,dx}.
+\end{equation}
+A continuous nonnegative function on $[c,d]$ with integral zero vanishes
+identically: if it were positive at a point, continuity would give a
+subinterval of positive length on which it was bounded below by a positive
+constant. Applied to $(f+t_*g)^2$, this shows $f=-t_*g$ throughout the
+interval. Conversely, if $f=\lambda g$ for a real constant $\lambda$,
+substitution into \eqref{eq:intcs} gives equality. If $g$ is identically zero,
+equality holds for every $f$. In the general square-integrable case, equality holds exactly when there
+exist real $\alpha,\beta$, not both zero, with $\alpha f+\beta g=0$ almost
+everywhere, since a nonnegative integrable function of integral zero
+vanishes almost everywhere.
+
+The space $L^2([c,d])$ of square-integrable real functions, with functions
+that are equal almost everywhere identified, is a real inner product space
+with $\langle f,g\rangle=\int_c^d f(x)g(x)\,dx$: bilinearity and symmetry
+follow from the integral, and the integral of $f^2$ is nonnegative.
+Positive definiteness holds because the integral of $f^2$ vanishes precisely
+when $f$ is zero almost everywhere, so \eqref{eq:intcs} and its equality
+condition are the case $V=L^2([c,d])$ of Theorem~\ref{thm:real}.
+
+\section{Applications}\label{sec:applications}
+\subsection{The Pearson correlation coefficient}\label{sec:pearson}
+Consider paired real observations $(X_k,Y_k)$, $k=1,\ldots,n$, where neither
+variable is constant and $n\geq2$. Define the sample means and the centered
+observations by
+\begin{align}
+ \overline X&=\frac1n\sum_{k=1}^n X_k,\qquad
+ \overline Y=\frac1n\sum_{k=1}^n Y_k,\label{eq:means}\\
+ x_k&=X_k-\overline X,\qquad y_k=Y_k-\overline Y.
+ \label{eq:center}
+\end{align}
+For $\mathbf{x}=(x_1,\ldots,x_n)$ and $\mathbf{y}=(y_1,\ldots,y_n)$,
+the Pearson correlation coefficient is
+\begin{equation}\label{eq:pearson}
+ \rho=\frac{\langle\mathbf{x},\mathbf{y}\rangle}
+ {\norm{\mathbf{x}}\norm{\mathbf{y}}}
+ =\frac{\sum_{k=1}^n x_ky_k}
+ {\sqrt{\sum_{k=1}^n x_k^2}\sqrt{\sum_{k=1}^n y_k^2}}.
+\end{equation}
+If either variable is constant, the corresponding centered vector is zero
+and this coefficient is undefined. Under our assumptions both lengths are
+positive. Dividing \eqref{eq:realcs} by their squares gives
+\begin{equation}\label{eq:pearsonbound}
+ \rho^2\leq1\quad\Longleftrightarrow\quad -1\leq\rho\leq1.
+\end{equation}
+The equality condition of Theorem~\ref{thm:real} states that $|\rho|=1$ if
+and only if $\mathbf{x}$ and $\mathbf{y}$ are linearly dependent. Since
+$\mathbf{x}\neq\mathbf{0}$, this is equivalent to
+$\mathbf{y}=\lambda\mathbf{x}$ for some $\lambda\in\R$; since
+$\mathbf{y}\neq\mathbf{0}$, we have $\lambda\neq0$.
+By \eqref{eq:center}, this condition is equivalent to the affine relation
+\begin{equation}\label{eq:affine}
+ Y_k=\lambda X_k+\mu,\qquad
+ \mu=\overline Y-\lambda\overline X,\qquad k=1,\ldots,n.
+\end{equation}
+Conversely, if the observations satisfy $Y_k=\lambda X_k+\mu$ with
+$\lambda\neq0$, averaging gives $\overline Y=\lambda\overline X+\mu$,
+and subtracting the means gives $y_k=\lambda x_k$. Substituting into
+\eqref{eq:pearson} yields
+\begin{equation}\label{eq:corrsign}
+ \rho=\frac{\lambda\norm{\mathbf{x}}^2}
+ {\norm{\mathbf{x}}|\lambda|\norm{\mathbf{x}}}
+ =\frac{\lambda}{|\lambda|}.
+\end{equation}
+Thus perfect positive and negative correlation correspond to exact affine
+relations with positive and negative slopes, respectively. The constant
+term in the affine relation is eliminated by centering; the equality
+condition itself concerns linear dependence of the centered vectors.
+
+\subsection{The Robertson and Robertson--Schr\"odinger uncertainty relations}\label{sec:robertson}
+Let $\mathcal H$ be a complex Hilbert space, with the convention of
+Section~\ref{sec:complex}. A Hilbert space is an inner product space complete
+with respect to its associated norm. Completeness is not used below; the
+derivation holds in any complex inner product space with the same domain
+and symmetry assumptions. Let $A$ and $B$ be self-adjoint
+operators on $\mathcal H$ (the letters $A$ and $B$ are reused here with a
+meaning distinct from the coefficients in \eqref{eq:ABC}), and let $\psi$
+be a normalized state in the common
+domain of $AB$ and $BA$. This assumption ensures that all products used
+below are defined; in particular, $\psi$ belongs to the domains of $A$
+and $B$. Define the expectations and the centered operators by
+\begin{align}
+ \langle A\rangle_\psi&=\langle A\psi,\psi\rangle,\qquad
+ \langle B\rangle_\psi=\langle B\psi,\psi\rangle,\label{eq:expect}\\
+ \widetilde A&=A-\langle A\rangle_\psi I,\qquad
+ \widetilde B=B-\langle B\rangle_\psi I,\label{eq:operators}
+\end{align}
+where $I$ is the identity operator. Self-adjointness and conjugate symmetry
+imply that each expectation is real; for instance,
+$\langle A\psi,\psi\rangle=\langle\psi,A\psi\rangle
+=\overline{\langle A\psi,\psi\rangle}$. Because the expectations are real,
+the centered operators are self-adjoint on the same domains as $A$ and $B$:
+a real scalar multiple of the identity is a bounded self-adjoint shift.
+The standard deviations are the
+nonnegative quantities defined by
+\begin{equation}\label{eq:std}
+ \sigma_A^2=\norm{\widetilde A\psi}^2,\qquad
+ \sigma_B^2=\norm{\widetilde B\psi}^2.
+\end{equation}
+These definitions require only the domains of the individual operators,
+without requiring $\psi$ to lie in the domain of $A^2$ or $B^2$. If $\psi$
+also lies in the domain of $A^2$, then expanding the squared length and
+using self-adjointness and normalization gives the usual variance:
+$\sigma_A^2=\norm{A\psi}^2-2\langle A\rangle_\psi^2+\langle A\rangle_\psi^2
+=\langle A^2\rangle_\psi-\langle A\rangle_\psi^2$.
+
+Applying Theorem~\ref{thm:complex} to the two centered vectors yields
+\begin{equation}\label{eq:robertcs}
+ \sigma_A^2\sigma_B^2\geq
+ \abs{\langle\widetilde A\psi,\widetilde B\psi\rangle}^2.
+\end{equation}
+Set $z=\langle\widetilde A\psi,\widetilde B\psi\rangle$. With the first
+argument linear and the second conjugate-linear, self-adjointness of the
+centered operators and conjugate symmetry give
+\begin{align}
+ z&=\langle\widetilde B\widetilde A\psi,\psi\rangle,\label{eq:rz}\\
+ \overline z&=\langle\widetilde A\widetilde B\psi,\psi\rangle.
+ \label{eq:rzbar}
+\end{align}
+Subtracting \eqref{eq:rz} from \eqref{eq:rzbar}, and observing that the
+scalar shifts in \eqref{eq:operators} commute with both operators, gives
+\begin{equation}\label{eq:comm}
+ \langle[A,B]\rangle_\psi=\overline z-z=-2i\operatorname{Im}z,
+ \qquad [A,B]=AB-BA.
+\end{equation}
+Since $|z|^2=(\operatorname{Re}z)^2+(\operatorname{Im}z)^2$, it follows
+from \eqref{eq:robertcs} and \eqref{eq:comm} that
+\begin{equation}\label{eq:robertchain}
+ \sigma_A^2\sigma_B^2\geq |z|^2\geq
+ (\operatorname{Im}z)^2=\frac14\abs{\langle[A,B]\rangle_\psi}^2.
+\end{equation}
+Taking nonnegative square roots, we obtain the Robertson uncertainty
+relation \cite{robertson1929}:
+\begin{equation}\label{eq:robertson}
+ \sigma_A\sigma_B\geq\frac12\abs{\langle[A,B]\rangle_\psi}.
+\end{equation}
+Equality in \eqref{eq:robertson} requires equality in both steps of
+\eqref{eq:robertchain}; by Theorem~\ref{thm:complex}, the centered vectors
+must be complex linearly dependent and $\operatorname{Re}z=0$. These two
+conditions are also sufficient, since they turn both inequalities in
+\eqref{eq:robertchain} into equalities. More explicitly, equality holds
+if and only if
+\begin{equation}\label{eq:robertson_equality}
+ \widetilde A\psi=0\quad\text{or}\quad
+ \widetilde B\psi=i\lambda\widetilde A\psi\quad(\lambda\in\R).
+\end{equation}
+Indeed, if $\widetilde A\psi\neq0$, complex linear dependence gives
+$\widetilde B\psi=\gamma\widetilde A\psi$ for some $\gamma\in\mathbb C$.
+Then $z=\overline\gamma\norm{\widetilde A\psi}^2$, so
+$\operatorname{Re}z=0$ holds precisely when $\gamma$ is purely imaginary.
+Conversely, either condition in \eqref{eq:robertson_equality} makes the
+centered vectors linearly dependent and the real part of $z$ vanish.
+
+The stronger Robertson--Schr\"odinger uncertainty relation retains the
+real part of $z$ discarded in \eqref{eq:robertchain}. Define the
+anticommutator by $\{X,Y\}=XY+YX$. Adding \eqref{eq:rz} and
+\eqref{eq:rzbar} gives
+\begin{equation}\label{eq:anticommutator}
+ \operatorname{Re}z=\frac12\langle\{\widetilde A,\widetilde B\}\rangle_\psi.
+\end{equation}
+Combining \eqref{eq:robertcs}, \eqref{eq:comm}, and
+\eqref{eq:anticommutator} yields \cite{schrodinger1930}
+\begin{equation}\label{eq:schrodinger}
+ \sigma_A^2\sigma_B^2\geq
+ \frac14\langle\{\widetilde A,\widetilde B\}\rangle_\psi^2
+ +\frac14\abs{\langle[A,B]\rangle_\psi}^2.
+\end{equation}
+The anticommutator expectation is real by \eqref{eq:anticommutator},
+so the additional term is nonnegative. Equality in \eqref{eq:schrodinger}
+holds precisely when the centered vectors are complex linearly dependent,
+because this relation is obtained from \eqref{eq:robertcs} by an identity.
+The derivation depends only on the inner product, the operator domains,
+and self-adjointness.
+
+For a worked example, consider the usual self-adjoint position and momentum
+operators on $L^2(\R)$, given by $(x\psi)(x)=x\psi(x)$ and
+$p=-i\hbar\,d/dx$, where $\hbar$ is the reduced Planck constant
+(Planck's constant divided by $2\pi$). Take a normalized rapidly decreasing
+smooth function $\psi$ with all derivatives rapidly decreasing, so that
+both operator products are defined. By the product rule,
+\begin{equation}\label{eq:xpcomm}
+ [x,p]\psi=-i\hbar x\psi'+i\hbar(x\psi)'=i\hbar\psi.
+\end{equation}
+Thus \eqref{eq:robertson} gives $\sigma_x\sigma_p\geq\hbar/2$. Let
+$x_0=\langle x\rangle_\psi$ and $p_0=\langle p\rangle_\psi$. The centered
+position vector cannot vanish: $(x-x_0)\psi(x)=0$ almost everywhere would
+force $\psi=0$ almost everywhere, contrary to normalization. By
+\eqref{eq:robertson_equality}, equality holds precisely when
+$\widetilde p\psi=i\lambda\widetilde x\psi$ for real $\lambda$, that is,
+\begin{equation}\label{eq:gaussode}
+ -i\hbar\psi'=(p_0+i\lambda(x-x_0))\psi.
+\end{equation}
+Multiplying by $i/\hbar$ and using an integrating factor gives
+$[e^{-ip_0x/\hbar+\lambda(x-x_0)^2/(2\hbar)}\psi(x)]'=0$.
+The nonzero solutions are therefore
+\begin{equation}\label{eq:gaussstate}
+ \psi(x)=N\exp\left(\frac{ip_0x}{\hbar}
+ -\frac{\lambda(x-x_0)^2}{2\hbar}\right),\qquad
+ |N|=\left(\frac{\lambda}{\pi\hbar}\right)^{1/4},\quad \lambda>0.
+\end{equation}
+Indeed, the squared modulus is $|N|^2e^{-\lambda(x-x_0)^2/\hbar}$,
+which is integrable for nonzero $N$ exactly when $\lambda>0$; the Gaussian
+integral is $\sqrt{\pi\hbar/\lambda}$, giving the stated modulus of $N$
+with arbitrary constant phase. Conversely, these normalized Gaussian
+wave packets are in the stated domain, have position mean $x_0$ by symmetry,
+and have momentum mean $p_0$ by \eqref{eq:gaussode} and the vanishing of
+the centered position mean. They satisfy \eqref{eq:robertson_equality} and
+hence attain equality in \eqref{eq:robertson}.
+
+\section{Conclusion}\label{sec:conclusion}
+Joseph-Louis Lagrange stated the three-dimensional case of the identity in
+Section~\ref{sec:lagrange} in his memoir on triangular pyramids in the
+1773 volume of the \emph{Nouveaux M\'emoires de l'Acad\'emie royale des
+sciences et belles-lettres de Berlin}, published in 1775 \cite{lagrange1773}.
+Augustin-Louis Cauchy established the finite-sum inequality in Note II of
+his \emph{Cours d'analyse de l'\'Ecole royale polytechnique} (1821)
+\cite{cauchy1821}. Viktor Yakovlevich Bunyakovsky, whose name appears as
+V. Bouniakowsky in the original French publication, established the integral
+inequality in 1859 \cite{bunyakovsky1859}. Hermann Amandus Schwarz independently obtained
+an integral form in his work on minimal surfaces \cite{schwarz1888}, first
+issued on the occasion of Karl Weierstrass's seventieth birthday in 1885 and subsequently
+published in volume 15 of the \emph{Acta Societatis Scientiarum Fennicae}
+(1888). The quadratic-form argument in Schwarz's approach is the basis of the
+method developed in this note; see also the historical analysis in
+\cite{kichenassamy2020}. The integral version is also known as the
+Bunyakovsky inequality. In Russian and Eastern European literature the
+result is commonly called the Cauchy--Bunyakovsky--Schwarz inequality; see
+\cite{kichenassamy2020}.
+
+The discriminant method reduces the inequality to nonnegativity of a
+quadratic expression, with equality characterized by the vanishing of its
+minimum. Its extension to arbitrary real or complex inner product spaces
+requires no coordinate representation, because the coefficients are
+provided by the inner product itself. Lagrange's identity supplies a
+complementary coordinate formula for the deficit; its finite double sum
+requires coordinates, whereas the polynomial argument is formulated
+intrinsically and applies without a finite-dimensionality assumption.
+The two applications in Section~\ref{sec:applications} use the abstract
+inner product inequality and its equality condition rather than the
+coordinate identity, which is why the coordinate-free proof generalizes.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\bibitem{robertson1929}
+H.~P. Robertson, The Uncertainty Principle, \emph{Physical Review}
+\textbf{34}(1), 163--164 (1929).
+\href{https://doi.org/10.1103/PhysRev.34.163}{doi:10.1103/PhysRev.34.163}
+
+\bibitem{hardy1952}
+G.~H. Hardy, J.~E. Littlewood and G.~P\'olya,
+\emph{Inequalities}, second edition, Cambridge University Press, Cambridge (1952).
+\href{https://www.cambridge.org/9780521052061}{International Standard Book Number 978-0-521-05206-1}.
+The 1988 Cambridge Mathematical Library paperback is the same edition:
+\href{https://www.cambridge.org/9780521358804}{International Standard Book Number 978-0-521-35880-4}.
+
+\bibitem{steele2004}
+J.~M. Steele, \emph{The Cauchy--Schwarz Master Class: An Introduction to the
+Art of Mathematical Inequalities}, Cambridge University Press, Cambridge
+(2004), Chapter~1.
+\href{https://doi.org/10.1017/CBO9780511817106}{doi:10.1017/CBO9780511817106}
+
+\bibitem{schrodinger1930}
+E. Schr\"odinger, Zum Heisenbergschen Unsch\"arfeprinzip,
+\emph{Sitzungsberichte der Preu\ss ischen Akademie der Wissenschaften,
+Physikalisch-mathematische Klasse}, 296--303 (1930).
+English translation by A. Angelow and M.-C. Batoni:
+\href{https://arxiv.org/abs/quant-ph/9903100}{arXiv:quant-ph/9903100}.
+
+\bibitem{lagrange1773}
+J.-L. Lagrange, Solutions analytiques de quelques probl\`emes sur les
+pyramides triangulaires, \emph{Nouveaux M\'emoires de l'Acad\'emie royale
+des sciences et belles-lettres de Berlin}, volume for 1773, 149--176 (1775).
+
+\bibitem{cauchy1821}
+A.-L. Cauchy, \emph{Cours d'analyse de l'\'Ecole royale polytechnique,
+premi\`ere partie: Analyse alg\'ebrique}, Imprimerie Royale, Debure fr\`eres,
+Paris (1821), Note II.
+Internet Archive digitization of the University of Toronto copy: \url{https://archive.org/details/coursdanalysedel00cauc}.
+
+\bibitem{bunyakovsky1859}
+V. Bouniakowsky, Sur quelques in\'egalit\'es concernant les int\'egrales
+ordinaires et les int\'egrales aux diff\'erences finies,
+\emph{M\'emoires de l'Acad\'emie imp\'eriale des sciences de St.-P\'etersbourg},
+seventh series, \textbf{1}(9), 1--18 (1859).
+
+\bibitem{schwarz1888}
+H.~A. Schwarz, Ueber ein die Fl\"achen kleinsten Fl\"acheninhalts
+betreffendes Problem der Variationsrechnung, \emph{Acta Societatis Scientiarum
+Fennicae} \textbf{15}, 315--362 (1888). First printed separately in 1885
+for Weierstrass's seventieth birthday; reprinted in H.~A. Schwarz,
+\emph{Gesammelte Mathematische Abhandlungen}, volume 1, Julius Springer,
+Berlin, 223--269 (1890).
+\href{https://doi.org/10.1007/978-3-642-50665-9}{doi:10.1007/978-3-642-50665-9}
+
+\bibitem{kichenassamy2020}
+S. Kichenassamy, Apodictic discourse and the Cauchy--Bunyakovsky--Schwarz
+inequality, \emph{Ganita Bharati} \textbf{42}(1--2), 129--147 (2020).
+\href{https://doi.org/10.32381/GB.2020.42.1-2.5}{doi:10.32381/GB.2020.42.1-2.5}.
+Author manuscript: \href{https://arxiv.org/abs/2504.19543}{arXiv:2504.19543}.
+\end{thebibliography}
+
+\appendix
+\section{Exercises}\label{sec:exercises}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\item \textbf{Two summands.} For $n=2$, expand the auxiliary polynomial
+\eqref{eq:f}, collect the coefficients of each power of $x$, and identify
+$A,B,C$ as in \eqref{eq:ABC}. Use Lemma~\ref{lem:quad} to prove
+\begin{equation}\label{eq:exn2}
+ (a_1b_1+a_2b_2)^2\leq(a_1^2+a_2^2)(b_1^2+b_2^2).
+\end{equation}
+Treat the case $A=0$ and characterize equality.
+
+\item \label{ex:triangle}\textbf{Triangle inequality.} In a real or complex
+inner product space, derive
+\begin{equation}\label{eq:extriangle}
+ \norm{u+v}\leq\norm{u}+\norm{v}
+\end{equation}
+from the Cauchy--Schwarz inequality. Identify the equality condition,
+including zero vectors and the restriction on the proportionality constant.
+
+\item \textbf{The arithmetic sum.} For real $a_1,\ldots,a_n$, prove
+\begin{equation}\label{eq:exsum}
+ \left(\sum_{k=1}^n a_k\right)^2\leq n\sum_{k=1}^n a_k^2,
+\end{equation}
+and determine all cases of equality.
+
+\item \textbf{Positive weights.} For $w_k>0$ and real $a_k,b_k$, prove
+\begin{equation}\label{eq:exweighted}
+ \left(\sum_{k=1}^n w_ka_kb_k\right)^2\leq
+ \left(\sum_{k=1}^n w_ka_k^2\right)
+ \left(\sum_{k=1}^n w_kb_k^2\right).
+\end{equation}
+Relate the equality condition to Theorem~\ref{thm:cs}.
+
+\item \textbf{Indefinite bilinear form.} Consider the Minkowski bilinear
+form on $\R^2$,
+\begin{equation}\label{eq:exminkowski}
+ g(x,y)=x_1y_1-x_2y_2.
+\end{equation}
+Identify which hypothesis of the discriminant argument fails and construct
+an explicit counterexample to the inequality
+$|g(x,y)|^2\leq g(x,x)g(y,y)$. In particular, investigate whether the
+inequality can fail even when both squared lengths are positive.
+
+\item \textbf{Numerical deficit.} Use \eqref{eq:deficit} to compute $D$ for
+$\va=(1,2,3)$ and $\vb=(4,5,6)$. Check your result by evaluating $AC-B^2$
+directly and by computing the cross product. The three computations must agree.
+
+\item \label{ex:gram}\textbf{Gram determinant.} For two vectors in a real or complex
+inner product space, prove that
+\begin{equation}\label{eq:exgram}
+ \det\begin{pmatrix}
+ \langle u,u\rangle&\langle u,v\rangle\\
+ \langle v,u\rangle&\langle v,v\rangle
+ \end{pmatrix}\geq0.
+\end{equation}
+Characterize equality, and relate the determinant to \eqref{eq:deficit}
+in the real Euclidean case and to the squared area of the parallelogram
+in \eqref{eq:baseheight}.
+\end{enumerate}
+\end{document}
