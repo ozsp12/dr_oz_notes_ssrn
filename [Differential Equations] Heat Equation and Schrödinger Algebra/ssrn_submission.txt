@@ -1,0 +1,31 @@
+SSRN SUBMISSION FIELDS
+
+TITLE
+The Schrödinger Algebra of the Heat Equation: Kernel Constructions, Hermite Ladders, and First Passage
+
+ABSTRACT
+This self-contained lecture note develops the Lie point symmetries of the one-dimensional heat equation for final-year undergraduates in physics or mathematics. Generators, characteristics, prolongation, Lie brackets and invariant solutions are introduced before the determining equations are derived and solved. The resulting point-symmetry algebra contains a finite-dimensional part, the Schrödinger algebra, which is the semidirect sum of the real special linear algebra and the three-dimensional Heisenberg algebra: 𝔰𝔠𝔥₁ ≅ 𝔰𝔩(2,ℝ) ⋉ 𝔥₃. Superposition supplies the remaining infinite-dimensional ideal. The Galilean boost provides a complete worked example, and the Gaussian heat kernel is constructed both as a boost-invariant solution and by a projective transformation of a constant solution. Analytic continuation to imaginary time, or Wick rotation, yields the free Schrödinger equation and its propagator, while the boost multiplier becomes a phase. Scaling reduction gives the Hermite equation and its ladder operators, whose roles are exchanged between negative and positive time; the Appell transformation relates heat polynomials to derivatives of the kernel. The Galilean invariance of the kernel also supplies the density tilt in the Girsanov change of measure and leads, with reflection and optional stopping, to the Bachelier–Lévy first-passage law. The results are classical, and the note is a pedagogical synthesis.
+
+ABSTRACT CHARACTER COUNT (INCLUDING SPACES AND PUNCTUATION)
+1434
+
+KEYWORDS
+Heat equation; Lie symmetries; Hermite polynomials; Appell transformation; Schrödinger algebra; Girsanov theorem; first-passage time
+
+AUTHOR
+Osvaldo L. Santos-Pereira
+
+AFFILIATION
+Institute of Physics, Federal University of Rio de Janeiro
+
+EMAIL
+olsp@if.ufrj.br
+
+ORCID
+0000-0003-2231-517X
+
+DOCUMENT TYPE
+Lecture note
+
+RELEASE DATE
+12 December 2026
