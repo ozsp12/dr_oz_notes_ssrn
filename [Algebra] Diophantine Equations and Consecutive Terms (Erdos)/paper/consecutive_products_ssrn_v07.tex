@@ -1,0 +1,1062 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{aliascnt}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\flushbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Example}
+\aliascntresetthe{example}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{example}{Example}{Examples}
+\crefname{remark}{Remark}{Remarks}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\hypersetup{
+  pdftitle={Products of Consecutive Linear Factors: Degree Reduction, Real Roots, and Galois Groups},
+  pdfauthor={Osvaldo L. Santos-Pereira},
+  pdfsubject={Rising factorials, critical values, and monodromy},
+  pdfkeywords={rising factorial, Pochhammer symbol, polynomial decomposition, critical values, monodromy group, solvability by radicals}
+}
+
+\title{Products of Consecutive Linear Factors:\\ Degree Reduction, Real Roots, and Galois Groups}
+\author{Osvaldo L. Santos-Pereira\\
+  \small Instituto de F\'isica, Universidade Federal do Rio de Janeiro\\
+  \small \texttt{olsp@if.ufrj.br} \quad
+  \href{https://orcid.org/0000-0003-2231-517X}{Open Researcher and Contributor ID (ORCID) 0000-0003-2231-517X}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study \(P_k(x)=x(x+1)\cdots(x+k)=a\) for a positive integer \(k\) and a real level \(a\).
+For odd \(k=2m-1\), pairing the shifts that sum to \(k\) gives \(P_k=Q_m\circ h_k\)
+with \(h_k(x)=x^2+kx\) and \(Q_m(y)=\prod_{i=0}^{m-1}[y+i(k-i)]\), which halves the degree.
+For even \(k\), the central factor \(x+k/2\) remains and \(P_k\) is indecomposable over the rationals.
+Using the strict decrease of the critical-value magnitudes from the outer intervals toward the center,
+we show that the number of distinct real solutions at a nonzero level is
+\[
+ N_k(a)=2\,\#\{i:av_i>0,\ |v_i|>|a|\}+\#\{i:v_i=a\}+\epsilon_k(a),
+\]
+where \(v_i\) are the critical values indexed by critical point and \(\epsilon_k(a)\) is determined by the parity of \(k\) and the sign of \(a\).
+At zero, \(N_k(0)=k+1\), and every multiple root at a nonzero level is double.
+The same ordering makes \(P_k\) a Morse polynomial for even \(k\) and the reduced polynomial Morse for odd \(k\).
+For an indeterminate \(s\), the Galois group of \(P_k(x)-s\) over \(\Q(s)\) is \(S_{k+1}\) for even \(k\)
+and \(C_2\wr S_{(k+1)/2}\) for odd \(k\). For generic rational levels the equation is solvable by radicals
+exactly for \(1,2,3,4,6,8\) factors, including the linear case.
+We relate the pairing to the Prouhet--Tarry--Escott problem and to Diophantine results on products of consecutive integers.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Rising factorial, Pochhammer symbol, products of consecutive integers,
+polynomial decomposition, real roots, critical values, Morse polynomial, monodromy group,
+Galois group, solvability by radicals, Prouhet--Tarry--Escott problem.\par
+\noindent\textbf{Mathematics Subject Classification 2020.}
+26C10 (primary), 12F10, 12E05, 11D41, 05A10 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+Let \(k\) be a positive integer and let \(x\) denote the unknown. Write \(P_k\) for the monic polynomial with consecutive shifts \(j=0,\ldots,k\), and denote the number of factors by \(n=k+1\). Its level \(a\) is real in the root-count problem and can be complex when the polynomial is studied as a map. The equation is
+\begin{equation}\label{eq:initial}
+ P_k(x)=\prod_{j=0}^k(x+j)=(x)_{k+1}=a,
+\end{equation}
+where \((x)_{k+1}\) is the rising factorial, also called the Pochhammer symbol. Pairing the outer and inner factors in the four-factor equation gives \(P_3(x)=y(y+2)\) with \(y=x^2+3x\), which yields the square identity used in the four-factor case of Erd\H{o}s and Selfridge \cite[Section~3.2]{ErdosSelfridge1975}. We study the general product, its real roots, and its Galois groups.
+
+Three results organize the analysis. The pairing gives a quadratic composition when the number of factors is even, and a central linear factor multiplying a reflection-invariant product when that number is odd. The classification of rational decompositions determines when the quadratic composition is unique up to an affine change of intermediate variable and when the full polynomial is indecomposable (\cref{thm:reduction,thm:decomposition}). The ordered critical levels then give the number of distinct real roots at every level, including the contributions from tangencies and unbounded branches (\cref{thm:real-roots}). Finally, the same critical-value structure identifies the monodromy group as symmetric in odd degree and as an imprimitive wreath product in even degree. Including degree one, the generic radical-solvability list is \(1,2,3,4,6,8\) (\cref{thm:monodromy,cor:radicals}).
+
+A different question arises when the variables are integers. Erd\H{o}s and Selfridge \cite{ErdosSelfridge1975} proved that the product of two or more consecutive positive integers cannot be a perfect power. Finiteness theorems for polynomial values and powers shifted by a rational constant extend this question in several directions \cite{KulkarniSury2003,BiluKulkarniSury2004,HajduPapp2020}. The classification by Bilu and Tichy of equations between polynomial values explains why these Diophantine results depend on polynomial decomposition \cite{BiluTichy2000}.
+
+\Cref{sec:pairing,sec:examples} develop the reduction and compute the quartic and sextic level counts. The critical-value comparison from the proof of Beukers, Shorey, and Tijdeman's Proposition~3.4 \cite{BeukersShoreyTijdeman1999} is proved in \cref{sec:realroots} and used to count roots. \Cref{sec:galois} uses that ordering to identify the generic groups and gives finite-field certificates for several rational specializations. The arithmetic results in \cref{sec:arithmetic} precede the connection with central factorials and iterated power sums in \cref{sec:factorials}.
+\section{Pairing and composition}\label{sec:pairing}
+
+The roots of \(P_k\) are symmetric about their midpoint. Their reflection determines how to select quadratic pairs, while the parity of \(k\) determines whether one factor remains. The resulting compositions can be compared with the classification of polynomial decompositions for products with a term omitted. The Prouhet--Tarry--Escott problem gives a criterion for forming higher-degree groups of factors.
+
+\subsection{Reflection and reduction}
+
+Put \(R_k(x)=-k-x\) and \(t=x+k/2\). The map \(R_k\) reflects \(x\) about \(-k/2\) and sends \(t\) to \(-t\). The invariant quadratic \(h_k(x)=x^2+kx\) is the product of the two factors with extreme shifts. Write \(y=h_k(x)=t^2-k^2/4\) and let \(y_0=-k^2/4\) denote its minimum on \(\R\). Reflection of a factor \(x+j\) gives \(-(x+k-j)\). Taking the product and reversing the order of its factors yields
+\begin{equation}\label{eq:reflection}
+ P_k(R_k(x))=(-1)^{k+1}P_k(x),
+ \qquad h_k(R_k(x))=h_k(x).
+\end{equation}
+In a product \((x+\alpha)(x+\beta)\), the coefficient of \(x\) is the sum of the two shifts \(\alpha\) and \(\beta\). Pairs with the same sum therefore differ only in their constant terms. If all \(k+1\) shifts can be partitioned into pairs of the same sum, that sum is \(k\), since the total shift sum is \(k(k+1)/2\) and there are \((k+1)/2\) pairs. For any \(i\) with \(0\leq i\leq k\), expansion and completion of the square give
+\begin{equation}\label{eq:pair}
+ (x+i)(x+k-i)=y+i(k-i)=t^2-(k/2-i)^2.
+\end{equation}
+
+\begin{theorem}[Reflection pairing]\label{thm:reduction}
+For odd \(k=2m-1\), with \(m\) a positive integer, the polynomial \(P_k\) is the composition of \(h_k\) and a monic degree-\(m\) polynomial \(Q_m\), given by
+\begin{equation}\label{eq:reduction-odd}
+ P_{2m-1}(x)=Q_m(h_{2m-1}(x)),
+ \qquad Q_m(y)=\prod_{i=0}^{m-1}\bigl(y+i(k-i)\bigr).
+\end{equation}
+For even \(k=2m\), define \(G_m(y)=\prod_{i=0}^{m-1}(y+i(2m-i))\). Then
+\begin{equation}\label{eq:reduction-even}
+ P_{2m}(x)=(x+m)G_m(h_{2m}(x)).
+\end{equation}
+In the even case the full product cannot be expressed as a function of \(h_{2m}(x)\) alone.
+\end{theorem}
+
+\begin{proof}
+For odd \(k\), each index \(i\) between \(0\) and \(m-1\) is paired with \(k-i\) between \(m\) and \(k\). These index sets partition the \(2m\) shifts, so multiplying the \(m\) identities in \cref{eq:pair} gives \cref{eq:reduction-odd}. The last pair contributes \(y+(m-1)m=y+(k^2-1)/4\). For even \(k\), the indices \(0,\ldots,m-1\) pair with \(m+1,\ldots,2m\). The middle shift \(m\) is fixed by index reflection \(j\mapsto k-j\) and gives the unpaired factor \(x+m\), proving \cref{eq:reduction-even}. If \(P_{2m}\) were a function of \(h_{2m}\), it would be invariant under \(R_{2m}\). By \cref{eq:reflection}, \(P_{2m}\) changes sign under that map, so invariance would imply that \(P_{2m}\) vanishes identically. For instance, \(h_2(1)=h_2(-3)=3\), while \(P_2(1)=6\) and \(P_2(-3)=-6\).
+\end{proof}
+
+The first reduced polynomials of degree at least two follow by substituting the respective values of \(k\) into \cref{eq:reduction-odd}.
+\begin{equation}\label{eq:first-reductions}
+\begin{aligned}
+ Q_2(y)&=y(y+2),                 & Q_3(y)&=y(y+4)(y+6),\\
+ Q_4(y)&=y(y+6)(y+10)(y+12),     & Q_5(y)&=y(y+8)(y+14)(y+18)(y+20).
+\end{aligned}
+\end{equation}
+For real levels the change of variable also requires \(y\geq y_0\), since the two inverse branches of \(h_k\) are real precisely on this range. They meet at \(y=y_0\). The subsequent equation in \(x\) is quadratic for each retained value of \(y\).
+
+\subsection{Uniqueness and exception}
+
+A polynomial \(F\) over \(\Q\) is decomposable if \(F=G_1\circ G_2\) for polynomials \(G_1,G_2\in\Q[x]\) both of degree greater than one. Two such decompositions are equivalent if one is obtained from the other by an affine change \(u\mapsto\alpha u+\beta\), \(\alpha\ne0\), of the intermediate variable \(u\), with the inverse change applied at the input of the outer polynomial. Hajdu and Papp \cite[Theorem~2.3]{HajduPapp2020} use \(f_{K,j}\) for the product with term \(x+jd\) omitted from the \(K\) terms \(x,x+d,\ldots,x+(K-1)d\), with a nonzero integer step \(d\). For \(d=1\), the dictionary is
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Consecutive product & Hajdu and Papp's notation\\
+\midrule
+Full product \(P_k(x)\) & \(f_{k+2,0}(x-1)\)\\
+Full product at \(x+1\) & \(f_{k+2,0}(x)=P_k(x+1)\)\\
+Product without the center \(P_{2m}(x)/(x+m)\) & \(f_{2m+1,m}(x)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the endpoint case of their theorem, an odd ambient length \(K=k+2\) is equivalent to an odd \(k\) and an even number \(k+1\) of factors.
+
+\begin{theorem}[Rational decompositions]\label{thm:decomposition}
+For even \(k\), the polynomial \(P_k\) is indecomposable over \(\Q\). For odd \(k=2m-1\) with \(m\geq2\), every nontrivial decomposition over \(\Q\) is equivalent to \(Q_m\circ h_k\). The companion polynomial obtained by omitting the center in \cref{eq:reduction-even} is decomposable for \(m\geq2\) as \(G_m\circ h_{2m}\). Apart from the exceptional cubic inner factor for \(m=3\), every nontrivial companion decomposition is equivalent to this quadratic pairing.
+\end{theorem}
+
+The full-product statements are the endpoint cases of Hajdu and Papp's Theorem~2.3 under the dictionary above. They also follow from the classification of the falling factorial by Bilu, Brindza, Kirschenhofer, Pint\'er, and Tichy \cite[Theorem~4.3]{BiluEtAl2002}, by translating the falling factorial of degree \(k+1\) by \(k\). The affine change from the squared centered coordinate to \(h_k\) subtracts \(k^2/4\) and leaves the decomposition class unchanged. The companion statement follows from the central-omission case of Hajdu and Papp's result, with center \(-m\) as dictated by the surviving shifts. At \(m=1\), both quadratic pairing formulas have a linear outer polynomial, and the resulting quadratic is indecomposable.
+
+For the exceptional companion \(f_{7,3}\), take \(t=x+3\) and \(y=h_6(x)=t^2-9\). The three reflected pairs give the product \((t^2-1)(t^2-4)(t^2-9)\). Multiplying out gives \(t^6-14t^4+49t^2-36\), so the companion has the two forms
+\begin{equation}\label{eq:exceptional-product}
+\begin{aligned}
+ f_{7,3}(x)&=x(x+1)(x+2)(x+4)(x+5)(x+6)\\
+           &=y(y+5)(y+8)=(t^3-7t)^2-36\\
+           &=(x^3+9x^2+20x+6)^2-36 .
+\end{aligned}
+\end{equation}
+The inner degrees are two and three, so an affine change cannot make the decompositions equivalent. Restoring the central factor gives the identity for the seven-factor product
+\begin{equation}\label{eq:seven}
+ P_6(x)=t\bigl[(t^3-7t)^2-36\bigr].
+\end{equation}
+Expansion gives \(t^7-14t^5+49t^3-36t\), also obtained by multiplying the four factors \(t,t^2-1,t^2-4,t^2-9\).
+
+\subsection{Equal symmetric sums}
+
+A setting for the general grouping criterion is a subset \(A\) of the integers from \(1\) through \(N\), where \(N\) is a positive integer. Let \(f_A(X)=\prod_{a\in A}(X-a)\). Write \(A_1,\ldots,A_b\) for classes of a possible partition of \(A\), where \(b\geq2\) and each class has the same cardinality \(\kappa\geq2\). The Prouhet--Tarry--Escott condition is that their elementary symmetric sums \(\sigma_1,\ldots,\sigma_{\kappa-1}\) be common to the classes. Over \(\Q\), Newton's identities make this equivalent to equality of the first \(\kappa-1\) power sums. Theorem~2.2 of Hajdu, Papp, and Tijdeman \cite{HajduPappTijdeman2022}, applied to this fixed set, characterizes decomposition of \(f_A\) over \(\Q\) by the existence of such a partition.
+
+For the construction, put \(F_j(X)=\prod_{a\in A_j}(X-a)\) for each class. The shared symmetric sums make all nonconstant coefficients of the \(F_j\) identical. Thus \(H(X)=F_1(X)-F_1(0)\) is independent of the choice of class used to define it. With \(U\) the intermediate variable, multiplication gives
+\begin{equation}\label{eq:partition}
+ H(X)=\prod_{a\in A_1}(X-a)-\prod_{a\in A_1}(-a),
+ \qquad K(U)=\prod_{j=1}^{b}\left(U+\prod_{a\in A_j}(-a)\right),
+ \qquad f_A=K\circ H.
+\end{equation}
+For completeness we sketch the converse argument of \cite[Theorem~2.2]{HajduPappTijdeman2022}. Take a nontrivial rational decomposition \(f_A=K\circ H\) and normalize \(H\) to be monic by rescaling the intermediate variable. Factoring \(K\) over \(\C\) expresses \(f_A\) as a product of \(H(X)-\gamma\) over the roots \(\gamma\) of \(K\), with no repeated factor because \(f_A\) has simple roots. Each factor has degree \(\kappa=\deg H\) and has its roots among \(A\). The coefficients apart from the constant term coincide across the factors, which gives the required symmetric sums by comparing coefficients. This recovers the fixed-set equivalence of \cite[Theorem~2.2]{HajduPappTijdeman2022}.
+
+For \(\kappa=2\), only \(\sigma_1\), the ordinary sum, is constrained. Taking \(A=\{1,\ldots,k+1\}\) and \(X=x+k+1\) identifies \(f_A(X)=P_k(x)\), since the shift \(j\) corresponds to \(a=k+1-j\). Then the equal-sum pairs give exactly \cref{eq:pair}. Six consecutive shifts \(0,1,2,3,4,5\) cannot be divided into two triples with the same sum, since their total is \(15\). This rules out an inner cubic for \(P_5\), whereas the omission in \cref{eq:exceptional-product} allows the triples \(\{0,4,5\}\) and \(\{1,2,6\}\), with equal sum \(9\) and equal second symmetric sum \(20\). If \(r=N-\lvert A\rvert\) elements are omitted and \(N>2r^{3/2}+5r+8\), Theorem~2.1 of Hajdu, Papp, and Tijdeman states that any partition of the prescribed type has \(\kappa=2\), with each pair symmetric about the mean of \(A\).
+
+\subsection{Arithmetic progression scaling}
+
+For a nonzero step \(d\), extracting one factor \(d\) from every linear term gives
+\begin{equation}\label{eq:scaling}
+ \prod_{j=0}^{k}(x+jd)=d^{k+1}P_k(x/d).
+\end{equation}
+For real \(d\) this transports the real-root count and multiplicities by \(x\mapsto x/d\) and \(a\mapsto a/d^{k+1}\), with the interval order reversed when \(d<0\). Rational nonzero \(d\) yields an equivalence over \(\Q\) by linear substitutions of the variable and level, so the classification of decompositions and the arithmetic monodromy group also transport. For complex nonzero \(d\), the corresponding changes give the geometric monodromy equivalence.
+\section{Four and six factors}
+\label{sec:examples}
+The cases of four and six factors give a quadratic and a cubic in the auxiliary variable, respectively. In either case, the inverse substitution restricts which real roots of the reduced equation lift to real roots of the original polynomial. This restriction adds a critical level at the center of the reflection, in addition to the levels inherited from the reduced polynomial.
+
+\subsection{Quartic reduction}
+For $k=3$, pair the outer and inner factors and set $y=h_3(x)=x^2+3x$. The reduced equation is
+\begin{equation}
+\label{eq:quartic-auxiliary}
+ P_3(x)=y(y+2),\qquad y^2+2y-a=0.
+\end{equation}
+For $a\geq -1$, set $b=-1+\sqrt{1+a}$ and $c=-1-\sqrt{1+a}$. The corresponding root formulas are
+\begin{equation}
+\label{eq:quartic-roots}
+\begin{aligned}
+ x_{1,2}&=\frac{-3\pm\sqrt{9+4b}}{2}=\frac{-3\pm\sqrt{5+4\sqrt{1+a}}}{2},\\
+ x_{3,4}&=\frac{-3\pm\sqrt{9+4c}}{2}=\frac{-3\pm\sqrt{5-4\sqrt{1+a}}}{2}.
+\end{aligned}
+\end{equation}
+The branch through $b$ gives two distinct real roots for every $a\geq -1$. The branch through $c$ gives real roots precisely for $-1\leq a\leq9/16$.
+
+\subsection{Quartic critical levels}
+Expanding $y(y+2)$ with $y=x^2+3x$ gives $P_3(x)=x^4+6x^3+11x^2+6x$. Adding one to the same expression gives the square identity
+\begin{equation}
+\label{eq:quartic-square}
+ P_3(x)+1=(x^2+3x+1)^2.
+\end{equation}
+In the centered coordinate $t=x+3/2$, the quantity $x^2+3x+1$ is $t^2-5/4$. Thus
+\begin{equation}
+\label{eq:quartic-centered}
+ P_3(x)=(t^2-5/4)^2-1.
+\end{equation}
+Its derivative is $4t(t^2-5/4)$ because $dt/dx=1$. The two minima at $t=\pm\sqrt{5}/2$ have level $-1$. They give double roots at that level by \cref{eq:quartic-square}. The central maximum $t=0$ has level $9/16$. Subtracting this level gives $P_3(x)-9/16=t^2(t^2-5/2)$, with one central double root and two simple roots. Away from these levels, the entries in \cref{tab:quartic-counts} follow by checking the two radicals in \cref{eq:quartic-roots}. The graph in \cref{fig:quartic} gives the same counts by intersections with horizontal lines. The four intersections at $a=0$ are the original zeros $-3,-2,-1,0$. At $a=24$ the auxiliary values are $4$ and $-6$. Only the former satisfies the inverse constraint, giving $x=1$ and $x=-4$.
+
+\begin{table}[htbp]
+\centering
+\caption{Distinct real roots of the quartic $P_3(x)=a$.}
+\label{tab:quartic-counts}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Level & Count & Multiplicities\\
+\midrule
+$a<-1$ & 0 & \textemdash\\
+$a=-1$ & 2 & Two double\\
+$-1<a<9/16$ & 4 & Four simple\\
+$a=9/16$ & 3 & One double at $x=-3/2$ and two simple\\
+$a>9/16$ & 2 & Two simple\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=.90\linewidth,height=5.8cm,
+ xmin=-3.38,xmax=.38,ymin=-1.32,ymax=2.22,
+ axis lines=left,xlabel={$x$},ylabel={$P_3(x)$},
+ xtick={-3,-2,-1,0},ytick={-1,0,.5625},
+ yticklabels={$-1$,$0$,$9/16$},
+ tick align=outside,minor tick num=0,
+ tick label style={font=\small},label style={font=\small}]
+ \addplot[gray!70,dashed,domain=-3.38:.38,samples=2] {-1};
+ \addplot[gray!70,dashed,domain=-3.38:.38,samples=2] {9/16};
+ \addplot[gray!55,thin,domain=-3.38:.38,samples=2] {0};
+ \addplot[gray!70,densely dotted] coordinates {(-1.5,-1.32) (-1.5,1.65)};
+ \addplot[blue!65!black,very thick,domain=-3.38:.38,samples=221]
+    {x*(x+1)*(x+2)*(x+3)};
+ \addplot[blue!65!black,only marks,mark=*,mark size=1.5pt]
+    coordinates {(-2.618033989,-1) (-1.5,.5625) (-.381966011,-1)};
+ \node[above,font=\small] at (axis cs:-1.5,1.65) {$x=-3/2$};
+\end{axis}
+\end{tikzpicture}
+\caption{Quartic profile. The dashed lines at $-1$ and $9/16$ pass through the critical points, and the dotted line marks the reflection center.}
+\label{fig:quartic}
+\end{figure}
+
+\subsection{Sextic reduction}
+For $k=5$, equal sums of shifts require the pairs $\{0,5\}$, $\{1,4\}$, and $\{2,3\}$. With $y=h_5(x)=x^2+5x$, the three pair products are $y$, $y+4$, and $y+6$. The reduced polynomial $Q_3$ and the resulting equation therefore satisfy
+\begin{equation}
+\label{eq:sextic-reduced}
+ P_5(x)=Q_3(h_5(x)),\qquad Q_3(y)=y(y+4)(y+6)=y^3+10y^2+24y,
+ \qquad Q_3(y)=a.
+\end{equation}
+Define $y_0=-25/4$. Completing the square gives $y-y_0=(x+5/2)^2$, so the inverse relation is
+\begin{equation}
+\label{eq:sextic-inverse}
+ x=\frac{-5\pm\sqrt{25+4y}}{2}.
+\end{equation}
+A real auxiliary root yields two distinct real roots when $y>y_0$, one when $y=y_0$, and none when $y<y_0$. To locate the cubic's extrema, introduce $z=y+10/3$. This translation removes the quadratic term and gives the depressed cubic
+\begin{equation}
+\label{eq:sextic-depressed}
+ Q_3(z-10/3)-a=z^3-\frac{28}{3}z-\left(\frac{160}{27}+a\right)=0.
+\end{equation}
+
+\subsection{Sextic critical levels}
+Let $u=(-10-2\sqrt7)/3$ and $v=(-10+2\sqrt7)/3$ be the zeros of $Q_3'$. Since $Q_3'(y)=3(y-u)(y-v)$, the cubic has a local maximum at $u$ and a local minimum at $v$. At these points the coordinate $z$ satisfies $z^2=28/9$, and hence $z^3-(28/3)z=-56z/9$. Define $A=Q_3(v)$ and $C=Q_3(u)$ as the two extremal levels, and $B=Q_3(y_0)$ as the level at the endpoint of the admissible interval. Using \cref{eq:sextic-depressed} for the extrema and the factored form in \cref{eq:sextic-reduced} at $y_0$ gives
+\begin{equation}
+\label{eq:sextic-levels}
+ A=\frac{-160-112\sqrt7}{27},\qquad
+ B=-\frac{225}{64},\qquad
+ C=\frac{-160+112\sqrt7}{27}.
+\end{equation}
+The orderings are $y_0<u<v$ and $A<B<C$. On the full real line the cubic has three distinct real roots for $A<a<C$, equivalently $|a+160/27|<112\sqrt{7}/27$. To obtain the sextic counts, restrict the cubic to $[y_0,\infty)$. It increases from $B$ to $C$ on $[y_0,u]$, decreases from $C$ to $A$ on $[u,v]$, and increases from $A$ to arbitrarily large values on $[v,\infty)$. Each intersection on these intervals contributes according to \cref{eq:sextic-inverse}, with a common endpoint counted once. The cubic roots at $u$ or $v$ are double because each zero of $Q_3'$ is simple. Their inverse images are double roots of the sextic because $h_5'$ is nonzero there. At $a=B$, the root $y_0$ of $Q_3(y)-B$ is simple since $Q_3'(y_0)>0$. Since $h_5(x)-y_0=(x+5/2)^2$, this root gives a double root at the center. The resulting counts appear in \cref{tab:sextic-counts}.
+
+\begin{table}[htbp]
+\centering
+\caption{Distinct real roots of the sextic $P_5(x)=a$, with $A$, $B$, and $C$ from \cref{eq:sextic-levels}.}
+\label{tab:sextic-counts}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Level & Count & Multiplicities\\
+\midrule
+$a<A$ & 0 & \textemdash\\
+$a=A$ & 2 & Two double\\
+$A<a<B$ & 4 & Four simple\\
+$a=B$ & 5 & Four simple and one double at $x=-5/2$\\
+$B<a<C$ & 6 & Six simple\\
+$a=C$ & 4 & Two simple and two double\\
+$a>C$ & 2 & Two simple\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The quartic and sextic counts in \cref{tab:quartic-counts,tab:sextic-counts} are the cases $k=3$ and $k=5$ of \cref{thm:real-roots}.
+
+\section{Critical values and real roots}\label{sec:realroots}
+The number of real solutions of $P_k(x)=a$ depends on which local extrema reach the level $a$. The zeros of $P_k$ determine the location and sign of each extremum, and the unit spacing of the zeros orders their magnitudes. We derive the count, including tangencies, and give exact and numerical data for the first ten products.
+
+\subsection{Interlacing and ordering}
+Number the intervals between consecutive roots from left to right and call them $J_i$. Write $c_i$ for the critical point in $J_i$, $v_i$ for its value, and $M_i$ for the maximum magnitude on the closed interval. Their existence and uniqueness follow from the derivative count in the next lemma.
+
+\begin{lemma}[Interlacing and signs]\label{lem:interlacing}
+For $1\leq i\leq k$, the interval $J_i=(-k+i-1,-k+i)$ contains exactly one zero $c_i$ of $P_k'$. These zeros exhaust the derivative and are simple. On $J_i$ the sign of $P_k$ is $(-1)^{k-i+1}$. Accordingly $c_i$ is a local minimum when $k-i+1$ is odd and a local maximum when it is even. In either case, $v_i=P_k(c_i)$ and $M_i=|v_i|$.
+\end{lemma}
+
+\begin{proof}
+The distinct roots of $P_k$ are $-k,-k+1,\ldots,0$. By Rolle's theorem, $P_k'$ has a zero between each pair of adjacent roots. The degree of the derivative is $k$, so its zeros are precisely $c_1<\cdots<c_k$, and $P_k''(c_i)\neq 0$ for every $i$. For $x\in J_i$, the negative factors are precisely $x+j$ with $0\leq j\leq k-i$. This count gives the sign, starting with $(-1)^k$ in $J_1$ and alternating thereafter. The product vanishes at the endpoints and retains its sign within the interval, so the unique critical point attains the maximum of $|P_k|$ there. Its value is negative at a local minimum and positive at a local maximum.
+\end{proof}
+
+\begin{lemma}[Unit shift]\label{lem:unitshift}
+For every $x\neq 0$ the products at $x$ and $x+1$ satisfy
+\begin{equation}\label{eq:unit-shift}
+  P_k(x+1)=P_k(x)\frac{x+k+1}{x}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Shifting the argument changes the factor indices from $0,\ldots,k$ to $1,\ldots,k+1$. Thus the first factor $x$ drops out and the new factor is $x+k+1$.
+\end{proof}
+
+\begin{proposition}[Ordering of critical magnitudes]\label{prop:critical-order}
+The critical magnitudes decrease strictly along the left half of the product, and reflection determines the right half of the sequence.
+\begin{equation}\label{eq:critical-order}
+ M_1>M_2>\cdots>M_{\lceil k/2\rceil},\qquad
+ M_{k+1-i}=M_i,\qquad v_{k+1-i}=(-1)^{k+1}v_i.
+\end{equation}
+Here $\lceil k/2\rceil$ is the least integer greater than or equal to $k/2$.
+\end{proposition}
+
+\begin{proof}
+Fix $i$ with $1\leq i<\lceil k/2\rceil$, and take $z\in J_{i+1}$. Then $z-1\in J_i$ and $z-1\neq 0$. By \cref{lem:unitshift}, the ratio of the magnitudes at $z$ and $z-1$ is
+\begin{equation}\label{eq:shift-ratio}
+ \frac{|P_k(z)|}{|P_k(z-1)|}=\frac{z+k}{1-z}.
+\end{equation}
+Both numerator and denominator on the right are positive. The ratio is less than one exactly when $z<-(k-1)/2$. The right endpoint of $J_{i+1}$ is $-k+i+1\leq-(k-1)/2$, since $i+1\leq\lceil k/2\rceil\leq (k+1)/2$. Thus $|P_k(z)|<|P_k(z-1)|\leq M_i$ for every $z\in J_{i+1}$. Taking $z=c_{i+1}$ gives $M_{i+1}<M_i$. Finally, $R_k$ sends $J_i$ onto $J_{k+1-i}$ and takes $c_i$ to the unique critical point there. The relations between the magnitudes and signs now follow from \cref{eq:reflection}.
+\end{proof}
+
+Beukers, Shorey, and Tijdeman \cite[proof of Proposition~3.4]{BeukersShoreyTijdeman1999} use this shift comparison to order the extreme values of the full product. For a product with an omitted term, Hajdu and Papp \cite[proof of Lemma~3.2]{HajduPapp2020} compare $|p_{K,j}(x)|-|p_{K,j}(x-1)|$ and refer the full-product case to that proposition. The full product is the node polynomial for interpolation on $-k,-k+1,\ldots,0$. For a real function with $k+1$ continuous derivatives, the remainder is this polynomial times a derivative factor evaluated at an intermediate point. \Cref{prop:critical-order} orders the magnitudes of the node factor across the grid. Trefethen and Weideman \cite{TrefethenWeideman1991} analyze convergence and the growth of the interpolation operator norm on equally spaced nodes.
+
+\begin{corollary}[Structure of the critical levels]\label{cor:critical-levels}
+If $k=2m-1$, the distinct levels are $v_1,\ldots,v_m$, with strictly decreasing magnitudes. Their signs are negative for odd $i$ and positive for even $i$. The center $c_m=-k/2$ has the value in \cref{eq:center-value}. If $k=2m$, all $k$ critical values are distinct, and the center $-m$ is a simple root of $P_k$.
+\end{corollary}
+
+\begin{proof}
+For odd $k$, reflection fixes $J_m$ and pairs the other intervals with equal signed levels. It fixes the unique critical point of $J_m$. The signs and the strict order of the $m$ magnitudes follow from \cref{lem:interlacing,prop:critical-order}. For even $k$, the only equal magnitudes occur in mirror pairs, and the two levels in each pair have opposite signs. The central factor $x+m$ vanishes at $-m$ while all other factors are nonzero there.
+\end{proof}
+
+To evaluate the fixed critical level for odd $k=2m-1$, set $t=0$ in \cref{eq:pair}. The pair with index $i$ then contributes $-(2m-1-2i)^2/4$. With the odd double factorial defined by $(2m-1)!!=1\cdot 3\cdots(2m-1)$, multiplication gives
+\begin{equation}\label{eq:center-value}
+ v_m=P_{2m-1}(-k/2)
+   =\prod_{i=0}^{m-1}\left[-\frac{(2m-1-2i)^2}{4}\right]
+   =(-1)^m\frac{((2m-1)!!)^2}{4^m}.
+\end{equation}
+For $k=1,3,5,7,9$, the respective values are $-1/4$, $9/16$, $-225/64$, $11025/256$, and $-893025/1024$.
+
+\subsection{Counting level intersections}
+Write $N_k(a)$ for the number of distinct real solutions. For a nonzero level, each bounded part of the graph between the level and a strict extremum contributes two crossings. Equality between an extremum and the level produces a single tangency, while the unbounded parts of the graph give contributions determined by the parity of the degree.
+
+\begin{theorem}[Real-root count]\label{thm:real-roots}
+Write $\#E$ for the number of elements of a finite set $E$. For $a\neq 0$,
+\begin{equation}\label{eq:real-count}
+ N_k(a)=2\,\#\{i:av_i>0,\ |v_i|>|a|\}
+          +\#\{i:v_i=a\}+\epsilon_k(a),
+\end{equation}
+where
+\begin{equation}\label{eq:unbounded-count}
+ \epsilon_k(a)=\begin{cases}
+    1,& k\text{ even},\\
+    2,& k\text{ odd and }a>0,\\
+    0,& k\text{ odd and }a<0.
+  \end{cases}
+\end{equation}
+At $a=0$, the $k+1$ roots are simple. For $a\neq 0$, a root equal to $c_i$ with $v_i=a$ is double, and every other root is simple.
+\end{theorem}
+
+The term $\epsilon_k(a)$ counts one crossing for each unbounded component of $\{x\in\R:P_k(x)>a\}$ when $a>0$ or of $\{x\in\R:P_k(x)<a\}$ when $a<0$.
+
+\begin{proof}
+Take $a>0$ and let $U$ be the open set on which $P_k(x)>a$. It is a finite union of disjoint open intervals because a polynomial meets the level at finitely many points. A simple root of $P_k(x)-a$ is a boundary point of $U$. Any multiple root is among the $c_i$ by \cref{lem:interlacing}. Since its value is positive, it is a strict local maximum at height $a$, with no points of $U$ nearby. It is a double root because $P_k''(c_i)\neq 0$. Each bounded component of $U$ has two finite endpoints at height $a$ and contains a local maximum with value greater than $a$. Consecutive local maxima are separated by a negative local minimum outside $U$, so a component contains at most one such maximum. The right unbounded component lies to the right of $c_k$, a negative local minimum. For odd $k$ there is also a left unbounded component to the left of $c_1$, another negative local minimum. For even $k$ the left tail tends to $-\infty$. Thus no unbounded component contains a local maximum, and the bounded components correspond one-to-one with the maxima above $a$.
+
+For $a<0$, use the open set on which $P_k(x)<a$. Its bounded components contain one minimum each, with the intervening positive maxima outside that set. A negative critical level gives a double root at a local minimum. For odd $k$ both tails tend to $+\infty$, so there are no unbounded components. For even $k$ the left tail tends to $-\infty$, giving one unbounded component to the left of the first critical point, a positive local maximum. The right tail tends to $+\infty$. Each bounded component has two simple boundary roots, each unbounded component has one, and each tangency contributes one distinct double root. This gives \cref{eq:real-count,eq:unbounded-count} for both signs. At zero the factors give the roots directly. The proof also shows that every multiple root over $\C$ is real, since all the zeros of the derivative are real.
+\end{proof}
+
+The bound of two on the multiplicity agrees with the result of Kulkarni and Sury \cite{KulkarniSury2011} for a constant shift of a product with distinct integer roots. The ordering argument uses the stronger assumption that the roots are consecutive.
+
+\begin{corollary}[Attained counts]\label{cor:attained-counts}
+On the connected components of the complement of the critical levels, including the unbounded components, $N_k$ takes every odd value from $1$ to $k+1$ for even $k$, and every even value from $0$ to $k+1$ for odd $k$.
+\end{corollary}
+
+\begin{proof}
+For even $k=2m$, there are $m$ positive critical levels with distinct magnitudes. Moving from large positive $a$ toward zero introduces one pair of crossings at each level. The starting count is one, and each threshold increases the regular count by two. The negative side gives the same counts by reflection. At the thresholds themselves the contribution of a pair is replaced by one, giving all even counts from $2$ to $2m$.
+
+For odd $k=2m-1$, the negative side starts at zero crossings for $a$ sufficiently negative, and the positive side starts at two crossings for $a$ sufficiently positive. Each mirrored pair of extrema crossed toward zero increases the count by four. The resulting regular counts on the negative and positive sides therefore occupy the two even residue classes modulo four up to their respective innermost thresholds. The center has the smallest magnitude, and its level supplies the final increase of two on the side with sign $(-1)^m$. Indeed, immediately on the zero side of the central level the count is $2m$, and immediately on the other side it is $2m-2$. On the side of the opposite sign all thresholds occur in mirrored pairs, giving a sequence that ends at $2m$. The two sequences yield every even count from $0$ to $2m$. A tangency at any noncentral critical level occurs in a mirrored pair, so the count is even there. At the central level it is $2m-1$, with one double root.
+\end{proof}
+
+\subsection{Exact and numerical levels}
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rrr r@{\qquad\qquad}rrr r}
+\toprule
+$k$ & $i$ & $c_i$ & $v_i$ & $k$ & $i$ & $c_i$ & $v_i$ \\
+\midrule
+1 & 1 & $-0.5$ & $-0.25$ & 8 & 1 & $-7.6993800$ & $4929.1620637$ \\
+\addlinespace[1pt]
+2 & 1 & $-1.5773503$ & $0.3849002$ & & 2 & $-6.6271217$ & $-858.8859763$ \\
+\addlinespace[1pt]
+3 & 1 & $-2.6180340$ & $-1$ & & 3 & $-5.5722773$ & $312.2979536$ \\
+  & 2 & $-1.5$ & $0.5625$ & & 4 & $-4.5235422$ & $-194.3069121$ \\
+\addlinespace[1pt]
+4 & 1 & $-3.6444329$ & $3.6314322$ & 9 & 1 & $-8.7075454$ & $-42900.9199510$ \\
+  & 2 & $-2.5439123$ & $-1.4186966$ & & 2 & $-7.6388594$ & $6555.8993780$ \\
+\addlinespace[1pt]
+5 & 1 & $-4.6634465$ & $-16.9008943$ & & 3 & $-6.5874322$ & $-2054.8865819$ \\
+  & 2 & $-3.5737004$ & $5.0490425$ & & 4 & $-5.5424731$ & $1075.1071549$ \\
+  & 3 & $-2.5$ & $-3.515625$ & & 5 & $-4.5$ & $-872.0947266$ \\
+\addlinespace[1pt]
+6 & 1 & $-5.6780376$ & $95.8419032$ & 10 & 1 & $-9.7145787$ & $416614.4502892$ \\
+  & 2 & $-4.5957820$ & $-23.1489936$ & & 2 & $-8.6488716$ & $-56668.4969251$ \\
+  & 3 & $-3.5306547$ & $12.3587784$ & & 3 & $-7.6002071$ & $15604.4991669$ \\
+\addlinespace[1pt]
+7 & 1 & $-6.6897248$ & $-640.6009504$ & & 4 & $-6.5581832$ & $-7042.3327012$ \\
+  & 2 & $-5.6130703$ & $129.7382834$ & & 5 & $-5.5191071$ & $4804.8650173$ \\
+  & 3 & $-4.5538454$ & $-56.1373330$ & & & & \\
+  & 4 & $-3.5$ & $43.0664063$ & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Critical points and levels for $1\leq k\leq 10$ and $1\leq i\leq\lceil k/2\rceil$.}\label{tab:critical-data}
+\end{table}
+
+\Cref{tab:critical-data} records the critical points and values on the left half of each product, including the center when $k$ is odd. The other half follows from \cref{prop:critical-order}. For $k=2$, $c_1=-1-1/\sqrt{3}$ and $v_1=2\sqrt{3}/9$. For $k=3$, $c_1=-3/2-\sqrt{5}/2$, $v_1=-1$, and $v_2=9/16$, as in \cref{sec:examples}. For $k=5$, the levels on the left half in order of their critical points are $A,C,B$ in the notation of \cref{eq:sextic-levels}, with the corresponding graph and level lines shown in \cref{fig:sextic-levels}.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=.90\linewidth, height=5.8cm,
+  axis lines=left, xlabel={$x$}, ylabel={$P_5(x)$},
+  xmin=-5.16, xmax=.52, ymin=-19, ymax=11,
+  xtick={-5,-4,-3,-2,-1,0}, ytick={-15,-10,-5,0,5,10},
+  tick label style={font=\small}, label style={font=\small},
+  samples=241,
+]
+\addplot[gray!75, dashed, domain=-5.16:.23, samples=2] {-16.9008943274};
+\addplot[gray!75, dashed, domain=-5.16:.23, samples=2] {-3.515625};
+\addplot[gray!75, dashed, domain=-5.16:.23, samples=2] {5.0490424755};
+\addplot[gray!75, densely dotted] coordinates {(-2.5,-19) (-2.5,11)};
+\addplot[blue!65!black, very thick, domain=-5.16:.16]
+  {x*(x+1)*(x+2)*(x+3)*(x+4)*(x+5)};
+\addplot[only marks, mark=*, mark size=1.6pt, blue!65!black] coordinates {
+ (-4.6634465,-16.9008943) (-3.5737004,5.0490425) (-2.5,-3.515625)
+ (-1.4262996,5.0490425) (-.3365535,-16.9008943)
+};
+\node[anchor=west,font=\small] at (axis cs:.24,-16.9008943) {$A$};
+\node[anchor=west,font=\small] at (axis cs:.24,-3.515625) {$B$};
+\node[anchor=west,font=\small] at (axis cs:.24,5.0490425) {$C$};
+\end{axis}
+\end{tikzpicture}
+\caption{The sextic $P_5$ with critical levels $A<B<C$. Reflection about $x=-5/2$ pairs the outer minima at $A$ and the maxima at $C$. The minimum at $B$ lies on the reflection axis.}\label{fig:sextic-levels}
+\end{figure}
+
+\begin{figure}[H]
+{\normalfont\normalsize
+\Cref{fig:critical-magnitudes} displays the magnitudes for $k=9$ on a logarithmic scale. Every pair of values at mirrored indices agrees, while the center gives the smallest value. The base-ten logarithm separates the range of magnitudes in a single plot.
+\par}
+\medskip\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=.90\linewidth, height=5.2cm, axis lines=left,
+  xlabel={Interval index $i$}, ylabel={$\log_{10}M_i$},
+  xmin=.65, xmax=9.35, ymin=2.7, ymax=4.86, xtick={1,...,9},
+  ytick={3,3.5,4,4.5}, ymajorgrids=true, grid style={gray!24},
+  tick label style={font=\small}, label style={font=\small},
+]
+\addplot[gray!75, densely dotted] coordinates {(5,2.7) (5,4.86)};
+\addplot[blue!65!black, very thick, mark=*, mark size=1.75pt] coordinates {
+  (1,4.63246660513) (2,3.81663227926) (3,3.31278785628)
+  (4,3.03145175214) (5,2.94056366038) (6,3.03145175214)
+  (7,3.31278785628) (8,3.81663227926) (9,4.63246660513)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Logarithms of the critical magnitudes for $P_9$. The index $i=5$ corresponds to the center, and $i$ and $10-i$ correspond to reflected intervals. The line segments guide the eye between integer indices.}\label{fig:critical-magnitudes}
+\end{figure}
+
+\begin{samepage}
+\subsection{Five and eight factors}
+For five factors, set $t=x+2$. The product becomes $P_4(x)=t^5-5t^3+4t$. At its critical points, differentiating with respect to $t$ and solving the resulting quadratic in $t^2$ gives $t^2=(15\mp\sqrt{145})/10$. At these points the derivative relation reduces the value to $P_4(x)=t(16/5-2t^2)$. Define $L_1=M_2$ and $L_2=M_1$ so that $0<L_1<L_2$. Substitution gives their exact expressions,
+\begin{align}
+ L_1&=\sqrt{\frac{15-\sqrt{145}}{10}}\,\frac{\sqrt{145}+1}{5}
+     \approx 1.4187,\label{eq:five-inner}\\
+ L_2&=\sqrt{\frac{15+\sqrt{145}}{10}}\,\frac{\sqrt{145}-1}{5}
+     \approx 3.6314.\label{eq:five-outer}
+\end{align}
+\end{samepage}
+Because $P_4$ is odd about its center, $a$ and $-a$ have identical counts and multiplicities. The result of applying \cref{thm:real-roots} at zero and across the two nonzero magnitudes is given in \cref{tab:five-factors}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Level & Distinct roots & Simple & Double \\
+\midrule
+$a=0$ & 5 & 5 & 0 \\
+$0<|a|<L_1$ & 5 & 5 & 0 \\
+$|a|=L_1$ & 4 & 3 & 1 \\
+$L_1<|a|<L_2$ & 3 & 3 & 0 \\
+$|a|=L_2$ & 2 & 1 & 1 \\
+$|a|>L_2$ & 1 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Root counts and multiplicities for $P_4(x)=a$.}\label{tab:five-factors}
+\end{table}
+
+For eight factors, the distinct levels in increasing order are $v_1=v_7\approx-640.601$, $v_3=v_5\approx-56.137$, $v_4=11025/256\approx43.066$, and $v_2=v_6\approx129.738$. The paired levels account for two double roots whenever attained, and the central level gives a single double root at $x=-7/2$. \Cref{tab:eight-factors} uses the exact levels as interval endpoints.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Level & Distinct roots & Simple & Double \\
+\midrule
+$a<v_1$ & 0 & 0 & 0 \\
+$a=v_1$ & 2 & 0 & 2 \\
+$v_1<a<v_3$ & 4 & 4 & 0 \\
+$a=v_3$ & 6 & 4 & 2 \\
+$v_3<a<v_4$ & 8 & 8 & 0 \\
+$a=v_4$ & 7 & 6 & 1 \\
+$v_4<a<v_2$ & 6 & 6 & 0 \\
+$a=v_2$ & 4 & 2 & 2 \\
+$a>v_2$ & 2 & 2 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Root counts and multiplicities for $P_7(x)=a$. The interval $v_3<a<v_4$ includes zero.}\label{tab:eight-factors}
+\end{table}
+
+The four- and six-factor cases of the same theorem are recorded in \cref{tab:quartic-counts,tab:sextic-counts}.
+
+\section{Galois groups and radicals}
+\label{sec:galois}
+
+The ordering of the critical values determines how the roots of $P_k(x)-s$ are permuted when the level $s$ moves in the complex plane. For an odd number of factors, the critical points give individual exchanges of roots. For an even number of factors, reflection preserves pairs of roots, and the central critical point gives an exchange within a single pair. This section computes the two groups, relates them to solvability by radicals, and certifies the groups at four rational levels by reduction modulo primes.
+
+\subsection{Monodromy and composition}
+\label{subsec:monodromy-background}
+
+Let $f\in\Q[x]$ have degree $n$, and let $s$ be an indeterminate. The splitting field of $f(x)-s$ is the field obtained by adjoining all $n$ roots to the base field. The Galois group permutes these roots. With base field $\Q(s)$ it is the \emph{arithmetic monodromy group}, and with base field $\C(s)$ it is the \emph{geometric monodromy group}. After identifying the roots in a common algebraically closed field containing $\C(s)$, the latter acts as a subgroup of the former. Indeed, any automorphism of the splitting field over $\C(s)$ preserves the field generated by the same roots over $\Q(s)$, and its permutation determines the automorphism. The polynomial $f(x)-s$ is irreducible over each of these fields. In the two-variable polynomial ring its quotient ring is the polynomial ring in $x$, by eliminating $s$. Gauss's lemma then gives irreducibility over the corresponding rational function field. Both groups are therefore transitive on the roots.
+
+Over $\C$, the geometric group also describes the permutations obtained by analytic continuation of the $n$ inverse branches of $f$ around loops in the plane of levels. The finite \emph{branch values} are the values $f(c)$ with $f'(c)=0$. Remove these values from the plane of levels. Away from them, every root of $f(x)-s$ is simple and admits a local analytic continuation by the inverse function theorem. The fundamental group of the plane with finitely many points removed is generated by loops that go from a common base level to a small circle around one removed value, travel once around that circle and return to the base level. Thus the permutations from those loops generate the geometric group \cite[Chapter~6]{Serre2008}. The subgroup generated by such a permutation is an \emph{inertia group} at the chosen branch value. If the fiber over a branch value $b$ has precisely one double root $c$ and its other roots are simple, then $f(x)-b=(x-c)^2g(x)$ for a polynomial $g$ with $g(c)\ne0$. A local analytic square root of $g$ makes $f(x)-b$ the square of an analytic coordinate. A loop around $b$ exchanges the two inverse branches at $c$ and leaves the others fixed, so its permutation is a transposition.
+
+A polynomial is \emph{Morse} if the zeros of its derivative in an algebraic closure are simple and their images under the polynomial are pairwise distinct. Serre's Theorem~4.4.5 states that if $K$ is a field of characteristic zero, or of prime characteristic $p$ with $p\nmid n$, and $f\in K[x]$ is a Morse polynomial of degree $n$, the Galois group of $f(x)-s$ over $K(s)$ is the full symmetric group $S_n$ on the $n$ roots \cite{Serre2008}. Serre attributes the characteristic-zero result to Hilbert \cite{Hilbert1892}. For a polynomial $f$ of degree $n$ over $\mathbb{F}_p$ with $p>n$, Birch and Swinnerton-Dyer record Davenport's discriminant criterion for the group over $\mathbb{F}_p(s)$ to be $S_n$. The criterion is that the discriminant in $s$ of the polynomial $\operatorname{disc}_x(f(x)-s)$ be nonzero \cite[Lemma~1]{BirchSwinnertonDyer1959}.
+
+If $f=g\circ h$, the roots of $f(x)-s$ are partitioned into the equal-size fibers of $h$, one over each root $y_i$ of $g(y)-s$. The group permutes these fibers, so they form a block system. Over a field $K$ of characteristic zero, let $H$ be the Galois group of $h(x)-y$ over $K(y)$, where $y$ is indeterminate, and let $G$ be that of $g(y)-s$ over $K(s)$. The group of the composition embeds in $H\wr G$, with independent actions of $H$ within blocks and the action of $G$ on the blocks. For each $y_i$, the isomorphism $K(y)\to K(y_i)$ given by $y\mapsto y_i$ extends to the respective splitting fields, identifying the roots of $h(x)-y$ with the roots of $h(x)-y_i$ in the corresponding block. Under these identifications, an automorphism moving one block to another fixes $K(y)$ and acts through an element of $H$, and its block permutation belongs to $G$. For $m$ blocks of size two, the permutations of the $2m$ roots preserving the block system form the imprimitive wreath product $C_2\wr S_m$, where $C_2$ is the cyclic group of order two. Each pair can be flipped independently, giving the normal subgroup $C_2^m$, and the quotient $S_m$ acts by permuting the pairs and hence the coordinates of $C_2^m$. Thus $C_2\wr S_m=C_2^m\rtimes S_m$ has order $2^m m!$.
+
+\subsection{Groups of consecutive products}
+\label{subsec:monodromy-groups}
+
+\begin{theorem}[Monodromy groups]
+\label{thm:monodromy}
+For the consecutive product $P_k$ with $k\ge 1$, the arithmetic and geometric monodromy groups agree as permutation groups on the roots of $P_k(x)-s$. Their common value is
+\begin{equation}
+\label{eq:monodromy-groups}
+\Gal\bigl(P_k(x)-s\,/\,\Q(s)\bigr)=
+\begin{cases}
+S_{k+1}, & k\text{ even},\\
+C_2\wr S_m, & k=2m-1.
+\end{cases}
+\end{equation}
+In the second case, the action has $m$ blocks of the form $\{x,R_k(x)\}$.
+\end{theorem}
+
+\begin{proof}
+For even $k$, the critical points are simple by \cref{lem:interlacing} and their critical values are pairwise distinct by \cref{cor:critical-levels}. Hence $P_k$ is Morse. Serre's theorem over $\C$ gives the full symmetric group, which is also the largest possible arithmetic permutation group on $k+1$ roots.
+
+For odd $k=2m-1$, use the composition $P_k=Q_m\circ h_k$ of \cref{thm:reduction}. The roots of $Q_m$ are the numbers $-i(k-i)$ for $0\le i\le m-1$. They decrease strictly as $i$ increases, since the increments of $i(k-i)$ are positive in this range, and their least value is $-(k^2-1)/4$. The minimum $y_0=-k^2/4$ of $h_k$ lies strictly to their left. For $m\ge2$, the derivative $Q_m'$ has $m-1$ distinct simple real roots by Rolle's theorem and the degree bound. They lie between the roots of $Q_m$, and therefore to the right of $y_0$. For each such root $\eta$, the equation $h_k(x)=\eta$ has two distinct real roots related by $R_k$. The chain rule makes both points critical for $P_k$, with the same critical value $Q_m(\eta)$. Distinct roots $\eta$ give distinct reflection pairs, whose critical values differ by \cref{prop:critical-order,cor:critical-levels}. Thus $Q_m$ is Morse, and its geometric monodromy group is $S_m$. For $m=1$, $Q_1$ is linear and its group is the trivial group $S_1$.
+
+The roots of $Q_m(y)-s$ label the blocks of $P_k(x)-s$ because $h_k$ is quadratic. The splitting field of $Q_m(y)-s$ over $\C(s)$ is the subfield generated by the images under $h_k$ of all the roots of $P_k(x)-s$. This subfield is Galois, so restriction from the larger splitting field is surjective. Consequently, the geometric group of $P_k$ acts on the blocks as the full $S_m$.
+
+The central critical point $c_m=-k/2$ is the unique point where $h_k'$ vanishes. Since $Q_m'(y_0)\ne0$, it is a simple critical point of $P_k$. Its critical value $v_m$ differs from the values at all noncentral critical points by \cref{cor:critical-levels}. At this level, the two coalescing roots belong to one block because the branch of $Q_m(y)=s$ through $y_0$ is locally single-valued when $Q_m'(y_0)\ne0$. The local permutation at $v_m$ therefore flips that block and fixes every other root. Conjugating this permutation by elements that take its block to each of the others gives all $m$ independent flips. The geometric group contains the full flip subgroup and surjects onto $S_m$, so it has order at least $2^m m!$. The block system is defined by the rational polynomial $h_k$, so both the arithmetic and geometric groups are contained in $C_2\wr S_m$. The order proves equality in both cases.
+\end{proof}
+
+The computation in \cref{thm:monodromy} is an application of the Hilbert--Serre theorem. The full-product critical-value ordering and the distinctness of the critical values for the reduced polynomial occur in Proposition~3.4 and Corollary~3.5, respectively, of Beukers, Shorey, and Tijdeman \cite{BeukersShoreyTijdeman1999}. The identification of the entire wreath product uses the inertia at the central level. A targeted literature search did not locate an explicit statement for the consecutive product family. Pointers to earlier treatments of this specific family would be welcome.
+
+\subsection{Radical solutions}
+\label{subsec:radical-solutions}
+
+By Galois's criterion, an equation over a field of characteristic zero is solvable by radicals exactly when its Galois group is solvable \cite{Cox2012}, with $S_j$ solvable exactly for $j\leq4$ and $C_2\wr S_m$ solvable exactly when $S_m$ is because its base group $C_2^m$ is abelian.
+
+Here \emph{generic rational levels} means all $a\in\Q$ outside a thin set in the sense of Hilbert's irreducibility theorem \cite{Hilbert1892,Serre2008}. On the rational affine line a thin set is contained in a finite union of finite sets and images of rational points under generically finite maps of degree greater than one from integral curves to the line. These maps need to be dominant and separable, as holds for nonconstant maps of curves in characteristic zero. In the form used here, a monic irreducible polynomial over $\Q(s)$ keeps its Galois group over $\Q$ under specialization outside a thin set \cite[Chapter~3]{Serre2008}. The excluded set can include critical levels, where a multiple root occurs. The Hilbert property of the rational line implies that the complement of a thin set is infinite.
+
+\begin{corollary}[Generic radical solvability]
+\label{cor:radicals}
+For a generic rational level $a$, the equation $P_k(x)=a$ is solvable by radicals exactly for the factor counts
+\begin{equation}
+\label{eq:radical-counts}
+n=k+1\in\{1,2,3,4,6,8\},
+\end{equation}
+where $n=1$ denotes the linear extension $P_0(x)=x$.
+\end{corollary}
+
+\begin{proof}
+The specialization theorem applies to the monic irreducible polynomial $P_k(x)-s$. For odd $n$, \cref{thm:monodromy} gives $S_n$, so the solvable cases are $n=1$ and $n=3$, with $n=1$ covered directly. For even $n=2m$, the theorem gives $C_2\wr S_m$. The criterion for this group is $m\le4$, which yields $n=2,4,6,8$.
+\end{proof}
+
+The six- and eight-factor formulas are explicit radical towers. For six factors, put $z=y+10/3$ as in the depressed cubic of \cref{sec:examples}, and denote its linear and constant coefficients by $p_3=-28/3$ and $q_3=-160/27-a$. Let $\Delta_3=(q_3/2)^2+(p_3/3)^3$. Choose $U$ as a cube root of $-q_3/2+\sqrt{\Delta_3}$ and put $V=-p_3/(3U)$. The chosen radicand is nonzero because its product with $-q_3/2-\sqrt{\Delta_3}$ is $-(p_3/3)^3\ne0$. For a primitive cube root of unity $\omega$, Cardano's formula gives the three reduced roots
+\begin{equation}
+\label{eq:cardano-tower}
+y_j=-\frac{10}{3}+\omega^j U+\omega^{-j}V,
+\qquad j=0,1,2.
+\end{equation}
+The equations $U^3+V^3=-q_3$ and $UV=-p_3/3$ verify the formula by cubing the sum. The final step gives $x=(-5\pm\sqrt{25+4y_j})/2$ for each $j$.
+
+For eight factors, $Q_4(y)=y(y+6)(y+10)(y+12)$. With $z=y+7$ the reduced equation is $z^4-42z^2-64z+105-a=0$. In Ferrari's method one selects a parameter $w$ so that, after completing a square, the remaining quadratic polynomial in $z$ is itself a square. For these coefficients, choose a root $w$ of the resolvent cubic
+\begin{equation}
+\label{eq:ferrari-resolvent}
+w^3-84w^2+(1344+4a)w-4096=0.
+\end{equation}
+Cardano's method applied to this cubic gives $w$ by radicals, and its constant term ensures $w\ne0$. For a chosen square root of $w$, the quartic equation is equivalent to
+\begin{equation}
+\label{eq:ferrari-squares}
+\left(z^2+\frac{w-42}{2}\right)^2
+ =\left(\sqrt{w}\,z+\frac{32}{\sqrt{w}}\right)^2.
+\end{equation}
+Indeed, the coefficient of $z^2$ after subtracting the right-hand side is $-42$, the linear coefficient is $-64$, and the resolvent gives the constant term $105-a$. Taking both signs gives two quadratics for $z$. For each root one recovers $y=z-7$ and then $x=(-7\pm\sqrt{49+4y})/2$. This displays the cubic, quadratic and final quadratic steps.
+
+\subsection{Certified rational levels}
+\label{subsec:certified-levels}
+
+Write $H_{n,a}(x)=P_{n-1}(x)-a$ for the specialized polynomial with $n$ factors. At the integer levels used below it is monic with integer coefficients. Dedekind's criterion in the form used here concerns a monic polynomial over the integers and a prime $p$ that does not divide its discriminant. If its reduction over the field $\mathbb{F}_p$ of $p$ elements has distinct irreducible factors, then the degrees of those factors give the cycle lengths of an element of the rational Galois group \cite{Cox2012}.
+
+A transitive group of prime degree is primitive, a transitive group of degree $n$ containing a single $\ell$-cycle with $\ell$ prime and $\ell>n/2$ is primitive, and a primitive subgroup of $S_n$ containing a transposition equals $S_n$ (see \cite[Chapter~4]{Serre2008} and \cite[Chapter~14]{Cox2012}).
+
+\Cref{tab:galois-certificates} gives the primes for the four certificates. At the prime $q$ in the table, $H_{n,a}$ reduces to a monic irreducible polynomial, which proves rational irreducibility and therefore transitivity. The table also records the degrees of the distinct irreducible factors at the Frobenius prime $p$. In the first row this pattern gives a transposition directly. In the two degree-seven rows the fifth power of the element of type $(5,2)$ is a transposition. In the last row the square of an element of type $(5,2,1,1)$ is a $5$-cycle, and its fifth power is a transposition. Since $5>9/2$, the degree-nine group is primitive. All four groups are therefore symmetric.
+
+\begin{table}[htbp]
+\centering
+\caption{Irreducibility primes $q$ and Frobenius primes $p$ for four rational Galois groups. The polynomial in the third column is the reduction of $H_{n,a}$ modulo $q$.}
+\label{tab:galois-certificates}
+\small
+\begin{tabular}{@{}rrlrrlc@{}}
+\toprule
+$n$ & $a$ & Reduction modulo $q$ & $q$ & $p$ & Factor degrees at $p$ & Group \\
+\midrule
+5 & 1 & $x^5+x^3+1$ & 2 & 79 & $(2,1,1,1)$ & $S_5$ \\
+7 & 1 & $x^7+x^6+x^5+x^4+1$ & 2 & 101 & $(5,2)$ & $S_7$ \\
+7 & 2 & $x^7-x-2$ & 7 & 5 & $(5,2)$ & $S_7$ \\
+9 & 1 & $x^9+x^5+1$ & 2 & 29 & $(5,2,1,1)$ & $S_9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A monic polynomial $F$ of degree $d\ge1$ over $\mathbb{F}_q$ is irreducible precisely when $F$ divides $x^{q^d}-x$ and $\gcd(F,x^{q^{d/\ell}}-x)=1$ for each prime divisor $\ell$ of $d$. In each row of \cref{tab:galois-certificates}, the residue of $x^{q^d}$ modulo $F$ is $x$. The residues of $x^{q^{d/\ell}}$ in the four rows, in order, are $x^2$, $x^2$, $x+2$, and $x^8$. Subtracting $x$ gives a polynomial relatively prime to $F$ in each case.
+
+The factorizations at the primes $p$ in the table use coefficients in the indicated finite fields. The same criterion verifies the nonlinear factors, and the factors in each reduction are distinct.
+\begin{align}
+H_{5,1}(x)&=(x+26)(x-18)(x-10)(x^2+12x-25)
+&&\text{in }\mathbb{F}_{79}[x], \label{eq:factor-79}\\
+H_{7,1}(x)&=(x^2+4x+16)
+ (x^5+17x^4-10x^3-2x^2-26x-19)
+&&\text{in }\mathbb{F}_{101}[x], \label{eq:factor-101}\\
+H_{7,2}(x)&=(x^2-2x-2)(x^5-2x^4-2x^3+2x^2-x+1)
+&&\text{in }\mathbb{F}_{5}[x], \label{eq:factor-5}\\
+H_{9,1}(x)&=(x+13)(x-2)(x^2-11x-8)
+ (x^5+7x^4+5x^3-4x-6)
+&&\text{in }\mathbb{F}_{29}[x]. \label{eq:factor-29}
+\end{align}
+The arithmetic in \cref{eq:factor-79,eq:factor-101,eq:factor-5,eq:factor-29} also gives direct checks of the degree patterns without computing a splitting field.
+
+For five factors at $a=2,-1,7$, a computation with SymPy gives $S_5$. For four factors at $a=1,2,7$, a computation with SymPy gives $D_4$, the dihedral group of order eight isomorphic to $C_2\wr S_2$. For six factors at $a=2,-1,7$, a computation with SymPy gives the group of order $48$, namely $C_2\wr S_3\cong C_2\times S_4$. For this last identification, the diagonal flip of all three pairs is central, and the even-weight subgroup of $C_2^3$ is a copy of $C_2^2$ on which $S_3$ permutes the three nonidentity elements. This gives the decomposition into $C_2$ and the semidirect product $C_2^2\rtimes S_3\cong S_4$.
+
+Some rational levels have smaller groups. At $a=0$ the polynomial already splits over $\Q$. At any level $a=P_k(r)$ with $r$ an integer, $r$ is a rational root, and for odd $k$ the reflected value $-k-r$ is another rational root by \cref{eq:reflection}. For four factors at $a=-1$, the specialized polynomial is the square of $x^2+3x+1$. At $a=9/16$, it becomes $t^2(t^2-5/2)=0$ in the centered coordinate. Both of these four-factor specialized polynomials therefore have quadratic splitting fields. For six factors at $a=1$, a computation with SymPy gives a group of order $24$.
+\section{Arithmetic context}\label{sec:arithmetic}
+
+The arithmetic questions concern integer inputs that yield perfect powers or whose product coincides with a value of a second polynomial. Decomposition restricts the ways in which a coincidence can recur infinitely often. The multiplicities of the roots of a shifted product supply further information when the second polynomial is a power.
+
+\subsection{Perfect powers and primes}
+
+Erd\H{o}s and Selfridge proved that a product of two or more consecutive positive integers cannot be an integer power with exponent at least two \cite[Theorem~1]{ErdosSelfridge1975}. In their proof, the case of four factors uses the identity obtained by changing the input of the four-factor product from $x$ to $n+1$,
+\begin{equation}\label{eq:erdos-selfridge}
+  (n+1)(n+2)(n+3)(n+4)=(n^2+5n+5)^2-1.
+\end{equation}
+For an integer $n\geq1$, put $B=n^2+3n$. The unshifted product is then $P_3(n)=B^2+2B$. Since $B>0$, one has $B^2<P_3(n)<(B+1)^2$. This proves the exclusion of squares for four positive factors directly from the composition identity.
+
+The Sylvester--Schur theorem states that if $N$ and $\ell$ are positive integers with $N>\ell$, then at least one of $N,N+1,\ldots,N+\ell-1$ has a prime divisor greater than $\ell$ \cite{Sylvester1892,Schur1929}. Erd\H{o}s gave a shorter elementary proof in 1934 \cite{Erdos1934}. Erd\H{o}s and Selfridge invoke the result at the start of their main argument. A prime greater than the number of factors can divide only one of them, so if the product is a power, that factor must absorb the entire exponent of the prime in the product.
+
+\subsection{Schur's reducibility question}
+
+In 1908 Schur asked about the irreducibility over $\Q$ of products of distinct monic linear polynomials with integer shifts, perturbed by $+1$ or $-1$. As reported by Jones and Lamarche \cite[Introduction]{JonesLamarche2016}, Fl\"ugel proved in 1909 that the polynomial with perturbation $+1$ is reducible exactly when an integer translation puts it into one of the forms $(x-1)^2$ and $(x^2-3x+1)^2$. For the consecutive product of four factors, the exceptional quartic follows by translating the square identity in \cref{sec:examples},
+\begin{equation}\label{eq:flugel-quartic}
+    P_3(x-3)+1=(x^2-3x+1)^2.
+\end{equation}
+
+\subsection{Polynomial value coincidences}
+
+Let $f,g\in\Q[x]$ be nonconstant. Rational pairs have a bounded denominator if there is a single positive integer $D$ for which $Dx$ and $Dy$ are integers for every pair in the set under consideration. Bilu and Tichy give an equivalence for $f(x)=g(y)$ to have infinitely many such pairs. There must be affine polynomials $\lambda,\mu$ of degree one, a polynomial $\varphi$ over $\Q$ and a standard pair $(f_1,g_1)$ over $\Q$ such that
+\begin{equation}\label{eq:bilu-tichy-form}
+    f=\varphi\circ f_1\circ\lambda,
+    \qquad g=\varphi\circ g_1\circ\mu,
+\end{equation}
+and $f_1(x)=g_1(y)$ must itself have infinitely many rational solutions with a bounded denominator. A standard pair belongs, up to interchange, to one of five explicit families in their classification. The family with first member $x^2$, for example, pairs it with a polynomial of the form $(b x^2+c)p(x)^2$, where $b,c$ are nonzero rational constants and $p$ is a nonzero rational polynomial \cite[Section~1 and Theorem~1.1]{BiluTichy2000}. When the left side is $P_k$, \cref{thm:decomposition} restricts the degree of $\varphi$ to $1$ or $k+1$, with the additional possibility $(k+1)/2$ for odd $k\geq3$. In the intermediate-degree case the right side must share the outer polynomial of the quadratic composition, up to an affine change. The cases of degree $1$ and $k+1$ must also be examined, using the standard-pair list or the fact that the inner polynomial is affine, respectively. Thus decomposability controls which classes of the criterion can apply.
+
+For fixed $k$, Kulkarni and Sury describe when $P_k(x)=g(y)$ can have infinitely many rational solutions with a bounded denominator \cite{KulkarniSury2003}.
+
+Hajdu, Papp and Tijdeman treat products from a progression with several omissions. Use $N$ for the number of terms before deletion, $r$ for the number deleted, and $A\subseteq\{1,\ldots,N\}$ for the retained indices, with $|A|=N-r$. For rational $c,d$ with $d\ne0$, let $f_{A,c,d}(x)=\prod_{j\in A}(x-c-jd)$. If $r\geq0$ and $N>2r^{3/2}+5r+8$, their Theorem~2.3 gives finiteness for the integer solutions of $f_{A,c,d}(x)=g(y)$ with $g\in\Q[y]$ and $\deg g\geq2$, outside two types of right-hand side. The first has the form $f_{A,c,d}(T(y))$ for a nonconstant rational polynomial $T$. The second uses the outer polynomial of their centered quadratic decomposition, composed with a nonconstant rational polynomial having at most two roots of odd multiplicity. The second type applies when that quadratic decomposition exists \cite[Corollary~2.1 and Theorem~2.3]{HajduPappTijdeman2022}.
+
+\begin{remark}[On the number of roots of odd multiplicity]\label{rem:odd-multiplicity}
+The published statement of \cite[Theorem~2.1]{HajduPapp2020} allows at most one root of odd multiplicity in the inner polynomial $h$ in parts (ii) and (iii).
+L. Hajdu confirmed that both parts should read \textquotedblleft at most two roots of odd multiplicity,\textquotedblright{} which is the condition the authors proved, and that no corrigendum covers this point \cite{Hajdu2026Communication}.
+The 2021 corrigendum listed in \cite{HajduPapp2020} concerns the dependence on $d$ of the bound in Theorem~2.2.
+The bound of two agrees with \cite[Theorem~2.3(ii)]{HajduPappTijdeman2022}.
+The following Pell example shows why the second root is needed in part~(ii).
+
+Define $\Phi(U)=\prod_{i=0}^4(U-(i+1/2)^2)$, $h(y)=2y^2+1/4$, and $g(y)=\Phi(h(y))$.
+With $K=11\geq8$, $j=0$ and $d=1$, the hypotheses of \cite[Theorem~2.1]{HajduPapp2020} hold.
+The centered factorization gives $f_{11,0}(x)=\Phi((x+11/2)^2)$, so every positive integral power of $3+\sqrt{8}$ gives a solution through the Pell equation $(2x+11)^2-8y^2=1$. The odd first coordinate gives integral $x$.
+Case~(i) is excluded by the double root of $g$ at $y=0$, which comes from the factor $h(y)-1/4=2y^2$.
+Since $g$ and $f_{11,0}$ have the same degree, $g=f_{11,0}\circ T$ would force $T$ to be affine, so $g$ would have only simple roots.
+If $g=\Phi\circ H$, comparison of degrees and leading coefficients forces $H$ to be quadratic with leading coefficient $2$. Both $H(y)$ and $2y^2+1/4$ then tend to $+\infty$, where $\Phi$ is strictly increasing, so $H(y)=2y^2+1/4$ as polynomials. The inner polynomial has two simple roots.
+The Pell family gives infinitely many integer solutions, including $(x,y)=(-4,1),(3,6),(44,35),(283,204)$. At $(3,6)$ the common value is $13!/3!$.
+Thus the bound in part~(ii) must be two, as Hajdu confirmed.
+\end{remark}
+
+\subsection{Shifted powers and omissions}
+
+For a nonzero rational shift $r$ that is not a perfect power in $\Q$, Bilu, Kulkarni and Sury prove a finiteness result for $P_k(x)+r=y^n$ with $x,k,n$ integers, $k\geq1$, $n\geq2$, and $y\in\Q$ \cite[Theorem~1.1]{BiluKulkarniSury2004}. To count solutions while allowing the exponent to vary, take $y\notin\{-1,0,1\}$, since otherwise a single base can give a solution for infinitely many exponents. The hypothesis allows them to exclude levels such as $r=1$, for which $P_3(x)+1$ is already a square of a polynomial. In a separate result, Kulkarni and Sury fix $\ell>2$ distinct nonnegative integer shifts $a_1<\cdots<a_\ell$, a rational $r$ and an integer $n>2$, excluding the pair $n=\ell=4$. They prove an effective height bound for $x\in\mathbb Z$ and $y\in\Q$ satisfying $\prod_{j=1}^{\ell}(x-a_j)+r=y^n$ \cite[Theorem~1]{KulkarniSury2011}. Their use of the simple-or-double root bound shows how the structure of a critical fiber enters an effective argument for powers.
+
+For the single-omission product $f_{K,j}$ in the notation of Hajdu and Papp, fix $K\geq8$, a nonzero integer common difference $d$, rational constants $a,b$ with $a\ne0$, and $0\leq j\leq K-1$. Their Theorem~2.2 bounds $\max(|x|,|y|,n)$ effectively in terms of $K,d,a,b$ for integer solutions of $f_{K,j}(x)=ay^n+b$ with $n\geq2$, using $n\in\{2,3\}$ for $|y|\leq1$ \cite{HajduPapp2020}. The threshold cannot be decreased uniformly to $K=7$. In the unit-step case, \cref{eq:exceptional-product} gives $f_{7,3}(x)=y^2-36$ at every integer $x$ by taking $y=x^3+9x^2+20x+6$. Hajdu, Papp and Tijdeman also give an effective bound for the product $f_{A,c,d}$ under the same hypotheses on $N,r,A,c,d$ used for their coincidence theorem. With $a,b\in\Q$ and $a\ne0$, their Theorem~2.4 bounds $\max(|x|,|y|,n)$ for integer solutions of $f_{A,c,d}(x)=ay^n+b$, $n\geq2$, by a constant depending only on $a,b,c,d,N$, with $n\leq3$ for $|y|\leq1$ \cite{HajduPappTijdeman2022}.
+
+The unshifted problem with one omission has a complete classification for positive consecutive integers. Among products of all but one of at least three consecutive positive integers, Saradha and Shorey give the only perfect-power values as $4!/3=2^3$, $6!/5=12^2$ and $10!/7=720^2$. The odd prime exponents are covered by their 2001 paper and the squares by their 2003 paper \cite{SaradhaShorey2001,SaradhaShorey2003}. These values concern powers of the product itself. The polynomial identity for $f_{7,3}$ concerns shifted powers and therefore gives a separate infinite family.
+\section{Rising and central factorials}\label{sec:factorials}
+
+The rising factorial identifies \(P_k\) with a quotient of gamma functions and the central factorial places its reflected pairs in a standard polynomial sequence. The same reflection appears in the polynomial structure of iterated power sums. These formulas put the substitution \(h_k\) in two settings where the centered coordinate is used without reference to the equation \(P_k(x)=a\).
+
+\subsection{The gamma quotient}
+
+Let \(\Gamma\) denote the gamma function. The rising-factorial formula of the National Institute of Standards and Technology \cite[Equation~5.2.5]{NISTDLMF} follows by applying the functional equation \(\Gamma(z+1)=z\Gamma(z)\) successively at \(z=x,x+1,\ldots,x+k\). For \(x\in\C\) outside the nonpositive integers, this gives
+\begin{equation}\label{eq:gamma}
+ P_k(x)=(x)_{k+1}=\frac{\Gamma(x+k+1)}{\Gamma(x)}.
+\end{equation}
+The polynomial defines the extension through the points excluded from the quotient. In particular the extension vanishes at \(x=0,-1,\ldots,-k\), where one of the factors is zero, and is nonzero at the negative integers below \(-k\), where the gamma poles in the numerator and denominator cancel.
+
+\subsection{Central factorial powers}
+
+For a positive integer \(\ell\) and a variable \(z\), the central factorial with the convention used by Steffensen, Riordan, and Butzer and coauthors \cite{Steffensen1927,Riordan1968,ButzerEtAl1989} is
+\begin{equation}\label{eq:central-definition}
+ z^{[\ell]}=z\prod_{j=1}^{\ell-1}(z+\ell/2-j).
+\end{equation}
+Take \(z=t=x+k/2\) and \(\ell=k+2\). The factors inside the product are then \(x+k+1-j\), with shifts running from \(k\) down to \(0\). This gives the central-factorial identity
+\begin{equation}\label{eq:central-factorial}
+ t^{[k+2]}=t\prod_{j=1}^{k+1}(x+k+1-j)=tP_k(x).
+\end{equation}
+The extra factor \(t\) is part of the central-factorial convention. In particular, when \(k\) is even the central root at \(t=0\) occurs twice on the left-hand side. When \(k\) is odd the additional zero at \(t=0\) accompanies the \(k+1\) nonzero, half-integer roots from \(P_k\).
+
+\subsection{Faulhaber reflection}
+
+For integers \(r\geq1\), \(p\geq1\), and \(n\geq0\), let \(S_{r,p}(n)\) be the \(r\)-fold iterated sum of \(p\)th powers, defined by \(S_{0,p}(n)=n^p\) and \(S_{r,p}(n)=\sum_{j=1}^n S_{r-1,p}(j)\) and continued as a polynomial in \(n\). Knuth's treatment of Faulhaber's formulas \cite{Knuth1993} shows that for odd \(p\) the ratio to \(S_{r,1}\), understood as a polynomial quotient, can be written as a polynomial in the quadratic \(n(n+r)\). This quadratic is unchanged by the reflection \(n\mapsto-r-n\). In the centered variable \(u=n+r/2\), the reflection is \(u\mapsto-u\) and the invariant is \(u^2-r^2/4\). This is the same change of variables as \(R_k\) and \(h_k\) in \cref{eq:reflection,eq:pair}, with the summation order \(r\) in the role of the shift range \(k\).
+
+\section*{Conclusion}
+
+Pairing opposite shifts reduces \(P_k(x)=a\) to a degree-\((k+1)/2\) equation when \(k\) is odd, and isolates the central factor when \(k\) is even. Comparing the critical values on adjacent unit intervals gives the ordering needed to count every real intersection with a horizontal level, with double roots at the tangencies. The resulting branch structure gives the symmetric group in odd degree and the full wreath product on reflected pairs in even degree. Solvability by radicals for generic rational levels follows from those groups.
+
+An explicit earlier statement of the full group formula for this family remains to be located in the literature. Two mathematical directions are the classification of Galois groups at the exceptional rational levels and the extension of the critical-value and group analysis to products with missing terms. The centered omission in \cref{eq:reduction-even,eq:exceptional-product} shows that a missing factor can allow an additional decomposition, which must be taken into account when extending the monodromy calculation.
+
+\appendix
+\section{Computational verification}
+\label{app:computations}
+
+The Python script below uses SymPy to isolate the real zeros of the
+derivative, evaluate their critical values, and print the left-half
+critical data in \cref{tab:critical-data} to seven decimal places. A
+seeded NumPy generator draws 200 levels for each $k=1,\ldots,9$,
+sampling the successive gaps between critical levels and both
+exterior ranges.
+The script converts each draw to a rational level and compares the
+formula in \cref{thm:real-roots} with SymPy's exact Sturm count. It
+also checks the zero level and the rational central levels, including
+the multiplicity of each central root. The final checks reproduce
+the squarefree factorization patterns in \cref{tab:galois-certificates}
+over the indicated finite fields, verify irreducibility at a second
+prime, and confirm the listed group orders where SymPy supplies the
+specialized group.
+
+\begingroup
+\small
+\begin{verbatim}
+from decimal import Decimal, ROUND_HALF_UP
+from itertools import cycle, islice
+
+import numpy
+import sympy
+
+x = sympy.Symbol("x")
+
+
+def consecutive_product(k):
+    return sympy.Poly(sympy.prod(x + j for j in range(k + 1)), x)
+
+
+def critical_data(polynomial):
+    points = polynomial.diff().real_roots(radicals=False)
+    approximations = [point.evalf(45) for point in points]
+    return [(point, polynomial.eval(point).evalf(30))
+            for point in approximations]
+
+
+def display(number):
+    return Decimal(str(number)).quantize(
+        Decimal("0.0000001"), rounding=ROUND_HALF_UP)
+
+
+def predicted_count(k, values, level):
+    if level == 0:
+        return k + 1
+    exterior = 1 if k % 2 == 0 else 2 * int(level > 0)
+    larger = sum(1 for value in values
+                 if level * value > 0 and abs(value) > abs(level))
+    tangencies = sum(1 for value in values if value == level)
+    return 2 * larger + tangencies + exterior
+
+
+generator = numpy.random.default_rng(20261204)
+for k in range(1, 11):
+    polynomial = consecutive_product(k)
+    data = critical_data(polynomial)
+    left = data[: (k + 1) // 2]
+    entries = [f"({display(c)}, {display(v)})" for c, v in left]
+    print(k, ", ".join(entries))
+    if k == 10:
+        continue
+
+    values = [float(value) for _, value in data]
+    distinct = sorted(set(values))
+    limit = 2 * max(abs(value) for value in distinct) + 1
+    edges = [-limit, *distinct, limit]
+    intervals = zip(edges[:-1], edges[1:])
+    assert polynomial.count_roots() == predicted_count(k, values, 0)
+    for lower, upper in islice(cycle(intervals), 200):
+        fraction = generator.uniform(0.05, 0.95)
+        sample = lower + fraction * (upper - lower)
+        level = sympy.Rational(str(sample))
+        expected = predicted_count(k, values, float(level))
+        assert (polynomial - level).count_roots() == expected
+    if k % 2 == 1:
+        center = -sympy.Rational(k, 2)
+        level = polynomial.eval(center)
+        expected = predicted_count(k, values, float(level))
+        assert (polynomial - level).count_roots() == expected
+        assert (polynomial - level).gcd(polynomial.diff()).degree() == 1
+print("All 1800 random, nine zero and five central levels agree.")
+
+# The first prime gives the cycle type. The second
+# certifies irreducibility by reduction.
+certificates = (
+    (4, 1, 79, (2, 1, 1, 1), 2),
+    (6, 1, 101, (5, 2), 2),
+    (6, 2, 5, (5, 2), 7),
+    (8, 1, 29, (5, 2, 1, 1), 2),
+)
+for k, level, prime, expected, irreducibility_prime in certificates:
+    polynomial = consecutive_product(k) - level
+    reduced = polynomial.set_modulus(prime)
+    factors = reduced.factor_list()[1]
+    assert all(multiplicity == 1 for _, multiplicity in factors)
+    pattern = tuple(sorted(
+        (factor.degree() for factor, _ in factors), reverse=True))
+    assert pattern == expected
+    assert polynomial.set_modulus(irreducibility_prime).is_irreducible
+    print(k, level, prime, pattern, irreducibility_prime)
+
+orders = (
+    (3, (1, 2, 7), 8),
+    (4, (2, -1, 7), 120),
+    (5, (2, -1, 7), 48),
+    (5, (1,), 24),
+)
+for k, levels, expected in orders:
+    for level in levels:
+        polynomial = consecutive_product(k) - level
+        group, _ = polynomial.galois_group()
+        assert group.order() == expected
+        print(k, level, group.order())
+\end{verbatim}
+\endgroup
+
+\section*{Acknowledgments}
+
+The author thanks Lajos Hajdu and \'{A}goston Papp for the correspondence on the intended statement of Theorem~2.1 in \cite{HajduPapp2020}.
+
+\begingroup
+\setlength{\columnsep}{20pt}
+\begin{multicols}{2}[\section*{References}]
+\fontsize{10.95}{12.6}\selectfont
+\renewcommand{\refname}{}
+\makeatletter
+\let\section\@gobbletwo
+\makeatother
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus 1pt}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{BeukersShoreyTijdeman1999}
+F. Beukers, T.~N. Shorey, and R. Tijdeman,
+\emph{Irreducibility of polynomials and arithmetic progressions with equal products of terms},
+in \emph{Number Theory in Progress}, vol.~1
+(K. Gy\H{o}ry, H. Iwaniec, and J. Urbanowicz, eds.), Walter de Gruyter,
+Berlin, 1999, pp.~11--26. \href{https://doi.org/10.1515/9783110285581.11}{Digital object identifier (DOI)}
+
+\bibitem{BiluEtAl2002}
+Yu.~F. Bilu, B. Brindza, P. Kirschenhofer, \'{A}. Pint\'er, and R.~F. Tichy,
+\emph{Diophantine equations and Bernoulli polynomials} (with an appendix by A. Schinzel),
+Compositio Mathematica \textbf{131} (2002), 173--188.
+\href{https://doi.org/10.1023/A:1014972217217}{DOI}
+
+\bibitem{BiluKulkarniSury2004}
+Yu.~F. Bilu, M. Kulkarni, and B. Sury,
+\emph{The Diophantine equation \(x(x+1)\cdots(x+(m-1))+r=y^n\)},
+Acta Arithmetica \textbf{113} (2004), 303--308. \href{https://doi.org/10.4064/aa113-4-1}{DOI}
+
+\bibitem{BiluTichy2000}
+Yu.~F. Bilu and R.~F. Tichy, \emph{The Diophantine equation \(f(x)=g(y)\)},
+Acta Arithmetica \textbf{95} (2000), 261--288. \href{https://doi.org/10.4064/aa-95-3-261-288}{DOI}
+
+\bibitem{BirchSwinnertonDyer1959}
+B.~J. Birch and H.~P.~F. Swinnerton-Dyer, \emph{Note on a problem of Chowla},
+Acta Arithmetica \textbf{5} (1959), 417--423. \href{https://doi.org/10.4064/aa-5-4-417-423}{DOI}
+
+\bibitem{ButzerEtAl1989}
+P.~L. Butzer, M. Schmidt, E.~L. Stark, and L. Vogt,
+\emph{Central factorial numbers; their main properties and some applications},
+Numerical Functional Analysis and Optimization \textbf{10} (1989), 419--488.
+\href{https://doi.org/10.1080/01630568908816313}{DOI}
+
+\bibitem{Cox2012}
+D.~A. Cox, \emph{Galois Theory}, 2nd ed., John Wiley \& Sons, Hoboken, 2012.
+\href{https://doi.org/10.1002/9781118218457}{DOI}
+
+\bibitem{Erdos1934}
+P. Erd\H{o}s, \emph{A theorem of Sylvester and Schur}, Journal of the London Mathematical Society
+\textbf{9} (1934), 282--288. \href{https://doi.org/10.1112/jlms/s1-9.4.282}{DOI}
+
+\bibitem{ErdosSelfridge1975}
+P. Erd\H{o}s and J.~L. Selfridge, \emph{The product of consecutive integers is never a power},
+Illinois Journal of Mathematics \textbf{19} (1975), 292--301.
+\href{https://doi.org/10.1215/ijm/1256050816}{DOI}
+
+\bibitem{Hajdu2026Communication}
+L. Hajdu, personal communication to the author, 6 December 2026.
+
+\bibitem{HajduPapp2020}
+L. Hajdu and \'{A}. Papp, \emph{Polynomial values of products of terms from an arithmetic progression},
+Monatshefte f\"ur Mathematik \textbf{193} (2020), 637--655.
+\href{https://doi.org/10.1007/s00605-020-01422-7}{DOI}.
+Correction, \textbf{195} (2021), 377. \href{https://doi.org/10.1007/s00605-021-01544-6}{DOI}
+
+\bibitem{HajduPappTijdeman2022}
+L. Hajdu, \'{A}. Papp, and R. Tijdeman,
+\emph{The Prouhet--Tarry--Escott problem, indecomposability of polynomials and Diophantine equations},
+The Ramanujan Journal \textbf{58} (2022), 1075--1093.
+\href{https://doi.org/10.1007/s11139-022-00555-7}{DOI}
+
+\bibitem{Hilbert1892}
+D. Hilbert, \emph{Ueber die Irreducibilit\"at ganzer rationaler Functionen mit ganzzahligen Coefficienten},
+Journal f\"ur die reine und angewandte Mathematik \textbf{110} (1892), 104--129.
+\href{https://doi.org/10.1515/crll.1892.110.104}{DOI}
+
+\bibitem{JonesLamarche2016}
+L. Jones and A. Lamarche, \emph{The irreducibility of polynomials related to a question of Schur},
+Involve \textbf{9} (2016), 453--464. \href{https://doi.org/10.2140/involve.2016.9.453}{DOI}
+
+\bibitem{Knuth1993}
+D.~E. Knuth, \emph{Johann Faulhaber and sums of powers},
+Mathematics of Computation \textbf{61} (1993), 277--294.
+\href{https://doi.org/10.1090/S0025-5718-1993-1197512-7}{DOI}
+
+\bibitem{KulkarniSury2003}
+M. Kulkarni and B. Sury,
+\emph{On the Diophantine equation \(x(x+1)(x+2)\cdots(x+(m-1))=g(y)\)},
+Indagationes Mathematicae (New Series) \textbf{14} (2003), 35--44.
+\href{https://doi.org/10.1016/S0019-3577(03)90069-3}{DOI}
+
+\bibitem{KulkarniSury2011}
+M. Kulkarni and B. Sury,
+\emph{On Diophantine equations of the form \((x-a_1)(x-a_2)\cdots(x-a_k)+r=y^n\)},
+Proceedings of the Indian Academy of Sciences (Mathematical Sciences) \textbf{121} (2011), 245--247.
+\href{https://doi.org/10.1007/s12044-011-0030-y}{DOI}
+
+\bibitem{NISTDLMF}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions}, Chapter~5, Gamma Function,
+Section~5.2(iii), Pochhammer's Symbol. \href{https://dlmf.nist.gov/5.2.E5}{Equation 5.2.5}
+
+\bibitem{Riordan1968}
+J. Riordan, \emph{Combinatorial Identities}, John Wiley \& Sons, New York, 1968.
+
+\bibitem{SaradhaShorey2001}
+N. Saradha and T.~N. Shorey, \emph{Almost perfect powers in arithmetic progression},
+Acta Arithmetica \textbf{99} (2001), 363--388. \href{https://doi.org/10.4064/aa99-4-5}{DOI}
+
+\bibitem{SaradhaShorey2003}
+N. Saradha and T.~N. Shorey, \emph{Almost squares and factorisations in consecutive integers},
+Compositio Mathematica \textbf{138} (2003), 113--124.
+\href{https://doi.org/10.1023/A:1025480729778}{DOI}
+
+\bibitem{Schur1929}
+I. Schur, \emph{Einige S\"atze \"uber Primzahlen mit Anwendungen auf Irreduzibilit\"atsfragen}, I and II,
+Sitzungsberichte der Preussischen Akademie der Wissenschaften, Physikalisch-Mathematische Klasse
+(1929), 125--136 and 370--391.
+
+\bibitem{Serre2008}
+J.-P. Serre, \emph{Topics in Galois Theory}, 2nd ed., Research Notes in Mathematics, vol.~1,
+A K Peters, Wellesley, 2008.
+
+\bibitem{Steffensen1927}
+J.~F. Steffensen, \emph{Interpolation}, Williams \& Wilkins, Baltimore, 1927.
+
+\bibitem{Sylvester1892}
+J.~J. Sylvester, \emph{On arithmetical series}, Messenger of Mathematics
+\textbf{21} (1892), 1--19, 87--120.
+\href{https://rcin.org.pl/impan/dlibra/publication/87684/edition/108979}{Digitized copy}
+
+\bibitem{TrefethenWeideman1991}
+L.~N. Trefethen and J.~A.~C. Weideman,
+\emph{Two results on polynomial interpolation in equally spaced points},
+Journal of Approximation Theory \textbf{65} (1991), 247--260.
+\href{https://doi.org/10.1016/0021-9045(91)90090-W}{DOI}
+\end{thebibliography}
+\end{multicols}
+\endgroup
+\end{document}
