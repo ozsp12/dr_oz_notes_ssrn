@@ -1,0 +1,213 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[paperwidth=160mm,paperheight=235mm,textwidth=124mm,textheight=173mm,headsep=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+
+\title[Monodromy of consecutive linear factors]{The monodromy group of a product of consecutive linear factors}
+\author{Osvaldo L. Santos-Pereira}
+\address{Instituto de F\'isica, Universidade Federal do Rio de Janeiro,
+Rua Milton Santos, 117, Cidade Universit\'aria, Rio de Janeiro, RJ 21941-585, Brazil}
+\email{olsp@if.ufrj.br}
+\thanks{ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
+\subjclass[2020]{12F10 (primary), 26C10, 11R32, 11D41 (secondary)}
+\keywords{Monodromy, Galois groups, consecutive products, wreath products, radical solvability}
+\hypersetup{
+  pdftitle={The monodromy group of a product of consecutive linear factors},
+  pdfauthor={Osvaldo L. Santos-Pereira},
+  pdfkeywords={monodromy, Galois groups, consecutive products, wreath products}
+}
+
+\begin{document}
+\begin{abstract}
+Let $P_k(x)=x(x+1)\cdots(x+k)$ and let $s$ be an indeterminate. We prove that the arithmetic and geometric monodromy groups of $P_k(x)-s$ coincide. The group is $S_{k+1}$ for even $k$ and the full imprimitive wreath product $C_2\wr S_m$ for $k=2m-1$. In the second case the reduced polynomial gives the full action on the $m$ pairs of roots, and the central critical value supplies an inertia element that flips one pair. It follows that for generic rational levels solvability by radicals occurs exactly for $1,2,3,4,6,8$ factors. We give finite-field certificates for four specializations and a Pell example concerning a condition in a theorem of Hajdu and Papp.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For $k\geq 1$ write
+\[
+  P_k(x)=\prod_{j=0}^k(x+j),\qquad R_k(x)=-k-x.
+\]
+The reflection $R_k$ permutes the zeros of $P_k$ and satisfies
+\begin{equation}\label{eq:reflection}
+  P_k(R_k(x))=(-1)^{k+1}P_k(x).
+\end{equation}
+Consequently the parity of the number of factors gives two different actions on the roots of $P_k(x)-s$. In odd degree the critical values are all distinct. In even degree the noncentral critical points occur in pairs with a common value within each pair, and the central point is the only critical point over its own value.
+
+Beukers, Shorey and Tijdeman determined the relevant critical-value multiplicities in their work on irreducibility and Diophantine equations \cite[Proposition~3.4 and Corollary~3.5]{BeukersShoreyTijdeman1999}. Those multiplicities identify the branch permutation needed to compute the full group in even degree. For odd $k\geq3$, the geometric assertion in Theorem~\ref{thm:monodromy} follows from the wreath-product criterion of Piene and Shapiro \cite[Lemma~4.3]{PieneShapiro2026}. The criterion applies to a composition $f=g\circ h$ over $\C$ with $\deg g>1$, $\deg h=e>1$, and $h$ indecomposable. If a critical value of $f$ has a unique ramified preimage of local degree two, the criterion gives $\operatorname{Mon}(f)=S_e\wr\operatorname{Mon}(g)$ in its imprimitive action, where $\operatorname{Mon}$ denotes the geometric monodromy group. For $P_k$, the quadratic factor $h_k$ is indecomposable, the critical-value ordering isolates the central ramification, and the outer polynomial $Q_m$ has monodromy $S_m$. The rational block system gives equality with the arithmetic group. The case $k=1$ is quadratic, with a linear outer factor. For even $k$, the ordering makes $P_k$ a Morse polynomial, so Serre's theorem gives the symmetric group \cite[Theorem~4.4.5]{Serre2008}. We present the direct proof for completeness. The note applies these results to the consecutive-product family and gives the generic radical-solvability list, explicit specializations, and a remark on a theorem of Hajdu and Papp. The real-root count and numerical critical-level data appear in the longer preprint \cite[Section~4]{SantosPereira2026}.
+
+\section{Reflection and critical values}\label{sec:critical}
+
+For $k=2m-1$ put $h_k(x)=x^2+kx$. Pairing the factors with shifts $i$ and $k-i$ gives
+\begin{equation}\label{eq:decomposition}
+  P_k=Q_m\circ h_k,\qquad
+  Q_m(y)=\prod_{i=0}^{m-1}\bigl(y+i(k-i)\bigr).
+\end{equation}
+Indeed, $(x+i)(x+k-i)=h_k(x)+i(k-i)$, and the two sets of indices in these pairs partition $\{0,\ldots,k\}$. The fibers of $h_k$ are the reflection pairs, with the central point $-k/2$ lying over $y_0=-k^2/4$.
+
+For $x\ne0$ one has the unit-shift identity
+\[
+  P_k(x+1)=P_k(x)\frac{x+k+1}{x}.
+\]
+Shifting the argument replaces the factor $x$ by $x+k+1$ and retains all the other factors.
+
+\begin{lemma}\label{lem:critical}
+The derivative $P_k'$ has $k$ simple real zeros, one in each interval between consecutive zeros of $P_k$. For even $k$ the critical values are distinct. For $k=2m-1$, distinct critical points have the same value precisely when they form a reflection pair. In particular, $c_m=-k/2$ is the only critical point over its value $v_m=P_k(c_m)$.
+\end{lemma}
+
+\begin{proof}
+Number the intervals $J_i=(-k+i-1,-k+i)$ for $1\le i\le k$ from the left. Rolle's theorem gives a critical point $c_i$ in each $J_i$. Since $\deg P_k'=k$, these points are simple and exhaust its zeros over $\C$. Set $v_i=P_k(c_i)$ and let $M_i=|v_i|$ be the maximum of $|P_k|$ on $J_i$. The maximum occurs at $c_i$ because $P_k$ is nonzero in $J_i$ and vanishes at both endpoints.
+
+For $1\le i<\lceil k/2\rceil$, take $z=c_{i+1}$, so $z-1\in J_i$ and $z<-k+i+1\le -(k-1)/2$. The unit-shift identity gives
+\[
+  \frac{|P_k(z)|}{|P_k(z-1)|}=\frac{z+k}{1-z}<1.
+\]
+Consequently $M_{i+1}<|P_k(z-1)|\le M_i$, and $M_1>\cdots>M_{\lceil k/2\rceil}$. Reflection maps $J_i$ to $J_{k+1-i}$, so \eqref{eq:reflection} gives $M_{k+1-i}=M_i$ and $v_{k+1-i}=(-1)^{k+1}v_i$. Equal magnitudes at distinct indices thus occur only at reflected pairs. For even $k$ the paired values have opposite signs, so all critical values are distinct. For odd $k=2m-1$ they are equal in each reflected pair, and the central interval $J_m$ is fixed by reflection. Its unique critical point is $-k/2$, and its critical value has a magnitude distinct from all noncentral ones.
+\end{proof}
+
+The same comparison appears in \cite[proof of Proposition~3.4]{BeukersShoreyTijdeman1999} and \cite[proof of Lemma~3.2]{HajduPapp2020}.
+
+\section{The monodromy groups}\label{sec:monodromy}
+
+For $f\in\Q[x]$ nonconstant, the arithmetic and geometric monodromy groups are the Galois groups of $f(x)-s$ over $\Q(s)$ and $\C(s)$, respectively. Both act transitively. In fact, for either coefficient field $K$, the ideal generated by $f(x)-s$ in $K[x,s]$ is prime by elimination of $s$, and Gauss's lemma gives irreducibility in $K(s)[x]$. After identifying the roots in a common algebraic closure of $\C(s)$, restriction embeds the geometric group in the arithmetic group. Each geometric automorphism preserves the field generated over $\Q(s)$ by the roots, and its permutation of the roots determines it.
+
+Over $\C$, analytic continuation of the roots around the finite branch values realizes the geometric action \cite[Chapter~6]{Serre2008}. A positively oriented small loop about a branch value $b$ with one simple critical point above it gives a transposition. To see this, let $c$ be that point and factor $f(x)-b=(x-c)^2g(x)$ with $g(c)\ne 0$. A local analytic square root of $g$ gives an analytic coordinate in which the map is a square. The other roots over $b$ are simple, so those branches are fixed. Loops around the finite branch values, transported to a common base point, generate the fundamental group of their complement in the affine complex line. In particular, when all critical points are simple and have distinct values, a transitive group generated by transpositions is obtained. The graph whose edges are these transpositions is connected by transitivity, and the edge transpositions of a connected graph generate the full symmetric group. This is the characteristic-zero geometric case of the Morse-polynomial theorem \cite[Theorem~4.4.5]{Serre2008}.
+
+\begin{theorem}\label{thm:monodromy}
+The arithmetic and geometric monodromy groups of $P_k$ agree as permutation groups on the roots of $P_k(x)-s$. For every $k\geq1$ their common value is
+\begin{equation}\label{eq:groups}
+\Gal(P_k(x)-s\,/\,\Q(s))=
+\begin{cases}
+  S_{k+1}, & k\text{ even},\\
+  C_2\wr S_m, & k=2m-1.
+\end{cases}
+\end{equation}
+In the second case the action has $m$ blocks of the form $\{x,R_k(x)\}$, and $C_2$ is the cyclic group of order two.
+\end{theorem}
+
+\begin{proof}
+For even $k$, Lemma~\ref{lem:critical} shows that $P_k$ is Morse. Its geometric group is $S_{k+1}$, which already exhausts the possible arithmetic permutations.
+
+Suppose $k=2m-1$. The roots $-i(k-i)$ of $Q_m$ decrease strictly as $i$ increases from $0$ to $m-1$. Their least value is $-(k^2-1)/4>y_0$. If $m\geq2$, Rolle's theorem and the degree of $Q_m'$ give $m-1$ distinct simple zeros between those roots, all to the right of $y_0$. For each zero $\eta$ of $Q_m'$, the equation $h_k(x)=\eta$ has two distinct real solutions interchanged by $R_k$. The chain rule shows that these are critical points of $P_k$, both with value $Q_m(\eta)$. Distinct zeros $\eta$ give distinct reflection pairs, so their values are different by Lemma~\ref{lem:critical}. Thus $Q_m$ is Morse, as also follows from \cite[Corollary~3.5]{BeukersShoreyTijdeman1999}, and its geometric group is $S_m$. For $m=1$ the reduced polynomial is linear and the block action is the trivial group $S_1$.
+
+Let $L$ be the splitting field of $P_k(x)-s$ over $\C(s)$. The roots of $Q_m(y)-s$ are exactly the images under $h_k$ of the roots of $P_k(x)-s$, so the splitting field of $Q_m(y)-s$ is a Galois subextension of $L$. Restriction of automorphisms is surjective onto its Galois group. Hence the action of $\Gal(L/\C(s))$ on the $m$ quadratic blocks is the full $S_m$.
+
+At the central point $c_m=-k/2$, one has $h_k(c_m)=y_0$ and $h_k'(c_m)=0$. Since $Q_m'(y_0)\ne0$, the reduced inverse branch through $y_0$ is single-valued near $v_m$. The two roots of $P_k(x)-s$ coalescing at $c_m$ belong to the block over that branch. By Lemma~\ref{lem:critical}, $c_m$ is simple and no other critical point lies over $v_m$. The inertia at $v_m$ therefore flips just that block. Conjugating the flip by elements inducing block permutations gives a flip in every block, so the geometric group contains $C_2^m$ in the kernel of its block action.
+
+The block system is defined by the rational polynomial $h_k$. Its stabilizer in $S_{2m}$ is $C_2^m\rtimes S_m=C_2\wr S_m$, since a block stabilizer permutes the $m$ blocks and may independently exchange the two elements of each block. Both monodromy groups lie in this stabilizer. The geometric group has at least $2^m m!$ elements by its kernel and quotient, which is the order of the stabilizer. This proves both equalities.
+\end{proof}
+
+\section{Rational specializations}\label{sec:specializations}
+
+For fixed $k$, say that a statement holds for a generic rational level if it holds for all $a\in\Q$ outside a thin subset of the affine line. Hilbert irreducibility in its Galois-group form gives the generic group of $P_k(x)-a$ as the group of $P_k(x)-s$ over $\Q(s)$ \cite[Chapter~3]{Serre2008}. The exceptional set may include the rational branch values, where a multiple root occurs. The Hilbert property of the line ensures that the complement of a thin set is infinite.
+
+\begin{corollary}\label{cor:radicals}
+For a generic rational level $a$ the equation $P_k(x)=a$ is solvable by radicals precisely for the factor counts
+\[
+  k+1\in\{1,2,3,4,6,8\},
+\]
+where one factor denotes the linear case $P_0(x)=x$.
+\end{corollary}
+
+\begin{proof}
+Solvability by radicals is equivalent to solvability of the Galois group \cite{Cox2012}. For odd degree $n=k+1$ the generic group is $S_n$, which is solvable exactly for $n\leq4$. This yields $n=1,3$. For even degree $n=2m$ the group $C_2\wr S_m$ has abelian kernel $C_2^m$ and quotient $S_m$, so it is solvable exactly for $m\leq4$. This gives $n=2,4,6,8$.
+\end{proof}
+
+\subsection*{Four certificates over finite fields}
+
+Let $H_{n,a}(x)=P_{n-1}(x)-a$. For the integer levels in Table~\ref{tab:certificates}, reduction at $q$ certifies irreducibility over $\Q$ and hence transitivity of the rational Galois group. At $p$, each reduction has distinct irreducible factors. The squarefree reduction means $p$ does not divide the discriminant, and the factor degrees are the cycle lengths of a Frobenius element \cite{Cox2012}.
+
+\begin{table}[htbp]
+\centering
+\caption{Irreducibility primes $q$ and Frobenius primes $p$ for $H_{n,a}$.}\label{tab:certificates}
+\small
+\begin{tabular}{@{}rrlrrlc@{}}
+\toprule
+$n$ & $a$ & Reduction modulo $q$ & $q$ & $p$ & Degrees at $p$ & Group \\
+\midrule
+5 & 1 & $x^5+x^3+1$ & 2 & 79 & $(2,1,1,1)$ & $S_5$ \\
+7 & 1 & $x^7+x^6+x^5+x^4+1$ & 2 & 101 & $(5,2)$ & $S_7$ \\
+7 & 2 & $x^7-x-2$ & 7 & 5 & $(5,2)$ & $S_7$ \\
+9 & 1 & $x^9+x^5+1$ & 2 & 29 & $(5,2,1,1)$ & $S_9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a monic polynomial $F$ of degree $d$ over $\F_q$, the finite-field irreducibility test is
+\begin{equation}\label{eq:irred-test}
+ x^{q^d}\equiv x\pmod{F},\qquad
+ \gcd(F,x^{q^{d/\ell}}-x)=1
+ \quad\text{for every prime }\ell\mid d.
+\end{equation}
+Indeed, $x^{q^j}-x$ is the product of the monic irreducibles over $\F_q$ whose degrees divide $j$, each occurring once. The first condition forces all factor degrees to divide $d$, and the remaining conditions exclude any proper divisor of $d$. At the four primes $q$ in Table~\ref{tab:certificates}, repeated modular powering gives $x$ as the residue of $x^{q^d}$, and gives $x^2,x^2,x+2,x^8$, in row order, as the residues of $x^{q^{d/\ell}}$. In each case the Euclidean algorithm gives gcd $1$ after subtracting $x$.
+
+The factorizations at the four Frobenius primes, in row order, are
+\begin{align*}
+ H_{5,1}(x)&=(x+26)(x-18)(x-10)(x^2+12x-25),\\
+ H_{7,1}(x)&=(x^2+4x+16)
+ (x^5+17x^4-10x^3-2x^2-26x-19),\\
+ H_{7,2}(x)&=(x^2-2x-2)(x^5-2x^4-2x^3+2x^2-x+1),\\
+ H_{9,1}(x)&=(x+13)(x-2)(x^2-11x-8)
+ (x^5+7x^4+5x^3-4x-6).
+\end{align*}
+The factors in each row are distinct. For the quadratic factors the discriminants modulo $p$ are $7,53,2,8$ in row order, which are nonsquares in the respective fields. Test~\eqref{eq:irred-test} applies to the three quintic factors with $(q,d)=(p,5)$. Writing $F$ for the quintic in the indicated row, one obtains
+$x^{p^5}\equiv x\pmod{F}$ and the residues
+\[
+\begin{array}{r l}
+ p & x^p-x \bmod F \\
+ 101 & -3x^4-30x^3-2x^2+27x+37 \\
+ 5 & 2x^4+2x^3-2x^2-1 \\
+ 29 & -9x^4-10x^3-9x^2-3x-7 .
+\end{array}
+\]
+Each residue has gcd $1$ with its corresponding quintic over $\F_p$.
+
+In degree five the Frobenius element itself is a transposition. In both degree-seven cases its fifth power is a transposition. In degree nine, the square of the indicated Frobenius element is a single $5$-cycle and its fifth power is a transposition. The groups of prime degree are primitive by transitivity. In degree nine, a nontrivial block system would have three blocks of size three. An element of order five must fix those blocks setwise and act trivially in each, which contradicts the presence of a $5$-cycle. Finally, a primitive permutation group containing a transposition is symmetric. In fact, the connected components of the graph of all its conjugates of that transposition form an invariant partition, and primitivity forces the graph to be connected. Its edge transpositions then generate $S_n$. This proves each group in the last column of Table~\ref{tab:certificates}.
+
+\section{A Pell example for the endpoint product}\label{sec:pell}
+
+The same reflected pairing occurs in the endpoint case of the polynomial-value theorem of Hajdu and Papp \cite[Theorem~2.1(ii)]{HajduPapp2020}. For an ambient progression $x,x+d,\ldots,x+(K-1)d$, let $f_{K,j}$ be the product with the factor $x+jd$ omitted. When $K$ is odd and $j=0$, the $K-1$ remaining factors have a centered quadratic decomposition. Part (ii) concerns compositions $g=\Phi\circ h$ with this centered outer polynomial $\Phi$.
+
+\begin{remark}\label{rem:pell}
+The published Theorem~2.1 of \cite{HajduPapp2020} states that the inner polynomial $h$ in parts (ii) and (iii) has at most one root of odd multiplicity. L. Hajdu confirmed that both parts should say at most two roots of odd multiplicity and that the proofs establish that bound \cite{Hajdu2026Communication}. The published corrigendum concerns the dependence on the common difference in Theorem~2.2 \cite{HajduPapp2021}. The bound of two agrees with \cite[Theorem~2.3(ii)]{HajduPappTijdeman2022}. The following example shows why the second root is needed in part~(ii).
+
+Take $K=11$, $j=0$ and common difference $1$, and set
+\[
+ \Phi(U)=\prod_{i=0}^4\bigl(U-(i+1/2)^2\bigr),\qquad
+ h(y)=2y^2+1/4,\qquad g(y)=\Phi(h(y)).
+\]
+Here $f_{11,0}(x)=\Phi((x+11/2)^2)$. The Pell equation
+\begin{equation}\label{eq:pell}
+ (2x+11)^2-8y^2=1
+\end{equation}
+implies $(x+11/2)^2=h(y)$ and supplies infinitely many integral solutions of $f_{11,0}(x)=g(y)$. For every $r\geq1$ write $u_r+y_r\sqrt{8}=(3+\sqrt{8})^r$. The integer $u_r$ is odd, so $(u_r-11)/2$ is integral and gives $x$ in \eqref{eq:pell}. The first four pairs $(x,y)$ are $(-4,1),(3,6),(44,35),(283,204)$. At $(3,6)$ the common value is $13!/3!$.
+
+Case (i) is excluded by the double root at $y=0$ from $h(y)-1/4=2y^2$. Indeed, $g=f_{11,0}\circ T$ would force $T$ to be affine by comparison of degrees, and then $g$ would have only simple roots. Case (iii) requires the central omission $j=(K-1)/2=5$. If $g=\Phi\circ H$, comparison of degrees and leading coefficients forces $H$ to have degree two and leading coefficient $2$. Both $H(y)$ and $h(y)$ tend to $+\infty$ as $y\to+\infty$, where $\Phi$ is strictly increasing. Hence $H(y)=h(y)$ for all sufficiently large real $y$, and therefore as polynomials. The inner polynomial has the two simple complex roots $y=\pm i/\sqrt{8}$, both of odd multiplicity.
+\end{remark}
+
+\section*{Acknowledgments}
+The author thanks Lajos Hajdu and \'{A}goston Papp for correspondence on the intended statement of Theorem~2.1 in \cite{HajduPapp2020}.
+
+\section*{Declaration of generative AI use}
+OpenAI's ChatGPT and Anthropic's Claude were used in drafting and editing the manuscript and the underlying preprint, in preparing proofs from the author's outline, in LaTeX preparation, and in checking the finite-field computations. The author verified all arguments and computations and takes full responsibility for the content.
+
+\bibliographystyle{amsplain}
+\bibliography{consecutive_monodromy_archiv}
+
+\end{document}
