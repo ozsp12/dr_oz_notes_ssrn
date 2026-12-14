@@ -1,0 +1,191 @@
+\section{Preliminaries}\label{sec:preliminaries}
+The passage from polynomials to positive vectors requires three kinds of information: which transformations preserve the admissible domain, which inequalities compare the resulting means, and which optimisation principles certify their extrema. We develop these ingredients before applying them. Elementary symmetric functions retain the polynomial coefficients, logarithmic coordinates separate multiplicative scale from shape, and convexity controls the redistribution of coordinates. Formal series provide a different comparison, at the level of coefficients. The final two subsections distinguish local multiplier equations from global extremal theorems, a distinction needed when both endpoint coefficients are prescribed.
+
+\subsection{Domains and means}\label{subsec:domains}
+Strict positivity is part of the geometry of the problem. The positive orthant is $\Rpos^n=\{\boldsymbol x\in\mathbb R^n:x_i>0\}$, whereas the nonnegative orthant is $\mathbb R_{\geq0}^n=\{\boldsymbol x:x_i\geq0\}$. The first is open and the second is its closure. Logarithms and reciprocals are defined throughout the positive orthant, and a fixed positive product rules out a finite limit on a coordinate boundary. For example, $(\varepsilon,1)$ belongs to the positive orthant for every $\varepsilon>0$, but its limit $(0,1)$ does not; its logarithmic first coordinate tends to $-\infty$. Polynomial inequalities can sometimes be extended to the closed orthant by continuity, but logarithmic proofs and their equality statements must first be established where every coordinate is positive.
+
+For $\boldsymbol x\in\Rpos^n$, its arithmetic and geometric means are $A(\boldsymbol x)=n^{-1}\sum_i x_i$ and $G(\boldsymbol x)=(\prod_i x_i)^{1/n}$. More generally, weights $w_i\geq0$ with $\sum_iw_i=1$ define the weighted arithmetic mean $\sum_iw_ix_i$ and weighted geometric mean $\prod_{w_i>0}x_i^{w_i}$. A convex combination is a sum with such weights; zero weights remove coordinates rather than impose conditions on them. Thus weights $(1/3,2/3)$ applied to $(1,4)$ give arithmetic mean $3$ and geometric mean $4^{2/3}$. Equal weights recover the ordinary means. These definitions enter both the factorwise proof in \cref{sec:shifted} and the coefficient comparisons in \cref{sec:endpoint}.
+
+Multiplicative normalisation writes a positive vector as a scale times a unit-product shape. With $g=G(\boldsymbol x)$, define $a_i=x_i/g$; then
+\begin{equation}\label{eq:scale-shape}
+ x_i=g a_i,\qquad \prod_{i=1}^n a_i=1,\qquad
+ \sum_{i=1}^n\log a_i=0.
+\end{equation}
+Changing $g$ rescales every coordinate, whereas changing $\boldsymbol a$ redistributes their relative sizes. For instance, $(2,8)=4(1/2,2)$. Additive normalisation instead gives $y_i=x_i/\sum_jx_j$ in the open simplex $\Delta_{n-1}^{\circ}=\{\boldsymbol y\in\Rpos^n:\sum_iy_i=1\}$. The simplex is open relative to its affine hyperplane; it is not open in $\mathbb R^n$. These two normalisations are related but serve different constraints: \cref{sec:reciprocal} uses unit-product shapes together with simplex coordinates, and \cref{sec:variational} turns the last equality in \cref{eq:scale-shape} into an affine optimisation constraint.
+
+\subsection{Convexity and redistribution}\label{subsec:convexity}
+A function $\varphi:I\to\mathbb R$ on an interval is convex if $\varphi((1-\theta)u+\theta v)\leq(1-\theta)\varphi(u)+\theta\varphi(v)$ for $u,v\in I$ and $0\leq\theta\leq1$. It is strictly convex if the inequality is strict whenever $u\neq v$ and $0<\theta<1$; concavity means convexity of $-\varphi$. The graph of a convex function lies below each chord. For a twice continuously differentiable function, $\varphi''\geq0$ implies convexity, and $\varphi''>0$ implies strict convexity: the derivative is then nondecreasing, or strictly increasing, so the mean slope on the left of an interior point does not exceed the mean slope on its right. Integrating this slope comparison gives the chord inequality. The examples needed later are $\exp u$, with positive second derivative, and $\log u$, with second derivative $-u^{-2}<0$.
+
+\begin{lemma}[Finite weighted Jensen inequality]\label{lem:jensen}
+Let $\varphi$ be convex on an interval $I$, let $u_i\in I$, and let $w_i\geq0$ sum to one. Then
+\begin{equation}\label{eq:jensen}
+ \varphi\left(\sum_{i=1}^m w_i u_i\right)
+ \leq\sum_{i=1}^m w_i\varphi(u_i).
+\end{equation}
+If $\varphi$ is strictly convex, equality holds if and only if all arguments carrying positive weight coincide.
+\end{lemma}
+\begin{proof}
+Remove all zero weights. A single remaining argument gives an identity, and two arguments give the definition of convexity. Suppose the result has been proved for $m-1$ positive weights and let $m\geq3$. Put $q=\sum_{i=1}^{m-1}w_i=1-w_m$, so that $0<q<1$, and set $v=q^{-1}\sum_{i=1}^{m-1}w_iu_i$. The two-point inequality gives
+\begin{equation}\label{eq:jensen-induction}
+ \varphi(qv+w_mu_m)\leq q\varphi(v)+w_m\varphi(u_m).
+\end{equation}
+The induction hypothesis applied to the weights $w_i/q$ bounds the right-hand side of \cref{eq:jensen-induction} by $\sum_{i=1}^m w_i\varphi(u_i)$, proving \cref{eq:jensen}. Under strict convexity, equality in the induction step first forces $u_1=\cdots=u_{m-1}=v$; equality in the two-point step then forces $v=u_m$. Conversely, equal positively weighted arguments give equality at every step. Reinstating the zero weights does not change either side.
+\end{proof}
+This proof identifies the finite averaging operation used throughout, rather than assuming a probability-theoretic formulation. Jensen's original treatment is \cite{Jensen1906}. For $\varphi(u)=u^2$ and equal weights on $(1,3)$, \cref{eq:jensen} reads $4\leq5$; the positive difference measures the failure of the coordinates to coincide. In \cref{sec:shifted,sec:variational}, the relevant convex function acts on logarithmic coordinates rather than on the root magnitudes themselves.
+
+\begin{theorem}[Weighted arithmetic--geometric mean inequality]\label{thm:weighted-amgm}
+If $u_i>0$, $w_i\geq0$ and $\sum_iw_i=1$, then
+\begin{equation}\label{eq:weighted-amgm}
+ \sum_iw_i u_i\geq\prod_{w_i>0}u_i^{w_i}.
+\end{equation}
+Equality holds precisely when all $u_i$ with positive weights are equal.
+\end{theorem}
+\begin{proof}
+Apply \cref{lem:jensen} to $\varphi(v)=e^v$ at $v_i=\log u_i$. Its left-hand side is $\exp(\sum_iw_i\log u_i)=\prod_{w_i>0}u_i^{w_i}$, and its right-hand side is $\sum_iw_i u_i$. Strict convexity gives equality exactly when the participating logarithms, hence the participating variables, coincide. Taking $w_i=1/n$ proves $G(\boldsymbol u)\leq A(\boldsymbol u)$ with the same equality condition.
+\end{proof}
+The weighted statement allows the averaging ratio to be chosen to match the constraint. The choices $(1/2,1/2)$ and $(2/3,1/3)$ will recover the motivating estimates of Steele and Engel, while the general tangent choice produces \cref{thm:shifted-product}.
+
+To compare whole vectors, arrange their coordinates in nonincreasing order, denoted $x_{[1]}\geq\cdots\geq x_{[n]}$. A vector $\boldsymbol x$ majorises $\boldsymbol y$, written $\boldsymbol x\succeq\boldsymbol y$, if their total sums agree and $\sum_{i=1}^k x_{[i]}\geq\sum_{i=1}^k y_{[i]}$ for $1\leq k<n$. This records that $\boldsymbol x$ is more concentrated, without changing its mean. For example, $(3,1)\succeq(2,2)$, and every vector of sum $s$ majorises $(s/n,\ldots,s/n)$ because the average of its largest $k$ entries is at least its overall average. A symmetric function $F$ is Schur-convex if $\boldsymbol x\succeq\boldsymbol y$ implies $F(\boldsymbol x)\geq F(\boldsymbol y)$; it is Schur-concave if the inequality reverses.
+\begin{theorem}[Karamata inequality]\label{thm:karamata}
+If $\boldsymbol x\succeq\boldsymbol y$ and $\varphi$ is convex on an interval containing both vectors, then $\sum_i\varphi(x_i)\geq\sum_i\varphi(y_i)$. For strictly convex $\varphi$, equality requires the vectors to be permutations.
+\end{theorem}
+A statement and treatment appear in \cite[Chapter 3, Section C]{MarshallOlkinArnold2011}. Thus sums of $\log(t+x_i)$ are Schur-concave, the redistribution interpretation of the fixed-sum maximum in \cref{sec:endpoint,sec:variational}.
+
+\subsection{Symmetric functions and coefficients}\label{subsec:symmetric}
+Polynomial coefficients combine roots without retaining their order. The appropriate functions therefore sum products over subsets rather than ordered tuples.
+\begin{definition}[Elementary symmetric means]\label{def:symmetric}
+For $\boldalpha\in\Rpos^n$ and $0\leq k\leq n$, set $e_0=\mathcal E_0=1$ and
+\begin{equation}\label{eq:elementary}
+ \esym{k}=\sum_{1\leq i_1<\cdots<i_k\leq n}\alpha_{i_1}\cdots\alpha_{i_k},
+ \qquad \meansym{k}=\frac{\esym{k}}{\binom nk}.
+\end{equation}
+Then $A(\boldalpha)=\mathcal E_1$ and $G(\boldalpha)=\mathcal E_n^{1/n}$.
+\end{definition}
+For $(\alpha_1,\alpha_2,\alpha_3)=(1,2,3)$, these quantities are $e_1=6$, $e_2=11$, and $e_3=6$, so $\mathcal E_1=2$, $\mathcal E_2=11/3$, and $\mathcal E_3=6$. The binomial normalisation removes the number of terms: when every coordinate equals $a$, $\mathcal E_k=a^k$. Consequently $\mathcal E_k^{1/k}$ has the same scale as a root magnitude, allowing means of different orders to be compared.
+
+\begin{lemma}[Expansion by subsets]\label{lem:symmetric-expansion}
+For any real $t$ and vector $\boldsymbol x$, one has
+\begin{equation}\label{eq:symmetric-expansion}
+ \prod_{i=1}^n(t+x_i)=\sum_{k=0}^n t^{n-k}e_k(\boldsymbol x).
+\end{equation}
+Each coordinate occurs in exactly $\binom{n-1}{k-1}$ of the $\binom nk$ products defining $e_k$, for $1\leq k\leq n$.
+\end{lemma}
+\begin{proof}
+In distributing the product, choose the term $x_i$ from a subset $S$ of its factors and the term $t$ from the others. If $|S|=k$, the resulting monomial is $t^{n-k}\prod_{i\in S}x_i$. Summing over all subsets of size $k$ gives the coefficient $e_k$, proving \cref{eq:symmetric-expansion}. A subset containing a specified index $i$ is completed by choosing $k-1$ indices among the other $n-1$, which proves the incidence count. Its ratio to the total number of subsets is $\binom{n-1}{k-1}/\binom nk=k/n$.
+\end{proof}
+For a monic polynomial $P(z)=z^n+a_{n-1}z^{n-1}+\cdots+a_0$ with roots $r_i$, Vi\`ete's relations are $a_{n-k}=(-1)^k e_k(\boldsymbol r)$. If every coefficient is positive, $P(z)>0$ for $z\geq0$. If its roots are also all real, no root can be nonnegative, so writing $r_i=-\alpha_i$ gives $\alpha_i>0$ and $a_{n-k}=e_k(\boldalpha)$. For example, $(z+1)(z+3)=z^2+4z+3$ has endpoint coefficients equal to the sum and product of $(1,3)$. This identifies the admissible polynomials with positive root-magnitude vectors, the correspondence used in \cref{sec:endpoint,sec:joint}.
+
+\begin{theorem}[Newton inequalities]\label{thm:newton}
+For $\boldalpha\in\Rpos^n$ and $1\leq k<n$,
+\begin{equation}\label{eq:newton}
+ \meansym{k}^{\,2}\geq\meansym{k-1}\meansym{k+1}.
+\end{equation}
+Equality in any one of these inequalities holds if and only if all coordinates coincide.
+\end{theorem}
+\begin{proof}
+We use induction on the degree and Rolle's theorem, which implies that the roots of the derivative of a real-rooted polynomial interlace its roots, counting multiplicities; see \cite{Apostol1967}. In degree two, $\mathcal E_1^2-\mathcal E_2=(\alpha_1-\alpha_2)^2/4$, proving the assertion and its equality condition. Suppose $n\geq3$ and the statement holds in degree $n-1$. Write $Q(z)=\prod_i(z+\alpha_i)=\sum_{k=0}^n\binom nk\mathcal E_k z^{n-k}$. Its monic derivative has the expansion
+\begin{equation}\label{eq:newton-derivative}
+ \frac{Q'(z)}n=\sum_{k=0}^{n-1}\binom{n-1}{k}\mathcal E_k z^{n-1-k}.
+\end{equation}
+All roots of $Q'/n$ are negative by interlacing. Its normalised symmetric coefficients are therefore precisely $\mathcal E_0,\ldots,\mathcal E_{n-1}$, and the induction hypothesis proves \cref{eq:newton} for $1\leq k\leq n-2$. To obtain the remaining index, apply the same argument to the monic reciprocal polynomial $\widehat Q(z)=z^nQ(1/z)/\mathcal E_n$. Its roots are $-1/\alpha_i$ and its normalised coefficients are $\widehat{\mathcal E}_j=\mathcal E_{n-j}/\mathcal E_n$. The inequality at index $j=1$ for $\widehat Q'/n$ yields $\mathcal E_{n-1}^2\geq\mathcal E_{n-2}\mathcal E_n$.
+
+If equality occurs at an index obtained from $Q'/n$, induction forces all its roots to equal some $-a$. If the ordered roots of $Q$ are $r_1\leq\cdots\leq r_n$, interlacing then forces $r_2=\cdots=r_{n-1}=-a$. Thus $Q(-a)=0$, while $Q'(z)=n(z+a)^{n-1}$ implies $Q(z)=(z+a)^n+C$. The root at $-a$ gives $C=0$, so every $\alpha_i=a$. Equality obtained through the reciprocal polynomial gives the same conclusion for $1/\alpha_i$, and hence for $\alpha_i$. The converse follows by substituting $\mathcal E_k=a^k$.
+\end{proof}
+Newton's inequalities state that the normalised coefficient sequence is log-concave: its consecutive logarithmic slopes decrease. The normalisation matters; omitting the binomial factors would discard part of the real-rooted information. The proof also shows where real-rootedness acts, through derivative interlacing, rather than through coefficient positivity alone.
+
+\begin{theorem}[Maclaurin inequalities]\label{thm:maclaurin}
+For $\boldalpha\in\Rpos^n$,
+\begin{equation}\label{eq:maclaurin}
+ \meansym{1}\geq\meansym{2}^{1/2}\geq\cdots\geq\meansym{n}^{1/n}.
+\end{equation}
+Equality in any adjacent comparison holds if and only if all coordinates coincide.
+\end{theorem}
+\begin{proof}
+Since every $\mathcal E_k>0$, put $d_k=\log\mathcal E_k-\log\mathcal E_{k-1}$. Taking logarithms in \cref{eq:newton} gives $d_k\geq d_{k+1}$. Therefore the averages $(d_1+\cdots+d_k)/k=\log(\mathcal E_k^{1/k})$ are nonincreasing: the next term $d_{k+1}$ is no larger than any term already averaged. This proves \cref{eq:maclaurin}. If two successive averages are equal, then $d_{k+1}$ equals the previous average. As each previous term is at least $d_{k+1}$, all $d_1,\ldots,d_{k+1}$ coincide. In particular $d_1=d_2$, giving equality in the first Newton inequality and hence equal coordinates by \cref{thm:newton}. Conversely, equal coordinates give equality throughout.
+\end{proof}
+The first and last means in \cref{eq:maclaurin} are the two polynomial endpoints: $\mathcal E_1=a_{n-1}/n$ and $\mathcal E_n=a_0$. Every intermediate coefficient lies between the associated powers. Thus the individual endpoint bounds in \cref{sec:endpoint} and the coefficient hierarchy in \cref{sec:majorants} are different uses of the same chain; they do not require separate symmetric-function theories.
+
+\subsection{Formal series and coefficient comparison}\label{subsec:formal-series}
+A formal power series $f(z)=\sum_{k\geq0}b_kz^k$ is a sequence of coefficients with algebraic addition and multiplication, without an assumed convergence domain. The coefficient of $z^k$ in a product is the finite convolution $\sum_{j=0}^k b_jc_{k-j}$. For example, $(1+az)(1+bz)$ has coefficient $ab$ at degree two. The formal exponential is $\exp(sz)=\sum_{k\geq0}s^kz^k/k!$, and its degree-$n$ section is the polynomial
+\begin{equation}\label{eq:truncated-exponential}
+ T_n(z)=\sum_{k=0}^n\frac{z^k}{k!}.
+\end{equation}
+Truncation retains coefficient information that the pointwise estimate $\prod_i(1+x_i z)\leq e^{sz}$ alone would not recover. This distinction is required in \cref{sec:majorants}.
+
+\begin{definition}[Coefficientwise majorisation]\label{def:majorized}
+For real formal series $f(z)=\sum_{k\geq0}b_kz^k$ and $F(z)=\sum_{k\geq0}B_kz^k$, write $f\majorized F$ if $b_k\leq B_k$ for every $k\geq0$.
+\end{definition}
+The symbol denotes a non-strict comparison of every coefficient; it is unrelated to vector majorisation $\succeq$. Where the series converge at $z\geq0$, coefficientwise majorisation implies $f(z)\leq F(z)$. The converse fails even for polynomials with nonnegative coefficients: $2z\leq1+z^2$ for all $z\geq0$, because their difference is $(z-1)^2$, but the coefficient $2$ of $z$ is greater than the coefficient $0$ on the right. Accordingly the notation in \cref{def:majorized} cannot be replaced by an ordinary pointwise inequality in a formal-series proof.
+
+\begin{lemma}[Multiplication of nonnegative majorants]\label{lem:majorized-product}
+If $f\majorized F$ and $g\majorized G$, and all four series have nonnegative coefficients, then $fg\majorized FG$.
+\end{lemma}
+\begin{proof}
+Write the coefficients of the four series as $b_j,B_j,c_j,C_j$. For each fixed $k$ and $0\leq j\leq k$, nonnegativity and the two comparisons give $b_jc_{k-j}\leq B_jc_{k-j}\leq B_jC_{k-j}$. Summing this finite family of inequalities bounds the coefficient of $z^k$ in $fg$ by that in $FG$. As $k$ was arbitrary, the conclusion follows.
+\end{proof}
+Nonnegativity is what permits the termwise multiplication of inequalities. For example, $1+az\majorized e^{az}$ for $a\geq0$, since the constant and linear coefficients agree and every higher exponential coefficient is nonnegative. Repeated use of \cref{lem:majorized-product} is the generating-series proof of the product majorant in \cref{sec:majorants}.
+
+\begin{lemma}[Repeated-index remainder]\label{lem:repeated-indices}
+Let $x_i\geq0$, $s=\sum_i x_i$, and $2\leq k\leq n$. Then
+\begin{equation}\label{eq:repeated-indices}
+ s^k=k!e_k(\boldsymbol x)+R_k,\qquad
+ R_k=\sum_{\substack{(i_1,\ldots,i_k)\in\{1,\ldots,n\}^k\\
+                  \text{at least two indices equal}}}x_{i_1}\cdots x_{i_k}\geq0.
+\end{equation}
+If $s>0$, then $R_k>0$.
+\end{lemma}
+\begin{proof}
+Expand $(x_1+\cdots+x_n)^k$ by choosing one term from each of its $k$ factors. The choices are ordered $k$-tuples. The tuples with distinct entries give each $k$-element subset exactly $k!$ times, contributing $k!e_k$. Every remaining tuple contains a repeated index and contributes the displayed remainder. Nonnegativity gives $R_k\geq0$. If $s>0$, some $x_j>0$, and the tuple $(j,\ldots,j)$ contributes $x_j^k>0$, proving strictness even when other coordinates vanish.
+\end{proof}
+For degree two, \cref{eq:repeated-indices} reads $s^2=2e_2+\sum_i x_i^2$. The remainder counts repetitions allowed by a power of a sum but excluded by an elementary symmetric function. This direct interpretation supplies both the coefficient bound and its boundary strictness in \cref{sec:majorants}.
+
+\subsection{Real roots and hyperbolicity}\label{subsec:hyperbolicity}
+A real univariate polynomial is real-rooted if all its complex zeros are real, counted with multiplicity; it is also called hyperbolic in one variable. Rolle's theorem preserves this property under differentiation, as used in \cref{thm:newton}. For a multivariate homogeneous polynomial, hyperbolicity means that every line parallel to one specified direction has this real-root property. The direction is part of the definition, rather than an arbitrary point in the ambient space.
+
+\begin{definition}[Hyperbolicity and characteristic values]\label{def:hyperbolic}
+Let $h$ be a real homogeneous polynomial of degree $n$ on $\mathbb R^m$, and let $e\in\mathbb R^m$ satisfy $h(e)>0$. It is hyperbolic with respect to $e$ if $t\mapsto h(te+x)$ has only real zeros for every $x\in\mathbb R^m$. After replacing $h$ by $h/h(e)$, assume $h(e)=1$ and define its characteristic values $\lambda_i(x)$, with multiplicities, by
+\begin{equation}\label{eq:hyperbolic-characteristic}
+ h(te+x)=\prod_{i=1}^n\bigl(t+\lambda_i(x)\bigr).
+\end{equation}
+The open hyperbolicity cone is $\Lambda_{++}(h,e)=\{x:\lambda_i(x)>0\text{ for every }i\}$. Its hyperbolic trace and determinant are $\operatorname{tr}_h(x)=\sum_i\lambda_i(x)$ and $\det_h(x)=\prod_i\lambda_i(x)=h(x)$.
+\end{definition}
+G\aa rding's cone theorem identifies $\Lambda_{++}(h,e)$ with the connected component of $\{h\neq0\}$ containing $e$ and proves that it is convex \cite{Garding1959}; subsequent optimisation formulations are developed in \cite{Guler1997,Renegar2006}. For example, the determinant on real symmetric $n\times n$ matrices is hyperbolic with respect to the identity matrix, its characteristic values in \cref{eq:hyperbolic-characteristic} are the ordinary matrix eigenvalues, and its open cone is the positive definite cone. In the binary polynomial example $H(z,w)=w^nP(z/w)=\prod_i(z+\alpha_iw)$, the polynomial expression defines $H$ also at $w=0$. It is hyperbolic with respect to $e=(1,0)$, and the characteristic values at $x=(0,1)$ are $\alpha_i$. Thus the product and sum of root magnitudes become determinant and trace. The general envelope in \cref{sec:hyperbolic} uses only positivity of these characteristic values and \cref{eq:hyperbolic-characteristic}; it does not require a factorisation of $h$ into global linear forms.
+
+\subsection{Constrained extrema}\label{subsec:optimisation}
+An inequality and an optimisation statement differ in their treatment of attainment. If $F:D\to\mathbb R$, a lower bound is a number $b$ with $b\leq F(x)$ for every $x\in D$. The infimum $\inf_DF$ is the greatest such lower bound; a minimum exists when some $x_*\in D$ attains it. A lower bound is sharp when it equals the infimum, whether or not it is attained. Upper bounds, suprema, and maxima are defined by reversing the order. For example, $F(x)=x$ on $(0,1)$ has sharp lower bound $0$ and upper bound $1$, but neither a minimum nor a maximum. This distinction matters for positive-root classes, which are open in their root coordinates, and for limiting configurations in \cref{sec:shifted,sec:endpoint}.
+
+In Euclidean space, compactness is equivalent to being closed and bounded, and Weierstrass's theorem states that a continuous function on a nonempty compact set attains its minimum and maximum \cite[Chapters 2 and 4]{Rudin1976}. A positive domain need not itself be compact, but constraints can confine it to a compact subset away from the boundary. Under $\sum_i x_i=s$ and $\prod_i x_i=c>0$, for example, each coordinate satisfies $c/s^{n-1}\leq x_i\leq s$. The constraints are closed within this box, so their feasible set is compact. This is the existence mechanism used in \cref{sec:joint}; the extremal equations alone would not establish attainment.
+
+For local calculations, suppose $F,q_1,\ldots,q_r$ are continuously differentiable on an open domain and impose $q_j(x)=b_j$. The gradients $\nabla q_j(x_*)$ are linearly independent when no nonzero linear combination of them vanishes; this is the equality-constraint qualification. The Lagrange multiplier theorem states that every constrained local extremum satisfying this qualification has multipliers $\lambda_j$ for which the Lagrangian is stationary:
+\begin{equation}\label{eq:general-lagrange}
+ L(x,\boldsymbol\lambda;\boldsymbol b)
+   =F(x)+\sum_{j=1}^r\lambda_j(q_j(x)-b_j),\qquad
+ \nabla_xL(x_*,\boldsymbol\lambda;\boldsymbol b)=0.
+\end{equation}
+The theorem follows because the first derivative of $F$ vanishes in every tangent direction to the constraint surface, so $\nabla F$ belongs to the span of its normal vectors $\nabla q_j$. For $F(x_1,x_2)=x_1^2+x_2^2$ and $x_1+x_2=s$, stationarity gives $2x_1=2x_2=-\lambda$ and hence the balanced point. That point is a global minimum because $F$ is strictly convex on the affine constraint; stationarity without this additional information is only a necessary local condition. \Cref{sec:variational} uses this distinction to separate candidate root patterns from their global ordering.
+
+For inequalities, use the minimisation convention $g_a(x)\leq0$ and multipliers $\eta_a\geq0$. A constraint is active at $x_*$ if $g_a(x_*)=0$ and inactive if $g_a(x_*)<0$. The Karush--Kuhn--Tucker conditions combine feasibility, stationarity of $L=F+\sum_j\lambda_j(q_j-b_j)+\sum_a\eta_ag_a$, and complementary slackness:
+\begin{equation}\label{eq:general-kkt}
+ \nabla_xL=0,\qquad g_a(x_*)\leq0,\qquad
+ \eta_a\geq0,\qquad \eta_ag_a(x_*)=0.
+\end{equation}
+Thus an inactive constraint must have zero multiplier, while an active constraint may have either a positive or a zero multiplier. For a convex differentiable objective and convex inequality functions on a convex domain, with affine equalities, these conditions are sufficient for a global minimum. Indeed convexity gives $F(x)\geq F(x_*)+\nabla F(x_*)\cdot(x-x_*)$. Stationarity replaces the gradient term by $-\sum_a\eta_a\nabla g_a(x_*)\cdot(x-x_*)$, since the affine equality terms vanish. Convexity of $g_a$ bounds each such term below by $\eta_a(g_a(x_*)-g_a(x))\geq0$, using feasibility and complementary slackness. Under Slater's condition, namely the existence of a point satisfying the affine equalities and all inequalities strictly within the convex domain, these conditions are also necessary at an attained optimum; see \cite[Sections 5.2.3 and 5.5.3]{BoydVandenberghe2004} and the historical sources \cite{Karush1939,KuhnTucker1951}. For example, minimising $x$ under $1-x\leq0$ has active optimum $x=1$ and multiplier $\eta=1$. The product inequality and box constraints in \cref{sec:variational} require this sign convention.
+
+Finally, multipliers describe sensitivity to the prescribed constraint values. If a smooth branch of regular constrained optimisers $x_*(b)$ and multipliers exists for one equality $q(x)=b$, put $V(b)=F(x_*(b))$. Differentiating the constraint gives $\nabla q(x_*)\cdot x_*'(b)=1$, and stationarity in \cref{eq:general-lagrange} gives
+\begin{equation}\label{eq:envelope-preliminary}
+ V'(b)=\nabla F(x_*)\cdot x_*'(b)=-\lambda(b).
+\end{equation}
+This elementary envelope identity requires the stated differentiability; it does not assert smoothness of an arbitrary value function. In the quadratic example above, $V(s)=s^2/2$ and $\lambda=-s$, so it returns $V'(s)=s$. With $b=\log c$, \cref{sec:variational} will identify the sensitivity of the optimal logarithmic product with the tangent weight in \cref{sec:shifted}.
+
+\subsection{The equal variable theorem}\label{subsec:equal-variable}
+The last auxiliary result supplies a global conclusion that two multiplier equations do not provide. If both a sum and a product are fixed, a balanced vector is usually infeasible, and several two-value multiplicity patterns can be stationary. C\^irtoaje's theorem selects the relevant patterns by a curvature condition on a transformed derivative.
+
+% A fonte primaria Kyoto/EMIS numera soma e produto como Corolario 1.6, p. 6.
+% O prompt solicita 1.7; a divergencia foi explicitada no relatorio ao autor.
+% A atribuicao impressa identifica o resultado pelo conteudo e pela pagina.
+\begin{theorem}[Equal variables under fixed sum and product]\label{thm:equal-variable}
+Let $n\geq3$, $s,c>0$, and suppose the positive vectors satisfying $\sum_i x_i=s$ and $\prod_i x_i=c$ form a nonempty set. Let $f:(0,\infty)\to\mathbb R$ be differentiable, with $v\mapsto f'(1/v)$ strictly convex on $(0,\infty)$. Then $\sum_i f(x_i)$ is maximal at the configuration with $n-1$ equal smaller coordinates and one larger coordinate, and minimal at the configuration with one smaller coordinate and $n-1$ equal larger coordinates. When $s=nc^{1/n}$ these configurations coincide. This is the sum-and-product corollary of \cite[p.~6]{Cirtoaje2007EqualVariable}.
+\end{theorem}
+The theorem is invoked with its proof in the cited source; its role is distinct from the elementary inequalities already proved here. After $n-1$ coordinates have been equated, the sum constraint fixes the exceptional coordinate and the product constraint becomes a scalar equation. For example, at $n=3$ the two possible arrangements have forms $(r,r,s-2r)$ and $(u,(s-u)/2,(s-u)/2)$, with the small coordinate restricted to $(0,s/3)$ in the nonbalanced case. The auxiliary function for $f(x)=-\log(t+x)$ is $f'(1/v)=-v/(1+tv)$ and has second derivative $2t/(1+tv)^3>0$. Applying \cref{thm:equal-variable} and reversing the sign therefore orders the shifted-product candidates in \cref{sec:joint}. Its hypotheses are not a claim that every symmetric objective has the same extremisers.
+
+The preliminary framework now connects the polynomial and optimisation descriptions. The next section begins with a single product constraint, for which weighted means and logarithmic convexity already identify the global extremiser. Only after that comparison has fixed the equality geometry will the sum constraint, coefficient hierarchy, and joint slice be introduced.

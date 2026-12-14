@@ -1,0 +1,81 @@
+\section{Reciprocal normalisations}\label{sec:reciprocal}
+The fixed-product inequality in \cref{sec:shifted} can be read either as a lower bound on the shifted product or as an upper bound on the unshifted product at a prescribed shifted level. A second change of coordinates replaces reciprocal sums by points of an open simplex. These formulations use the same scale--shape separation as the multiplicative normalisation in \cref{sec:preliminaries}, but expose different equality cases. In particular, the reciprocal problem loses its equality rigidity in dimension two.
+
+\subsection{Inverse shifted levels}
+\begin{theorem}[Inverse level bound]\label{thm:inverse-level}
+Let $n\geq2$, $t,q>0$, and $x_i>0$. Then
+\begin{equation}\label{eq:inverse-level}
+\prod_i(t+x_i)\leq(t+q)^n\quad\Longrightarrow\quad
+\prod_i x_i\leq q^n.
+\end{equation}
+Equality in the conclusion under this hypothesis occurs exactly when all $x_i=q$. Equivalently, on the exact level $\prod_i(t+x_i)=M>t^n$, the attained maximum of $\prod_i x_i$ is $(M^{1/n}-t)^n$.
+\end{theorem}
+\begin{proof}
+Put $g=(\prod_i x_i)^{1/n}$. The hypothesis and \cref{thm:shifted-product} give $(t+g)^n\leq\prod_i(t+x_i)\leq(t+q)^n$. The function $v\mapsto(t+v)^n$ is strictly increasing on $(0,\infty)$, so $g\leq q$ and hence $\prod_i x_i\leq q^n$. If the latter is an equality, then $g=q$ and both preceding inequalities must be equalities. The equality case of \cref{thm:shifted-product} forces $x_i=q$. Conversely, that vector satisfies all equalities. For the exact level take $q=M^{1/n}-t$, which is positive by assumption; the constant vector belongs to the level and attains the claimed value.
+\end{proof}
+For $n=3$, $t=q=1$, the theorem gives $(1+a)(1+b)(1+c)=8\Rightarrow abc\leq1$, the inverse product problem of Bulajich Manfrino, G\'omez Ortega, and Valdez Delgado \cite[Exercise 1.39]{Bulajich2005}. Its direct companion is $abc\geq1\Rightarrow(1+a)(1+b)(1+c)\geq8$. Both statements describe the same sharp boundary of attainable pairs $(g,\prod_i(t+x_i))$, whose lower graph is $(t+g)^n$. They do not assert an equivalence of the full feasible sets: an unequal vector with small product can still have a large shifted product. The equality point, rather than a biconditional between the two inequalities, is the common level information.
+
+The inverse formulation also illustrates why attained extrema and limiting bounds should be stated separately. Every exact level $M>t^n$ contains its constant equality vector, so the upper bound on the product is a maximum even though its positive-coordinate parametrisation is open. At the limiting level $M=t^n$ there is no positive vector at all, because every factor is greater than $t$. Allowing zero coordinates creates that level but changes the domain and the possible equality configurations.
+
+\subsection{A simplex product bound}
+\begin{theorem}[Reciprocal level-set product]\label{thm:reciprocal-level}
+Let $n\geq2$ and $x_i>0$ satisfy
+\begin{equation}\label{eq:reciprocal-level}
+\sum_{i=1}^n\frac1{1+x_i}=1.
+\end{equation}
+Then
+\begin{equation}\label{eq:reciprocal-product}
+\prod_{i=1}^n x_i\geq(n-1)^n.
+\end{equation}
+For $n\geq3$, equality holds precisely when $x_i=n-1$ for every $i$. For $n=2$, the product is identically one on the feasible set.
+\end{theorem}
+\begin{proof}
+Define $y_i=(1+x_i)^{-1}$. The hypothesis puts $\boldsymbol y$ in the open simplex $\{\boldsymbol y:y_i>0,\ \sum_i y_i=1\}$, and each coordinate is less than one. The inverse transformation is $x_i=(1-y_i)/y_i$. For each index $i$, the arithmetic--geometric mean inequality for the $n-1$ other coordinates gives
+\begin{equation}\label{eq:leave-one-out}
+1-y_i=\sum_{j\ne i}y_j
+\geq(n-1)\left(\prod_{j\ne i}y_j\right)^{1/(n-1)}.
+\end{equation}
+Multiply these $n$ inequalities. Each $y_j$ occurs in precisely $n-1$ products on the right, so their exponents sum to one, and
+\begin{equation}\label{eq:simplex-product}
+\prod_i(1-y_i)\geq(n-1)^n\prod_i y_i.
+\end{equation}
+Division by the positive product of the $y_i$ proves \cref{eq:reciprocal-product}. If $n\geq3$, equality requires the coordinates excluding any one index to be equal. Given two indices, choose a third different index and use the corresponding equality condition; therefore all coordinates coincide and equal $1/n$. The inverse transformation gives $x_i=n-1$. For $n=2$, each leave-one-out sum consists of one term, so every displayed comparison is an identity. Directly, $y_2=1-y_1$ gives $x_1x_2=1$.
+\end{proof}
+The simplex proof isolates the incidence count responsible for the exponent: each coordinate is omitted once and included $n-1$ times. In dimensions at least three the overlapping equality conditions force the barycentre. In dimension two there is no overlap capable of comparing two coordinates, and the objective is constant. The variational formulation in \cref{sec:variational} recovers this degeneration as a continuum of stationary points rather than a unique critical point. The global proof above is still needed there to certify which stationary point is a minimum.
+
+\subsection{Unit product and reciprocal sums}
+\begin{theorem}[C\^irtoaje's reciprocal inequality]\label{thm:cirtoaje-reciprocal}
+Let $n\geq2$, $a_i>0$, and $\prod_i a_i=1$. Then
+\begin{equation}\label{eq:cirtoaje-reciprocal}
+\sum_{i=1}^n\frac1{1+(n-1)a_i}\geq1.
+\end{equation}
+For $n\geq3$, equality holds precisely at $a_i=1$. For $n=2$, equality holds for every unit-product pair.
+\end{theorem}
+\begin{proof}
+Following the first solution to Problem~25 of C\^irtoaje \cite[p.~30]{CirtoajeBook}, put $r=(n-1)/n$ and $S=\sum_j a_j^{-r}$. For each $i$, apply the arithmetic--geometric mean inequality to the terms indexed by $j\ne i$. Because their product is $a_i^r$, this gives
+\begin{equation}\label{eq:cirtoaje-pointwise}
+\sum_{j\ne i}a_j^{-r}
+\geq(n-1)\left(\prod_{j\ne i}a_j^{-r}\right)^{1/(n-1)}
+=(n-1)a_i^{1/n}.
+\end{equation}
+Add $a_i^{-r}$ to both sides. Since $1/n+r=1$, the resulting bound is $S\geq(1+(n-1)a_i)a_i^{-r}$. Division by the positive denominator produces
+\begin{equation}\label{eq:cirtoaje-weights}
+\frac1{1+(n-1)a_i}\geq\frac{a_i^{-r}}{S}.
+\end{equation}
+The right-hand terms sum to one, proving \cref{eq:cirtoaje-reciprocal}. For $n\geq3$, equality in all the leave-one-out applications forces all $a_i$ to coincide by the same overlapping-index argument as in \cref{thm:reciprocal-level}; the product fixes their value at one. For $n=2$, $a_2=1/a_1$ makes the two fractions sum identically to one.
+\end{proof}
+This inequality is not obtained by applying Jensen to the reciprocal function in the original coordinates with a fixed arithmetic mean. The constraint fixes a geometric mean instead, and the powers $a_i^{-r}$ build the comparison weights from the unit-product identity. The pointwise estimates in \cref{eq:cirtoaje-weights} sum because their right-hand sides form a normalised positive vector. That normalisation provides a direct proof of the threshold which the next proposition expresses in terms of scale.
+
+\begin{proposition}[Normalisation duality]\label{prop:reciprocal-duality}
+The inequalities in \cref{thm:reciprocal-level,thm:cirtoaje-reciprocal} are equivalent through multiplicative normalisation and a strictly decreasing reciprocal scale function.
+\end{proposition}
+\begin{proof}
+For a fixed positive unit-product vector $\boldsymbol a$, define
+\begin{equation}\label{eq:reciprocal-scale-function}
+F_{\boldsymbol a}(v)=\sum_i\frac1{1+va_i},\qquad v>0.
+\end{equation}
+Its derivative is $-\sum_i a_i/(1+va_i)^2<0$, and its limits at zero and infinity are $n$ and zero. There is exactly one scale $v_*$ with $F_{\boldsymbol a}(v_*)=1$. Strict decrease shows that $F_{\boldsymbol a}(n-1)\geq1$ is equivalent to $v_*\geq n-1$.
+
+Every vector $\boldsymbol x$ satisfying \cref{eq:reciprocal-level} can be written uniquely as $x_i=ga_i$, where $g=(\prod_i x_i)^{1/n}$ and $\prod_i a_i=1$. Its scale satisfies $F_{\boldsymbol a}(g)=1$, hence $g=v_*$. Thus \cref{thm:cirtoaje-reciprocal} implies $g\geq n-1$, which is \cref{eq:reciprocal-product}. Conversely, start from an arbitrary unit-product vector and its unique scale $v_*$. Apply \cref{thm:reciprocal-level} to $x_i=v_*a_i$. Its conclusion is $v_*^n\geq(n-1)^n$, and strict decrease then yields $F_{\boldsymbol a}(n-1)\geq1$, which is \cref{eq:cirtoaje-reciprocal}.
+\end{proof}
+The two reciprocal problems therefore fix different coordinates of the same normalisation: one fixes a reciprocal level and bounds scale, while the other fixes shape and evaluates a threshold scale. Their equality cases agree after the change of variables. Alongside the fixed-sum and fixed-product inequalities, they now provide examples for a unified variational treatment. That treatment will identify critical points, active constraints, and sensitivities without replacing the global certificates already established by the inequalities.

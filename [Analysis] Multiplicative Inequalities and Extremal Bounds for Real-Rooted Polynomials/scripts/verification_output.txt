@@ -1,0 +1,2 @@
+candidate-ordering violations: 0 of 4000
+random feasible points outside the candidate range: 0

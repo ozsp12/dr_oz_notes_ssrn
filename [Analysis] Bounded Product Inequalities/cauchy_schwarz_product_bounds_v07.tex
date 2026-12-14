@@ -1,0 +1,1415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=26mm,vmargin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\definecolor{ink}{HTML}{193951}
+\hypersetup{colorlinks=true,allcolors=ink,
+  pdftitle={Diagonal Minimizers of Posynomials under Weighted Geometric-Mean Constraints: Sharp Shifted-Product Bounds and Stability},
+  pdfauthor={Osvaldo L. Santos-Pereira},
+  pdfsubject={Mathematical inequalities and constrained optimization},
+  pdfkeywords={posynomials, weighted geometric mean, constrained minimization, relative entropy, signless Laplacian, hyperbolic polynomials, box constraints, Cauchy--Schwarz inequality}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Osvaldo L.\ Santos-Pereira}
+\fancyhead[R]{\small Diagonal minimizers of posynomials}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+
+\title{\bfseries Diagonal Minimizers of Posynomials\\[1pt]
+  under Weighted Geometric-Mean Constraints\\[3pt]
+  \large Sharp Shifted-Product Bounds and Stability}
+\author{Osvaldo L.\ Santos-Pereira\\[3pt]
+  \small Physics Institute, Federal University of Rio de Janeiro, Rio de Janeiro, Brazil\\[-1pt]
+  \small \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}}
+\date{\small Version 7 \enspace\textperiodcentered\enspace 14 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize when the diagonal minimizes a posynomial on every level of a weighted geometric mean. The criterion requires the coefficient-weighted barycenter of the exponents of each degree to equal that degree times the vector of constraint weights. For products of binomials with positive radial degrees, the corresponding criterion groups the factors by degree and coefficient and gives the full equality set. The logarithmic deficit is a relative entropy, with optimal two-sided variance bounds and a sharp local quadratic coefficient given by the exponent covariance on the constraint. When the geometric mean equals the shift, the multiplicative deficit has a sharp quadratic coefficient \(1/8\) and an exact lower bound at prescribed logarithmic range. Individual coordinate bounds give a unique optimizer determined by a scalar product equation, and hyperbolic spectra give the corresponding shifted lower bound with equality at a repeated spectrum.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Posynomials, weighted geometric mean, constrained minimization, relative entropy, signless Laplacian, hyperbolic polynomials, box constraints, Cauchy--Schwarz inequality.\\
+\textbf{2020 Mathematics Subject Classification.} 26D15, 90C25, 05C50, 15A45.
+
+\smallskip
+\noindent\textbf{Generative AI disclosure.} ChatGPT assisted with literature discovery, the formulation of extensions, the derivation and checking of proofs, and manuscript drafting and typesetting.
+
+\section{Introduction}
+\label{sec:introduction}
+
+A fixed geometric mean constrains the scale of a vector and leaves its coordinates free to vary. The shifted-product problem asks whether equal coordinates minimize the objective under that constraint. This question leads to criteria for diagonal minimizers of posynomials and to quantitative estimates of the increase away from those minimizers.
+
+Exercise~2.7 in Steele's \emph{The Cauchy--Schwarz Master Class} asks for a proof and a generalization of the implication \cite[pp.~33, 233]{steele}
+\begin{equation}
+  xyz\ge 1 \quad\Longrightarrow\quad (1+x)(1+y)(1+z)\ge 8
+  \qquad (x,y,z\ge 0).
+  \label{eq:steele}
+\end{equation}
+The first printing has \(xyx\) in the hypothesis. Steele's errata correct the product to \(xyz\) \cite[p.~1]{steeleerrata}. In the printed version, \(x=y=1\) and \(z=0\) satisfy the hypothesis and give a shifted product of \(4\). In \eqref{eq:steele}, the product constraint and nonnegativity together force each coordinate to be positive. In dimension two, Cauchy--Schwarz gives the corresponding shifted-product inequality directly, and the Gram determinant measures its deficit exactly.
+
+The lecture that motivated this note asks for the optimal bound when a product of \(n\) variables is bounded below by a prescribed power:
+\begin{equation}
+   \prod_{i=1}^n x_i\ge a^n,\qquad a\ge0.
+   \label{eq:intro-threshold}
+\end{equation}
+It develops the cases \(n=2,3\) by grouping the terms of the shifted product by degree \cite{lecture}. The sharp value \((1+a)^n\) under \eqref{eq:intro-threshold} follows from the geometric convexity underlying Huygens' inequality \cite[p.~159]{niculescu} and from geometric-mean superadditivity in Steele's Exercise~2.11 \cite[pp.~34, 234]{steele}.
+
+For a posynomial, a finite sum of real monomials with positive coefficients, logarithmic coordinates give the log-sum-exp objective used in geometric programming \cite[Sections~2--3]{boyd}. Stationarity on a fixed mean level then yields a condition on the exponent vectors. The deficit at such a minimum can be studied using the log-partition function of a finite exponential family \cite[Proposition~3.1]{wainwright}. In this formulation the range of the projected exponents enters exponential Taylor bounds of the type used in generalized self-concordance \cite[Proposition~1]{bach}.
+
+Section~\ref{sec:shifted} starts with the three-variable threshold in Theorem~\ref{thm:motivating}, illustrates the degree-by-degree proof with worked examples, derives the general bound and its inverse, and identifies the tangent weight with the sensitivity of the optimum. Section~\ref{sec:balance} characterizes diagonal minimizers for posynomials by degree-wise barycenters and works out balanced and unbalanced examples. Section~\ref{sec:factors} gives the corresponding test for products of binomials and applies it to graph edge classes. Section~\ref{sec:stability} relates the deficit to relative entropy and proves sharp global and local variance estimates. Section~\ref{sec:shift-stability} specializes those estimates to shifted products and derives the balanced-scale remainder and range bound. Section~\ref{sec:extensions} treats coordinate bounds and hyperbolic spectra. Section~\ref{sec:conclusion} summarizes the results, and Appendix~\ref{app:budgets} gives the two weighted budget problems associated with Steele's exercise.
+
+\section{The sharp shifted-product inequality}
+\label{sec:shifted}
+
+A three-variable threshold inequality introduces the degree-by-degree proof of the minimum of a shifted product at fixed geometric mean. The general argument compares the elementary symmetric sums separately, and the examples compute these sums in low dimensions and at an arbitrary lower threshold. Jensen's inequality gives the weighted form, and the factorwise proof identifies the tangent exponent that reappears in the deficit formula of Section~\ref{sec:shift-stability}. The inverse formulation then reads the same bound at a fixed shifted-product level.
+
+\begin{definition}[Vector notation and geometric means]\label{def:notation}
+Let \(n\ge1\) be an integer. Vectors are elements of \(\R^n\), and operations on them are componentwise unless stated otherwise.
+\begin{enumerate}
+\item The all-ones vector and the standard basis vectors are
+\begin{equation}
+   \one=(1,1,\ldots,1)\in\R^n,\qquad
+   \mathbf e_i=(0,\ldots,0,\underbrace{1}_{i},0,\ldots,0)\quad(1\le i\le n).
+   \label{eq:ones-vector}
+\end{equation}
+For a scalar \(a\), the vector \(a\one=(a,\ldots,a)\) is the diagonal point at level \(a\).
+\item For \(u,v\in\R^n\), the Euclidean inner product is \(u\cdot v=\sum_{i=1}^n u_iv_i\). In particular,
+\begin{equation}
+   \one\cdot u=\sum_{i=1}^n u_i,\qquad \mathbf e_i\cdot u=u_i .
+   \label{eq:ones-inner-product}
+\end{equation}
+Thus \(\one\cdot u\) is the coordinate sum, and \(\one\cdot\alpha\) is the total degree of the monomial \(\prod_i x_i^{\alpha_i}\) for \(\alpha\in\R^n\) and \(x\in(0,\infty)^n\).
+\item For \(x\in(0,\infty)^n\), \(u\in\R^n\) and \(g>0\),
+\begin{equation}
+   \log x=(\log x_1,\ldots,\log x_n),\qquad
+   e^u=(e^{u_1},\ldots,e^{u_n}),\qquad
+   g e^u=(g e^{u_1},\ldots,g e^{u_n}).
+   \label{eq:componentwise}
+\end{equation}
+\item Inequalities between vectors are componentwise: \(x\ge0\) means \(x_i\ge0\) for every \(i\).
+\item For \(x\in[0,\infty)^n\), the geometric mean is
+\begin{equation}
+    G(x)=\left(\prod_{i=1}^n x_i\right)^{1/n}.
+    \label{eq:geometric-mean}
+\end{equation}
+For weights \(w=(w_1,\ldots,w_n)\) with \(w_i>0\) and \(\one\cdot w=1\), the weighted geometric mean is
+\begin{equation}
+        G_w(x)=\prod_{i=1}^n x_i^{w_i}.
+        \label{eq:weight-mean}
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+Both means agree with the common coordinate on the diagonal, and the logarithms of the means are linear in the log coordinates.
+\begin{equation}
+     G(a\one)=G_w(a\one)=a\quad(a\ge0),\qquad
+     \log G(x)=\tfrac1n\,\one\cdot\log x,\qquad
+     \log G_w(x)=w\cdot\log x\quad(x>0).
+     \label{eq:G-diagonal-scaling}
+\end{equation}
+The last identity explains why the hyperplane \(w\cdot u=0\) describes the logarithmic directions that preserve \(G_w\) in Section~\ref{sec:balance}.
+
+The next theorem replaces the threshold \(1\) in Steele's Exercise~2.7 by an arbitrary \(a^3\), and its proof groups terms of equal degree in the pattern used throughout this section.
+
+\begin{theorem}[Three variables, threshold \(a^3\)]\label{thm:motivating}
+Let \(a\ge0\) and let \(x_1,x_2,x_3\ge0\) satisfy \(x_1x_2x_3\ge a^3\). Then
+\begin{equation}
+   (1+x_1)(1+x_2)(1+x_3)\ge(1+a)^3 .
+   \label{eq:motivating}
+\end{equation}
+Equality holds if and only if \(x_1=x_2=x_3=a\). For \(a=1\), \eqref{eq:motivating} is the implication \eqref{eq:steele}.
+\end{theorem}
+
+\begin{proof}
+Put \(g=(x_1x_2x_3)^{1/3}\), so that \(g\ge a\). Expanding the product and grouping terms of equal degree gives
+\begin{equation}
+   (1+x_1)(1+x_2)(1+x_3)
+     =1+(x_1+x_2+x_3)+(x_1x_2+x_1x_3+x_2x_3)+x_1x_2x_3 .
+   \label{eq:motivating-expansion}
+\end{equation}
+The arithmetic--geometric mean inequality (AM--GM) applies to the three terms of each intermediate degree.
+\begin{subequations}\label{eq:three-coefficients}
+\begin{align}
+   x_1+x_2+x_3&\ge3(x_1x_2x_3)^{1/3}=3g,
+   \label{eq:motivating-degree-one}\\
+\intertext{Each variable appears in exactly two of the three products of degree two, so the product of these terms is \((x_1x_2x_3)^2=g^6\). Thus}
+   x_1x_2+x_1x_3+x_2x_3&\ge3\left(g^6\right)^{1/3}=3g^2 .
+   \label{eq:motivating-degree-two}
+\end{align}
+\end{subequations}
+The term of degree three equals \(g^3\). Substituting the estimates \eqref{eq:three-coefficients} into \eqref{eq:motivating-expansion} gives
+\begin{equation}
+   (1+x_1)(1+x_2)(1+x_3)\ge1+3g+3g^2+g^3=(1+g)^3\ge(1+a)^3,
+   \label{eq:motivating-chain}
+\end{equation}
+where the last step uses \(g\ge a\) and the monotonicity of \(t\mapsto(1+t)^3\) on \([0,\infty)\).
+
+If equality holds throughout \eqref{eq:motivating-chain}, then \(g=a\) and \eqref{eq:motivating-degree-one} is an equality. When \(g>0\), equality in AM--GM forces \(x_1=x_2=x_3=g=a\). When \(g=0\), we have \(a=0\), and equality in \eqref{eq:motivating-degree-one} gives \(x_1+x_2+x_3=0\). Thus \(x_1=x_2=x_3=0\). Conversely, \(x_1=x_2=x_3=a\) satisfies the hypothesis and gives equality.
+\end{proof}
+
+The expansion groups the product into elementary symmetric sums, each sum is bounded below by a power of the geometric mean, and the lower bounds recombine by the binomial theorem. Lemmas~\ref{lem:subset} and \ref{lem:symmetric} establish the first two steps for every \(n\), and Proposition~\ref{prop:shifted} recombines the bounds.
+
+Applying two-point AM--GM to each pair \(1,x_i\) gives a general estimate for \(x\in[0,\infty)^n\):
+\begin{equation}
+   \prod_{i=1}^n(1+x_i)\ge 2^n G(x)^{n/2}.
+   \label{eq:factor-amgm}
+\end{equation}
+The coefficient proof below resolves the contributions of the individual degrees and gives the sharp bound at every level of \eqref{eq:geometric-mean}.
+
+\begin{definition}[Elementary symmetric polynomials]\label{def:elementary-symmetric}
+Let \(n\ge1\) be an integer and \(x=(x_1,\ldots,x_n)\in[0,\infty)^n\). The elementary symmetric polynomials \(e_k\) and the normalized means \(E_k\) are
+\begin{equation}
+   e_0(x)=1,\qquad
+   e_k(x)=\sum_{1\le i_1<\cdots<i_k\le n}x_{i_1}\cdots x_{i_k}
+      \quad (1\le k\le n),\qquad
+   E_k(x)=\frac{e_k(x)}{\binom{n}{k}}\quad (0\le k\le n).
+   \label{eq:elementary-symmetric}
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Subset expansion and incidence count]\label{lem:subset}
+Let \(n\ge1\) be an integer, \(s>0\), and \(x=(x_1,\ldots,x_n)\in[0,\infty)^n\). With \(e_k(x)\) the degree-\(k\) elementary symmetric polynomial in \eqref{eq:elementary-symmetric},
+\begin{equation}
+   \prod_{i=1}^n(s+x_i)=\sum_{k=0}^n s^{n-k}e_k(x).
+   \label{eq:subset-expansion}
+\end{equation}
+For each integer \(1\le k\le n\), each index in \(\{1,\ldots,n\}\) belongs to exactly \(\binom{n-1}{k-1}\) of its \(\binom nk\) subsets of size \(k\).
+\end{lemma}
+
+\begin{proof}
+A term in the expansion is specified by the subset of factors from which \(x_i\) is selected. A subset of size \(k\) contributes its coordinate product multiplied by \(s^{n-k}\). Summing over all such subsets gives \eqref{eq:subset-expansion}. To count the subsets containing \(i\), choose the remaining \(k-1\) indices from the other \(n-1\) indices.
+\end{proof}
+
+The incidence count determines the geometric mean of the terms in \(e_k(x)\). Comparing that mean to their arithmetic mean gives a lower bound on each coefficient in \eqref{eq:subset-expansion}.
+
+\begin{lemma}[Symmetric-mean lower bound]\label{lem:symmetric}
+Let \(n\ge1\) be an integer, \(x=(x_1,\ldots,x_n)\in[0,\infty)^n\), and \(1\le k\le n\) an integer. Let \(G(x)=(\prod_i x_i)^{1/n}\), and let \(e_k\) be the degree-\(k\) elementary symmetric polynomial in \eqref{eq:elementary-symmetric}. Then
+\begin{equation}
+      e_k(x)\ge \binom{n}{k}G(x)^k.
+      \label{eq:ek}
+\end{equation}
+For \(1\le k<n\) and \(x_i>0\) for all \(i\), equality holds exactly when all coordinates coincide. If some coordinate is zero, equality for \(1\le k<n\) holds exactly when fewer than \(k\) coordinates are positive. The case \(k=n\) is an identity.
+\end{lemma}
+
+\begin{proof}
+The incidence count of Lemma~\ref{lem:subset} gives
+\begin{equation}
+ \left(\prod_{\substack{I\subseteq\{1,\ldots,n\}\\|I|=k}}
+             \prod_{i\in I}x_i\right)^{1/\binom{n}{k}}
+ =\left(\prod_{i=1}^n x_i\right)^{\binom{n-1}{k-1}/\binom{n}{k}}
+ =G(x)^k .
+ \label{eq:subset-geometric-mean}
+\end{equation}
+The arithmetic mean of the subset products is \(E_k(x)\), so AM--GM and \eqref{eq:subset-geometric-mean} yield \eqref{eq:ek}. For positive coordinates, equality requires all size-\(k\) subset products to coincide. If \(k<n\), any pair of indices can be compared by appending the same \(k-1\) indices to each. Cancellation gives equality of the two coordinates. When some coordinate vanishes, the right-hand side of \eqref{eq:ek} is zero. The left-hand side vanishes exactly when every size-\(k\) subset meets a zero coordinate.
+\end{proof}
+
+Each power of \(s\) in \eqref{eq:subset-expansion} has a coefficient bounded below by \eqref{eq:ek}. Their sum identifies the optimum and shows how equality propagates from a single coefficient.
+
+\begin{proposition}[Sharp shifted product]\label{prop:shifted}
+Let \(n\ge1\) be an integer, \(s>0\), and \(x=(x_1,\ldots,x_n)\in[0,\infty)^n\), and let \(G(x)=(\prod_{i=1}^n x_i)^{1/n}\) be the geometric mean of the coordinates. Then
+\begin{equation}
+   \prod_{i=1}^n(s+x_i)\ge\bigl(s+G(x)\bigr)^n ,
+   \label{eq:shift}
+\end{equation}
+with equality if and only if \(x_1=\cdots=x_n\). Consequently, for every \(a\ge0\),
+\begin{equation}
+    \min\left\{\prod_{i=1}^n(s+x_i):\ x\in[0,\infty)^n,\ \prod_{i=1}^n x_i\ge a^n\right\}=(s+a)^n,
+    \label{eq:closed-threshold}
+\end{equation}
+and the minimum is attained only at \(x=a\one\), where \(\one=(1,\ldots,1)\).
+\end{proposition}
+
+\begin{proof}
+Substitute Lemma~\ref{lem:symmetric} into the expansion in Lemma~\ref{lem:subset}. The \(k=0\) term in each sum is \(s^n\), including at \(G(x)=0\). The binomial theorem gives
+\begin{equation}
+    \prod_{i=1}^n(s+x_i)
+      =\sum_{k=0}^n s^{n-k}e_k(x)
+      \ge\sum_{k=0}^n \binom{n}{k}s^{n-k}G(x)^k
+      =(s+G(x))^n .
+    \label{eq:shift-coefficient-proof}
+\end{equation}
+For \(n\ge2\), equality requires equality in the degree-one estimate because its multiplier \(s^{n-1}\) is positive. Lemma~\ref{lem:symmetric} then gives the common-coordinate condition, including the zero vector. Conversely, equal coordinates give equality term by term. For \(n=1\) the equality condition is automatic. On the feasible set of \eqref{eq:closed-threshold}, \(G(x)\ge a\), and the lower bound in \eqref{eq:shift} increases strictly with \(G(x)\). It attains \((s+a)^n\) at \(a\one\).
+\end{proof}
+
+\begin{example}[Two variables]\label{ex:n2}
+Let \(s>0\), \(x=(x_1,x_2)\in[0,\infty)^2\), and \(g=(x_1x_2)^{1/2}\). Lemma~\ref{lem:subset} gives
+\begin{equation}
+   (s+x_1)(s+x_2)=s^2+s\,e_1(x)+e_2(x),\qquad
+   e_1(x)=x_1+x_2,\quad e_2(x)=x_1x_2=g^2 .
+   \label{eq:ex-n2-expansion}
+\end{equation}
+The two-point arithmetic--geometric mean inequality gives \(e_1(x)\ge2g\), hence
+\begin{equation}
+   (s+x_1)(s+x_2)\ge s^2+2sg+g^2=(s+g)^2 .
+   \label{eq:ex-n2-bound}
+\end{equation}
+The deficit is given exactly by
+\begin{equation}
+   (s+x_1)(s+x_2)-(s+\sqrt{x_1x_2})^2
+       =s\bigl(e_1(x)-2g\bigr)
+       =s(\sqrt{x_1}-\sqrt{x_2})^2 .
+   \label{eq:gram}
+\end{equation}
+Equation~\eqref{eq:gram} vanishes exactly when \(x_1=x_2\). Its left-hand side is the Gram determinant of \((\sqrt s,\sqrt{x_1})\) and \((\sqrt s,\sqrt{x_2})\) in the Cauchy--Schwarz inequality.
+\end{example}
+
+\begin{example}[Four variables]\label{ex:n4}
+Let \(s>0\), \(x\in[0,\infty)^4\), and \(g=(x_1x_2x_3x_4)^{1/4}\). The three intermediate elementary symmetric sums in \eqref{eq:elementary-symmetric} are
+\begin{equation}
+\begin{aligned}
+   e_1(x)&=x_1+x_2+x_3+x_4,\\
+   e_2(x)&=x_1x_2+x_1x_3+x_1x_4+x_2x_3+x_2x_4+x_3x_4,\\
+   e_3(x)&=x_1x_2x_3+x_1x_2x_4+x_1x_3x_4+x_2x_3x_4 .
+\end{aligned}
+\label{eq:ex-n4-sums}
+\end{equation}
+Each index lies in \(\binom31=3\) of the six pair products and in \(\binom32=3\) of the four triple products. Both collections therefore have product \((x_1x_2x_3x_4)^3=g^{12}\), with geometric means \((g^{12})^{1/6}=g^2\) and \((g^{12})^{1/4}=g^3\).
+Applying the arithmetic--geometric mean inequality to the sums in \eqref{eq:ex-n4-sums} gives
+\begin{equation}
+   e_1(x)\ge4g,\qquad e_2(x)\ge6g^2,\qquad e_3(x)\ge4g^3,\qquad e_4(x)=g^4.
+   \label{eq:four-coefficients}
+\end{equation}
+Substitution into \eqref{eq:subset-expansion} gives
+\begin{equation}
+    \prod_{i=1}^4(s+x_i)\ge s^4+4s^3g+6s^2g^2+4sg^3+g^4=(s+g)^4.
+    \label{eq:four-shifted}
+\end{equation}
+The numbers \(1,4,6,4,1\) count subsets of sizes zero through four in the exact expansion, before the inequalities in \eqref{eq:four-coefficients} are applied. Equality requires equality in the degree-one estimate of \eqref{eq:four-coefficients}, so the four coordinates coincide.
+\end{example}
+
+\begin{example}[General \(n\)]\label{ex:general-n}
+Let \(n\ge1\) be an integer, \(s>0\), \(a\ge0\), and \(x=(x_1,\ldots,x_n)\in[0,\infty)^n\) satisfy \(\prod_i x_i\ge a^n\). Write \(g=G(x)=(\prod_i x_i)^{1/n}\), so \(g\ge a\). Theorem~\ref{thm:motivating} and Examples~\ref{ex:n2} and \ref{ex:n4} follow one pattern. For \(1\le k\le n\), the coefficient of \(s^{n-k}\) in \(\prod_i(s+x_i)\) is the elementary symmetric sum \(e_k(x)\) from \eqref{eq:elementary-symmetric}, consisting of \(\binom nk\) products. Each index lies in \(\binom{n-1}{k-1}\) of them, so their geometric mean is \(g^{k}\) because \(\binom{n-1}{k-1}/\binom nk=k/n\). The \(k=0\) term contributes \(s^n\) to both sums, also when \(g=0\). Hence
+\begin{equation}
+   \prod_{i=1}^n(s+x_i)
+     =\sum_{k=0}^n s^{n-k}e_k(x)
+     \ge\sum_{k=0}^n\binom nk s^{n-k}g^k=(s+g)^n\ge(s+a)^n .
+   \label{eq:ex-general}
+\end{equation}
+For \(s=1\) this is the bound \((1+a)^n\) requested in the lecture \cite{lecture}. Equality requires \(g=a\) by strict monotonicity of the last bound in \eqref{eq:ex-general}. When \(n\ge2\), equality in the degree-one estimate forces the coordinates to coincide, including when \(g=0\). For \(n=1\), \(g=a\) gives \(x_1=a\) directly. Thus equality holds exactly at \(x=a\one\), where \(\one=(1,\ldots,1)\).
+\end{example}
+
+Jensen's inequality in logarithmic coordinates gives a second proof of \eqref{eq:shift} and allows weights and shifts to vary by coordinate.
+
+\begin{proposition}[Weighted shifted product]\label{prop:weighted-shift}
+Let \(n\ge1\) be an integer, \(x=(x_1,\ldots,x_n)\in[0,\infty)^n\), and \(s_1,\ldots,s_n>0\). Let \(w_i>0\) with \(\sum_iw_i=1\), set \(G_w(x)=\prod_i x_i^{w_i}\), and write \(S_w=\prod_i s_i^{w_i}\). Then
+\begin{equation}
+    \prod_i(s_i+x_i)^{w_i}\ge S_w+G_w(x).
+    \label{eq:unequal-shifts}
+\end{equation}
+Equality holds if and only if all ratios \(x_i/s_i\) coincide. In particular, for a common shift \(s_i=s>0\),
+\begin{equation}
+      \prod_i(s+x_i)^{w_i}\ge s+G_w(x).
+      \label{eq:weighted-common-shift}
+\end{equation}
+For each \(a\ge0\) the minimum and its unique optimizer over the lower-threshold set are
+\begin{equation}
+    \min_{\substack{x\in[0,\infty)^n\\G_w(x)\ge a}}
+       \prod_i(s_i+x_i)^{w_i}=S_w+a,\qquad
+       x_i^*=\frac{a s_i}{S_w}\quad (1\le i\le n).
+    \label{eq:weighted-threshold}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First take a common shift \(s>0\) and positive coordinates. Set
+\begin{equation}
+ t_i=\log x_i,\qquad
+ \phi_s(t)=\log(s+e^t),\qquad
+ \phi_s''(t)=\frac{s e^t}{(s+e^t)^2}>0 .
+ \label{eq:softplus}
+\end{equation}
+Apply Jensen's inequality to \(\phi_s\) at the weighted mean of the \(t_i\) and exponentiate to obtain \eqref{eq:weighted-common-shift}. Strict convexity gives equality exactly when all \(x_i\) coincide. If some coordinate vanishes, then \(G_w(x)=0\). Since each shifted factor is at least \(s\), we have
+\begin{equation}
+    \prod_i(s+x_i)^{w_i}\ge\prod_i s^{w_i}=s=s+G_w(x).
+    \label{eq:weighted-zero-coordinate}
+\end{equation}
+All weights are positive, so equality in \eqref{eq:weighted-zero-coordinate} requires every coordinate to vanish.
+
+Apply \eqref{eq:weighted-common-shift} with shift one to the normalized coordinates \(x_i/s_i\), then multiply by \(S_w\). This gives \eqref{eq:unequal-shifts} and its equality condition. Under \(G_w(x)\ge a\), the right-hand side is at least \(S_w+a\). Equality requires \(G_w(x)=a\) and a common ratio \(x_i/s_i\), which together determine the optimizer in \eqref{eq:weighted-threshold}.
+\end{proof}
+
+\subsection{Geometric-mean superadditivity and its entropy identity}
+
+The weighted shifted bound is the two-column case of geometric-mean superadditivity, a form of generalized H\"older's inequality \cite[Exercises~2.11, 2.12 and Chapter~9]{steele}. For a positive array \((a_{ij})\), normalize each row and define
+\begin{equation}
+      S_i=\sum_j a_{ij},\qquad
+      r_{ij}=\frac{a_{ij}}{S_i},\qquad
+      Z=\sum_j\prod_i r_{ij}^{w_i}.
+      \label{eq:row-normalization}
+\end{equation}
+For each column, weighted AM--GM and the row normalization give
+\begin{equation}
+    \prod_i r_{ij}^{w_i}\le\sum_i w_i r_{ij},\qquad
+    Z\le \sum_j\sum_i w_i r_{ij}=1.
+    \label{eq:holder-amgm}
+\end{equation} Removing the normalization in \eqref{eq:row-normalization} gives
+\begin{equation}
+ \prod_i S_i^{w_i}\ge \sum_j \prod_i a_{ij}^{w_i}.
+ \label{eq:holder}
+\end{equation}
+Equality in \eqref{eq:holder} holds exactly when the normalized rows coincide.
+
+For probability vectors \(\rho,\nu\) with \(\nu_j>0\), define the Kullback--Leibler divergence and a normalized vector \(q^*\) by
+\begin{equation}
+   \KL(\rho\|\nu)=\sum_j\rho_j\log\frac{\rho_j}{\nu_j},
+   \qquad q_j^*=\frac{\prod_i r_{ij}^{w_i}}{Z}.
+   \label{eq:relative-entropy-definition}
+\end{equation}
+A zero component of \(\rho\) contributes zero to the sum in \eqref{eq:relative-entropy-definition}. Expanding the logarithms gives the variational identity
+\begin{equation}
+       \sum_i w_i\KL(q\|r_i)=\KL(q\|q^*)-\log Z .
+       \label{eq:holder-entropy}
+\end{equation}
+Since the divergence on the right of \eqref{eq:holder-entropy} is nonnegative and vanishes at \(q=q^*\), the minimum of the left side is \(-\log Z\). This is the logarithm of the ratio of the two sides of \eqref{eq:holder}. When the columns are \(s_i\) and \(x_i\), the mass of the second column is
+\begin{equation}
+        q^*_{\mathrm{second}}=\frac{G_w(x)}{S_w+G_w(x)}.
+        \label{eq:holder-column-mass}
+\end{equation}
+For two rows with equal weights and a common first-column entry \(s\), squaring \eqref{eq:holder} gives the inequality whose exact deficit appears in \eqref{eq:gram}.
+
+\subsection{Tangent weights and sensitivity to the product constraint}
+\label{subsec:tangent}
+
+A third proof of the shifted bound applies weighted AM--GM to each factor, in the setting of Huygens' inequality \cite[p.~159]{niculescu}. For positive \(x_i\), define the geometric mean and the two weights by
+\begin{equation}
+      g=G(x),\qquad \theta=\frac{s}{s+g},\qquad
+      \pi=\frac{g}{s+g}=1-\theta.
+      \label{eq:tangent-weights-definition}
+\end{equation}
+The inequality for a single normalized coordinate is
+\begin{equation}
+      \theta+\pi y\ge y^\pi,\qquad y>0.
+      \label{eq:tangent-amgm}
+\end{equation}
+With \(y=x_i/g\), it gives
+\begin{equation}
+  s+x_i=(s+g)\left(\theta+\pi\frac{x_i}{g}\right)
+      \ge (s+g)\left(\frac{x_i}{g}\right)^\pi .
+  \label{eq:tangent-weight}
+\end{equation}
+The normalized coordinates have product one by \eqref{eq:geometric-mean}. Multiplying \eqref{eq:tangent-weight} over \(i\) therefore proves \eqref{eq:shift}. Both weights in \eqref{eq:tangent-weights-definition} are positive, so equality in each factor requires \(x_i=g\).
+
+Tangency specifies the exponent in \eqref{eq:tangent-amgm}. The functions \(\theta+\pi y\) and \(y^r\) meet at \(y=1\). To have a lower bound of the form \(y^r\) on the entire positive half-line, the difference must have a stationary point at \(y=1\). Its derivative there gives \(r=\pi\). Thus equal weights occur precisely when \(s=g\).
+
+At \(s=g=1\), \eqref{eq:tangent-weight} recovers the factorwise bound used for Steele's exercise. For the threshold \eqref{eq:intro-threshold}, the bound derived from \eqref{eq:factor-amgm} and the sharp value in \eqref{eq:closed-threshold} with \(s=1\) satisfy
+\begin{equation}
+       2\sqrt a\le1+a,\qquad
+       2^n a^{n/2}\le(1+a)^n .
+       \label{eq:threshold-comparison}
+\end{equation}
+Both comparisons in \eqref{eq:threshold-comparison} are equalities precisely at \(a=1\).
+
+At \(s=2\) and \(g=1\), the weights are \(2/3\) and \(1/3\). Engel's Problem~72 concerns a monic real-rooted polynomial \(P\) of degree \(n\) with \(P(0)=1\). Both the printed problem and its solution use nonnegative intermediate coefficients \cite[Chapter~10, pp.~257, 268]{engel}. This assumption gives \(P(z)>0\) for \(z\ge0\), so every root is strictly negative. Factoring \(P\) using the magnitudes of its roots gives
+\begin{equation}
+    P(z)=\prod_{i=1}^n(z+x_i),\qquad x_i>0,\qquad \prod_{i=1}^n x_i=P(0)=1.
+    \label{eq:engel-factorization}
+\end{equation}
+Expansion of \eqref{eq:engel-factorization} shows that all coefficients of \(P\) are strictly positive. Applying \eqref{eq:shift} to \eqref{eq:engel-factorization} yields
+\begin{equation}
+        P(2)\ge3^n,\qquad
+        P(2)=3^n\ \Longleftrightarrow\ P(z)=(z+1)^n .
+        \label{eq:engel}
+\end{equation}
+
+The same exponent measures how the optimum responds to a change in the prescribed product.
+
+\begin{proposition}[Sensitivity to the prescribed product]\label{prop:tangent-sensitivity}
+Let \(n\ge1\) be an integer, \(s>0\), and \(c>0\). For \(x\in(0,\infty)^n\) subject to \(\prod_i x_i=c\), set \(q=\log c\), \(g=e^{q/n}\), and \(v=(\log x_1,\ldots,\log x_n)\). Let \(\theta=s/(s+g)\), \(\pi=g/(s+g)\), and \(\phi_s(t)=\log(s+e^t)\) for \(t\in\R\). The minimum \(V(q)\) of \(\sum_i\phi_s(v_i)\) and its constraint are
+\begin{equation}
+       V(q)=n\log(s+e^{q/n}),\qquad \sum_i v_i=q .
+       \label{eq:value-function}
+\end{equation}
+If \(\lambda^*\) is the Lagrange multiplier at the optimum for the log-coordinate constraint in the convention
+\begin{equation}
+   \mathcal L(v,\lambda;q)=\sum_i\phi_s(v_i)
+                        +\lambda\left(\sum_i v_i-q\right),
+   \label{eq:shift-lagrangian}
+\end{equation}
+then
+\begin{equation}
+   V'(q)=-\lambda^*=\frac{g}{s+g}=\pi=1-\theta .
+   \label{eq:tangent-sensitivity}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:shifted} gives the minimizing vector at fixed product \(c\). Its logarithmic coordinates satisfy \(v_i^*=q/n\) for each \(i\), which gives the value in \eqref{eq:value-function}. Stationarity for \eqref{eq:shift-lagrangian} yields
+\begin{equation}
+    v_i^*=q/n,\qquad \phi_s'(v_i^*)+\lambda^*=0 .
+    \label{eq:shift-stationarity}
+\end{equation}
+Differentiating the value in \eqref{eq:value-function} and using \eqref{eq:shift-stationarity} gives \eqref{eq:tangent-sensitivity}.
+\end{proof}
+
+The marginal change of the optimal logarithmic value \(V(q)\) is the exponent in \eqref{eq:tangent-weight}. For shifts \(s_i=s\) and uniform weights, it is the mass in \eqref{eq:holder-column-mass}. Section~\ref{sec:shift-stability} uses the same \(\pi\) as the Bernoulli parameter in \eqref{eq:bernoulli}.
+
+\subsection{Product thresholds and inverse levels}
+\label{subsec:inverse}
+
+The optimizer in \eqref{eq:closed-threshold} belongs to the closed feasible set. The corresponding open set has the following unattained infimum for \(a\ge0\).
+\begin{equation}
+    \inf_{\substack{x_i\ge0\\ \prod_i x_i>a^n}}
+        \prod_{i=1}^n(s+x_i)=(s+a)^n .
+    \label{eq:open-threshold}
+\end{equation}
+Every point satisfying the strict constraint has \(G(x)>a\) and therefore strictly exceeds the value in \eqref{eq:open-threshold}. The constant vectors \(x=(a+\varepsilon)\one\), \(\varepsilon>0\), give a sequence approaching the value as \(\varepsilon\downarrow0\).
+
+The monotone dependence on \(G(x)\) in \eqref{eq:shift} can also be used to bound the unshifted product from above. This gives the exact maximum on each attainable shifted-product level.
+
+\begin{proposition}[Inverse shifted level]\label{prop:inverse}
+Let \(n\ge1\) be an integer, \(s>0\), \(b\ge0\), and \(x=(x_1,\ldots,x_n)\in[0,\infty)^n\). Write \(\one=(1,\ldots,1)\). Then
+\begin{equation}
+   \prod_i(s+x_i)\le(s+b)^n
+      \quad\Longrightarrow\quad
+   \prod_i x_i\le b^n .
+   \label{eq:inverse-shift}
+\end{equation}
+Under the hypothesis of \eqref{eq:inverse-shift}, equality in the conclusion holds precisely at \(x=b\one\). For a given shifted product value \(M\ge s^n\), the exact level is the set of \(x\in[0,\infty)^n\) for which \(\prod_i(s+x_i)=M\). On this level the maximum and its unique optimizer are
+\begin{equation}
+    \max_{\substack{x_i\ge0\\\prod_i(s+x_i)=M}}\prod_i x_i
+       = (M^{1/n}-s)^n,\qquad
+    x^*=(M^{1/n}-s)\one .
+    \label{eq:inverse-optimum}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Combining \eqref{eq:shift} with the assumed upper bound gives
+\begin{equation}
+   (s+G(x))^n\le \prod_i(s+x_i)\le(s+b)^n .
+   \label{eq:inverse-comparison}
+\end{equation}
+Since the left bound rises strictly with \(G(x)\), \eqref{eq:inverse-comparison} gives \(G(x)\le b\). Equality forces both inequalities in \eqref{eq:inverse-comparison} to be equalities. Proposition~\ref{prop:shifted} therefore gives \(x=b\one\). Taking \(b=M^{1/n}-s\) yields the bound in \eqref{eq:inverse-optimum}, and the displayed vector attains it.
+\end{proof}
+
+\begin{remark}[Domain of the shifted level]\label{rem:inverse-domain}
+Let \(s>0\) and let \(M\) be the prescribed shifted product in Proposition~\ref{prop:inverse}. On \([0,\infty)^n\), the level \(M=s^n\) contains only the zero vector. On \((0,\infty)^n\), the attainable levels satisfy \(M>s^n\), and each contains the optimizer in \eqref{eq:inverse-optimum}.
+\end{remark}
+
+For \(n=3\) and \(s=b=1\), the level \(M=8\) is the setting of Exercise~1.39 in Bulajich Manfrino, G\'omez Ortega, and Valdez Delgado \cite[Section~1.3, p.~11]{bulajich}. More generally, \eqref{eq:shift} and \eqref{eq:inverse-shift} describe the same lower boundary of the attainable pairs
+\begin{equation}
+     \left(G(x),\prod_i (s+x_i)\right).
+     \label{eq:attainable-pairs}
+\end{equation}
+For \(n\ge2\) and fixed \(g>0\), the family \(x=(ge^r,ge^{-r},g,\ldots,g)\), \(r\ge0\), realizes every shifted value from \((s+g)^n\) to infinity. For \(g=0\), one varying nonnegative coordinate with all others zero realizes the shifted values from \(s^n\) to infinity.
+
+\section{Diagonal minimizers of positive monomial sums}
+\label{sec:balance}
+
+The coefficient proof of Proposition~\ref{prop:shifted} treats each degree of the shifted product separately. For a positive sum of monomials, the corresponding question is whether each degree still has the right distribution of exponents to yield a diagonal minimum. Logarithmic coordinates turn a geometric-mean constraint into an affine hyperplane. This reduces the question at one level to a first-derivative test and permits a separate analysis of the degrees when the minimum is required at every level. The worked examples compute the barycenters explicitly and show how they determine the minimum on a level.
+
+The diagonal is stationary on a fixed level precisely when the exponent mean has no component tangent to that level. The resulting criterion determines all minimizers, including configurations with unequal coordinates.
+
+\begin{theorem}[Criterion at one level and at all levels]\label{thm:main}
+Let \(n\ge1\) be an integer, let \(\one\in\R^n\) be the vector of ones, and let \(A\subset\R^n\) be a nonempty finite set. For positive coefficients \(c_\alpha\) and \(x\in(0,\infty)^n\), define
+\begin{equation}
+ P(x)=\sum_{\alpha\in A}c_\alpha x^\alpha,\qquad
+ x^\alpha=\exp(\alpha\cdot\log x),\qquad
+ d_\alpha=\one\cdot\alpha ,
+ \label{eq:posynomial}
+\end{equation}
+where \(\log x\) is componentwise. Given \(w=(w_1,\ldots,w_n)\) with \(w_i>0\) and \(\sum_{i=1}^n w_i=1\), write
+\begin{equation}
+ G_w(x)=\prod_{i=1}^n x_i^{w_i},\qquad
+ T=\{u\in\R^n:w\cdot u=0\}.
+ \label{eq:tangent-space}
+\end{equation}
+For \(g>0\), points on the level \(G_w(x)=g\) are represented uniquely by
+\begin{equation}
+ x=g e^u,\qquad u=\log x-(\log g)\one\in T,
+ \label{eq:log-level-representation}
+\end{equation}
+with componentwise exponentiation. On \(A\), define the probability mass function \(p_g\) and its mean \(m_g\) by
+\begin{equation}
+ p_g(\alpha)=\frac{c_\alpha g^{d_\alpha}}{P(g\one)},\qquad
+ m_g=\sum_{\alpha\in A}p_g(\alpha)\alpha .
+ \label{eq:p}
+\end{equation}
+The point \(g\one\) minimizes \(P\) on \(G_w(x)=g\) if and only if \(m_g\in\operatorname{span}\{w\}\). Whenever it does, the full set of minimizers on that level is
+\begin{equation}
+   \bigl\{g e^u:u\in N\bigr\},\qquad
+   N=\{u\in T:\alpha\cdot u=0\ \text{for every }\alpha\in A\}.
+   \label{eq:kernel}
+\end{equation}
+In particular, uniqueness holds if and only if \(N=\{0\}\).
+
+Let
+\begin{equation}
+ \mathcal D=\{d_\alpha:\alpha\in A\},\qquad
+ A_d=\{\alpha\in A:d_\alpha=d\},\qquad
+ C_d=\sum_{\alpha\in A_d}c_\alpha\quad(d\in\mathcal D).
+ \label{eq:degree-classes}
+\end{equation}
+The diagonal minimizes at every \(g>0\) if and only if
+\begin{equation}
+  \sum_{\alpha\in A_d}c_\alpha\alpha=d C_d w
+  \qquad \text{for every }d\in\mathcal D.
+  \label{eq:balance}
+\end{equation}
+Under \eqref{eq:balance} the degree-\(d\) part satisfies
+\begin{equation}
+  \sum_{\alpha\in A_d}c_\alpha x^\alpha
+       \ge C_d G_w(x)^d .
+  \label{eq:degree-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Substitute \eqref{eq:log-level-representation} into \eqref{eq:posynomial} and divide by the diagonal value. This gives
+\begin{equation}
+ \frac{P(g e^u)}{P(g\one)}
+    =\sum_{\alpha\in A}p_g(\alpha)e^{\alpha\cdot u}
+    \qquad (u\in T).
+ \label{eq:normalized-posynomial}
+\end{equation}
+For every \(v\in T\), its derivative along \(tv\) at the diagonal is
+\begin{equation}
+ \left.\frac{d}{dt}\frac{P(g e^{tv})}{P(g\one)}\right|_{t=0}
+    = m_g\cdot v .
+ \label{eq:posynomial-stationarity}
+\end{equation}
+Both signs of \(t\) are feasible, so each derivative vanishes at a minimum. This gives \(m_g\in T^\perp=\operatorname{span}\{w\}\). Conversely, if this condition holds, Jensen's inequality for the exponential gives
+\begin{equation}
+  \frac{P(g e^u)}{P(g\one)}
+      \ge \exp(m_g\cdot u)=1 .
+  \label{eq:exp-jensen}
+\end{equation}
+The exponential is strictly convex and every \(p_g(\alpha)\) is positive. Equality therefore requires that all \(\alpha\cdot u\) coincide. Their mean is \(m_g\cdot u=0\), so they must all vanish. This gives exactly the vectors in \eqref{eq:kernel}.
+
+The relative masses of different degrees can change with \(g\), while within a degree the masses remain proportional to the coefficients. To impose stationarity at every level, use \(w\cdot\one=1\) to write \(m_g=(\one\cdot m_g)w\). Multiplying by \(P(g\one)\) and grouping equal degrees gives
+\begin{equation}
+   \sum_{d\in\mathcal D}g^d B_d=0,\qquad
+   B_d=\sum_{\alpha\in A_d}c_\alpha\alpha-dC_dw .
+   \label{eq:degree-sum}
+\end{equation}
+Divide by the largest power of \(g\) and let \(g\to\infty\). Only the coefficient vector of that power remains, and it must vanish. Repeating the argument for the remaining degrees proves that \eqref{eq:degree-sum} holds for all \(g>0\) exactly when all \(B_d\) vanish, which is \eqref{eq:balance}. With weights \(c_\alpha/C_d\), the geometric mean of the monomials \(x^\alpha\) in degree \(d\) has exponent \(dw\) by \eqref{eq:balance}. Weighted AM--GM gives the comparison with the arithmetic mean
+\begin{equation}
+ \sum_{\alpha\in A_d}\frac{c_\alpha}{C_d}x^\alpha
+   \ge x^{\sum_{\alpha\in A_d}(c_\alpha/C_d)\alpha}
+   =x^{dw}=G_w(x)^d .
+ \label{eq:degree-weighted-amgm}
+\end{equation}
+Multiplication by \(C_d\) gives \eqref{eq:degree-bound}.
+\end{proof}
+
+The vectors \(B_d\) in \eqref{eq:degree-sum} can cancel at particular levels even when individual degree classes fail the test. The number of such levels depends on how many of those vectors are nonzero.
+
+\begin{corollary}[Number of exceptional levels]\label{cor:levels}
+Let \(n\ge1\) be an integer and let \(P(x)=\sum_{\alpha\in A}c_\alpha x^\alpha\) on \((0,\infty)^n\), where \(A\) is a nonempty finite subset of \(\R^n\), \(c_\alpha>0\), and \(x^\alpha=\prod_{i=1}^n x_i^{\alpha_i}\). Let \(\one\) be the vector of ones and fix \(w=(w_1,\ldots,w_n)\) with \(w_i>0\) and \(\sum_{i=1}^n w_i=1\). Write \(G_w(x)=\prod_{i=1}^n x_i^{w_i}\), and set
+\begin{equation}
+ \mathcal D=\{\one\cdot\alpha:\alpha\in A\},\qquad
+ A_d=\{\alpha\in A:\one\cdot\alpha=d\},\qquad
+ C_d=\sum_{\alpha\in A_d}c_\alpha
+ \quad(d\in\mathcal D).
+ \label{eq:exceptional-degree-classes}
+\end{equation}
+If exactly \(r\ge1\) degrees \(d\in\mathcal D\) fail the barycenter condition
+\begin{equation}
+ \frac{1}{C_d}\sum_{\alpha\in A_d}c_\alpha\alpha=d w ,
+ \label{eq:exceptional-barycenter}
+\end{equation}
+then \(g\one\) minimizes \(P\) on \(G_w(x)=g\) for at most \(r-1\) positive levels \(g\). This bound is sharp even for ordinary polynomials in two variables. In particular, if the diagonal minimizes at \(|\mathcal D|\) distinct positive levels, then \eqref{eq:exceptional-barycenter} holds for every \(d\in\mathcal D\) and the diagonal minimizes on every positive level.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, a diagonal minimum at a given level implies \eqref{eq:degree-sum}. Choose a coordinate of its left side that is a nonzero combination of \(m\le r\) powers of \(g\). The substitution \(t=\log g\) gives a scalar function of the form
+\begin{equation}
+ f(t)=\sum_{j=1}^{m}q_j e^{\delta_j t},
+ \qquad q_j\ne0,\qquad \delta_1<\cdots<\delta_m.
+ \label{eq:exceptional-exponentials}
+\end{equation}
+If \(m=1\), it has no zeros. For \(m>1\), the function \(e^{-\delta_1t}f(t)\) has the same zeros and its derivative has \(m-1\) nonzero exponential terms. Induction bounds the number of zeros of the derivative by \(m-2\), so Rolle's theorem bounds the number of distinct zeros of \(f\) by \(m-1\). Each positive level at which the diagonal minimizes must give a zero of \(f\). This proves the bound and the finite test.
+
+For sharpness, prescribe distinct \(g_1,\ldots,g_{r-1}>0\) and define the coefficients \(a_k\) by
+\begin{equation}
+ g\prod_{j=1}^{r-1}(g-g_j)=\sum_{k=1}^r a_k g^k .
+ \label{eq:exceptional-polynomial}
+\end{equation}
+All coefficients are nonzero because the elementary symmetric sums of the prescribed positive roots are positive. Take \(w=(1/2,1/2)\). In each degree \(k\) use one monomial of coefficient \(|a_k|/k\), with \(x_1^k\) for \(a_k>0\) and \(x_2^k\) for \(a_k<0\). The derivative along the one-dimensional constraint is then
+\begin{equation}
+ \left.\frac{d}{dt}P(g e^t,g e^{-t})\right|_{t=0}
+      =\sum_{k=1}^r a_k g^k .
+ \label{eq:exceptional-polynomial-derivative}
+\end{equation}
+Every degree is unbalanced and, by Theorem~\ref{thm:main}, the zeros of \eqref{eq:exceptional-polynomial-derivative} with \(g>0\) are exactly the levels at which the diagonal minimizes.
+\end{proof}
+
+\begin{example}[Cancellation at a single level]\label{ex:single-level}
+Take \(w=(1/2,1/2)\) and \(P(x_1,x_2)=x_1+x_2^2\). Along the level curve \(x=(g e^t,g e^{-t})\), the derivative at \(t=0\) is \(g-2g^2\). Thus the diagonal minimizes only at \(g=1/2\). At this level \eqref{eq:kernel} gives a unique minimizer. The degree-one and degree-two classes both fail \eqref{eq:balance}.
+\end{example}
+
+\begin{example}[Elementary symmetric sums satisfy the barycenter test]\label{ex:symmetric-balance}
+Let \(n\ge1\) and \(x\in(0,\infty)^n\). Take the all-ones vector \(\one\) and uniform weights \(w=\one/n\), so the weighted geometric mean is \(G(x)=(\prod_{i=1}^n x_i)^{1/n}\). In the barycenter test \eqref{eq:balance}, \(d\) is the degree and \(C_d\) is the sum of the coefficients of that degree. For \(n=3\), take the elementary symmetric sum \(P=e_2(x)=x_1x_2+x_1x_3+x_2x_3\). Its set of exponents and their sum are
+\begin{equation}
+   A=\{(1,1,0),(1,0,1),(0,1,1)\},\qquad
+   \sum_{\alpha\in A}\alpha=(2,2,2)=2\cdot3\cdot\tfrac13\one .
+   \label{eq:ex-e2-exponents}
+\end{equation}
+Each coefficient is one, so \(d=2\) and \(C_2=3\). The test holds, and \eqref{eq:degree-bound} gives \(e_2(x)\ge3G(x)^2\), the estimate \eqref{eq:motivating-degree-two}.
+
+For arbitrary \(n\) and \(1\le k\le n\), \(e_k(x)\) sums the products of coordinates indexed by the \(k\)-subsets \(I\) of \(\{1,\ldots,n\}\). Its exponents are \(\one_I=\sum_{i\in I}\mathbf e_i\), where \(\mathbf e_i\) is the \(i\)th standard basis vector. The incidence count of Lemma~\ref{lem:subset} gives
+\begin{equation}
+   \sum_{|I|=k}\one_I=\binom{n-1}{k-1}\one
+      =k\binom nk\,\frac{\one}{n}=d\,C_d\,w,
+   \qquad d=k,\quad C_d=\binom nk .
+   \label{eq:ex-ek-balance}
+\end{equation}
+Theorem~\ref{thm:main} therefore reproduces \eqref{eq:ek} at every positive level.
+\end{example}
+
+\begin{example}[A balanced sum without permutation symmetry]\label{ex:cyclic}
+For \(x\in(0,\infty)^3\), take \(w=\one/3\), where \(\one=(1,1,1)\), and consider the polynomial and its exponent set
+\begin{equation}
+   P(x)=x_1^2x_2+x_2^2x_3+x_3^2x_1,\qquad
+   A=\{(2,1,0),(0,2,1),(1,0,2)\}.
+   \label{eq:ex-cyclic}
+\end{equation}
+The three monomials have coefficient one and degree \(d=3\). Their coefficient sum is \(C_3=3\), and \(\sum_{\alpha\in A}\alpha=(3,3,3)=3\cdot3\cdot\tfrac13\one\). Thus \eqref{eq:balance} holds, and \eqref{eq:degree-bound} gives
+\begin{equation}
+   x_1^2x_2+x_2^2x_3+x_3^2x_1\ge 3\,x_1x_2x_3 .
+   \label{eq:ex-cyclic-bound}
+\end{equation}
+At fixed \(g=(x_1x_2x_3)^{1/3}\), write \(x=ge^u\) with \(u\in T=\{u\in\R^3:w\cdot u=0\}\), using componentwise exponentiation. By \eqref{eq:kernel}, an equality direction satisfies
+\begin{equation}
+   2u_1+u_2=0,\qquad 2u_2+u_3=0,\qquad 2u_3+u_1=0 .
+   \label{eq:ex-cyclic-kernel}
+\end{equation}
+The first two equations give \(u_2=-2u_1\) and \(u_3=4u_1\), and the third gives \(u_1=-8u_1\). Hence \(u=0\) and \(x=g\one\) is the unique minimizer at each level. The transposition of \(x_1\) and \(x_2\) replaces \(x_1^2x_2\) by \(x_2^2x_1\), a monomial absent from \(P\).
+\end{example}
+
+\begin{example}[An unbalanced sum]\label{ex:unbalanced}
+For \(x\in(0,\infty)^2\), set \(w=\one/2\) with \(\one=(1,1)\), and let \(P(x)=x_1^2+x_1x_2\). Its exponents \(A=\{(2,0),(1,1)\}\) have degree \(d=2\) and unit coefficients, so their coefficient sum is \(C_2=2\). The exponent sum fails the test \eqref{eq:balance}.
+\begin{equation}
+   \sum_{\alpha\in A}\alpha=(3,1)\ne(2,2)=dC_2 w .
+   \label{eq:ex-unbalanced-barycenter}
+\end{equation}
+For \(g>0\), every point on the level \((x_1x_2)^{1/2}=g\) is of the form \(x=(ge^t,ge^{-t})\) for \(t\in\R\), and
+\begin{equation}
+   P(ge^t,ge^{-t})=g^2\bigl(e^{2t}+1\bigr)>g^2 .
+   \label{eq:ex-unbalanced}
+\end{equation}
+As \(t\to-\infty\), the value approaches \(g^2\). The diagonal value is \(2g^2\), and the level infimum \(g^2\) is unattained.
+\end{example}
+
+In general, full permutation symmetry suffices for \eqref{eq:balance} with uniform weights. Example~\ref{ex:cyclic} shows that a sparse, nonsymmetric support can satisfy the same barycenter condition.
+
+If \eqref{eq:balance} holds and \(g\mapsto P(g\one)\) is strictly increasing, the fixed-level minimum also gives a threshold bound. For \(a>0\), the result is
+\begin{equation}
+ \min_{G_w(x)\ge a}P(x)=P(a\one),\qquad
+ \operatorname*{arg\,min}_{G_w(x)\ge a}P(x)=\{a e^u:u\in N\}.
+ \label{eq:posynomial-threshold}
+\end{equation}
+Indeed, the only minimizing level is \(g=a\), where the minimizing vectors follow from \eqref{eq:kernel}. Strict increase holds, for example, when all degrees are nonnegative and at least one is positive. With negative degrees, the fixed-level criterion remains valid and monotonicity must be checked separately.
+
+\section{Factorwise balance for products of binomials}
+\label{sec:factors}
+
+A product of binomials can be expanded into a posynomial and tested by Theorem~\ref{thm:main}. Its logarithm also keeps the original factors separate. Each factor then contributes a logistic term to the derivative at the diagonal. The dependence on the geometric-mean level separates factors by degree and coefficient, which gives a test directly in terms of the original factors and a corresponding graph interpretation.
+
+The factorwise test depends on whether logistic functions with different positive slopes or different coefficients can cancel identically. Their complex poles distinguish these parameters and give a direct proof of linear independence.
+
+\begin{lemma}[Linear independence of logistic functions]\label{lem:logistic-independence}
+Let \(\sigma\) be the logistic function, with derivative given by
+\begin{equation}
+ \sigma(z)=\frac{1}{1+e^{-z}},\qquad
+ \sigma'(z)=\sigma(z)\bigl(1-\sigma(z)\bigr)
+ \quad(z\in\R).
+ \label{eq:logistic-function}
+\end{equation}
+For every finite collection of distinct pairs \((k,b)\) with \(k,b>0\), the functions \(t\mapsto\sigma(kt+\log b)\) on \(\R\) are linearly independent over \(\R\).
+\end{lemma}
+
+\begin{proof}
+Suppose a linear relation holds on the real axis. Each term extends meromorphically to \(z\in\mathbb C\), with simple poles at
+\begin{equation}
+  z=\frac{-\log b+i\pi(2m+1)}{k},
+  \qquad m\in\mathbb Z,
+  \label{eq:logistic-poles}
+\end{equation}
+and residue \(1/k\) at each pole, since the derivative of \(1+e^{-kz-\log b}\) equals \(k\) there. The identity theorem extends the relation to a meromorphic identity. Among the terms with nonzero coefficients, choose one with the largest \(k\) and consider its pole with imaginary part \(\pi/k\). Every smaller slope has all its poles farther from the real axis, and another term of the same slope has a different \(b\) and hence a different real part for all its poles. Only the chosen term can contribute a nonzero residue at this pole. Its coefficient must therefore vanish, contrary to its selection. See also Shi, Zheng, and Han \cite[Lemma~1]{shi} and the complex-variable argument of Albertini, Sontag, and Maillot \cite[Section~2]{albertini}.
+\end{proof}
+
+Factors sharing a pair \((k,b)\) have identical logistic terms, so they enter the derivative through a single sum of exponent vectors. The linear independence result allows these sums to be tested separately.
+
+\begin{theorem}[Factorwise criterion]\label{thm:factors}
+Let \(n,M\ge1\) be integers, let \(x\in(0,\infty)^n\), and let \(\one\in\R^n\) be the vector of ones. Given exponent vectors \(a_j\in\R^n\) and coefficients \(b_j>0\), consider
+\begin{equation}
+ F(x)=\prod_{j=1}^{M}(1+b_jx^{a_j}),\qquad
+ x^{a_j}=\prod_{i=1}^n x_i^{(a_j)_i},\qquad
+ k_j=\one\cdot a_j>0 .
+ \label{eq:binprod}
+\end{equation}
+For \(w=(w_1,\ldots,w_n)\) with \(w_i>0\) and \(\sum_{i=1}^n w_i=1\), set
+\begin{equation}
+ G_w(x)=\prod_{i=1}^n x_i^{w_i},\qquad
+ T=\{u\in\R^n:w\cdot u=0\}.
+ \label{eq:factor-tangent-space}
+\end{equation}
+For each distinct pair \((k,b)=(k_j,b_j)\) occurring among the factors, set
+\begin{equation}
+ J_{k,b}=\{j:(k_j,b_j)=(k,b)\}.
+ \label{eq:factor-classes}
+\end{equation}
+The point \(g\one\) minimizes \(F\) at every fixed level \(G_w(x)=g>0\) if and only if
+\begin{equation}
+       \sum_{j\in J_{k,b}} a_j=k |J_{k,b}| w
+       \qquad\text{for every pair }(k,b).
+       \label{eq:factor-balance}
+\end{equation}
+Under this condition, equality on the level \(g\) holds precisely for
+\begin{equation}
+      x=g e^u,\qquad u\in T,\qquad a_j\cdot u=0 \quad(1\le j\le M),
+      \label{eq:factor-eq}
+\end{equation}
+where exponentiation is componentwise. On the threshold set \(G_w(x)\ge a>0\), the minimum is
+\begin{equation}
+ \min_{G_w(x)\ge a}F(x)=F(a\one),
+ \label{eq:factor-threshold}
+\end{equation}
+with the equality condition \eqref{eq:factor-eq} at \(g=a\).
+\end{theorem}
+
+\begin{proof}
+Put \(t=\log g\). On \(T\), the log objective takes the form
+\begin{equation}
+  \log F(g e^u)=
+    \sum_{j=1}^{M}\log\bigl(1+\exp(k_jt+\log b_j+a_j\cdot u)\bigr).
+  \label{eq:log-binomial-product}
+\end{equation}
+The function \(q\mapsto\log(1+e^q)\) is strictly convex by \eqref{eq:logistic-function}, so the right side is convex in \(u\). On the linear space \(T\), a minimum of this differentiable convex objective is equivalent to stationarity. Since the logarithm is strictly increasing, the same criterion applies to \(F\). The derivative at \(u=0\) along \(v\in T\) is
+\begin{equation}
+       \sum_{(k,b)}\sigma(kt+\log b)
+                 \left(\sum_{j\in J_{k,b}} a_j\cdot v\right).
+       \label{eq:logistic-balance}
+\end{equation}
+By Lemma~\ref{lem:logistic-independence}, \eqref{eq:logistic-balance} vanishes for every \(t\) and every \(v\in T\) exactly when each \(\sum_{j\in J_{k,b}} a_j\) belongs to \(T^\perp=\operatorname{span}\{w\}\). Taking the dot product with \(\one\) fixes the multiple of \(w\) and gives \eqref{eq:factor-balance}.
+
+At a stationary point the linear terms in the supporting-line inequalities for the summands of \eqref{eq:log-binomial-product} sum to zero. The remaining gap is a sum of nonnegative terms. Each term vanishes precisely when its argument is unchanged, by strict convexity. Thus equality holds exactly when every \(a_j\cdot u\) vanishes, as stated in \eqref{eq:factor-eq}. Finally, every factor \(1+b_jg^{k_j}\) strictly increases with \(g\), so the minimum over the threshold is attained on the level \(g=a\).
+\end{proof}
+
+\subsection{Products indexed by graph edges}
+
+For graph-indexed products, each exponent vector records the two endpoints of an edge. Thus the sums in \eqref{eq:factor-balance} become degree profiles within the classes of edges, while \eqref{eq:factor-eq} becomes a condition on adjacent vertex values.
+
+Let a finite undirected simple graph on \(n\) vertices have no isolated vertices. Partition its edges into nonempty classes \(E_b\) with distinct parameters \(b>0\), and denote by \(d_{i,b}\) the degree of vertex \(i\) in the subgraph with edges \(E_b\). For
+\begin{equation}
+   F(x)=\prod_b\prod_{\{i,j\}\in E_b}(1+b x_i x_j),
+   \label{eq:graph-product}
+\end{equation}
+the exponent vector of edge \(\{i,j\}\) is \(\mathbf e_i+\mathbf e_j\) and all radial degrees are \(2\). Theorem~\ref{thm:factors} gives the condition
+\begin{equation}
+       \frac{d_{i,b}}{2|E_b|}=w_i
+       \qquad \text{for every }i,b.
+       \label{eq:graph-balance}
+\end{equation}
+For uniform \(w\), each edge class must form a regular spanning subgraph. With a single class, the normalized vertex degrees always supply weights that satisfy \eqref{eq:graph-balance}.
+
+Under \eqref{eq:graph-balance}, equality requires
+\begin{equation}
+ u_i+u_j=0\qquad\text{for every edge }\{i,j\}.
+ \label{eq:graph-equality}
+\end{equation}
+On a connected bipartite component this gives \(u_i=\tau\) on one part and \(u_i=-\tau\) on the other, with one free parameter \(\tau\). To see this, start at one vertex and propagate its value along paths, changing the sign on each edge. An odd cycle forces that value to be zero, and connectedness forces zero throughout the component. The weighted tangent condition follows from \eqref{eq:graph-balance}. For any class \(b\),
+\begin{equation}
+     2|E_b|\,w\cdot u=\sum_{\{i,j\}\in E_b}(u_i+u_j)=0 .
+     \label{eq:graph-tangent}
+\end{equation}
+For example, with uniform weights the triangle has a unique diagonal minimum. On the four-cycle with a common coefficient, the full minimizing family in cyclic order is
+\begin{equation}
+ (g e^\tau,g e^{-\tau},g e^\tau,g e^{-\tau}),\qquad \tau\in\R .
+ \label{eq:four-cycle-minimizers}
+\end{equation}
+
+\section{Exact deficit and sharp stability bounds}
+\label{sec:stability}
+
+This section quantifies the increase away from a diagonal minimum. Tilting the exponent law expresses the logarithmic deficit as a relative entropy and compares it to the variance of the projected exponents. The restricted covariance gives the local coefficient, which becomes a signless Laplacian calculation for the graph products of Section~\ref{sec:factors}. Section~\ref{sec:shift-stability} applies the variance comparison to each factor of a shifted product.
+
+The deficit compares the objective at a feasible logarithmic displacement with its value at the diagonal. Tilting the exponent law by that displacement gives an exact entropy identity.
+
+\begin{theorem}[Entropy, variance, and optimal constants]\label{thm:stability}
+In the setting of Theorem~\ref{thm:main}, let \(n\ge1\) and let \(P:(0,\infty)^n\to(0,\infty)\) be the posynomial in \eqref{eq:posynomial} with nonempty finite exponent support \(A\subset\R^n\). Use the positive normalized weights \(w\) and weighted geometric mean \(G_w\) in \eqref{eq:weight-mean}. Fix \(g>0\) such that the diagonal \(g\one=(g,\ldots,g)\) minimizes \(P\) on the level \(G_w(x)=g\). Let \(T\) be the space of logarithmic displacements in \eqref{eq:tangent-space}, and let \(p_g\) be the exponent law in \eqref{eq:p}. For \(u\in T\), with \(g e^u\) as in \eqref{eq:log-level-representation}, define the logarithmic deficit and tilted exponent law by
+\begin{align}
+    L_g(u)&=\log\frac{P(g e^u)}{P(g\one)},&
+    q_{g,u}(\alpha)&=p_g(\alpha)e^{\alpha\cdot u-L_g(u)}.\label{eq:deficit}
+\end{align}
+The spread and variance of the score under the reference law are
+\begin{align}
+    \Delta(u)&=\max_{\alpha\in A}\alpha\cdot u-\min_{\alpha\in A}\alpha\cdot u,&
+    V_g(u)&=\Var_{p_g}(\alpha\cdot u).
+    \label{eq:diamvar}
+\end{align}
+For \(\delta\ge0\), define the functions
+\begin{align}
+    h_-(\delta)&=\frac{e^{-\delta}-1+\delta}{\delta^2},&
+    h_+(\delta)&=\frac{e^{\delta}-1-\delta}{\delta^2}
+    \qquad(\delta>0),&
+    h_-(0)&=h_+(0)=\tfrac12 .
+    \label{eq:kernels}
+\end{align}
+With \(\KL\) denoting the Kullback--Leibler divergence in \eqref{eq:relative-entropy-definition}, one has, for every \(u\in T\),
+\begin{equation}
+   L_g(u)=\KL(p_g\|q_{g,u}),\qquad
+   h_-(\Delta(u))\,V_g(u)\ \le\ L_g(u)\ \le\ h_+(\Delta(u))\,V_g(u).
+   \label{eq:sharp-stability}
+\end{equation}
+Both variance inequalities are strict when \(\Delta(u)>0\). At each fixed diameter \(\delta>0\), \(h_-(\delta)\) is the largest lower coefficient and \(h_+(\delta)\) is the smallest upper coefficient that work uniformly under these hypotheses. Both optimal values are approached even for homogeneous polynomials in two variables with positive coefficients, integer exponents, and uniform weights.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, the exponent mean \(m_g\) in \eqref{eq:p} belongs to \(\operatorname{span}\{w\}\), so \(m_g\cdot u=0\) for \(u\in T\). The log-density ratio \(\log(p_g/q_{g,u})(\alpha)\) equals \(L_g(u)-\alpha\cdot u\). Taking its mean under \(p_g\) gives the entropy identity. For \(Y=\alpha\cdot u\), introduce the log moment along the tilt,
+\begin{equation}
+    \ell(t)=\log\E_{p_g}e^{tY},\qquad 0\le t\le1.
+    \label{eq:tilted-log-moment}
+\end{equation}
+Direct differentiation gives
+\begin{equation}
+    \ell(0)=\ell'(0)=0,\qquad
+    \ell''(t)=\Var_{q_{g,tu}}Y .
+    \label{eq:tilted-curvature}
+\end{equation}
+If \(\delta=\Delta(u)>0\), the normalization \(\E_{p_g}e^{tY}\) lies strictly between the smallest and largest values of \(e^{tY}\) for \(t>0\). This follows because every support point has positive \(p_g\)-mass and \(Y\) is nonconstant. The density ratio therefore satisfies
+\begin{equation}
+    e^{-t\delta}
+       <\frac{q_{g,tu}(\alpha)}{p_g(\alpha)}
+       <e^{t\delta}
+       \qquad(\alpha\in A, 0<t\le1).
+    \label{eq:strict-density-comparison}
+\end{equation}
+For the lower variance bound, take the mean under \(q_{g,tu}\) as the center in the expected squared deviation and apply the lower density bound. The resulting expectation under \(p_g\) is at least \(V_g(u)\). For the upper bound, take the mean under \(p_g\) as the center and apply the upper density bound. In both cases at least one support point has a positive squared deviation, so the density comparisons remain strict. Using \(\Var(Y)=\inf_{m\in\R}\E[(Y-m)^2]\) gives
+\begin{equation}
+    e^{-t\delta} V_g(u)<\ell''(t)<e^{t\delta} V_g(u)
+    \qquad(0<t\le1).
+    \label{eq:strict-variance-comparison}
+\end{equation}
+Integrating the curvature gives
+\begin{equation}
+   L_g(u)=\ell(1)=\int_0^1(1-t)\ell''(t)\,dt.
+   \label{eq:deficit-integral}
+\end{equation}
+The two weights integrate to \(h_-(\delta)\) and \(h_+(\delta)\), respectively. This proves \eqref{eq:sharp-stability} with strict inequalities for \(\delta>0\). If \(\Delta(u)=0\), the centered score vanishes and both the variance and the deficit are zero. The argument uses exponential-curvature Taylor bounds of the type in \cite[Proposition~1]{bach}. Relative entropy identities for log-partition functions are discussed in \cite[Eq.~(5.10)]{wainwright}.
+
+To test optimality, take a random variable on \(\{0,\delta\}\) with probability \(r\) at \(\delta\). Its centered log moment divided by its variance is
+\begin{equation}
+    R_\delta(r)=
+    \frac{\log(1+r(e^\delta-1))-r\delta}{r(1-r)\delta^2},
+    \qquad 0<r<1.
+    \label{eq:rare-endpoint}
+\end{equation}
+The numerator and denominator both vanish at each endpoint. Their one-sided first-order expansions give
+\begin{equation}
+    \lim_{r\downarrow0} R_\delta(r)=h_+(\delta),\qquad
+    \lim_{r\uparrow1} R_\delta(r)=h_-(\delta).
+    \label{eq:rare-endpoint-limits}
+\end{equation}
+For integers \(m\ge1\), the homogeneous polynomials
+\begin{equation}
+     P_m(x_1,x_2)=x_2^{2m}+m x_1^{m+1}x_2^{m-1}
+     \label{eq:sharpness-polynomial}
+\end{equation}
+realize these two limits asymptotically. Their exponent barycenter is \((m,m)\), which gives balance at every level for \(w=(1/2,1/2)\). The displacement \(u=\pm\delta(1,-1)/(2(m+1))\) yields diameter \(\delta\). The probability of the larger score is \(m/(m+1)\) for the positive sign and \(1/(m+1)\) for the negative sign. Centering a two-point law of that diameter gives the ratio in \eqref{eq:rare-endpoint}. Sending \(m\to\infty\) proves sharpness of each coefficient.
+\end{proof}
+
+At a fixed objective and level, the covariance determines the quadratic behavior near the minimizing set. Its kernel gives the directions along which the normalized objective is constant.
+
+\begin{corollary}[Sharp local coefficient]\label{cor:local}
+Use the setting of Theorem~\ref{thm:stability}, with posynomial \(P\) on \((0,\infty)^n\) as in \eqref{eq:posynomial} and weighted geometric mean \(G_w\) as in \eqref{eq:weight-mean}. Fix \(g>0\) such that \(g\one=(g,\ldots,g)\) minimizes \(P\) on \(G_w(x)=g\). Use the logarithmic displacement space \(T\) of \eqref{eq:tangent-space}, the exponent law \(p_g\) of \eqref{eq:p}, and the logarithmic deficit \(L_g\) of \eqref{eq:deficit}. Let \(N\) be the subspace of minimizing directions in \eqref{eq:kernel} and let \(H_g\) be the covariance matrix \(\Cov_{p_g}(\alpha)\) of the exponent \(\alpha\), restricted to \(T\) as a quadratic form. Its kernel is \(N\).
+
+Write \(N^\perp\) for the Euclidean orthogonal complement of \(N\) and \(\dist(u,N)\) for the Euclidean distance to \(N\). If \(T\cap N^\perp\) has positive dimension, let \(\lambda_g>0\) be the smallest eigenvalue of \(H_g\) on this subspace in the Euclidean metric. Then
+\begin{equation}
+   \lim_{\rho\downarrow0}
+    \inf_{\substack{u\in T\\0<\dist(u,N)\le\rho}}
+       \frac{L_g(u)}{\dist(u,N)^2}=\frac{\lambda_g}{2}.
+   \label{eq:sharp-local}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The quadratic form of \(H_g\) is \(V_g(u)\). Its vanishing means that every score is constant and, by stationarity, that every score is zero. This identifies its kernel as \(N\). Every exponent score depends only on the orthogonal projection \(v\) of \(u\) onto \(T\cap N^\perp\), so \(L_g(u)=L_g(v)\) and \(\|v\|=\dist(u,N)\). Also \(\Delta(v)\le\diam(A)\|v\|\), where \(\diam(A)\) is the Euclidean diameter of \(A\). The lower variance estimate in \eqref{eq:sharp-stability}, \(h_-(\Delta(v))\to 1/2\), and \(V_g(v)\ge\lambda_g\|v\|^2\) give the lower limit. Along a unit eigenvector for \(\lambda_g\), the upper coefficient tends to \(1/2\) and gives the matching upper limit.
+\end{proof}
+
+If \(T=N\), the objective is constant on the constraint level and the deficit vanishes. Otherwise \(h_-\) is decreasing by the representation
+\begin{equation}
+    h_-(\delta)=\int_0^1(1-t)e^{-t\delta}\,dt .
+    \label{eq:lower-kernel-integral}
+\end{equation} Combining the upper bound on \(\Delta(v)\) with the lower variance estimate gives
+\begin{equation}
+   L_g(u)\ge
+      \lambda_g\,h_-\bigl(\diam(A)\dist(u,N)\bigr)\dist(u,N)^2.
+   \label{eq:explicit-stability}
+\end{equation}
+The right-hand side grows linearly in the distance for large displacements when \(\diam(A)>0\). The order is exact along every fixed ray with \(u\in T\setminus N\), because
+\begin{equation}
+   \lim_{t\to+\infty}\frac{L_g(tu)}{t}
+       =\max_{\alpha\in A}\alpha\cdot u>0.
+   \label{eq:deficit-ray}
+\end{equation}
+Indeed, the largest score determines the leading exponential term, and the mean-zero property forces a positive maximum for a nonconstant score.
+
+\subsection{Graph curvature}
+
+For a balanced product of binomials \eqref{eq:binprod}, direct differentiation at the diagonal point gives the Hessian in logarithmic coordinates,
+\begin{equation}
+    \nabla_u^2\log F(g e^u)\big|_{u=0}
+      =\sum_j\pi_j(1-\pi_j)a_j a_j^{\mathsf T},
+    \qquad
+    \pi_j=\frac{b_jg^{k_j}}{1+b_jg^{k_j}}.
+    \label{eq:factor-hessian}
+\end{equation}
+To connect \eqref{eq:factor-hessian} with Corollary~\ref{cor:local}, use the finite sum in \eqref{eq:normalized-posynomial}, whose algebraic identity extends to all \(u\in\R^n\). Differentiate its logarithm in those ambient coordinates. The Hessian at \(u=0\) is the covariance of the exponent under the law in \eqref{eq:p}:
+\begin{equation}
+    \left.\nabla_u^2\log P(g e^u)\right|_{u=0}
+       =\Cov_{p_g}(\alpha).
+    \label{eq:log-hessian-covariance}
+\end{equation}
+For \(P=F\), let \(B_j\) be independent Bernoulli variables with success probabilities \(\pi_j\) from \eqref{eq:factor-hessian}. Each subset of chosen monomials has probability equal to its contribution at \(g\one\) divided by \(F(g\one)\). Summing over subsets with the same exponent gives the collected law \(p_g\). Hence independence gives
+\begin{equation}
+    \sum_j B_j a_j\sim p_g,\qquad
+    \Cov_{p_g}(\alpha)
+      =\Cov\!\left(\sum_j B_j a_j\right)
+      =\sum_j\pi_j(1-\pi_j)a_ja_j^{\mathsf T}.
+    \label{eq:factor-bernoulli-covariance}
+\end{equation}
+Restricting \eqref{eq:log-hessian-covariance} to \(T\) therefore gives the quadratic form \(H_g\). For the graph product of Section~\ref{sec:factors}, the full Hessian becomes
+\begin{equation}
+    \sum_b\pi_b(1-\pi_b)(D_b+A_b),\qquad
+    \pi_b=\frac{bg^2}{1+bg^2},
+    \label{eq:graph-hessian}
+\end{equation}
+where \(D_b=\diag(d_{1,b},\ldots,d_{n,b})\) and \(A_b\) is the adjacency matrix of the edge class \(E_b\). The matrix \(D_b+A_b\) is the signless Laplacian and has quadratic form \cite[Proposition~2.1 and Corollary~2.2]{cvetkovic}
+\begin{equation}
+    u^{\mathsf T}(D_b+A_b)u=\sum_{\{i,j\}\in E_b}(u_i+u_j)^2.
+    \label{eq:signless-form}
+\end{equation}
+Since every \(\pi_b(1-\pi_b)>0\), the Hessian vanishes as a quadratic form exactly along the alternating directions identified in Section~\ref{sec:factors}.
+
+For a connected \(d\)-regular nonbipartite graph with a common parameter \(b\) and uniform \(w\), the odd-cycle argument gives \(N=\{0\}\), so \(\dist(u,N)=\|u\|\). Here \(D_b=dI\) and \(T=\one^\perp\). The constant vector is an eigenvector of \(A_b\) with eigenvalue \(d\). The smallest adjacency eigenvalue is less than \(d\) because \(A_b\) has zero trace and \(d>0\), so its eigenspace lies in \(T\). By \eqref{eq:signless-form}, the absence of a nonzero null direction gives \(d+\lambda_{\min}(A_b)>0\). Thus Corollary~\ref{cor:local} gives the sharp coefficient
+\begin{equation}
+      \frac{\lambda_g}{2}
+         =\frac{\pi_b(1-\pi_b)}{2}\bigl(d+\lambda_{\min}(A_b)\bigr).
+      \label{eq:regular-graph-coefficient}
+\end{equation}
+
+\section{Sharp remainders for shifted products}
+\label{sec:shift-stability}
+
+The variance comparison in the proof of Theorem~\ref{thm:stability} can be applied separately to the centered log moment of each factor of a shifted product. At the scale where the geometric mean equals the shift, an exact hyperbolic-cosine identity gives sharp bounds in terms of the squared logarithmic deviations and their range.
+
+For \(s>0\) and \(x_i>0\), define the reference scale, logarithmic deviations, and Bernoulli parameter by
+\begin{equation}
+  g=G(x),\qquad u_i=\log(x_i/g),\qquad \sum_{i=1}^n u_i=0,
+  \qquad \pi=\frac{g}{s+g}.
+  \label{eq:shift-remainder-parameters}
+\end{equation}
+The logarithmic deficit relative to the sharp bound \eqref{eq:shift} is
+\begin{equation}
+  L=\log\frac{\prod_i(s+x_i)}{(s+g)^n}.
+  \label{eq:shift-log-deficit}
+\end{equation}
+For a Bernoulli random variable \(B\) with success probability \(\pi\), each ratio \((s+x_i)/(s+g)\) equals \(\E e^{u_i B}\). The centering terms cancel by \eqref{eq:shift-remainder-parameters}, so
+\begin{equation}
+     L=\sum_i \log\E e^{u_i(B-\pi)} .
+     \label{eq:bernoulli}
+\end{equation}
+The probability \(\pi\) is the tangent exponent and value derivative in \eqref{eq:tangent-sensitivity}. The centered variable in the \(i\)th term of \eqref{eq:bernoulli} has support diameter \(|u_i|\) and variance \(\pi(1-\pi)u_i^2\). Applying the comparison behind \eqref{eq:sharp-stability} to these individual terms gives
+\begin{equation}
+  \pi(1-\pi)\sum_i u_i^2 h_-(|u_i|)
+      \ \le\ L\ \le\
+  \pi(1-\pi)\sum_i u_i^2 h_+(|u_i|).
+  \label{eq:coord-stab}
+\end{equation}
+In particular, at fixed \(g\) and as \(u\to0\),
+\begin{equation}
+ L=\frac{\pi(1-\pi)}{2}\sum_i u_i^2+O(\|u\|^3).
+ \label{eq:shift-local-expansion}
+\end{equation}
+The two sides of \eqref{eq:coord-stab} retain the magnitude of each logarithmic deviation. Related estimates bound the curvature on a logarithmic interval \cite[Section~5]{niculescu} or use the input variance and normalized convexity remainders \cite{cartwright,liao}.
+
+At \(g=s\), the Bernoulli law in \eqref{eq:bernoulli} has parameter \(\pi=1/2\). Its symmetry yields the exact product representation below and makes it possible to identify the equality configurations for a prescribed range.
+
+\begin{proposition}[Balanced-scale stability]\label{prop:cosh}
+Let \(n\ge2\), \(s>0\), and \(x=(x_1,\ldots,x_n)\in(0,\infty)^n\) have geometric mean \(G(x)=s\), with \(G\) as in \eqref{eq:geometric-mean}. Let \(u=(u_1,\ldots,u_n)\) be the logarithmic deviations from \(s\), as in \eqref{eq:shift-remainder-parameters} at \(g=s\), and let \(R\) be their range:
+\begin{equation}
+ u_i=\log(x_i/s),\qquad
+ \sum_{i=1}^n u_i=0,\qquad
+ R=\max_i u_i-\min_i u_i.
+ \label{eq:log-range}
+\end{equation}
+Then
+\begin{align}
+ \frac{\prod_i(s+x_i)}{(2s)^n}
+       &=\prod_i\cosh(u_i/2),\label{eq:cosh-factorization}\\
+ \frac{\prod_i(s+x_i)}{(2s)^n}
+       &\ge 1+\frac18\sum_i u_i^2,\label{eq:global-18}\\
+ \frac{\prod_i(s+x_i)}{(2s)^n}
+       &\ge \cosh^2(R/4).\label{eq:range}
+\end{align}
+The coefficient \(1/8\) is optimal in \eqref{eq:global-18}. Equality there holds exactly at \(u=0\). At each prescribed \(R\ge0\), equality in \eqref{eq:range} holds exactly when \(u\) is a permutation of \((-R/2,R/2,0,\ldots,0)\).
+\end{proposition}
+
+\begin{proof}
+The scalar identity
+\begin{equation}
+  1+e^{u_i}=2e^{u_i/2}\cosh(u_i/2)
+  \label{eq:cosh-scalar-identity}
+\end{equation}
+gives \eqref{eq:cosh-factorization} after multiplication and cancellation of the exponential terms using the zero sum in \eqref{eq:log-range}. Multiplying the inequalities \(\cosh(u_i/2)\ge 1+u_i^2/8\) and retaining the constant and quadratic terms gives \eqref{eq:global-18}. The scalar inequality is strict for any nonzero \(u_i\). Along \(u=(t,-t,0,\ldots,0)\), the quotient of the multiplicative deficit by \(\sum_i u_i^2\) tends to \(1/8\) as \(t\to0\), proving optimality.
+
+Write \(U=\max_i u_i\) and \(V=\min_i u_i\). The two factors at the extreme coordinates satisfy
+\begin{equation}
+  \cosh(U/2)\cosh(V/2)
+    =\tfrac12\bigl(\cosh((U+V)/2)+\cosh(R/2)\bigr)
+    \ge\cosh^2(R/4).
+  \label{eq:cosh-extremes}
+\end{equation}
+Every remaining factor in \eqref{eq:cosh-factorization} is at least one. Equality requires \(U+V=0\) in \eqref{eq:cosh-extremes} and every remaining coordinate to be zero. These vectors have zero log sum and realize every prescribed \(R\ge0\).
+\end{proof}
+
+For \(n\ge2\), the range estimate also strengthens the product-threshold bound. If \(G(x)\ge s\), scaling every \(x_i\) by \(s/G(x)\) weakly decreases each factor and preserves the ratio
+\begin{equation}
+   \rho=\frac{\max_i x_i}{\min_i x_i},\qquad R=\log\rho.
+   \label{eq:ratio-range}
+\end{equation}
+The scaled vector has geometric mean \(s\), so \eqref{eq:range} yields
+\begin{equation}
+     \prod_i(s+x_i)\ \ge\
+       2^{n-2}s^n\bigl(2+\sqrt{\rho}+\rho^{-1/2}\bigr).
+     \label{eq:range-threshold}
+\end{equation}
+At fixed \(\rho\), equality requires \(G(x)=s\) and is attained by exactly the permutations of \((s/\sqrt{\rho},s\sqrt{\rho},s,\ldots,s)\).
+
+\section{Coordinate bounds and spectral extension}
+\label{sec:extensions}
+
+Individual bounds can exclude the diagonal point on a product level. The remaining free coordinates share a common value determined by a scalar product equation. On a hyperbolicity cone, the shifted-product bound applies to the eigenvalues, and equality depends on whether the domain realizes the repeated spectrum.
+
+\subsection{Coordinate bounds and constrained equalization}
+\label{subsec:boxes}
+
+The next proposition describes how coordinate bounds modify the diagonal minimizer and gives a scalar equation for the common value of the free coordinates.
+
+\begin{proposition}[Box-constrained shifted product]\label{prop:boxes}
+Let \(n\ge1\) be an integer, \(s>0\), \(c\ge0\), and \(0\le\ell_i\le u_i<\infty\) for \(1\le i\le n\). For \(x=(x_1,\ldots,x_n)\in[0,\infty)^n\), the problem
+\begin{equation}
+  \min\left\{\prod_{i=1}^n(s+x_i):\prod_{i=1}^n x_i=c,\quad
+                                      \ell_i\le x_i\le u_i\right\}
+  \label{eq:box-program}
+\end{equation}
+is feasible exactly when
+\begin{equation}
+  \prod_i\ell_i\le c\le\prod_i u_i.
+  \label{eq:box-feasibility}
+\end{equation}
+Whenever \eqref{eq:box-feasibility} holds, the minimizer \(x^*\) is unique. For \(c=0\), it is the lower endpoint vector \((\ell_1,\ldots,\ell_n)\). For \(c>0\), it has coordinates
+\begin{equation}
+  x_i^*=C_i(a),\qquad C_i(a)=\min\{u_i,\max\{\ell_i,a\}\}
+  \quad (1\le i\le n),
+  \label{eq:box-clamp}
+\end{equation}
+where \(a>0\) solves \(\Psi(a)=c\) and
+\begin{equation}
+    \Psi(a)=\prod_{i=1}^n C_i(a),\qquad 0\le a\le \max_{1\le i\le n}u_i.
+    \label{eq:box-product-map}
+\end{equation}
+The minimizing vector is independent of the choice of the solution \(a\) and of the shift \(s\).
+\end{proposition}
+
+\begin{proof}
+Every vector in the box satisfies \eqref{eq:box-feasibility}. Conversely, \(\Psi\) is continuous and nondecreasing with endpoint values
+\begin{equation}
+    \Psi(0)=\prod_i\ell_i,\qquad \Psi(\max_i u_i)=\prod_i u_i .
+    \label{eq:box-product-map-endpoints}
+\end{equation}
+If \(c>0\) satisfies \eqref{eq:box-feasibility}, continuity gives a solution of \(\Psi(a)=c\). When \(c=\Psi(0)>0\), each lower bound is positive and \(\Psi\) is constant up to \(\min_i\ell_i\), so a positive \(a\) can also be chosen in this case. The candidate in \eqref{eq:box-clamp} then has only positive coordinates. For \(c=0\), the lower endpoint vector is feasible and the objective in \eqref{eq:box-program} is strictly increasing in each coordinate. Thus this vector uniquely minimizes the objective.
+
+For \(c>0\), write \(v_i=\log x_i\) and \(v_i^*=\log C_i(a)\) and use the strictly convex function \(\phi_s\) in \eqref{eq:softplus}. The product equality and the derivative at the common free scale give
+\begin{equation}
+  \sum_i(v_i-v_i^*)=0,\qquad \mu=\phi_s'(\log a)=\frac{a}{s+a}.
+  \label{eq:box-log-constraint}
+\end{equation}
+If \(a<\ell_i\), both \(\phi_s'(v_i^*)-\mu\) and \(v_i-v_i^*\) are nonnegative. If \(a>u_i\), both are nonpositive. For \(\ell_i\le a\le u_i\), the derivative difference is zero. These signs agree with the Karush--Kuhn--Tucker conditions for the convex problem \cite[Section~5.5.3]{boydvandenberghe}. The tangent inequalities and \eqref{eq:box-log-constraint} imply
+\begin{align}
+  \sum_i \bigl[\phi_s(v_i)-\phi_s(v_i^*)\bigr]
+   &\ge \sum_i\phi_s'(v_i^*)(v_i-v_i^*)\notag\\
+   &=\sum_i\bigl(\phi_s'(v_i^*)-\mu\bigr)(v_i-v_i^*)\ge0.
+  \label{eq:box-tangent}
+\end{align}
+Strict convexity makes the first inequality in \eqref{eq:box-tangent} strict whenever a coordinate differs from its value in \eqref{eq:box-clamp}. This proves uniqueness even when the scalar equation has several solutions.
+\end{proof}
+
+On each open interval between the coordinate breakpoints on \(a>0\), a coordinate is either fixed at an endpoint or free with value \(a\). If \(m\ge1\) coordinates are free and \(K_0\) is the product of the fixed coordinates, then for a positive target on that interval,
+\begin{equation}
+  c=K_0a^m,\qquad a=(c/K_0)^{1/m}.
+  \label{eq:box-piecewise}
+\end{equation}
+On an interval where \(\Psi\) is positive and constant, every coordinate is fixed. Formula~\eqref{eq:box-clamp} applies at breakpoints as well. For \(\ell=(1,1,4,1)\), \(u=(2,6,8,5)\), and \(c=72\), the minimizer is \((2,3,4,3)\).
+
+Now replace the equality in \eqref{eq:box-program} with a nonnegative lower threshold. The new constraint and its feasibility condition are
+\begin{equation}
+    \prod_i x_i\ge c,\qquad
+    c\le\prod_i u_i \quad\text{for feasibility}.
+    \label{eq:box-threshold-feasibility}
+\end{equation}
+The upper endpoint vector shows that the condition in \eqref{eq:box-threshold-feasibility} is sufficient. If \(c\le\prod_i\ell_i\), the lower endpoint vector is feasible and minimizes the objective. The remaining case is
+\begin{equation}
+    \prod_i\ell_i<c\le\prod_i u_i .
+    \label{eq:box-threshold-active}
+\end{equation}
+From a vector with product strictly above \(c\), move along the segment toward the lower endpoint vector. The segment stays in the box and crosses the product level \(c\) by continuity. At that crossing, no coordinate has increased and at least one has decreased. Thus the objective decreases, so the product constraint binds at a minimizer in \eqref{eq:box-threshold-active}. Formula~\eqref{eq:box-clamp} gives the minimizer on that level.
+
+\subsection{Hyperbolic spectra and determinants}
+\label{subsec:spectral}
+
+The scalar shifted-product inequality also applies to the spectrum of a hyperbolic polynomial. The repeated-spectrum condition identifies when the resulting bound is attained.
+
+\begin{proposition}[Shifted bound on a hyperbolicity cone]
+\label{prop:hyperbolic-shift}
+Let \(h\) be a real homogeneous polynomial of degree \(n\ge1\) on a finite-dimensional real vector space \(V\), with \(h(e)=1\) for a vector \(e\in V\). Assume that \(h\) is hyperbolic in direction \(e\), so \(t\mapsto h(x+te)\) has only real roots for every \(x\in V\). Define the \(e\)-eigenvalues \(\lambda_i(x)\), counted with multiplicity, by
+\begin{equation}
+    h(x+t e)=\prod_{i=1}^n(t+\lambda_i(x)),\qquad t\in\mathbb R.
+    \label{eq:hyperbolic-factorization}
+\end{equation}
+Let
+\begin{equation}
+    K=\{x\in V:\lambda_i(x)\ge0\text{ for }1\le i\le n\}
+    \label{eq:hyperbolic-cone}
+\end{equation}
+be the closed hyperbolicity cone. For \(x\in K\) and \(s>0\),
+\begin{equation}
+    h(se+x)\ge\bigl(s+h(x)^{1/n}\bigr)^n.
+    \label{eq:hyperbolic-shift}
+\end{equation}
+Equality holds exactly when
+\begin{equation}
+    \lambda_1(x)=\cdots=\lambda_n(x)=g,\qquad g=h(x)^{1/n}.
+    \label{eq:hyperbolic-equality}
+\end{equation}
+Equivalently, \(x-ge\) belongs to the lineality space \(K\cap(-K)\).
+\end{proposition}
+
+\begin{proof}
+G{\aa}rding's theorem gives concavity of \(h^{1/n}\) on the open cone \cite{garding}. This extends to \(K\) by continuity, and positive homogeneity yields \cite[Corollary~3.10]{bauschke}
+\begin{equation}
+    h(x+y)^{1/n}\ge h(x)^{1/n}+h(y)^{1/n},\qquad x,y\in K.
+    \label{eq:garding-superadditivity}
+\end{equation}
+Set \(y=se\) and use \(h(se)^{1/n}=s\) to obtain \eqref{eq:hyperbolic-shift}.
+
+By \eqref{eq:hyperbolic-factorization}, \eqref{eq:hyperbolic-shift} is also the scalar shifted-product bound of Proposition~\ref{prop:shifted} applied to the nonnegative eigenvalues \(\lambda_i(x)\). Its equality condition gives \eqref{eq:hyperbolic-equality}. Translation by \(-ge\) subtracts \(g\) from each eigenvalue. Homogeneity also gives \(\{\lambda_i(-z)\}=\{-\lambda_i(z)\}\) as multisets. Thus \(z=x-ge\) has all eigenvalues zero exactly when \(z\in K\cap(-K)\).
+\end{proof}
+
+If \(h(e)>0\) is left arbitrary, the shift term in \eqref{eq:hyperbolic-shift} is \(s\,h(e)^{1/n}\). In the full cone the vector \(ge\) attains the normalized bound on the level \(h(x)=g^n\). For pointed \(K\), it is the unique equality point. A restricted family attains the bound exactly when it contains a point with the repeated spectrum in \eqref{eq:hyperbolic-equality}.
+
+\begin{corollary}[Shifted determinant bound]
+\label{cor:matrix-shift}
+Let \(n\ge1\) be an integer, \(X\) a real symmetric positive semidefinite \(n\times n\) matrix, \(I_n\) the identity matrix, and \(s>0\). Then
+\begin{equation}
+    \det(sI_n+X)^{1/n}\ge s+(\det X)^{1/n}.
+    \label{eq:matrix-shift}
+\end{equation}
+Equality holds exactly for \(X=rI_n\), where \(r=(\det X)^{1/n}\ge0\).
+\end{corollary}
+
+\begin{proof}
+Take \(h(X)=\det X\) and \(e=I_n\) in Proposition~\ref{prop:hyperbolic-shift}. The ordinary eigenvalues of \(X\) are its \(I_n\)-eigenvalues, and the spectral theorem identifies a symmetric matrix with repeated spectrum as a scalar matrix. Equation~\eqref{eq:matrix-shift} is the corresponding shifted instance of Minkowski's determinant inequality \cite[Section~3]{bauschke}. Positive diagonal matrices realize every positive spectrum in this model, so the bound \eqref{eq:matrix-shift} is attained on every level \(\det X=r^n\) by \(X=rI_n\).
+\end{proof}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A weighted geometric-mean constraint becomes affine in logarithmic coordinates. Theorem~\ref{thm:main} characterizes a diagonal minimum by the mean exponent at a single level and by the coefficient-weighted barycenters of the individual degrees across all levels. By Corollary~\ref{cor:levels}, the diagonal minimizes on at most \(r-1\) levels when \(r\) degree classes are unbalanced. For products of binomials, Theorem~\ref{thm:factors} gives the analogous test on groups of factors with the same degree and coefficient.
+
+The logarithmic deficit at a diagonal minimum is a relative entropy. Theorem~\ref{thm:stability} gives optimal variance coefficients that depend only on the support diameter. The restricted covariance gives the sharp local coefficient and identifies the directions in which the objective is constant along the constraint level. At the balanced shifted-product scale, Proposition~\ref{prop:cosh} gives the sharp \(1/8\) multiplicative remainder and the exact minimum at a prescribed logarithmic range.
+
+Individual coordinate bounds give a unique optimizer by truncating a common value to each admissible interval. For homogeneous hyperbolic polynomials, the spectral formulation transfers the shifted-product lower bound to the hyperbolicity cone. Equality requires a repeated spectrum, which in the matrix case yields a scalar matrix.
+
+\begin{thebibliography}{18}
+
+\bibitem{steele}
+J.~M. Steele,
+\emph{The Cauchy--Schwarz Master Class: An Introduction to the Art of Mathematical Inequalities},
+Cambridge University Press and Mathematical Association of America, Cambridge, 2004.
+\href{https://doi.org/10.1017/CBO9780511817106}{doi:10.1017/CBO9780511817106}.
+
+\bibitem{steeleerrata}
+J.~M. Steele,
+\emph{The Cauchy--Schwarz Master Class Errata},
+May 2008.
+\href{https://web.archive.org/web/20160616055757/http://www-stat.wharton.upenn.edu/~steele/Publications/Books/CSMC/CSMC_Errata.pdf}{Author's copy at the Internet Archive, captured 16 June 2016}.
+
+\bibitem{lecture}
+O.~L. Santos-Pereira,
+\emph{Demonstra\c{c}\~ao da desigualdade matem\'atica (exerc\'icio~2.7 do livro The Cauchy-Schwarz Master Class)} (in Portuguese).
+YouTube, 27 December 2025.
+\url{https://www.youtube.com/watch?v=MXczcfmpxGY}.
+
+\bibitem{niculescu}
+C.~P. Niculescu,
+Convexity according to the geometric mean,
+\emph{Mathematical Inequalities \& Applications} \textbf{3}(2), 155--167 (2000).
+\href{https://doi.org/10.7153/MIA-03-19}{doi:10.7153/MIA-03-19}.
+
+\bibitem{boyd}
+S. Boyd, S.-J. Kim, L. Vandenberghe, and A. Hassibi,
+A tutorial on geometric programming,
+\emph{Optimization and Engineering} \textbf{8}, 67--127 (2007).
+\href{https://doi.org/10.1007/s11081-007-9001-7}{doi:10.1007/s11081-007-9001-7}.
+
+\bibitem{wainwright}
+M.~J. Wainwright and M.~I. Jordan,
+Graphical models, exponential families, and variational inference,
+\emph{Foundations and Trends in Machine Learning} \textbf{1}(1--2), 1--305 (2008).
+\href{https://doi.org/10.1561/2200000001}{doi:10.1561/2200000001}.
+
+\bibitem{bach}
+F. Bach,
+Self-concordant analysis for logistic regression,
+\emph{Electronic Journal of Statistics} \textbf{4}, 384--414 (2010).
+\href{https://doi.org/10.1214/09-EJS521}{doi:10.1214/09-EJS521}.
+
+\bibitem{engel}
+A. Engel,
+\emph{Problem-Solving Strategies},
+Springer, New York, 1998.
+\href{https://doi.org/10.1007/b97682}{doi:10.1007/b97682}.
+
+\bibitem{bulajich}
+R. Bulajich Manfrino, J.~A. G\'omez Ortega, and R. Valdez Delgado,
+\emph{Inequalities: A Mathematical Olympiad Approach},
+Birkh\"auser, Basel, 2009.
+\href{https://doi.org/10.1007/978-3-0346-0050-7}{doi:10.1007/978-3-0346-0050-7}.
+
+\bibitem{shi}
+Z. Shi, T. Zheng, and J. Han,
+Identifiability of multivariate logistic mixture models,
+2014. \href{https://arxiv.org/abs/1208.3546v2}{arXiv:1208.3546v2}.
+
+\bibitem{albertini}
+F. Albertini, E.~D. Sontag, and V. Maillot,
+Uniqueness of weights for neural networks,
+in R.~J. Mammone (ed.), \emph{Artificial Neural Networks for Speech and Vision},
+Chapman \& Hall, London, 1994.
+\url{https://sontaglab.org/FTPDIR/92caip.pdf}.
+
+\bibitem{cvetkovic}
+D. Cvetkovi\'c, P. Rowlinson, and S.~K. Simi\'c,
+Signless Laplacians of finite graphs,
+\emph{Linear Algebra and its Applications} \textbf{423}(1), 155--171 (2007).
+\href{https://doi.org/10.1016/j.laa.2007.01.009}{doi:10.1016/j.laa.2007.01.009}.
+
+\bibitem{cartwright}
+D.~I. Cartwright and M.~J. Field,
+A refinement of the arithmetic mean--geometric mean inequality,
+\emph{Proceedings of the American Mathematical Society} \textbf{71}(1), 36--38 (1978).
+\href{https://doi.org/10.1090/S0002-9939-1978-0476971-2}{doi:10.1090/S0002-9939-1978-0476971-2}.
+
+\bibitem{liao}
+J.~G. Liao and A. Berg,
+Sharpening Jensen's inequality,
+\emph{The American Statistician} \textbf{73}(3), 278--281 (2019).
+\href{https://doi.org/10.1080/00031305.2017.1419145}{doi:10.1080/00031305.2017.1419145}.
+
+\bibitem{boydvandenberghe}
+S. Boyd and L. Vandenberghe,
+\emph{Convex Optimization},
+Cambridge University Press, Cambridge, 2004.
+\href{https://doi.org/10.1017/CBO9780511804441}{doi:10.1017/CBO9780511804441}.
+
+\bibitem{garding}
+L. G{\aa}rding,
+An inequality for hyperbolic polynomials,
+\emph{Journal of Mathematics and Mechanics} \textbf{8}(6), 957--965 (1959).
+\href{https://doi.org/10.1512/IUMJ.1959.8.58061}{doi:10.1512/IUMJ.1959.8.58061}.
+
+\bibitem{bauschke}
+H.~H. Bauschke, O. G\"uler, A.~S. Lewis, and H.~S. Sendov,
+Hyperbolic polynomials and convex analysis,
+\emph{Canadian Journal of Mathematics} \textbf{53}(3), 470--488 (2001).
+\href{https://doi.org/10.4153/CJM-2001-020-6}{doi:10.4153/CJM-2001-020-6}.
+
+\end{thebibliography}
+
+\appendix
+\section{Two companion optimization problems}
+\label{app:budgets}
+
+Steele's Exercise~2.8 pairs a product objective at fixed weighted sum with a weighted-sum objective at fixed product \cite[Exercise~2.8, pp.~33, 233--234]{steele}. Both problems reduce to an arithmetic--geometric mean comparison after rescaling the coordinates. Their Lagrange multipliers give the sensitivities to the two budgets, as the multiplier in Section~\ref{subsec:tangent} does for the shifted product.
+
+For \(n\ge2\), let \(b_i>0\) and \(B,C>0\). The lecture \cite{lecture} formulates the first problem as minimization of the product at a fixed weighted sum. On the nonnegative simplex the minimum is zero, so the nontrivial extremum of the product is its maximum. In the positive orthant the infimum is still zero because one weighted coordinate can approach zero while another absorbs the difference and maintains the sum.
+
+Define the rescaled coordinates and the two optimal values by
+\begin{align}
+   y_i&=b_i x_i, \label{eq:budget-rescaling}\\
+   M(B)&=\max_{\substack{x_i\ge0\\\sum_i b_i x_i=B}}\prod_i x_i,
+   &
+   m(C)&=\min_{\substack{x_i\ge0\\\prod_i x_i=C}}\sum_i b_i x_i .
+   \label{eq:budget-definitions}
+\end{align}
+Under the weighted-sum constraint, the sum of the \(y_i\) is \(B\). The AM--GM inequality bounds their product above by \((B/n)^n\). Under the product constraint, the product of the \(y_i\) is \(C\prod_i b_i\). The AM--GM inequality bounds their sum below by \(n\) times the geometric mean. These bounds are attained by equal \(y_i\), so the optimal values and their unique equality configurations are
+\begin{align}
+   M(B)&=\frac{(B/n)^n}{\prod_i b_i},
+   & b_i x_i^*&=\frac{B}{n} \qquad(1\le i\le n),
+   \label{eq:budget-product}\\
+   m(C)&=n\left(C\prod_i b_i\right)^{1/n},
+   & b_i x_i^*&=\left(C\prod_i b_i\right)^{1/n}
+       \qquad(1\le i\le n).
+   \label{eq:budget-sum}
+\end{align}
+
+\begin{samepage}
+The optimizer in each problem is positive, so we may use logarithms in the corresponding Lagrangians. At the maximizer of the log-product objective, the constraint and stationarity take the form
+\begin{align}
+    \mathcal L_M(x,\eta;B)
+       &=\sum_i\log x_i-\eta\left(\sum_i b_i x_i-B\right),
+       \label{eq:budget-product-lagrangian}\\
+    \frac1{x_i^*}&=\eta b_i,\qquad
+       \sum_i b_i x_i^*=B .
+       \label{eq:budget-product-stationarity}
+\end{align}
+\end{samepage}
+At the minimizer of the weighted sum, write the fixed-product constraint as an equality of logarithms. This gives
+\begin{align}
+    \mathcal L_m(x,\zeta;C)
+       &=\sum_i b_i x_i-\zeta\left(\sum_i\log x_i-\log C\right),
+       \label{eq:budget-sum-lagrangian}\\
+    b_i&=\frac{\zeta}{x_i^*},\qquad
+       \sum_i\log x_i^*=\log C .
+       \label{eq:budget-sum-stationarity}
+\end{align}
+Substitution of \eqref{eq:budget-product} and \eqref{eq:budget-sum} into the stationarity equations determines \(\eta\) and \(\zeta\). Differentiating the corresponding values gives
+\begin{equation}
+     \frac{d\log M(B)}{dB}=\eta=\frac{n}{B},\qquad
+     \frac{d m(C)}{d\log C}=\zeta=\frac{m(C)}n .
+     \label{eq:budget-sensitivity}
+\end{equation}
+With the signs chosen in \eqref{eq:budget-product-lagrangian} and \eqref{eq:budget-sum-lagrangian}, each multiplier equals the derivative with respect to its budget parameter.
+
+\end{document}

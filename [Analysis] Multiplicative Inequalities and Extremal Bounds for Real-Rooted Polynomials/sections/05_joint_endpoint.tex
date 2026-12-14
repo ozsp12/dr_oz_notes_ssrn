@@ -1,0 +1,105 @@
+\section{Joint endpoint constraints}\label{sec:joint}
+Prescribing both endpoint coefficients intersects the fixed-sum and fixed-product families of \cref{sec:endpoint}. Their balanced extremisers agree only at $s=nc^{1/n}$, so strict compatibility creates a different optimisation problem. We first establish feasibility and attainment, then derive every two-value stationary candidate with its multiplicity. Only after this finite reduction do we apply the equal variable theorem from \cref{sec:preliminaries} to select the global minimum and maximum. This order distinguishes what first-order stationarity proves from the additional information needed to compare its candidates.
+
+\begin{proposition}[Feasibility]\label{prop:feasible}
+For $n\geq2$ and $s,c>0$, the class $\mathcal P_{n;s,c}=\{P\in\Pclass:a_{n-1}=s,\ a_0=c\}$ is nonempty if and only if $s\geq nc^{1/n}$. At equality it contains only $(z+c^{1/n})^n$.
+\end{proposition}
+\begin{proof}
+Necessity and the equality case follow from \cref{prop:compatibility}. For sufficiency under strict inequality, put $g=c^{1/n}$ and consider $\psi(r)=(n-1)r+c/r^{n-1}$. On $(0,g)$ its derivative is $(n-1)(1-c/r^n)<0$, its limit at zero is infinity, and its value at $g$ is $ng$. The intermediate value theorem therefore supplies $r\in(0,g)$ with $\psi(r)=s$. The vector containing $n-1$ copies of $r$ and the remaining coordinate $c/r^{n-1}$ has the required sum and product. Its root polynomial belongs to the prescribed class.
+\end{proof}
+Although the positive orthant is open, fixing a positive product prevents a sequence with bounded sum from reaching its boundary. This observation changes the attainment question from that of the single-product family, whose unbounded feasible set did not admit a direct compactness argument, to a compact constrained slice.
+
+\begin{lemma}[Compactness and two-value reduction]\label{lem:two-value}
+Suppose $s>nc^{1/n}$ and $t>0$. The function $P\mapsto P(t)$ attains its minimum and maximum on $\mathcal P_{n;s,c}$. Each extremising root vector has exactly two distinct coordinate values.
+\end{lemma}
+\begin{proof}
+Use root coordinates and write
+\begin{equation}\label{eq:joint-feasible-set}
+K_{s,c}=\left\{\boldalpha\in\Rpos^n:
+\sum_i\alpha_i=s,\quad\prod_i\alpha_i=c\right\}.
+\end{equation}
+Every feasible coordinate is at most $s$. Since the other coordinates are also at most $s$, the product constraint gives $\alpha_i=c/\prod_{j\ne i}\alpha_j\geq c/s^{n-1}$. Thus $K_{s,c}$ is the intersection of the compact positive box $[c/s^{n-1},s]^n$ with the closed sets defined by the two constraints. It is nonempty by \cref{prop:feasible}; the Weierstrass theorem gives attainment of both extrema of the continuous objective.
+
+Because the logarithm is increasing, it suffices to extremise $F_t(\boldalpha)=\sum_i\log(t+\alpha_i)$. The gradients of $\sum_i\alpha_i$ and $\sum_i\log\alpha_i$ are $\boldsymbol1$ and $(1/\alpha_i)_i$. They are dependent exactly when all coordinates coincide, which strict compatibility excludes. The Lagrange multiplier theorem therefore supplies $\lambda,\mu$ such that
+\begin{equation}\label{eq:lagrange-quadratic}
+\frac1{t+\alpha_i}=\lambda+\frac\mu{\alpha_i},\qquad
+\lambda\alpha_i^2+(\lambda t+\mu-1)\alpha_i+\mu t=0.
+\end{equation}
+The polynomial in the second relation cannot vanish identically: $\lambda=0$ and $\mu t=0$ would imply $\mu=0$, leaving its linear coefficient equal to $-1$. It has at most two roots. One coordinate value would mean a balanced vector, again excluded, so exactly two positive values occur.
+\end{proof}
+The lemma supplies a finite-dimensional algebraic reduction, but two values need not mean that one value occurs once. An extremising vector could at this stage have $k$ copies of one value and $n-k$ of the other for any $1\leq k<n$. Analysing the multiplicity equation makes that remaining uncertainty explicit.
+
+\begin{proposition}[The full stationary family]\label{prop:joint-candidates}
+For each $1\leq k<n$, put
+\begin{equation}\label{eq:candidate-equation}
+\Phi_k(r)=r^k\left(\frac{s-kr}{n-k}\right)^{n-k},
+\qquad 0<r<s/k.
+\end{equation}
+When $s>nc^{1/n}$, the equation $\Phi_k(r)=c$ has exactly two solutions $r_{k,-}<s/n<r_{k,+}$. With $q_{k,\pm}=(s-kr_{k,\pm})/(n-k)$, every extremal polynomial is among
+\begin{equation}\label{eq:candidate-polynomials}
+P_{k,\pm}(z)=(z+r_{k,\pm})^k(z+q_{k,\pm})^{n-k}.
+\end{equation}
+After interchanging the two values and their multiplicities, there are exactly $n-1$ distinct candidate polynomials, and each candidate satisfies the first-order stationarity equations for every $t>0$.
+\end{proposition}
+\begin{proof}
+The sum constraint eliminates $q$ as $q=(s-kr)/(n-k)$, and its positivity gives the interval in \cref{eq:candidate-equation}. Logarithmic differentiation yields
+\begin{equation}\label{eq:candidate-monotonicity}
+\frac{\Phi_k'(r)}{\Phi_k(r)}
+=\frac{k(s-nr)}{r(s-kr)}.
+\end{equation}
+The denominator is positive on the domain. Hence $\Phi_k$ increases strictly up to $s/n$ and decreases strictly after it. It tends to zero at both ends, and $\Phi_k(s/n)=(s/n)^n>c$. Continuity and strict monotonicity give one solution on each branch. The reduction in \cref{lem:two-value} proves that the family includes every global extremiser.
+
+Interchanging $r$ and $q$ replaces $k$ by $n-k$ and exchanges the branches, without changing the polynomial. It is enough to keep $1\leq k\leq\lfloor n/2\rfloor$. For $k<n/2$ the two branches have different multiplicities of the smaller value and are distinct. If $n$ is even and $k=n/2$, the two branches merely exchange equally repeated values and define the same polynomial. Thus the number is $n-1$. Finally, for any distinct positive candidate values $r,q$, take
+\begin{equation}\label{eq:candidate-multipliers}
+\lambda=\frac{t}{(t+r)(t+q)},\qquad
+\mu=\frac{rq}{(t+r)(t+q)}.
+\end{equation}
+Substitution verifies $1/(t+x)=\lambda+\mu/x$ at $x=r$ and $x=q$. Every candidate therefore satisfies the stationary equations, independently of its multiplicity.
+\end{proof}
+This inventory is the complete conclusion available from the first-order equations alone. Evaluating all $n-1$ candidate polynomials would provide a finite algorithm, but would obscure the parameter-independent ordering. The next theorem selects the two endpoint multiplicity patterns. The tangent-space second-order test in \cref{sec:variational} gives a complementary local explanation of why the intervening patterns cannot supply either global extremum.
+
+\begin{theorem}[Simultaneous endpoint extrema]\label{thm:joint-endpoint}
+Let $n\geq3$, $t>0$, $c>0$, and $s>nc^{1/n}$. There exist unique $r,u\in(0,s/n)$ satisfying
+\begin{equation}\label{eq:joint-r-def}
+r^{n-1}\bigl(s-(n-1)r\bigr)=c
+\end{equation}
+and
+\begin{equation}\label{eq:joint-u-def}
+u\left(\frac{s-u}{n-1}\right)^{n-1}=c.
+\end{equation}
+The attained extrema on $\mathcal P_{n;s,c}$ are
+\begin{equation}\label{eq:joint-min}
+\min_{P\in\mathcal P_{n;s,c}}P(t)
+=(t+r)^{n-1}\bigl(t+s-(n-1)r\bigr)
+\end{equation}
+and
+\begin{equation}\label{eq:joint-max}
+\max_{P\in\mathcal P_{n;s,c}}P(t)
+=(t+u)\left(t+\frac{s-u}{n-1}\right)^{n-1}.
+\end{equation}
+Each extremal polynomial is unique. The minimum has $n-1$ equal smaller root magnitudes, and the maximum has $n-1$ equal larger root magnitudes. Their magnitudes depend on $n,s,c$ and are independent of $t$.
+\end{theorem}
+\begin{proof}
+Apply \cref{thm:equal-variable}, the sum-and-product corollary of C\^irtoaje's equal variable method \cite[p.~6]{Cirtoaje2007EqualVariable}, to $h(x)=-\log(t+x)$. Its auxiliary function is
+\begin{equation}\label{eq:cirtoaje-auxiliary}
+H(v)=h'(1/v)=-\frac{v}{1+tv},\qquad
+H''(v)=\frac{2t}{(1+tv)^3}>0.
+\end{equation}
+The theorem consequently maximises $\sum_i h(\alpha_i)$ at $n-1$ equal smaller coordinates and minimises it at $n-1$ equal larger coordinates. Changing sign reverses these directions for $F_t$, and exponentiation preserves their order for $P(t)$. The common smaller value in the first configuration obeys \cref{eq:joint-r-def}; the exceptional smaller value in the second obeys \cref{eq:joint-u-def}. These are the increasing branches of $\Phi_{n-1}$ and $\Phi_1$ from \cref{prop:joint-candidates}, respectively, so each has one solution in $(0,s/n)$. The sum constraint then fixes the remaining value. This proves the displayed values and uniqueness, and shows that the extremal root vectors do not depend on $t$.
+\end{proof}
+The geometric content differs from the single-endpoint result. Strict compatibility fixes a positive dispersion between the arithmetic and geometric means, so complete equalisation is impossible. At the minimum that dispersion is carried by one larger magnitude; at the maximum it is carried by one smaller magnitude. Positivity gives compactness, regularity excludes an unbalanced singular point, and the strict convexity in \cref{eq:cirtoaje-auxiliary} determines which repetition pattern supplies which bound. The resulting polynomials bound all positive evaluations simultaneously, although the numerical extremal values vary with the evaluation parameter.
+
+For $n=2$ the two constraints already determine every coefficient: $P(t)=t^2+st+c$. The candidate vectors are the same pair up to permutation, so their evaluations agree. At $s=nc^{1/n}$ the slice instead reduces to the balanced polynomial in every degree. These cases explain both the dimension restriction and the strict compatibility hypothesis in \cref{thm:joint-endpoint}.
+
+\begin{corollary}[Dimensionless formulation]\label{cor:dimensionless}
+Let $g=c^{1/n}$, $\rho=s/(ng)>1$, $\tau=t/g$, $R=r/g$, and $U=u/g$. Then $0<R,U<\rho$ and
+\begin{equation}\label{eq:dimensionless-constraints}
+R^{n-1}(n\rho-(n-1)R)=1,\qquad
+U\left(\frac{n\rho-U}{n-1}\right)^{n-1}=1.
+\end{equation}
+Dividing the minimum and maximum by $g^n$ gives, respectively, $(\tau+R)^{n-1}(\tau+n\rho-(n-1)R)$ and $(\tau+U)(\tau+(n\rho-U)/(n-1))^{n-1}$.
+\end{corollary}
+\begin{proof}
+Substitute $r=gR$, $u=gU$, $s=ng\rho$, and $t=g\tau$ in \cref{eq:joint-r-def,eq:joint-u-def,eq:joint-min,eq:joint-max}, then divide the product constraints and evaluations by $g^n$.
+\end{proof}
+This normalisation removes the overall scale and retains the shape parameter $\rho$ and evaluation parameter $\tau$. The same separation will appear in the reciprocal normalisations of \cref{sec:reciprocal}. In coefficient space the present problem is a slice of the real-rooted region with two prescribed coefficients; the few-distinct-roots results of Riener and Schabert \cite{RienerSchabert2024} place that reduction in a wider geometric setting. The explicit candidate equation supplies the additional root-coordinate calculation needed here. We next return to individual coefficients, where square-free selections and repeated-index selections lead to a different comparison from optimisation on a joint slice.

@@ -1,0 +1,63 @@
+\section{The shifted product}\label{sec:shifted}
+The positive root vector introduced in \cref{sec:preliminaries} contains both a scale, measured by its geometric mean, and a shape, measured by its normalised coordinates. We first ask how much of the shifted product can be determined from the scale alone. The answer gives the lower endpoint envelope used in \cref{sec:endpoint}, and its proof identifies a weight that reappears as a Lagrange multiplier in \cref{sec:variational}. The symmetric-mean and convexity proofs explain why the same equalisation condition governs coefficients and evaluations.
+
+\begin{theorem}[Shifted-product inequality]\label{thm:shifted-product}
+Let $n\geq1$, $t>0$, and $\boldalpha\in\Rpos^n$, and write $g=(\prod_i\alpha_i)^{1/n}$. Then
+\begin{equation}\label{eq:shifted-product}
+\prod_{i=1}^{n}(t+\alpha_i)\geq(t+g)^n.
+\end{equation}
+Equality holds if and only if $\alpha_1=\cdots=\alpha_n$.
+\end{theorem}
+\begin{proof}
+Separate scale and shape by putting $a_i=\alpha_i/g$, so that $\prod_i a_i=1$. Choose the weight $\theta=t/(t+g)$, which lies strictly between zero and one. The decomposition
+\begin{equation}\label{eq:tangent-decomposition}
+t+\alpha_i=(t+g)\bigl(\theta+(1-\theta)a_i\bigr)
+\end{equation}
+expresses each shifted coordinate as a weighted arithmetic mean of $1$ and $a_i$, multiplied by $t+g$. Applying \cref{thm:weighted-amgm} to this mean gives
+\begin{equation}\label{eq:tangent-factor}
+t+\alpha_i\geq(t+g)a_i^{1-\theta}
+=(t+g)\left(\frac{\alpha_i}{g}\right)^{g/(t+g)}.
+\end{equation}
+The product of the powers on the right is one because the normalised coordinates have unit product. Multiplication of \cref{eq:tangent-factor} over all indices therefore yields \cref{eq:shifted-product}. Both weights are positive, so equality in each factor requires $a_i=1$. Conversely, that condition makes every factor an equality.
+\end{proof}
+The theorem says that a fixed geometric mean imposes a lower envelope on every positive evaluation of the root polynomial. Strict positivity makes the normalisation and the logarithmic arguments below meaningful; the shift $t>0$ supplies the strict equality condition. The extremal vector has no variation in its shape, and the corresponding polynomial has one negative root of multiplicity $n$. For $t=0$ the displayed inequality would be an identity for every vector, so the assumption on the evaluation parameter does substantive work.
+
+\subsection{Convexity and symmetric coefficients}
+A second proof starts from the logarithmic coordinates $u_i=\log\alpha_i$. Their sum is $n\log g$, whereas the logarithm of the shifted product is the sum of the values of a single function. Its second derivative is
+\begin{equation}\label{eq:shifted-log-convex}
+\varphi_t(u)=\log(t+e^u),\qquad
+\varphi_t''(u)=\frac{te^u}{(t+e^u)^2}>0.
+\end{equation}
+Consequently \cref{lem:jensen} gives $n^{-1}\sum_i\varphi_t(u_i)\geq\varphi_t(\log g)=\log(t+g)$. Exponentiation proves \cref{eq:shifted-product}, and strict convexity forces the $u_i$, hence the $\alpha_i$, to coincide. This proof identifies the global geometry behind the first proof: fixing a product becomes an affine constraint after taking logarithms, and the objective becomes strictly convex. The feasible affine space is not compact, but Jensen provides both a global bound and a point attaining it.
+
+The coefficient proof resolves the inequality into one statement for each degree. By \cref{thm:maclaurin}, every normalised elementary symmetric mean satisfies $\meansym{k}\geq g^k$. The expansion of the shifted product therefore gives
+\begin{equation}\label{eq:shifted-coefficient-proof}
+\prod_i(t+\alpha_i)
+=\sum_{k=0}^n t^{n-k}e_k(\boldalpha)
+\geq\sum_{k=0}^n\binom nk t^{n-k}g^k
+=(t+g)^n.
+\end{equation}
+The powers of $t$ are positive, so equality for $n\geq2$ requires equality already in the degree-one coefficient estimate, namely the arithmetic--geometric mean inequality. Each coefficient counts subsets of the root magnitudes; balancing those magnitudes minimises every coefficient except the leading and constant coefficients, which are fixed. This stronger statement is developed in \cref{thm:coefficient-bounds}.
+
+\subsection{Weights, thresholds, and attainment}
+The choice of weight in \cref{eq:tangent-decomposition} depends on the ratio between the shift and the geometric mean. For $(t,g)=(1,1)$, \cref{eq:tangent-factor} becomes $1+a_i\geq2\sqrt{a_i}$, the estimate behind Steele's bounded-product exercise \cite[Exercise 2.7]{Steele2004}. For $(t,g)=(2,1)$ it becomes $2+a_i\geq3a_i^{1/3}$, which is also the three-variable arithmetic--geometric mean estimate applied to $1,1,a_i$ and underlies Engel's problem \cite[Problem 72]{Engel1998}. These examples are recovered from the same tangent construction, although their fixed numerical weights differ.
+
+\begin{corollary}[A product threshold]\label{cor:bounded}
+If $\alpha_i>0$ and $\prod_i\alpha_i\geq c>0$, then
+\begin{equation}\label{eq:bounded-product}
+\prod_i(t+\alpha_i)\geq(t+c^{1/n})^n.
+\end{equation}
+The right-hand side is the attained minimum on this feasible set, and equality holds exactly when every $\alpha_i=c^{1/n}$.
+\end{corollary}
+\begin{proof}
+The hypothesis gives $g\geq c^{1/n}$. Apply \cref{thm:shifted-product} and then the strict monotonicity of $v\mapsto(t+v)^n$. Equality requires both $g=c^{1/n}$ and equality in the theorem. The constant vector with that value is feasible and attains the stated bound.
+\end{proof}
+A bound becomes a minimum here because its equality vector belongs to the feasible set. If the constraint were instead $\prod_i\alpha_i>c$, every feasible value would exceed the same number, but the constant vectors $\alpha_i=(c+\varepsilon)^{1/n}$ would approach it as $\varepsilon\downarrow0$. The number would then be a sharp lower bound and an infimum, without being a minimum. This example illustrates the distinctions in \cref{sec:preliminaries} within the present family rather than relying on compactness of an open domain.
+
+For the three-variable threshold $xyz\geq\alpha^3$, applying the equal-weight estimate $1+x\geq2\sqrt x$ factor by factor gives the lower bound $2^3\alpha^{3/2}$; in dimension $n$ the analogous bound is $2^n\alpha^{n/2}$. The comparison with the sharp bound is
+\begin{equation}\label{eq:steele-weight-comparison}
+2^n\alpha^{n/2}\leq(1+\alpha)^n,
+\end{equation}
+because $2\sqrt\alpha\leq1+\alpha$, with equality precisely at $\alpha=1$. Equal weights are tangent at unit geometric mean when the shift is one; they need not be tangent at the actual constrained extremiser. More generally, the fixed-product multiplier in \cref{sec:variational} is $\lambda=-g/(t+g)$, so the complementary tangent weight $1-\theta$ equals $-\lambda$ and measures the sensitivity of the optimal logarithmic value to $\log c$. Thus the algebraic choice of weights already records a variational quantity.
+
+The more general superadditivity statement $G(\boldsymbol x+\boldsymbol y)\geq G(\boldsymbol x)+G(\boldsymbol y)$ follows by the same weighted argument: divide the two vectors by their geometric means and use weights proportional to those means \cite{HLP1952}. The constant vector $\boldsymbol y=(t,\ldots,t)$ yields \cref{thm:shifted-product}. We now express that estimate and its fixed-sum companion as constraints on the endpoint coefficients of a real-rooted polynomial.

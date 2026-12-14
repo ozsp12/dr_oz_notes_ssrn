@@ -1,0 +1,102 @@
+\section{Source Problems}\label{app:sources}
+The problems below isolate the specialisations that motivate the general results. Their original variable names are retained within each statement; the root magnitudes in the body are denoted by $\alpha_i$ instead. Each solution identifies the equality configuration and then relates the problem to the common shifted-product or normalisation argument. The weighted extremal problems require equalisation of $a_i x_i$, whereas the symmetric problems require equalisation of the variables themselves.
+
+\subsection{Steele's bounded product}\label{app:steele-bounded}
+\noindent\textbf{Source.} J. Michael Steele, \emph{The Cauchy--Schwarz Master Class: An Introduction to the Art of Mathematical Inequalities}, Cambridge University Press, 2004, Chapter 2, Exercise 2.7, ``One Bounded Product Implies Another'', equation (2.28) \cite{Steele2004}.
+
+\noindent\textbf{Statement.} ``Show that for nonnegative $x$, $y$, and $z$ one has the implication
+\begin{equation}\label{eq:source-steele-printed}
+1\leq xyx\quad\Longrightarrow\quad 8\leq(1+x)(1+y)(1+z).
+\end{equation}
+Can you also propose a generalization?'' The product $xyx$ is printed in the hypothesis. The intended hypothesis is $xyz\geq1$: the literal version fails at $x=y=1$, $z=0$. We therefore retain the typographical error in \cref{eq:source-steele-printed} and use its explicit correction in the solution.
+
+\noindent\textbf{Solution.} The corrected product condition makes all three variables positive. Applying the arithmetic--geometric mean inequality to each pair $1,x$, $1,y$, and $1,z$ gives
+\begin{equation}\label{eq:source-steele-solution}
+(1+x)(1+y)(1+z)\geq 8\sqrt{xyz}\geq8.
+\end{equation}
+Equality requires $x=y=z=1$, and this vector satisfies the hypothesis. More generally, if $x_i\geq0$, $t>0$, and $\prod_i x_i\geq c>0$, \cref{cor:bounded} gives $\prod_i(t+x_i)\geq(t+c^{1/n})^n$, with equality precisely at $x_i=c^{1/n}$. Thus the requested generalisation is the fixed-product lower envelope in every dimension, and \cref{thm:shifted-product} recovers the original problem at $n=3$, $t=c=1$.
+
+\subsection{Steele's weighted extrema}\label{app:steele-weighted}
+\noindent\textbf{Source.} Steele, \emph{The Cauchy--Schwarz Master Class}, 2004, Chapter 2, Exercise 2.8 \cite{Steele2004}. The two formulations use positive variables and prescribed positive constants.
+% TODO: confrontar a redaccao literal do Exercicio 2.8 e a paginacao com o exemplar impresso.
+
+\noindent\textbf{Statement.} Let $a_1,\ldots,a_n>0$ and $c,d>0$. Determine the maximum of $x_1\cdots x_n$ subject to $x_i>0$ and $\sum_i a_i x_i=c$, and the minimum of $\sum_i a_i x_i$ subject to $x_i>0$ and $x_1\cdots x_n=d$. In each case determine the extremising variables.
+
+\noindent\textbf{Solution.} Put $u_i=a_i x_i$. In the first problem the arithmetic--geometric mean inequality gives $\prod_i u_i\leq(c/n)^n$. Division by $\prod_i a_i$ produces the exact value and the unique extremiser,
+\begin{equation}\label{eq:source-steele-weighted-max}
+M(c)=\frac{c^n}{n^n\prod_i a_i},\qquad x_i=\frac{c}{na_i}.
+\end{equation}
+For the second problem, $\prod_i u_i=d\prod_i a_i$ is fixed, so the same inequality yields
+\begin{equation}\label{eq:source-steele-weighted-min}
+m(d)=n\left(d\prod_i a_i\right)^{1/n},\qquad
+x_i=\frac{(d\prod_j a_j)^{1/n}}{a_i}.
+\end{equation}
+Each displayed vector is feasible and attains its bound, establishing existence and global optimality. The common equality condition is $a_1x_1=\cdots=a_nx_n$. The multiplier equations and the corresponding sensitivities are developed in \cref{prop:steele-duals}; the unweighted first problem also supplies the fixed-sum upper envelope in \cref{thm:endpoint} after the translation $x_i=t+\alpha_i$.
+
+\subsection{Engel's polynomial}\label{app:engel}
+\noindent\textbf{Source.} Arthur Engel, \emph{Problem-Solving Strategies}, Springer, 1998, Chapter~10, Problem~72, pp.~257 and 268 \cite{Engel1998}.
+
+\noindent\textbf{Statement.} Let $P(x)=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+1$ have nonnegative intermediate coefficients $a_1,\ldots,a_{n-1}$ and $n$ real roots. Prove that $P(2)\geq3^n$.
+
+\noindent\textbf{Solution.} The nonnegative coefficients and $P(0)=1$ give $P(x)>0$ for $x\geq0$. Consequently every real root is strictly negative, and $P(x)=\prod_i(x+r_i)$ with $r_i>0$ and $\prod_i r_i=P(0)=1$. Expanding these factors shows that every coefficient of $P$ is strictly positive. The author's three-term argument applies the arithmetic--geometric mean inequality to $1,1,r_i$:
+\begin{equation}\label{eq:source-engel-factor}
+2+r_i=1+1+r_i\geq3r_i^{1/3}.
+\end{equation}
+Multiplying \cref{eq:source-engel-factor} over the roots yields $P(2)\geq3^n(\prod_i r_i)^{1/3}=3^n$. Equality holds exactly when every $r_i=1$, equivalently $P(x)=(x+1)^n$. This retains the three-term proof while identifying it as the tangent-weight proof of \cref{thm:shifted-product} with $t=2$, $g=1$, and weights $2/3,1/3$.
+
+\subsection{Hardy, Littlewood, and P\'olya's majorant}\label{app:hlp}
+\noindent\textbf{Source.} G. H. Hardy, J. E. Littlewood, and G. P\'olya, \emph{Inequalities}, second edition, Cambridge University Press, 1952, Section 4.5, Theorem 151 \cite{HLP1952}. The source also gives a proof through its Theorem 52.
+% TODO: conferir a paginacao e a numeracao do teorema de superaditividade no exemplar do autor.
+
+\noindent\textbf{Statement.} If $s_n=a_1+a_2+\cdots+a_n$, where $n>1$ and the $a$ are positive, then
+\begin{equation}\label{eq:source-hlp-statement}
+(1+a_1)(1+a_2)\cdots(1+a_n)
+<1+\frac{s_n}{1!}+\frac{s_n^2}{2!}+\cdots+\frac{s_n^n}{n!}.
+\end{equation}
+
+\noindent\textbf{Solution.} The formal comparison $1+a_\nu x\majorized e^{a_\nu x}$ concerns coefficients. Closure under products gives $\prod_\nu(1+a_\nu x)\majorized e^{s_nx}$. Summing the coefficient inequalities in degrees $0$ through $n$ proves \cref{eq:source-hlp-statement}; strictness already occurs in degree two because
+\begin{equation}\label{eq:source-hlp-quadratic}
+\frac{s_n^2}{2}-e_2(a_1,\ldots,a_n)=\frac12\sum_{i=1}^n a_i^2>0.
+\end{equation}
+This is the coefficient proof of \cref{thm:hlp-majorant}. For the alternative proof through Maclaurin's inequalities, write $e_k=\binom nk\mathcal E_k$ and use $\mathcal E_k\leq(s_n/n)^k$. For $2\leq k\leq n$, the numerical comparison $\binom nk/n^k<1/k!$ is strict. Summing therefore gives the stronger intermediate bound $\prod_i(1+a_i)\leq(1+s_n/n)^n<T_n(s_n)$. The source's strict upper estimate has no equality vector in the positive domain, whereas the intermediate bound is attained at equal coordinates, as discussed in \cref{sec:majorants}.
+
+\subsection{C\^irtoaje's reciprocal sum}\label{app:cirtoaje}
+\noindent\textbf{Source.} Vasile C\^irtoaje, \emph{Algebraic Inequalities: Old and New Methods}, GIL Publishing House, 2006, Problem 25, p.~30, ``First Solution'' \cite{CirtoajeBook}.
+
+\noindent\textbf{Statement.} Let $a_1,a_2,\ldots,a_n$ be positive numbers such that $a_1a_2\cdots a_n=1$. Prove that
+\begin{equation}\label{eq:source-cirtoaje-statement}
+\frac1{1+(n-1)a_1}+\frac1{1+(n-1)a_2}+\cdots+
+\frac1{1+(n-1)a_n}\geq1.
+\end{equation}
+We take $n\geq2$; at $n=1$ the assertion reduces to the identity $1=1$.
+
+\noindent\textbf{Solution.} Following the source's \emph{First Solution}, let $r=(n-1)/n$ and $S=\sum_j a_j^{-r}$. The arithmetic--geometric mean inequality on the $n-1$ terms with index different from $i$, together with $\prod_j a_j=1$, yields $\sum_{j\ne i}a_j^{-r}\geq(n-1)a_i^{1/n}$. Hence
+\begin{equation}\label{eq:source-cirtoaje-comparison}
+S\geq a_i^{-r}+(n-1)a_i^{1/n}
+=a_i^{-r}\bigl(1+(n-1)a_i\bigr),\qquad
+\frac1{1+(n-1)a_i}\geq\frac{a_i^{-r}}{S}.
+\end{equation}
+The last fractions sum to one. For $n\geq3$, equality in all the omitted-index mean inequalities forces $a_i=1$ for every $i$; for $n=2$, the sum is identically one on every unit-product pair. This is \cref{thm:cirtoaje-reciprocal}; its equivalence to the simplex formulation is established in \cref{prop:reciprocal-duality}.
+
+\subsection{An inverse product level}\label{app:inverse}
+\noindent\textbf{Source.} Radmila Bulajich Manfrino, Jos\'e Antonio G\'omez Ortega, and Rogelio Valdez Delgado, \emph{Inequalities: A Mathematical Olympiad Approach}, Birkh\"auser, 2009, Section 1.3, Exercise 1.39 \cite{Bulajich2005}.
+% TODO: conferir enunciado e pagina na fonte impressa.
+
+\noindent\textbf{Statement.} For $a,b,c>0$, prove that $(1+a)(1+b)(1+c)=8$ implies $abc\leq1$.
+
+\noindent\textbf{Solution.} Set $g=(abc)^{1/3}$. By \cref{thm:shifted-product}, $8=(1+a)(1+b)(1+c)\geq(1+g)^3$. Since $g\mapsto(1+g)^3$ is strictly increasing, $g\leq1$ and $abc\leq1$. Equality requires $a=b=c=1$. In every dimension, the same argument shows that $\prod_i(t+x_i)\leq(t+q)^n$ implies $\prod_i x_i\leq q^n$ for $t,q>0$. Thus the direct fixed-product lower envelope and \cref{thm:inverse-level} identify the same exact level; \cref{sec:reciprocal} explains the scale normalisation behind that relation.
+
+\subsection{A reciprocal normalisation}\label{app:simplex}
+\noindent\textbf{Source.} Bulajich Manfrino, G\'omez Ortega, and Valdez Delgado, \emph{Inequalities: A Mathematical Olympiad Approach}, 2009, Section 1.3, Exercise 1.46 \cite{Bulajich2005}.
+% TODO: conferir enunciado e pagina na fonte impressa.
+
+\noindent\textbf{Statement.} Suppose that $x_1,\ldots,x_n>0$ and $\sum_{i=1}^n(1+x_i)^{-1}=1$. Prove that $x_1\cdots x_n\geq(n-1)^n$.
+
+\noindent\textbf{Solution.} Put $y_i=(1+x_i)^{-1}$. These coordinates belong to the open simplex, and $x_i=(\sum_{j\ne i}y_j)/y_i$. For each $i$, the arithmetic--geometric mean inequality on the $n-1$ omitted-index coordinates gives
+\begin{equation}\label{eq:source-simplex-solution}
+\prod_{i=1}^n\sum_{j\ne i}y_j
+\geq(n-1)^n\prod_{i=1}^n
+\left(\prod_{j\ne i}y_j\right)^{1/(n-1)}
+=(n-1)^n\prod_{i=1}^n y_i.
+\end{equation}
+Division by $\prod_i y_i>0$ proves the claim. For $n\geq3$, equality in all the mean inequalities forces $y_i=1/n$ and $x_i=n-1$. For $n=2$, each omitted-index sum has one term, and the hypothesis itself gives $x_1x_2=1$; equality therefore holds for every feasible pair. The result and its equality distinction appear in \cref{thm:reciprocal-level}, while \cref{sec:variational} examines the same product as an optimisation on the simplex.

@@ -1,0 +1,20 @@
+\section{Numerical Experiments}\label{app:numerical}
+The experiments compare the two extremal multiplicity patterns in \cref{thm:joint-endpoint} with the complete family of two-value stationary configurations and with sampled feasible vectors. Their purpose is to test the candidate ordering across degrees and parameter scales. Finite sampling cannot establish the theorem or its equality classification; these follow from the analytical argument in \cref{sec:joint}. Computations use logarithms of products to reduce the effect of their magnitude on numerical evaluation, and a pseudorandom generator with seed $2026$ makes the parameter selections reproducible.
+
+\subsection{Ordering the stationary candidates}\label{app:candidate-experiment}
+The first experiment consists of $4000$ independent parameter selections. The degree $n$ is chosen uniformly from $3,\ldots,8$, the product $c$ uniformly from $(0.05,5)$, the ratio $s/(nc^{1/n})$ uniformly from $(1.001,4)$, and $t$ uniformly from $(0.01,10)$. For each multiplicity $k=1,\ldots,n-1$, the relation $q=(s-kr)/(n-k)$ eliminates the sum constraint. The scalar equation for the remaining coordinate is solved in logarithmic form,
+\begin{equation}\label{eq:numerical-candidate}
+k\log r+(n-k)\log\!\left(\frac{s-kr}{n-k}\right)-\log c=0.
+\end{equation}
+One root lies below $s/n$ and the other above it, inside $(0,s/k)$. A bracketed root finder treats these intervals separately. Each resulting candidate is evaluated by $k\log(t+r)+(n-k)\log(t+q)$. The enumeration contains duplicate representations under $(k,r,q)\leftrightarrow(n-k,q,r)$, which represent permutations of the same vector and give the same product.
+
+No parameter selection produced an ordering violation. In every trial the least candidate value had $n-1$ equal smaller coordinates, and the greatest had $n-1$ equal larger coordinates. The test compares all two-value patterns, rather than comparing only the two configurations specified in the theorem. It therefore examines the ordering that the multiplier equations alone leave unresolved. Because the selected values of $t$ vary while each candidate constraint depends only on $n,s,c$, the experiment also probes the independence of the extremising configuration from the evaluation parameter.
+
+\subsection{Sampling feasible vectors}\label{app:feasible-experiment}
+The second experiment fixes $n=5$, $s=6$, and $c=1$. For each of $300$ evaluation parameters selected uniformly from $(0.1,5)$, it generates $2000$ independent shapes $z=6w$, where $w$ is uniformly distributed on the open simplex through the Dirichlet distribution with all parameters equal to one. A shape with product greater than $c$ is discarded. For every remaining shape, interpolation with the balanced vector $b=(6/5,\ldots,6/5)$ gives
+\begin{equation}\label{eq:numerical-interpolation}
+\alpha(v)=(1-v)b+vz,\qquad 0\leq v\leq1.
+\end{equation}
+The sum stays equal to six. At $v=0$ the product is $(6/5)^5>1$, and at $v=1$ it is at most one. Continuity therefore supplies a feasible interpolation parameter; the logarithmic product equation is solved by bracketing. The resulting vectors lie on the prescribed sum-and-product slice, although their induced distribution there is not uniform.
+
+Across the $600000$ attempted shapes, no accepted feasible vector had logarithmic evaluation outside the stationary-candidate interval by more than $10^{-9}$. The number of attempts includes discarded shapes and is not the number of feasible samples. This experiment checks interior points beyond the two-value candidates and complements their enumeration. It does not explore every point of a slice, every degree, or parameter regimes arbitrarily close to the balanced limit; the compactness and equal-variable arguments provide those global conclusions.

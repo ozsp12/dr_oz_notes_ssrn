@@ -1,0 +1,60 @@
+\section{Coefficient majorants}\label{sec:majorants}
+The root-vector expansion compares a product with the symmetric means of its coordinates. We now compare that same product with an exponential series, using coefficientwise order as defined in \cref{def:majorized}. This order retains every degree separately and is preserved under products of nonnegative series by \cref{lem:majorized-product}. The comparison recovers the theorem of Hardy, Littlewood, and P\'olya, while a second proof from Maclaurin's chain shows exactly where its coefficients exceed the sharp fixed-sum coefficients.
+
+\begin{theorem}[Hardy--Littlewood--P\'olya product majorant]\label{thm:hlp-majorant}
+Let $n\geq2$, $x_i>0$, and $s=\sum_i x_i$. Then
+\begin{equation}\label{eq:hlp-coefficientwise}
+\prod_{i=1}^n(1+x_i z)\majorized e^{sz}.
+\end{equation}
+The coefficients of degrees zero and one agree. For every $2\leq k\leq n$, the coefficient of $z^k$ in the product is strictly less than $s^k/k!$. Consequently, for $z>0$,
+\begin{equation}\label{eq:hlp-truncation}
+\prod_{i=1}^n(1+x_i z)<T_n(sz),\qquad
+T_n(v)=\sum_{k=0}^n\frac{v^k}{k!}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Expand the $k$th power of $s$ as a sum over ordered $k$-tuples of indices. The tuples with distinct indices reproduce each square-free monomial in $e_k(\boldsymbol x)$ in exactly $k!$ orders. The other tuples contain a repeated index. Thus the counting identity in \cref{lem:repeated-indices} reads
+\begin{equation}\label{eq:hlp-repeated-indices}
+s^k=k!e_k(\boldsymbol x)+R_k,\qquad
+R_k=\sum_{\substack{(i_1,\ldots,i_k)\in\{1,\ldots,n\}^k\\
+\text{some indices repeat}}}x_{i_1}\cdots x_{i_k}.
+\end{equation}
+For $k\geq2$ the tuple $(1,\ldots,1)$ occurs in the remainder and contributes $x_1^k>0$. Hence $R_k>0$, which proves the strict coefficient estimate after division by $k!$. The coefficients of degrees zero and one are $1$ and $s$ on both sides. For $k>n$ the product coefficient is zero and the exponential coefficient is nonnegative, proving \cref{eq:hlp-coefficientwise}. Multiply the inequalities through degree $n$ by $z^k$ and sum. Their constant and linear terms agree, and at least the quadratic inequality is strict because $n\geq2$ and $z>0$. This yields \cref{eq:hlp-truncation}.
+\end{proof}
+The surplus $R_k$ has a combinatorial meaning: a power of the sum allows the same coordinate to be selected repeatedly, whereas a product of distinct linear factors allows each coordinate to be selected at most once. The strictness is present even at a completely balanced vector, so it does not measure failure of equalisation. This distinction explains why the truncated exponential is a coefficient majorant rather than an attained extremal value for a fixed-sum optimisation problem.
+
+The classical formal-series proof encodes the same counting fact in one line for each factor. The series $e^{x_i z}$ contains the constant and linear terms of $1+x_i z$, together with nonnegative terms of all higher degrees. Therefore $1+x_i z\majorized e^{x_i z}$, and \cref{lem:majorized-product} gives their product comparison \cref{eq:hlp-coefficientwise}. In this proof strictness at degree two can be checked before multiplying: the difference between the quadratic coefficients is $\frac12\sum_i x_i^2>0$. Theorem~151 of Hardy, Littlewood, and P\'olya \cite[Theorem 151]{HLP1952} uses precisely the distinction between comparison of coefficients and evaluation of the resulting polynomials. Evaluating at a positive number is valid because every multiplier $z^k$ is nonnegative; the formal relation itself does not depend on convergence of a series.
+
+\begin{proposition}[The fixed-sum hierarchy]\label{prop:fixed-sum}
+Under the assumptions of \cref{thm:hlp-majorant}, for $0\leq k\leq n$,
+\begin{equation}\label{eq:hlp-hierarchy}
+e_k(\boldsymbol x)\leq\binom nk(s/n)^k\leq\frac{s^k}{k!}.
+\end{equation}
+For $2\leq k\leq n$ the second comparison is strict. For those same degrees equality in the first comparison occurs exactly when $x_1=\cdots=x_n=s/n$; at degrees zero and one both comparisons are identities.
+\end{proposition}
+\begin{proof}
+Maclaurin's chain in \cref{thm:maclaurin} gives $\meansym k^{1/k}\leq\meansym1=s/n$, proving the first comparison. Its equality condition for $k\geq2$ gives the stated balanced vector. To compare the two numerical coefficients, write
+\begin{equation}\label{eq:binomial-exponential-gap}
+\frac{\binom nk}{n^k}
+=\frac1{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right).
+\end{equation}
+For $2\leq k\leq n$, every factor is positive and the factor with $j=1$ is less than one. Multiplying by $s^k>0$ proves strictness. At $k=0,1$ the coefficient identity follows directly.
+\end{proof}
+This gives an alternative proof of \cref{thm:hlp-majorant}: substitute the right-hand estimates from \cref{eq:hlp-hierarchy} into the elementary symmetric expansion. Unlike the counting proof, it places the exponential coefficients above a sharper intermediate family. The coefficients $\binom nk(s/n)^k$ are simultaneously attained by a single vector and form the binomial expansion of $(1+sz/n)^n$. Replacing them by $s^k/k!$ discards that equality structure while preserving coefficientwise domination.
+
+\begin{corollary}[The optimal fixed-sum product]\label{cor:sum-product}
+If $x_i>0$, $\sum_i x_i=s$, $n\geq2$, and $z>0$, then
+\begin{equation}\label{eq:sharp-vs-truncation}
+\prod_i(1+x_i z)\leq(1+sz/n)^n<T_n(sz).
+\end{equation}
+The first bound is an attained maximum and its equality vector is $x_i=s/n$.
+\end{corollary}
+\begin{proof}
+Sum the first comparisons in \cref{eq:hlp-hierarchy} after multiplication by $z^k$ and apply the binomial theorem. The degree-two comparison in \cref{eq:binomial-exponential-gap} gives the second strict inequality. The balanced vector attains the first bound, and its uniqueness follows either from Maclaurin's equality condition or from the arithmetic--geometric mean inequality applied to the numbers $1+x_i z$.
+\end{proof}
+The two upper bounds in \cref{eq:sharp-vs-truncation} answer different questions about the same product. The binomial bound solves the optimisation problem with $s$ fixed, including an extremiser. The truncated exponential follows from a formal coefficient comparison; for fixed positive $s$ and $n\geq2$ it remains strictly above the maximum, so no feasible vector attains it. There is therefore no multiplier or equality configuration associated with the exponential value as a constrained optimum. Its usefulness lies in its coefficient structure and its relation to exponential estimates.
+
+\subsection{Zero coordinates and strictness}
+The counting proof also determines what happens in the nonnegative orthant. Suppose $x_i\geq0$ and $s>0$. At least one $x_j$ is positive, and its pure power $x_j^k$ remains in $R_k$ for every $k\geq2$. Thus the strict coefficient comparison survives even if all the other coordinates vanish. For $n\geq2$ and $z>0$, \cref{eq:hlp-truncation} remains strict. The sharp binomial bound also extends by continuity, and for positive $s$ its equality vector has every coordinate positive and equal. If $s=0$, all coordinates vanish and both the product and every bound equal one. If $n=1$, the truncation has only a constant and a linear term and is identical to the product, so the strict assertion must be omitted. These boundary cases separate positivity needed for a logarithmic proof from positivity needed for the combinatorial remainder.
+
+The coefficient viewpoint has now supplied lower and upper envelopes from symmetric means and an exponential majorant from repeated selections. We return next to the lower envelope in \cref{thm:shifted-product}, reading it in the inverse direction and separating scale from shape in reciprocal coordinates.

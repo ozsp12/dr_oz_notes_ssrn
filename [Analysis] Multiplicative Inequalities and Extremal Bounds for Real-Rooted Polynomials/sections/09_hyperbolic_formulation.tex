@@ -1,0 +1,48 @@
+\section{Hyperbolic Formulation}\label{sec:hyperbolic}
+The factorisation introduced in \cref{sec:preliminaries} allows the endpoint estimates to be applied to every normalised homogeneous hyperbolic polynomial along its hyperbolicity direction. The scalar variables in \cref{sec:endpoint} are replaced by positive hyperbolic eigenvalues, and their sum and product become a trace and a determinant. This extension uses the characteristic factorisation and positivity in the open cone; it does not require a factorisation of the multivariate polynomial into linear forms. The surrounding spectral and convex theory originates in G\aa rding's work and is developed by Bauschke, G\"uler, Lewis, and Sendov, G\"uler, and Renegar \cite{Garding1959,Bauschke2001,Guler1997,Renegar2006}.
+
+\subsection{Trace and determinant}
+Let $h$ be homogeneous of degree $n\geq2$ on a finite-dimensional real vector space, hyperbolic with respect to $e$ and normalised by $h(e)=1$. For $x$ in its open hyperbolicity cone, \cref{def:hyperbolic} supplies positive numbers $\lambda_1(x),\ldots,\lambda_n(x)$. The hyperbolic trace and determinant record their endpoint symmetric functions:
+\begin{equation}\label{eq:hyperbolic-trace-determinant}
+ \operatorname{tr}_h(x)=\sum_{i=1}^n\lambda_i(x),\qquad
+ \operatorname{det}_h(x)=\prod_{i=1}^n\lambda_i(x)=h(x).
+\end{equation}
+The second identity follows by setting the scalar parameter to zero in the characteristic factorisation. The trace is the coefficient of degree $n-1$ in that factorisation. In particular, it is linear in $x$: comparison with the expansion at $e$ gives $\operatorname{tr}_h(x)=D h(e)[x]$, the directional derivative at $e$ in direction $x$. Indeed, writing $h(te+x)=t^nh(e+t^{-1}x)$ identifies the term of order $t^{n-1}$. Thus the trace constraint is linear even when the eigenvalue functions are not.
+
+The matrix determinant gives a concrete example. On real symmetric $m\times m$ matrices, take $h(X)=\det X$ and $e=I$. The characteristic factors of $\det(tI+X)$ are the ordinary eigenvalues of $X$, the open cone consists of positive definite matrices, and \cref{eq:hyperbolic-trace-determinant} recovers matrix trace and determinant. A repeated spectrum forces $X$ to be a scalar multiple of $I$ by the spectral theorem. For a general hyperbolic polynomial, coincident hyperbolic eigenvalues are the equality condition; identifying that condition with $x$ being a multiple of $e$ would require an additional assumption on $h$.
+
+\subsection{Spectral envelopes}
+\begin{corollary}[General spectral endpoint envelope]\label{cor:spectral}
+For $h,e,x$ as above and every $t>0$,
+\begin{equation}\label{eq:spectral-envelope}
+ \bigl(t+h(x)^{1/n}\bigr)^n\leq h(te+x)
+ \leq\left(t+\frac{\operatorname{tr}_h(x)}{n}\right)^n.
+\end{equation}
+Equality in either bound holds if and only if all the hyperbolic eigenvalues of $x$ coincide. If $b_{n-k}(x)$ is the coefficient of $t^{n-k}$ in $h(te+x)$, then
+\begin{equation}\label{eq:spectral-coefficients}
+ \binom nk h(x)^{k/n}\leq b_{n-k}(x)
+ \leq\binom nk\left(\frac{\operatorname{tr}_h(x)}n\right)^k,
+ \qquad 0\leq k\leq n.
+\end{equation}
+For the lower coefficient inequality with $1\leq k<n$, and the upper one with $2\leq k\leq n$, equality forces all eigenvalues to coincide. The remaining endpoint identities impose no such rigidity.
+\end{corollary}
+\begin{proof}
+The characteristic factorisation is
+\begin{equation}\label{eq:spectral-positive-product}
+ h(te+x)=\prod_{i=1}^n\bigl(t+\lambda_i(x)\bigr).
+\end{equation}
+Every factor has a positive root magnitude because $x$ lies in the open cone. Apply \cref{cor:endpoint-envelope} to this vector and use \cref{eq:hyperbolic-trace-determinant} to identify its two endpoint quantities. Strictness in the scalar bound gives the equality statement. Expansion by subsets identifies $b_{n-k}(x)$ with $e_k(\lambda_1(x),\ldots,\lambda_n(x))$, so the coefficientwise endpoint theorem in \cref{sec:endpoint} gives \cref{eq:spectral-coefficients} with the stated exceptional indices.
+\end{proof}
+
+The lower bound controls evaluation by the determinant, and the upper bound controls it by the trace. Neither conclusion depends on the dimension of the vector space, only on the degree and the positive spectral factorisation. The normalisation $h(e)=1$ plays the role of monicity. If $h(e)>0$ instead, apply the result to $h/h(e)$, with determinant $h(x)/h(e)$ and trace given by its normalised coefficient of $t^{n-1}$. Strict positivity allows the logarithms and equality arguments of the scalar theory. Continuity extends the inequalities to the closure of the cone, but the equality statements must then be reconsidered at zero eigenvalues.
+
+\subsection{Homogenisation and constrained spectra}
+The univariate case does not require a matrix representation. For $P\in\Pclass$, its homogenisation is
+\begin{equation}\label{eq:binary-homogenisation}
+ H(z,w)=w^nP(z/w)=\prod_{i=1}^n(z+\alpha_iw).
+\end{equation}
+The expression on the right defines the polynomial also at $w=0$. Set $e=(1,0)$ and $v=(0,1)$. For every $(z,w)$ the roots in $\tau$ of $H((z,w)+\tau e)$ are real, so $H$ is hyperbolic with respect to $e$, and $H(e)=1$. At $v$ its positive eigenvalues are $\alpha_i$, whence $H(v)=c$, $\operatorname{tr}_H(v)=s$, and $H(te+v)=P(t)$. Thus \cref{eq:spectral-envelope,eq:spectral-coefficients} reproduce the pointwise and coefficientwise endpoint envelopes. The homogeneous formulation includes this binary example as well as polynomials with no linear factorisation in their original variables.
+
+A bound for a spectrum must be distinguished from an attained optimum over a fixed hyperbolic model. Prescribing the trace and determinant places the positive eigenvalue vector in the scalar joint slice of \cref{sec:joint}. Its minimum and maximum formulas therefore bound $h(te+x)$, but need not both be attained as $x$ varies in a particular model: its spectral image can be smaller than the set of all positive vectors with those invariants. For example, $h(x)=x^n$ on the real line has only repeated spectra, so a strict trace--determinant gap is impossible. Positive diagonal matrices, by contrast, realise every positive vector in the determinant model, and both scalar joint extrema are attained. Positivity transfers the inequalities universally; sharpness within a specified model requires spectral realisability.
+
+The variational interpretation has the same qualification. In eigenvalue coordinates the logarithm of \cref{eq:spectral-positive-product} is the separable objective of \cref{sec:variational}, with the same stationary equations under trace and determinant constraints. Returning from eigenvalues to the original variable invokes the spectral and cone geometry of hyperbolic programming \cite{Bauschke2001,Guler1997,Renegar2006}, within the broader framework of convex analysis \cite{Rockafellar1970}. The characteristic factorisation already proves the present envelope and identifies where further restrictions would enter a new optimisation problem. This distinction completes the passage from positive coordinates to homogeneous polynomial models.

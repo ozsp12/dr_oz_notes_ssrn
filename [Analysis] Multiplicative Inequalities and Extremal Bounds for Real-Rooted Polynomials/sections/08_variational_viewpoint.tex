@@ -1,0 +1,147 @@
+\section{Lagrangian Formulation}\label{sec:variational}
+The preceding sections identify extremisers by inequalities, coefficient comparisons and reciprocal changes of variables. Constrained optimisation explains the common equalisation mechanism and records information that the extremal value alone does not contain. We use the differentiability, constraint qualification and envelope conventions of the preliminaries. The objective is usually the logarithmic evaluation
+\begin{equation}\label{eq:variational-objective}
+ F_t(\boldalpha)=\log P(t)=\sum_{i=1}^n\log(t+\alpha_i),\qquad t>0,
+\end{equation}
+which has the same minimisers and maximisers as $P(t)$ because the logarithm is increasing. The distinction between an equation identifying a stationary point and an argument certifying a global extremum remains essential: convexity provides the certificate for the single-endpoint problems, whereas the joint constraint requires information about the competing multiplicities.
+
+\subsection{Fixed product and tangent weights}
+Prescribe $\prod_i\alpha_i=c>0$, set $q=\log c$ and $g=c^{1/n}$, and minimise \cref{eq:variational-objective}. Taking the logarithm of the constraint gives a differentiable equation with gradient $(1/\alpha_1,\ldots,1/\alpha_n)\ne0$. The equality constraint therefore satisfies the rank condition everywhere in the positive orthant. With the sign convention
+\begin{equation}\label{eq:product-lagrangian}
+ L(\boldalpha,\lambda;q)=F_t(\boldalpha)+\lambda\left(\sum_i\log\alpha_i-q\right),
+\end{equation}
+the stationarity equations are
+\begin{equation}\label{eq:product-stationarity}
+ \frac{1}{t+\alpha_i}+\frac{\lambda}{\alpha_i}=0,
+ \qquad \frac{\alpha_i}{t+\alpha_i}=-\lambda.
+\end{equation}
+The derivative of $u/(t+u)$ is $t/(t+u)^2>0$. Thus every stationary point has equal coordinates; the product constraint fixes these coordinates to $g$ and gives $\lambda_*=-g/(t+g)$. This calculation identifies the only possible interior extremiser, but existence and global minimality require an additional argument because the positive product surface is not compact.
+
+\begin{proposition}[Convexity in logarithmic coordinates]\label{prop:log-convex}
+The fixed-product problem has the unique global minimiser $\alpha_i=g$ and logarithmic minimum $n\log(t+g)$.
+\end{proposition}
+\begin{proof}
+Put $v_i=\log\alpha_i$. The constraint is the affine hyperplane $\sum_i v_i=q$, and the objective becomes $\sum_i\phi_t(v_i)$, where
+\begin{equation}\label{eq:log-convex-curvature}
+ \phi_t(v)=\log(t+e^v),\qquad
+ \phi_t''(v)=\frac{te^v}{(t+e^v)^2}>0.
+\end{equation}
+\Cref{lem:jensen} applied to this strictly convex function gives $\sum_i\phi_t(v_i)\ge n\phi_t(q/n)$, with equality only when every $v_i=q/n$. The equality vector is feasible, so the lower bound is attained and is the global minimum.
+\end{proof}
+
+This proof supplies the optimisation interpretation of \cref{thm:shifted-product}. The multiplier adds a sensitivity statement. If $V_t(q)=n\log(t+e^{q/n})$, direct differentiation, or the envelope theorem applied to \cref{eq:product-lagrangian}, gives
+\begin{equation}\label{eq:envelope-tangent-weight}
+ \frac{\mathrm d V_t}{\mathrm d q}
+ =-\lambda_* =\frac{g}{t+g}=1-\theta,
+ \qquad \theta=\frac{t}{t+g}.
+\end{equation}
+Here $\theta$ is the weight of the constant term in the tangent decomposition used to prove \cref{thm:shifted-product}; $1-\theta$ is the weight of $\alpha_i/g$. The latter weight is therefore the marginal change of the optimal logarithmic evaluation under a unit change of the logarithmic product. The negative sign comes from the plus sign multiplying the constraint in \cref{eq:product-lagrangian}; it is not a discrepancy between the two methods. In particular, the weight and the multiplier encode the same marginal quantity after the multiplier convention has been fixed.
+
+\subsection{Fixed sum and concavity}
+Now prescribe $\sum_i\alpha_i=s>0$ and maximise $F_t$. The constraint gradient is $(1,\ldots,1)$, so its rank condition holds throughout the positive orthant. For
+\begin{equation}\label{eq:sum-lagrangian}
+ L_s(\boldalpha,\eta)=F_t(\boldalpha)-\eta\left(\sum_i\alpha_i-s\right),
+ \qquad \frac{1}{t+\alpha_i}=\eta,
+\end{equation}
+stationarity forces $\alpha_i=s/n$ and $\eta_*=(t+s/n)^{-1}$. Unlike the product problem in the original coordinates, this problem already has a concave objective on a convex feasible set.
+
+\begin{proposition}[Concavity under a fixed sum]\label{prop:fixed-sum-concave}
+The function $F_t$ is strictly concave and strictly Schur-concave on the positive orthant. Under $\sum_i\alpha_i=s$, its unique maximum is $n\log(t+s/n)$.
+\end{proposition}
+\begin{proof}
+The Hessian is diagonal with entries $-1/(t+\alpha_i)^2<0$, proving strict concavity. Every positive vector of sum $s$ majorizes $(s/n,\ldots,s/n)$, and \cref{thm:karamata} applied to the strictly convex function $u\mapsto-\log(t+u)$ gives the stated maximum and its equality case. Equivalently, the arithmetic--geometric mean inequality applied directly to the factors $t+\alpha_i$ gives $P(t)\le(t+s/n)^n$; both arguments attain equality at the same feasible vector \cite{MarshallOlkinArnold2011}.
+\end{proof}
+
+No compactness assertion about the open simplex is needed: the global inequality and the feasible equality vector establish attainment. The multiplier has the expected dimensional interpretation. If $W_t(s)=n\log(t+s/n)$, then $W_t'(s)=\eta_*$, so the gain from increasing the prescribed sum is the common logarithmic marginal gain of a root magnitude. The fixed-product calculation measures sensitivity to logarithmic scale; the fixed-sum calculation measures sensitivity to an additive budget.
+
+\subsection{An inequality constraint and active bounds}
+Replace the product equality by $\prod_i\alpha_i\ge c$ and keep the minimisation of $F_t$. In logarithmic coordinates this is the convex problem of minimizing $\sum_i\phi_t(v_i)$ under $q-\sum_i v_i\le0$. Its Lagrangian and stationarity conditions are
+\begin{equation}\label{eq:relaxed-product-kkt}
+ \mathcal L(\boldsymbol v,\nu)=\sum_i\phi_t(v_i)+\nu\left(q-\sum_i v_i\right),
+ \qquad \phi_t'(v_i)=\nu,\qquad \nu\ge0.
+\end{equation}
+Slater's condition holds, since $v_i=q/n+1$ is strictly feasible. The remaining conditions are feasibility and complementary slackness, $\nu(q-\sum_i v_i)=0$. At the balanced feasible vector $v_i=q/n$, all these conditions hold with $\nu_*=g/(t+g)>0$, and convexity makes them sufficient for global optimality \cite{Karush1939,KuhnTucker1951,BoydVandenberghe2004}.
+
+\begin{remark}[Activation by rescaling]\label{rem:kkt}
+The active constraint also follows without multiplier theory. If a feasible vector has product $d>c$, multiply every coordinate by $r=(c/d)^{1/n}<1$. The resulting product is $c$, while every factor $t+r\alpha_i$ is smaller than $t+\alpha_i$. Thus no minimiser can have product strictly greater than $c$. The nonnegative multiplier in \cref{eq:relaxed-product-kkt} equals the sensitivity in \cref{eq:envelope-tangent-weight}; its sign records the increase in the minimum when the lower product threshold increases.
+\end{remark}
+
+Additional restrictions on individual magnitudes alter the equalisation condition. To make this precise, impose the fixed product $c$ together with bounds $\ell_i\le\alpha_i\le u_i$ with $0<\ell_i\le u_i<\infty$. Feasibility is equivalent to $\prod_i\ell_i\le c\le\prod_i u_i$. In logarithmic coordinates put $b_i=\log\ell_i$ and $d_i=\log u_i$. The feasible set $\sum_i v_i=q$, $b_i\le v_i\le d_i$ is compact and convex, and \cref{eq:log-convex-curvature} makes the minimiser unique. If every $b_i<d_i$ and $\sum_i b_i<q<\sum_i d_i$, a convex combination of the two endpoint vectors supplies a point strictly inside all bounds on the required hyperplane. Slater's condition then justifies the Lagrangian
+\begin{equation}\label{eq:box-lagrangian}
+ \mathcal L_B=\sum_i\phi_t(v_i)+\lambda\left(\sum_i v_i-q\right)
+ +\sum_i\beta_i(b_i-v_i)+\sum_i\gamma_i(v_i-d_i),
+\end{equation}
+whose multiplier system is
+\begin{equation}\label{eq:box-stationarity}
+ \phi_t'(v_i)+\lambda-\beta_i+\gamma_i=0,
+ \quad \beta_i,\gamma_i\ge0,
+ \quad \beta_i(b_i-v_i)=\gamma_i(v_i-d_i)=0.
+\end{equation}
+Free coordinates satisfy $\phi_t'(v_i)=-\lambda$, hence share one value. Coordinates at a lower or upper bound satisfy the corresponding one-sided marginal inequality. Since $\phi_t'$ is increasing, the complete solution can be written
+\begin{equation}\label{eq:clipped-equalisation}
+ \alpha_i^*=\min\{u_i,\max\{\ell_i,a\}\},
+ \qquad \prod_i\min\{u_i,\max\{\ell_i,a\}\}=c.
+\end{equation}
+The clipped product is continuous and nondecreasing from $\prod_i\ell_i$ to $\prod_i u_i$, so such an $a>0$ exists. It can be nonunique on a constant interval, but the vector in \cref{eq:clipped-equalisation} is unique. Taking $-\lambda=a/(t+a)$ and choosing the active multipliers as the appropriate differences of marginal derivatives verifies \cref{eq:box-stationarity}. At an endpoint value of $c$, the corresponding bound vector follows directly, without assuming strict feasibility. Thus the algebraic equality condition of the unrestricted shifted-product inequality need not describe the constrained optimiser: some coordinates can be pinned to unequal bounds. On a smooth parameter branch the negative equality multiplier again gives the derivative of the optimal logarithmic value with respect to $q$; at transitions, uniqueness of that derivative requires separate examination.
+
+\subsection{The joint slice}
+Prescribing the sum and product retains the compact feasible set of \cref{sec:joint}, but removes the balanced vector when $s>nc^{1/n}$. With $q=\log c$, use
+\begin{equation}\label{eq:joint-lagrangian}
+ L_{s,q}(\boldalpha,\lambda,\mu)
+ =F_t(\boldalpha)-\lambda\left(\sum_i\alpha_i-s\right)
+ -\mu\left(\sum_i\log\alpha_i-q\right).
+\end{equation}
+The constraint gradients are independent precisely when the vector is not balanced: a dependence between $(1,\ldots,1)$ and $(1/\alpha_1,\ldots,1/\alpha_n)$ forces every $\alpha_i$ to coincide. Thus every point of a strict joint slice is regular. Its stationarity equations give the common quadratic of \cref{eq:lagrange-quadratic}, and hence at most two distinct magnitudes.
+
+\begin{proposition}[Critical configurations and second variation]\label{prop:joint-stationarity}
+Every feasible two-valued vector with values $a<b$ is stationary for $F_t$ on the joint slice. Stationarity alone does not distinguish its multiplicities. For $n\ge3$, a local minimum can have only one coordinate equal to $b$, and a local maximum can have only one coordinate equal to $a$.
+\end{proposition}
+\begin{proof}
+The multipliers
+\begin{equation}\label{eq:joint-multipliers}
+ \lambda=\frac{t}{(t+a)(t+b)},\qquad
+ \mu=\frac{ab}{(t+a)(t+b)}
+\end{equation}
+satisfy $1/(t+x)=\lambda+\mu/x$ at both $x=a$ and $x=b$, independently of how often these values occur. For the second-order test, a tangent vector $\boldsymbol\xi$ satisfies $\sum_i\xi_i=\sum_i\xi_i/\alpha_i=0$. Writing the two sums by the $a$ and $b$ groups shows that each group's sum is zero separately. The Hessian of \cref{eq:joint-lagrangian} is diagonal with entry $D(x)=-1/(t+x)^2+\mu/x^2$, and substitution gives
+\begin{equation}\label{eq:joint-second-variation}
+ D(a)=\frac{t(b-a)}{a(t+a)^2(t+b)}>0,
+ \qquad D(b)=-\frac{t(b-a)}{b(t+b)^2(t+a)}<0.
+\end{equation}
+If at least two coordinates equal $b$, the tangent vector supported on two such coordinates with entries $1,-1$ has negative second variation, excluding a local minimum. Two coordinates equal to $a$ similarly exclude a local maximum. Regularity ensures that these tangent tests are necessary for a constrained local extremum. When both multiplicities exceed one, both signs occur and the point is a saddle.
+\end{proof}
+
+The first-order calculation consequently produces the finite family described in \cref{sec:joint}; it supplies neither the ordering nor a global certificate by itself. The equal variable theorem used in \cref{thm:joint-endpoint} supplies that certificate. The second variation in \cref{eq:joint-second-variation} gives a complementary local explanation of the exceptional-coordinate patterns; together with compactness and the uniqueness of the corresponding constraint solutions, it also provides another route to the classification of global extrema. For $n=2$ the two constraints determine the unordered magnitudes, and the regular tangent space is zero-dimensional, so this test makes no comparison. Along a differentiable extremal branch in the strict feasible region, the envelope derivatives of the optimal logarithmic value with respect to $s$ and $q$ are respectively $\lambda$ and $\mu$ in \cref{eq:joint-multipliers}. Both are positive, although the minimum and maximum generally have different values of these sensitivities.
+
+\subsection{Steele's two weighted problems}
+\begin{proposition}[Weighted equalisation]\label{rem:steele-weighted}\label{prop:steele-duals}
+Let $a_i>0$, $c>0$ and $d>0$. The two dual budget problems have the exact values
+\begin{equation}\label{eq:steele-dual-values}
+ M(c)=\max_{\sum_i a_ix_i=c}\prod_i x_i
+ =\frac{(c/n)^n}{\prod_i a_i},\qquad
+ m(d)=\min_{\prod_i x_i=d}\sum_i a_ix_i
+ =n\left(d\prod_i a_i\right)^{1/n},
+ \quad x_i>0.
+\end{equation}
+Both extremisers uniquely equalise the quantities $a_ix_i$.
+\end{proposition}
+\begin{proof}
+For the first problem, maximise $\sum_i\log x_i$ and use $L=\sum_i\log x_i-\eta(\sum_i a_ix_i-c)$. The nonzero constraint gradient $(a_i)_i$ satisfies the rank condition, and stationarity gives $1/x_i=\eta a_i$. Thus $a_ix_i=c/n$ and $\eta=n/c$. The arithmetic--geometric mean inequality applied to $a_ix_i$ proves the first global bound in \cref{eq:steele-dual-values} and its equality case. Equivalently, strict concavity of the logarithmic objective proves uniqueness. For the second problem, use $L=\sum_i a_ix_i-\zeta(\sum_i\log x_i-\log d)$, whose constraint gradient is again nonzero. Stationarity gives $a_i=\zeta/x_i$, so $a_ix_i=\zeta=(d\prod_i a_i)^{1/n}$. Applying the same mean inequality to these quantities proves the second global bound and attainment. In logarithmic coordinates its objective is $\sum_i a_ie^{v_i}$, which is strictly convex on the affine product constraint \cite[Chapter 2, Exercise 2.8]{Steele2004}.
+\end{proof}
+
+The equality refers to weighted contributions, and equal variables follow only for equal weights. The multipliers retain the budget interpretation: $\mathrm d\log M(c)/\mathrm dc=\eta=n/c$, whereas $\mathrm dm(d)/\mathrm d\log d=\zeta=m(d)/n$. These are dual descriptions of the same equalisation principle, with an additive weighted budget in one problem and a multiplicative budget in the other.
+
+\subsection{Reciprocal coordinates on the simplex}
+The transformation $y_i=(1+x_i)^{-1}$ in \cref{thm:reciprocal-level} gives the open simplex $\sum_i y_i=1$, $y_i>0$, and the objective
+\begin{equation}\label{eq:simplex-objective}
+ Q(\boldsymbol y)=\prod_i\frac{1-y_i}{y_i},\qquad
+ J(\boldsymbol y)=\log Q(\boldsymbol y).
+\end{equation}
+Every $y_i<1$, so the logarithms are defined. The affine constraint gradient is nonzero. For $J+\omega(\sum_i y_i-1)$, stationarity reads
+\begin{equation}\label{eq:simplex-stationarity}
+ -\frac{1}{y_i(1-y_i)}+\omega=0.
+\end{equation}
+All coordinates therefore solve the same quadratic and lie among $a$ and $1-a$, with $0<a\le1/2$. If $a<1/2$, at most one coordinate can equal $1-a$, because two such coordinates already sum to more than one. One such coordinate together with $n-1$ coordinates equal to $a$ would sum to $1+(n-2)a>1$ for $n\ge3$. The remaining possibility $a=1/2$ would give sum $n/2>1$ for $n\ge3$. Thus all coordinates are equal, and the only stationary point is the barycentre $y_i=1/n$.
+
+The global certificate is the leave-one-out mean argument of \cref{thm:reciprocal-level}, which gives $Q\ge(n-1)^n$ and is attained at the barycentre. A direct application of Jensen to the individual summand does not give this certificate, since the second derivative of $\log((1-y)/y)$ is $(1-2y)/(y^2(1-y)^2)$ and changes sign on $(0,1)$. At the barycentre the multiplier is $\omega=n^2/(n-1)$, the common marginal cost enforcing the affine normalisation. For $n=2$, every feasible vector has the form $(a,1-a)$ and $Q=1$ identically. Every point is stationary, so equalisation is not unique; this degeneracy is the optimisation counterpart of the equality statement in \cref{thm:reciprocal-level}.
+
+These formulations answer different parts of the same question. The mean inequality gives an extremal value together with its equality case; Jensen supplies a global certificate in coordinates adapted to the constraint; Lagrange equations identify regular interior critical points and, through the envelope theorem, their marginal values. The Karush--Kuhn--Tucker conditions decide how active bounds modify equalisation, while the equal variable theorem orders the joint-constraint candidates beyond first-order stationarity. The next section translates this root-coordinate structure into hyperbolic eigenvalues, so that the two endpoint budgets become hyperbolic trace and determinant.

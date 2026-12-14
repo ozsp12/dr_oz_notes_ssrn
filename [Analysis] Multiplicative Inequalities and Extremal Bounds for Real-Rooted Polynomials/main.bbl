@@ -1,0 +1,203 @@
+\begin{thebibliography}{29}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Steele(2004)]{Steele2004}
+J.~Michael Steele.
+\newblock \emph{The {C}auchy--{S}chwarz Master Class: An Introduction to the
+  Art of Mathematical Inequalities}.
+\newblock Cambridge University Press, Cambridge, 2004.
+\newblock \doi{10.1017/CBO9780511817106}.
+
+\bibitem[Engel(1998)]{Engel1998}
+Arthur Engel.
+\newblock \emph{Problem-Solving Strategies}.
+\newblock Problem Books in Mathematics. Springer, New York, 1998.
+\newblock \doi{10.1007/b97682}.
+
+\bibitem[Hardy et~al.(1952)Hardy, Littlewood, and P{\'o}lya]{HLP1952}
+G.~H. Hardy, J.~E. Littlewood, and G.~P{\'o}lya.
+\newblock \emph{Inequalities}.
+\newblock Cambridge University Press, Cambridge, 2 edition, 1952.
+
+\bibitem[Mitrinovi{\'c}(1970)]{Mitrinovic1970}
+Dragoslav~S. Mitrinovi{\'c}.
+\newblock \emph{Analytic Inequalities}, volume 165 of \emph{Die Grundlehren der
+  mathematischen Wissenschaften}.
+\newblock Springer-Verlag, Berlin, 1970.
+\newblock \doi{10.1007/978-3-642-99970-3}.
+
+\bibitem[Minkowski(1896)]{Minkowski1896}
+Hermann Minkowski.
+\newblock \emph{{G}eometrie der {Z}ahlen}.
+\newblock Teubner, Leipzig, 1896.
+
+\bibitem[Rahman and Schmeisser(2002)]{RahmanSchmeisser2002}
+Q.~I. Rahman and G.~Schmeisser.
+\newblock \emph{Analytic Theory of Polynomials}, volume~26 of \emph{London
+  Mathematical Society Monographs, New Series}.
+\newblock Oxford University Press, Oxford, 2002.
+\newblock \doi{10.1093/oso/9780198534938.001.0001}.
+
+\bibitem[P{\'o}lya and Szeg{\H o}(1972)]{PolyaSzego1972}
+George P{\'o}lya and G{\'a}bor Szeg{\H o}.
+\newblock \emph{Problems and Theorems in Analysis {I}: Series, Integral
+  Calculus, Theory of Functions}.
+\newblock Springer, Berlin, 1972.
+
+\bibitem[Stanley(2011)]{Stanley2011}
+Richard~P. Stanley.
+\newblock \emph{Enumerative Combinatorics}, volume~1 of \emph{Cambridge Studies
+  in Advanced Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2 edition, 2011.
+
+\bibitem[Stanley(1989)]{Stanley1989}
+Richard~P. Stanley.
+\newblock Log-concave and unimodal sequences in algebra, combinatorics, and
+  geometry.
+\newblock \emph{Annals of the New York Academy of Sciences}, 576\penalty0
+  (1):\penalty0 500--535, 1989.
+\newblock \doi{10.1111/j.1749-6632.1989.tb16434.x}.
+
+\bibitem[Br{\"a}nd{\'e}n(2015)]{Branden2015}
+Petter Br{\"a}nd{\'e}n.
+\newblock Unimodality, log-concavity, real-rootedness and beyond.
+\newblock In Mikl{\'o}s B{\'o}na, editor, \emph{Handbook of Enumerative
+  Combinatorics}, pages 437--483. Chapman and Hall/CRC, Boca Raton, 2015.
+\newblock \doi{10.1201/b18255-10}.
+
+\bibitem[C{\^\i}rtoaje(2007)]{Cirtoaje2007EqualVariable}
+Vasile C{\^\i}rtoaje.
+\newblock The equal variable method.
+\newblock \emph{Journal of Inequalities in Pure and Applied Mathematics},
+  8\penalty0 (1):\penalty0 Article 15, 41 pp., 2007.
+\newblock URL
+  \url{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/JIPAM/images/059_06_JIPAM/059_06_www.pdf}.
+
+\bibitem[Riener and Schabert(2024)]{RienerSchabert2024}
+Cordian Riener and Robin Schabert.
+\newblock Linear slices of hyperbolic polynomials and positivity of symmetric
+  polynomial functions.
+\newblock \emph{Journal of Pure and Applied Algebra}, 228\penalty0
+  (5):\penalty0 107552, 2024.
+\newblock \doi{10.1016/j.jpaa.2023.107552}.
+
+\bibitem[Riener(2012)]{Riener2012}
+Cordian Riener.
+\newblock On the degree and half-degree principle for symmetric polynomials.
+\newblock \emph{Journal of Pure and Applied Algebra}, 216\penalty0
+  (4):\penalty0 850--856, 2012.
+\newblock \doi{10.1016/j.jpaa.2011.08.012}.
+
+\bibitem[Debus et~al.(2026)Debus, Riener, and
+  Schabert]{DebusRienerSchabert2026}
+Sebastian Debus, Cordian Riener, and Robin Schabert.
+\newblock Slices of stable polynomials and connections to the
+  {G}race--{W}alsh--{S}zeg{\H o} theorem.
+\newblock \emph{Journal of Symbolic Computation}, 133:\penalty0 102488, 2026.
+\newblock \doi{10.1016/j.jsc.2025.102488}.
+
+\bibitem[Guo(2021)]{Guo2021}
+Jeremy J.~F. Guo.
+\newblock An inequality for coefficients of the real-rooted polynomials.
+\newblock \emph{Journal of Number Theory}, 225:\penalty0 294--309, 2021.
+\newblock \doi{10.1016/j.jnt.2021.02.011}.
+
+\bibitem[Jensen(1906)]{Jensen1906}
+J.~L. W.~V. Jensen.
+\newblock Sur les fonctions convexes et les in{\'e}galit{\'e}s entre les
+  valeurs moyennes.
+\newblock \emph{Acta Mathematica}, 30:\penalty0 175--193, 1906.
+\newblock \doi{10.1007/BF02418571}.
+
+\bibitem[Marshall et~al.(2011)Marshall, Olkin, and
+  Arnold]{MarshallOlkinArnold2011}
+Albert~W. Marshall, Ingram Olkin, and Barry~C. Arnold.
+\newblock \emph{Inequalities: Theory of Majorization and Its Applications}.
+\newblock Springer Series in Statistics. Springer, New York, 2 edition, 2011.
+\newblock \doi{10.1007/978-0-387-68276-1}.
+
+\bibitem[Apostol(1967)]{Apostol1967}
+Tom~M. Apostol.
+\newblock \emph{Calculus, Volume {I}: One-Variable Calculus, with an
+  Introduction to Linear Algebra}.
+\newblock John Wiley \& Sons, New York, 2 edition, 1967.
+
+\bibitem[G{\aa}rding(1959)]{Garding1959}
+Lars G{\aa}rding.
+\newblock An inequality for hyperbolic polynomials.
+\newblock \emph{Journal of Mathematics and Mechanics}, 8\penalty0 (6):\penalty0
+  957--965, 1959.
+
+\bibitem[G{\"u}ler(1997)]{Guler1997}
+Osman G{\"u}ler.
+\newblock Hyperbolic polynomials and interior point methods for convex
+  programming.
+\newblock \emph{Mathematics of Operations Research}, 22\penalty0 (2):\penalty0
+  350--377, 1997.
+\newblock \doi{10.1287/moor.22.2.350}.
+
+\bibitem[Renegar(2006)]{Renegar2006}
+James Renegar.
+\newblock Hyperbolic programs, and their derivative relaxations.
+\newblock \emph{Foundations of Computational Mathematics}, 6\penalty0
+  (1):\penalty0 59--79, 2006.
+\newblock \doi{10.1007/s10208-004-0136-z}.
+
+\bibitem[Rudin(1976)]{Rudin1976}
+Walter Rudin.
+\newblock \emph{Principles of Mathematical Analysis}.
+\newblock McGraw-Hill, New York, 3 edition, 1976.
+
+\bibitem[Boyd and Vandenberghe(2004)]{BoydVandenberghe2004}
+Stephen Boyd and Lieven Vandenberghe.
+\newblock \emph{Convex Optimization}.
+\newblock Cambridge University Press, Cambridge, 2004.
+\newblock URL \url{https://web.stanford.edu/~boyd/cvxbook/}.
+
+\bibitem[Karush(1939)]{Karush1939}
+William Karush.
+\newblock Minima of functions of several variables with inequalities as side
+  conditions.
+\newblock Master's thesis, University of Chicago, Chicago, 1939.
+
+\bibitem[Kuhn and Tucker(1951)]{KuhnTucker1951}
+Harold~W. Kuhn and Albert~W. Tucker.
+\newblock Nonlinear programming.
+\newblock In Jerzy Neyman, editor, \emph{Proceedings of the Second Berkeley
+  Symposium on Mathematical Statistics and Probability}, pages 481--492,
+  Berkeley, 1951. University of California Press.
+\newblock URL \url{https://digicoll.lib.berkeley.edu/record/112776}.
+
+\bibitem[Bulajich~Manfrino et~al.(2009)Bulajich~Manfrino, G{\'o}mez~Ortega, and
+  Valdez~Delgado]{Bulajich2005}
+Radmila Bulajich~Manfrino, Jos{\'e}~Antonio G{\'o}mez~Ortega, and Rogelio
+  Valdez~Delgado.
+\newblock \emph{Inequalities: A Mathematical Olympiad Approach}.
+\newblock Birkh{\"a}user, Basel, 2009.
+\newblock \doi{10.1007/978-3-0346-0050-7}.
+
+\bibitem[C{\^\i}rtoaje(2006)]{CirtoajeBook}
+Vasile C{\^\i}rtoaje.
+\newblock \emph{Algebraic Inequalities: Old and New Methods}.
+\newblock GIL Publishing House, Zal{\u a}u, 2006.
+
+\bibitem[Bauschke et~al.(2001)Bauschke, G{\"u}ler, Lewis, and
+  Sendov]{Bauschke2001}
+Heinz~H. Bauschke, Osman G{\"u}ler, Adrian~S. Lewis, and Hristo~S. Sendov.
+\newblock Hyperbolic polynomials and convex analysis.
+\newblock \emph{Canadian Journal of Mathematics}, 53\penalty0 (3):\penalty0
+  470--488, 2001.
+\newblock \doi{10.4153/CJM-2001-020-6}.
+
+\bibitem[Rockafellar(1970)]{Rockafellar1970}
+R.~Tyrrell Rockafellar.
+\newblock \emph{Convex Analysis}, volume~28 of \emph{Princeton Mathematical
+  Series}.
+\newblock Princeton University Press, Princeton, 1970.
+\newblock \doi{10.1515/9781400873173}.
+
+\end{thebibliography}

@@ -1,0 +1,84 @@
+\section{Individual endpoint constraints}\label{sec:endpoint}
+The shifted-product inequality becomes a statement about a polynomial once the root magnitudes are identified with a positive vector. Vi\`ete's relations then turn its constant coefficient into a product constraint and its next-to-leading coefficient into a sum constraint. Using the expansion and the symmetric means from \cref{sec:preliminaries}, this section obtains exact evaluation bounds and their coefficientwise versions. The complementary endpoints of Maclaurin's chain explain why the two constraints lead to opposite directions of optimisation.
+
+\begin{definition}[Positive real-rooted class]\label{def:pclass}
+For $n\geq2$, let $\Pclass$ be the set of monic real-rooted polynomials $P(z)=z^n+a_{n-1}z^{n-1}+\cdots+a_0$ with $a_j>0$ for every non-leading coefficient. Every such polynomial has the representation
+\begin{equation}\label{eq:viete}
+P(z)=\prod_{i=1}^n(z+\alpha_i),\qquad
+ a_{n-k}=e_k(\boldalpha),\qquad
+ s=a_{n-1}=\sum_i\alpha_i,\quad c=a_0=\prod_i\alpha_i,
+\end{equation}
+where all $\alpha_i$ are positive.
+\end{definition}
+Indeed, positivity of the coefficients gives $P(x)>0$ for $x\geq0$, so none of its real zeros can be nonnegative. Conversely, a product of linear factors with positive root magnitudes has positive elementary symmetric coefficients. Thus the passage from a root vector to a member of $\Pclass$ is reversible up to permutation. Repeated roots are allowed and are required for equality in the individual endpoint problems.
+
+\begin{proposition}[Endpoint compatibility]\label{prop:compatibility}
+Every $P\in\Pclass$ satisfies $s\geq nc^{1/n}$, with equality precisely when $P(z)=(z+c^{1/n})^n$.
+\end{proposition}
+\begin{proof}
+Apply \cref{thm:weighted-amgm} with equal weights to the $n$ root magnitudes in \cref{eq:viete}. The resulting inequality is $s/n\geq c^{1/n}$. Equality requires all magnitudes to coincide, in which case their product fixes the common value.
+\end{proof}
+The compatibility inequality compares the two extremal members of Maclaurin's chain, $\meansym1=s/n$ and $\meansym n^{1/n}=c^{1/n}$. It places a restriction on which coefficient pairs can arise from positive real-rooted polynomials. It does not require the intermediate coefficients to be specified; those coefficients will instead be bounded between quantities determined by the two endpoints.
+
+\begin{theorem}[Individual endpoint extrema]\label{thm:endpoint}
+Let $t>0$ and $c,s>0$. Over the indicated subclasses of $\Pclass$,
+\begin{equation}\label{eq:one-endpoint-min}
+\min_{a_0=c}P(t)=(t+c^{1/n})^n,
+\end{equation}
+and
+\begin{equation}\label{eq:one-endpoint-max}
+\max_{a_{n-1}=s}P(t)=(t+s/n)^n.
+\end{equation}
+Each extremum is attained by exactly one polynomial, respectively $(z+c^{1/n})^n$ and $(z+s/n)^n$.
+\end{theorem}
+\begin{proof}
+For the product constraint, \cref{eq:viete} fixes the geometric mean at $c^{1/n}$, and \cref{thm:shifted-product} proves \cref{eq:one-endpoint-min}. Its equality vector is feasible. For the sum constraint, the positive numbers $t+\alpha_i$ have sum $nt+s$. The arithmetic--geometric mean inequality gives $\prod_i(t+\alpha_i)\leq((nt+s)/n)^n$, proving \cref{eq:one-endpoint-max}. Equality occurs exactly when these shifted numbers, and hence the root magnitudes, coincide. Their common value is fixed by the prescribed sum, so the equality polynomial is unique.
+\end{proof}
+Fixing a product permits arbitrary dispersion in the root magnitudes, and equalisation supplies the smallest evaluation. Fixing a sum bounds their total size, and equalisation instead supplies the largest evaluation. The two feasible sets are different, so these directions do not conflict. Neither proof infers attainment from the openness of the positive orthant: each constructs an admissible repeated-root polynomial attaining the bound. The simultaneous problem in \cref{sec:joint} intersects these sets and, under strict compatibility, excludes both of their balanced extremisers.
+
+\begin{corollary}[Two-sided endpoint envelope]\label{cor:endpoint-envelope}
+For $P\in\Pclass$ and $t>0$,
+\begin{equation}\label{eq:endpoint-envelope}
+(t+c^{1/n})^n\leq P(t)\leq(t+s/n)^n.
+\end{equation}
+Equality in either comparison holds precisely when $P$ has a single negative root of multiplicity $n$.
+\end{corollary}
+\begin{proof}
+Apply both assertions of \cref{thm:endpoint} to the sum and product of the given root vector. Their equality characterisations coincide.
+\end{proof}
+
+\begin{theorem}[Coefficientwise endpoint bounds]\label{thm:coefficient-bounds}
+For $0\leq k\leq n$, with $a_n=1$,
+\begin{equation}\label{eq:coefficient-envelope}
+\binom nk c^{k/n}\leq a_{n-k}\leq\binom nk(s/n)^k.
+\end{equation}
+For $1\leq k<n$, equality in the lower bound requires equal root magnitudes; for $2\leq k\leq n$, equality in the upper bound has the same requirement. The lower bound for $k=n$ and the upper bound for $k=1$ are identities.
+\end{theorem}
+\begin{proof}
+For $1\leq k\leq n$, \cref{thm:maclaurin} gives $\meansym n^{1/n}\leq\meansym k^{1/k}\leq\meansym1$. Substitute $\meansym n=c$ and $\meansym1=s/n$, take the $k$th powers, and multiply by $\binom nk$. The case $k=0$ reads $1\leq1\leq1$. Every indicated nontrivial equality implies equality in a nontrivial segment of Maclaurin's chain, whose equality characterisation forces the magnitudes to coincide. At the two endpoint identities no such rigidity can be inferred.
+\end{proof}
+The coefficients between $a_{n-1}$ and $a_0$ are therefore controlled by the arithmetic and geometric means of the same vector. Summing these coefficient bounds with the positive powers $t^{n-k}$ recovers \cref{cor:endpoint-envelope}, while the coefficient statement retains information that a single evaluation loses. The exclusion of the identity cases in the equality claim matters: the prescribed sum is already $e_1$, and the prescribed product is already $e_n$, regardless of how unequal the coordinates are.
+
+\begin{table}[ht]
+\centering
+\caption{Attained evaluation extrema under individual endpoint constraints.}
+\label{tab:endpoint}
+\begin{tabular}{@{}p{.18\linewidth}p{.33\linewidth}p{.39\linewidth}@{}}
+\toprule
+Constraint & Extremal value & Equality polynomial\\
+\midrule
+$a_0=c$ & Minimum $(t+c^{1/n})^n$ & $(z+c^{1/n})^n$\\[.5em]
+$a_{n-1}=s$ & Maximum $(t+s/n)^n$ & $(z+s/n)^n$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The two exact extrema and their equality polynomials are collected in \cref{tab:endpoint}. Their common repeated-root form reflects equalisation under different prescribed means.
+
+\subsection{The role of real roots}
+Positive coefficients alone do not permit the preceding root-coordinate proofs. For $0<\varepsilon<1$, consider
+\begin{equation}\label{eq:nonreal-example}
+P_\varepsilon(z)=z^2+\varepsilon z+1.
+\end{equation}
+Its discriminant $\varepsilon^2-4$ is negative, although all its coefficients are positive. At $t=1$ it satisfies $P_\varepsilon(1)=2+\varepsilon<4=(1+\sqrt{P_\varepsilon(0)})^2$, contrary to the lower endpoint bound if that bound were extended without the real-root hypothesis. Its endpoint pair also violates $s\geq2\sqrt c$. The obstruction is structural: the two roots cannot be represented as negative real numbers whose positive magnitudes have sum $\varepsilon$ and product one. Real-rootedness connects coefficient positivity to a positive vector; it is that vector to which the inequalities apply.
+
+Under either single constraint, the balanced vector remains feasible and determines the answer. When both $s$ and $c$ are fixed with $s>nc^{1/n}$, equal coordinates are no longer available. We next determine which two-level configurations replace them, separating the finite candidate reduction from the theorem that orders the candidates.
